@@ -140,9 +140,10 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      expect(
-        screen.queryByRole('link').querySelector('[data-slot="link-external-icon"]'),
-      ).not.toBeInTheDocument();
+      const linkElement = screen.getByRole('link');
+      const icon = linkElement.querySelector('[data-slot="link-external-icon"]');
+
+      expect(icon).not.toBeInTheDocument();
     });
   });
 
