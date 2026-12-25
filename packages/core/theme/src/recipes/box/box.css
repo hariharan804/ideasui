@@ -23,7 +23,7 @@
   }
 
   .ideasui-box--surface-raised {
-    @apply bg-surface-strong;
+    @apply bg-surface;
   }
 
   .ideasui-box--surface-overlay {

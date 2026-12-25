@@ -13,6 +13,8 @@ describe('Stack Component Suite', () => {
       expect(Stack.displayName).toBe('IdeasUI.Stack');
       expect(HStack.displayName).toBe('IdeasUI.HStack');
       expect(VStack.displayName).toBe('IdeasUI.VStack');
+      expect(Stack.H).toBe(HStack);
+      expect(Stack.V).toBe(VStack);
     });
 
     it('renders Stack as a vertical flex div with data-slot="stack" by default', () => {
@@ -138,7 +140,7 @@ describe('Stack Component Suite', () => {
         'p-6',
         'rounded-xl',
         'shadow-md',
-        'bg-surface-strong',
+        'bg-surface',
         'w-full',
       );
     });

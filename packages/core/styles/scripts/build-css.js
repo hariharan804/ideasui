@@ -108,7 +108,9 @@ components.forEach((component) => {
   console.log(`📦 Compiling component styles for: ${component}...`);
 
   const componentSafelist =
-    component === 'box' || component === 'stack' || component === 'grid' ? layoutSafelist : '';
+    component === 'box' || component === 'stack' || component === 'grid' || component === 'skeleton'
+      ? layoutSafelist
+      : '';
   const standardContent = `@import "tailwindcss/theme.css" layer(theme) source(none);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../../theme/src/theme-config.css";

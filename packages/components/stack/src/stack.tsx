@@ -116,11 +116,15 @@ const StackInner = <T extends ElementType = 'div'>(
   );
 };
 
-export const Stack = forwardRef(StackInner) as (<T extends ElementType = 'div'>(
+export type StackComponent = (<T extends ElementType = 'div'>(
   props: StackProps<T>,
 ) => JSX.Element) & {
   displayName?: string;
+  H: typeof HStack;
+  V: typeof VStack;
 };
+
+export const Stack = forwardRef(StackInner) as unknown as StackComponent;
 
 Stack.displayName = 'IdeasUI.Stack';
 
@@ -177,3 +181,6 @@ export const VStack = forwardRef(VStackInner) as (<T extends ElementType = 'div'
 };
 
 VStack.displayName = 'IdeasUI.VStack';
+
+Stack.H = HStack;
+Stack.V = VStack;

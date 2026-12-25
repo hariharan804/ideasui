@@ -1,4 +1,5 @@
 /* ### IMPORT RECIPES HERE ### */
+@import './skeleton/skeleton.css';
 @import './card/card.css';
 @import './grid/grid.css';
 @import './link/link.css';

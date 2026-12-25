@@ -11,6 +11,7 @@ describe('Grid Component Suite', () => {
     it('sets correct displayNames for Grid and GridItem', () => {
       expect(Grid.displayName).toBe('IdeasUI.Grid');
       expect(GridItem.displayName).toBe('IdeasUI.GridItem');
+      expect(Grid.Item).toBe(GridItem);
     });
 
     it('renders Grid with data-slot="grid" and default classes', () => {
@@ -167,7 +168,7 @@ describe('Grid Component Suite', () => {
       expect(screen.getByTestId('list').tagName).toBe('UL');
       expect(screen.getByTestId('list')).toHaveClass('p-6', 'rounded-lg', 'bg-surface-muted');
       expect(screen.getByTestId('list-item').tagName).toBe('LI');
-      expect(screen.getByTestId('list-item')).toHaveClass('p-4', 'bg-surface-strong');
+      expect(screen.getByTestId('list-item')).toHaveClass('p-4', 'bg-surface');
     });
 
     it('forwards refs for Grid and GridItem', () => {

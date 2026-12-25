@@ -17,6 +17,36 @@ links:
       href: '#basic-usage',
     },
     {
+      title: 'Equal Columns',
+      description: 'Numeric shorthand from 1 to 12 equal-width columns.',
+      href: '#equal-columns',
+    },
+    {
+      title: 'Asymmetric Columns',
+      description: 'Custom CSS track lists like 1fr 2fr and 180px 1fr.',
+      href: '#asymmetric-columns',
+    },
+    {
+      title: 'Spanning',
+      description: 'Multi-column, multi-row, and full-width spans with GridItem.',
+      href: '#spanning',
+    },
+    {
+      title: 'Auto-Fill Responsive',
+      description: 'Zero-media-query responsive grids using minmax().',
+      href: '#auto-fill-responsive',
+    },
+    {
+      title: 'Named Template Areas',
+      description: 'App shell layouts with semantic named areas.',
+      href: '#named-template-areas',
+    },
+    {
+      title: 'Auto-Flow Dense',
+      description: 'Compare standard row packing with dense gap filling.',
+      href: '#auto-flow-dense',
+    },
+    {
       title: 'Accessibility',
       description: 'Visual vs DOM order guidance and list semantics.',
       href: '#accessibility',
@@ -41,14 +71,40 @@ links:
 ## Import
 
 ```tsx
+// Master bundle (recommended)
 import { Grid, GridItem } from '@ideasui/react';
-// or
+
+// Individual package
 import { Grid, GridItem } from '@ideasui/grid';
 ```
 
 ## Basic Usage
 
 <Preview name="grid-default" />
+
+## Equal Columns
+
+<Preview name="grid-equal-columns" />
+
+## Asymmetric Columns
+
+<Preview name="grid-asymmetric" />
+
+## Spanning
+
+<Preview name="grid-spanning" />
+
+## Auto-Fill Responsive
+
+<Preview name="grid-auto-fill" />
+
+## Named Template Areas
+
+<Preview name="grid-named-areas" />
+
+## Auto-Flow Dense
+
+<Preview name="grid-auto-flow-dense" />
 
 ## Accessibility
 

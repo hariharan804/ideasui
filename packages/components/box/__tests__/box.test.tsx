@@ -83,7 +83,7 @@ describe('Box Component Suite', () => {
       ['default', 'bg-surface'],
       ['muted', 'bg-surface-muted'],
       ['subtle', 'bg-surface-subtle'],
-      ['raised', 'bg-surface-strong'],
+      ['raised', 'bg-surface'],
       ['overlay', 'bg-surface-overlay'],
     ] as const)('applies surface="%s" token class', (surface, expectedClass) => {
       render(<Box surface={surface}>Surface-{surface}</Box>);

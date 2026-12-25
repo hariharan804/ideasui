@@ -18,6 +18,7 @@ import * as StackDemos from './stack';
 import * as GridDemos from './grid';
 import * as CardDemos from './card';
 import * as LinkDemos from './link';
+import * as SkeletonDemos from './skeleton';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -596,6 +597,46 @@ export const demos: Record<string, DemoItem> = {
     component: BoxDemos.Surfaces,
     file: 'box/surfaces.tsx',
   },
+  'box-spacing': {
+    component: BoxDemos.Spacing,
+    file: 'box/spacing.tsx',
+  },
+  'box-border': {
+    component: BoxDemos.Border,
+    file: 'box/border.tsx',
+  },
+  'box-radius': {
+    component: BoxDemos.Radius,
+    file: 'box/radius.tsx',
+  },
+  'box-shadow': {
+    component: BoxDemos.Shadow,
+    file: 'box/shadow.tsx',
+  },
+  'box-flex-layout': {
+    component: BoxDemos.FlexLayout,
+    file: 'box/flex-layout.tsx',
+  },
+  'box-grid-layout': {
+    component: BoxDemos.GridLayout,
+    file: 'box/grid-layout.tsx',
+  },
+  'box-semantic-html': {
+    component: BoxDemos.SemanticHtml,
+    file: 'box/semantic-html.tsx',
+  },
+  'box-card-composition': {
+    component: BoxDemos.CardComposition,
+    file: 'box/card-composition.tsx',
+  },
+  'box-overflow': {
+    component: BoxDemos.Overflow,
+    file: 'box/overflow.tsx',
+  },
+  'box-states': {
+    component: BoxDemos.States,
+    file: 'box/states.tsx',
+  },
 
   // Stack demos
   'stack-default': {
@@ -606,11 +647,59 @@ export const demos: Record<string, DemoItem> = {
     component: StackDemos.WithDivider,
     file: 'stack/with-divider.tsx',
   },
+  'stack-gap-scale': {
+    component: StackDemos.GapScale,
+    file: 'stack/gap-scale.tsx',
+  },
+  'stack-align': {
+    component: StackDemos.Align,
+    file: 'stack/align.tsx',
+  },
+  'stack-justify': {
+    component: StackDemos.Justify,
+    file: 'stack/justify.tsx',
+  },
+  'stack-wrap': {
+    component: StackDemos.Wrap,
+    file: 'stack/wrap.tsx',
+  },
+  'stack-nav-bar': {
+    component: StackDemos.NavBar,
+    file: 'stack/nav-bar.tsx',
+  },
+  'stack-hero': {
+    component: StackDemos.Hero,
+    file: 'stack/hero.tsx',
+  },
 
   // Grid demos
   'grid-default': {
     component: GridDemos.Default,
     file: 'grid/default.tsx',
+  },
+  'grid-equal-columns': {
+    component: GridDemos.EqualColumns,
+    file: 'grid/equal-columns.tsx',
+  },
+  'grid-asymmetric': {
+    component: GridDemos.Asymmetric,
+    file: 'grid/asymmetric.tsx',
+  },
+  'grid-spanning': {
+    component: GridDemos.Spanning,
+    file: 'grid/spanning.tsx',
+  },
+  'grid-auto-fill': {
+    component: GridDemos.AutoFill,
+    file: 'grid/auto-fill.tsx',
+  },
+  'grid-named-areas': {
+    component: GridDemos.NamedAreas,
+    file: 'grid/named-areas.tsx',
+  },
+  'grid-auto-flow-dense': {
+    component: GridDemos.AutoFlowDense,
+    file: 'grid/auto-flow-dense.tsx',
   },
 
   // Card demos
@@ -622,11 +711,77 @@ export const demos: Record<string, DemoItem> = {
     component: CardDemos.Variants,
     file: 'card/variants.tsx',
   },
+  'card-colors': {
+    component: CardDemos.Colors,
+    file: 'card/colors.tsx',
+  },
+  'card-sizes': {
+    component: CardDemos.Sizes,
+    file: 'card/sizes.tsx',
+  },
+  'card-media': {
+    component: CardDemos.Media,
+    file: 'card/media.tsx',
+  },
+  'card-pressable': {
+    component: CardDemos.Pressable,
+    file: 'card/pressable.tsx',
+  },
+  'card-linkable': {
+    component: CardDemos.Linkable,
+    file: 'card/linkable.tsx',
+  },
+  'card-glassmorphism': {
+    component: CardDemos.Glassmorphism,
+    file: 'card/glassmorphism.tsx',
+  },
 
   // Link demos
   'link-default': {
     component: LinkDemos.Default,
     file: 'link/default.tsx',
+  },
+  'link-variants': {
+    component: LinkDemos.Variants,
+    file: 'link/variants.tsx',
+  },
+  'link-colors': {
+    component: LinkDemos.Colors,
+    file: 'link/colors.tsx',
+  },
+  'link-sizes': {
+    component: LinkDemos.Sizes,
+    file: 'link/sizes.tsx',
+  },
+  'link-external': {
+    component: LinkDemos.External,
+    file: 'link/external.tsx',
+  },
+  'link-states': {
+    component: LinkDemos.States,
+    file: 'link/states.tsx',
+  },
+  'link-in-copy': {
+    component: LinkDemos.InCopy,
+    file: 'link/in-copy.tsx',
+  },
+
+  // Skeleton demos
+  'skeleton-default': {
+    component: SkeletonDemos.Default,
+    file: 'skeleton/default.tsx',
+  },
+  'skeleton-animations': {
+    component: SkeletonDemos.Animations,
+    file: 'skeleton/animations.tsx',
+  },
+  'skeleton-compounds': {
+    component: SkeletonDemos.Compounds,
+    file: 'skeleton/compounds.tsx',
+  },
+  'skeleton-card-loading': {
+    component: SkeletonDemos.CardLoading,
+    file: 'skeleton/card-loading.tsx',
   },
 };
 

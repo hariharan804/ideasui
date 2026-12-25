@@ -1988,6 +1988,100 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  skeleton: [
+    {
+      componentName: 'Skeleton',
+      title: 'Skeleton BEM Classes',
+      description:
+        'Namespaced BEM classes for Skeleton, SkeletonText, SkeletonAvatar, and SkeletonButton.',
+      classes: [
+        {
+          name: '.ideasui-skeleton',
+          target: 'Root',
+          description: 'Base skeleton placeholder container.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-skeleton--shimmer',
+          target: 'Root',
+          description: 'Left-to-right gradient shimmer overlay.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--pulse',
+          target: 'Root',
+          description: 'Opacity pulse animation modifier.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--none',
+          target: 'Root',
+          description: 'Static placeholder with no animation.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--slow',
+          target: 'Root',
+          description: 'Slow animation speed (2.5s).',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--normal',
+          target: 'Root',
+          description: 'Normal animation speed (1.5s).',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--fast',
+          target: 'Root',
+          description: 'Fast animation speed (0.8s).',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--default',
+          target: 'Root',
+          description: 'Default muted surface background.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--primary',
+          target: 'Root',
+          description: 'Primary subtle tint background.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--neutral',
+          target: 'Root',
+          description: 'Neutral subtle tint background.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton--loaded',
+          target: 'Root',
+          description: 'Loaded state fading placeholder out.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-skeleton-loaded-content',
+          target: 'Content',
+          description: 'Fade-in wrapper for loaded children.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-skeleton-text',
+          target: 'Text',
+          description: 'Multi-line text placeholder wrapper.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-skeleton-avatar',
+          target: 'Avatar',
+          description: 'Circular avatar placeholder wrapper.',
+          type: 'block',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;

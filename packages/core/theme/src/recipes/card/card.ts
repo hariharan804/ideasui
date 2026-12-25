@@ -23,7 +23,7 @@ export const card = tv({
   variants: {
     variant: {
       elevated: {
-        base: 'ideasui-card--elevated bg-surface-strong border-0 shadow-md',
+        base: 'ideasui-card--elevated bg-surface border-0 shadow-md',
       },
       outlined: {
         base: 'ideasui-card--outlined bg-surface border-border-base border shadow-none',
