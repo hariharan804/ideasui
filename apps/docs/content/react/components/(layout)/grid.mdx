@@ -1,0 +1,68 @@
+---
+title: Grid
+description: Two-dimensional CSS Grid layout primitive (Grid and GridItem) built on top of Box with numeric shorthand, custom templates, named areas, and spanning.
+category: layout
+links:
+  npm: true
+  source: grid/src/grid.tsx
+  recipe: core/theme/src/recipes/grid/grid.ts
+  storybook: Primitives/Grid
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Equal columns and spanning cells with Grid and GridItem.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Visual vs DOM order guidance and list semantics.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Grid without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Grid and GridItem.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/grid" />
+
+## Import
+
+```tsx
+import { Grid, GridItem } from '@ideasui/react';
+// or
+import { Grid, GridItem } from '@ideasui/grid';
+```
+
+## Basic Usage
+
+<Preview name="grid-default" />
+
+## Accessibility
+
+- Avoid visual reordering (`autoFlow="dense"`, arbitrary `colStart`/`rowStart`) for interactive content because keyboard focus follows DOM order (WCAG 1.3.2, 2.4.3).
+- Use `Grid as="ul"` with `GridItem as="li"` for semantic card/item lists.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="grid" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="grid" />
+
+## API Reference
+
+<APIReferenceViewer componentName="grid" />

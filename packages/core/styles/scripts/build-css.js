@@ -73,6 +73,10 @@ const recipeComponentCssImports = fs.existsSync(recipesDir)
 
 // 3. Compile Styles CSS (all-in-one styles.css)
 console.log('📦 Compiling styles.css (all-in-one)...');
+const layoutSafelist = `/* Safelist dynamic spacing & sizing utility scales used by Box / Stack props */
+@source inline("{p,px,py,pt,pr,pb,pl,m,mx,my,mt,mr,mb,ml,gap,gap-x,gap-y}-{0,px,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10,11,12,14,16,20,24,28,32,36,40,44,48,52,56,60,64,72,80,96,auto}");
+@source inline("{w,h,min-w,min-h,max-w,max-h}-{0,px,0.5,1,1.5,2,2.5,3,3.5,4,5,6,7,8,9,10,11,12,14,16,20,24,28,32,36,40,44,48,52,56,60,64,72,80,96,auto,full,screen,svh,lvh,dvh,min,max,fit,prose,1/2,1/3,2/3,1/4,3/4}");`;
+
 const allInOneContent = `@import "tailwindcss/theme.css" layer(theme) source(none);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../../theme/src/theme-config.css";
@@ -83,6 +87,7 @@ ${recipeComponentCssImports}
 /* Scan component sources for tailwind utilities to compile */
 @source "../../../components/*/src/**/*.{ts,tsx}";
 @source "../../theme/src/recipes/**/*.ts";
+${layoutSafelist}
 `;
 
 const allInOneInputPath = path.join(tempDir, 'styles.css');
@@ -102,6 +107,8 @@ console.log(`🧩 Found components: ${components.join(', ')}`);
 components.forEach((component) => {
   console.log(`📦 Compiling component styles for: ${component}...`);
 
+  const componentSafelist =
+    component === 'box' || component === 'stack' || component === 'grid' ? layoutSafelist : '';
   const standardContent = `@import "tailwindcss/theme.css" layer(theme) source(none);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @import "../../theme/src/theme-config.css";
@@ -110,6 +117,7 @@ components.forEach((component) => {
 /* Scan component source and its specific recipe files */
 @source "../../../components/${component}/src/**/*.{ts,tsx}";
 @source "../../theme/src/recipes/${component}/**/*.ts";
+${componentSafelist}
 `;
 
   const standardInputPath = path.join(tempDir, `${component}.css`);

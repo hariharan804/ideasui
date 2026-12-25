@@ -75,7 +75,8 @@ describe('@ideasui/styles compilation outputs', () => {
     expect(css).not.toContain('--ideasui-backdrop-blur-lg:blur(');
 
     // Should NOT include Preflight resets
-    expect(css).not.toContain('box-sizing:border-box');
+    expect(css).not.toContain('*,:after,:before,::backdrop{box-sizing:border-box');
+    expect(css).not.toContain('::file-selector-button{box-sizing:border-box');
 
     // Should include Tailwind theme mappings and utility classes
     expect(css).toContain('ideasui-color-primary');
@@ -96,7 +97,8 @@ describe('@ideasui/styles compilation outputs', () => {
     expect(css).not.toContain('--ideasui-backdrop-blur-lg:blur(');
 
     // Should NOT include Preflight resets
-    expect(css).not.toContain('box-sizing:border-box');
+    expect(css).not.toContain('*,:after,:before,::backdrop{box-sizing:border-box');
+    expect(css).not.toContain('::file-selector-button{box-sizing:border-box');
 
     // Should compile button component utilities
     expect(css).toContain('.ideasui-btn');

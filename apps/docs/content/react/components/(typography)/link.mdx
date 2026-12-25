@@ -1,0 +1,70 @@
+---
+title: Link
+description: Accessible, SEO-ready anchor component with framework router render prop integration, automatic external link security, and OKLCH color schemes.
+category: typography
+links:
+  npm: true
+  source: link/src/link.tsx
+  recipe: core/theme/src/recipes/link/link.ts
+  storybook: Components/Link
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Underline variants and secure external links.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Native anchor semantics, sr-only notices, and disabled links.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Link without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Link.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/link" />
+
+## Import
+
+```tsx
+import { Link } from '@ideasui/react';
+// or
+import { Link } from '@ideasui/link';
+```
+
+## Basic Usage
+
+<Preview name="link-default" />
+
+## Accessibility
+
+- Always renders a native `<a href>` element for crawlability and assistive technology support.
+- `isExternal` automatically merges `noopener noreferrer` into `rel` and appends a screen-reader-only `(opens in new tab)` hint.
+- `isDisabled` sets `aria-disabled="true"`, `tabIndex={-1}`, and prevents click navigation without using the invalid HTML `disabled` attribute.
+- Focus rings use `--ideasui-color-border-focus` via `:focus-visible`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="link" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="link" />
+
+## API Reference
+
+<APIReferenceViewer componentName="link" />

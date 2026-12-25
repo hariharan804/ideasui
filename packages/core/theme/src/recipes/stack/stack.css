@@ -1,0 +1,107 @@
+/**
+ * Stack Component CSS
+ * Standalone BEM styles using Tailwind CSS v4 @apply directives inside @layer components
+ * so consumer utility overrides in `className` always win by cascade layer.
+ */
+
+@layer components {
+  /* ── Root ────────────────────────────────────────────────────────────────── */
+  .ideasui-stack {
+    @apply flex;
+  }
+
+  .ideasui-stack--inline {
+    @apply inline-flex;
+  }
+
+  /* ── Direction ───────────────────────────────────────────────────────────── */
+  .ideasui-stack--row {
+    @apply flex-row;
+  }
+
+  .ideasui-stack--row-reverse {
+    @apply flex-row-reverse;
+  }
+
+  .ideasui-stack--column {
+    @apply flex-col;
+  }
+
+  .ideasui-stack--column-reverse {
+    @apply flex-col-reverse;
+  }
+
+  /* ── Align items ─────────────────────────────────────────────────────────── */
+  .ideasui-stack--align-start {
+    @apply items-start;
+  }
+
+  .ideasui-stack--align-center {
+    @apply items-center;
+  }
+
+  .ideasui-stack--align-end {
+    @apply items-end;
+  }
+
+  .ideasui-stack--align-stretch {
+    @apply items-stretch;
+  }
+
+  .ideasui-stack--align-baseline {
+    @apply items-baseline;
+  }
+
+  /* ── Justify content ─────────────────────────────────────────────────────── */
+  .ideasui-stack--justify-start {
+    @apply justify-start;
+  }
+
+  .ideasui-stack--justify-center {
+    @apply justify-center;
+  }
+
+  .ideasui-stack--justify-end {
+    @apply justify-end;
+  }
+
+  .ideasui-stack--justify-between {
+    @apply justify-between;
+  }
+
+  .ideasui-stack--justify-around {
+    @apply justify-around;
+  }
+
+  .ideasui-stack--justify-evenly {
+    @apply justify-evenly;
+  }
+
+  /* ── Wrap ────────────────────────────────────────────────────────────────── */
+  .ideasui-stack--wrap {
+    @apply flex-wrap;
+  }
+
+  .ideasui-stack--nowrap {
+    @apply flex-nowrap;
+  }
+
+  .ideasui-stack--wrap-reverse {
+    @apply flex-wrap-reverse;
+  }
+
+  /* ── Divider wrapper ─────────────────────────────────────────────────────── */
+  .ideasui-stack__divider {
+    @apply flex shrink-0;
+  }
+
+  .ideasui-stack--row > .ideasui-stack__divider,
+  .ideasui-stack--row-reverse > .ideasui-stack__divider {
+    @apply self-stretch;
+  }
+
+  .ideasui-stack--column > .ideasui-stack__divider,
+  .ideasui-stack--column-reverse > .ideasui-stack__divider {
+    @apply w-full;
+  }
+}

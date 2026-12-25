@@ -13,6 +13,11 @@ import * as AvatarDemos from './avatar';
 import * as DividerDemos from './divider';
 import * as ChipDemos from './chip';
 import * as BadgeDemos from './badge';
+import * as BoxDemos from './box';
+import * as StackDemos from './stack';
+import * as GridDemos from './grid';
+import * as CardDemos from './card';
+import * as LinkDemos from './link';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -580,6 +585,48 @@ export const demos: Record<string, DemoItem> = {
   'badge-notification': {
     component: BadgeDemos.Notification,
     file: 'badge/notification.tsx',
+  },
+
+  // Box demos
+  'box-default': {
+    component: BoxDemos.Default,
+    file: 'box/default.tsx',
+  },
+  'box-surfaces': {
+    component: BoxDemos.Surfaces,
+    file: 'box/surfaces.tsx',
+  },
+
+  // Stack demos
+  'stack-default': {
+    component: StackDemos.Default,
+    file: 'stack/default.tsx',
+  },
+  'stack-with-divider': {
+    component: StackDemos.WithDivider,
+    file: 'stack/with-divider.tsx',
+  },
+
+  // Grid demos
+  'grid-default': {
+    component: GridDemos.Default,
+    file: 'grid/default.tsx',
+  },
+
+  // Card demos
+  'card-default': {
+    component: CardDemos.Default,
+    file: 'card/default.tsx',
+  },
+  'card-variants': {
+    component: CardDemos.Variants,
+    file: 'card/variants.tsx',
+  },
+
+  // Link demos
+  'link-default': {
+    component: LinkDemos.Default,
+    file: 'link/default.tsx',
   },
 };
 

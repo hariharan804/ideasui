@@ -1,0 +1,188 @@
+/**
+ * Card Component CSS
+ * Standalone BEM styles inside @layer components so consumer Tailwind utility overrides win.
+ */
+
+@layer components {
+  /* ── Root ────────────────────────────────────────────────────────────────── */
+  .ideasui-card {
+    @apply relative box-border flex flex-col overflow-hidden transition-all duration-200 ease-out outline-none;
+  }
+
+  /* ── Variants ────────────────────────────────────────────────────────────── */
+  .ideasui-card--elevated {
+    @apply bg-surface-strong border-0 shadow-md;
+  }
+
+  .ideasui-card--outlined {
+    @apply bg-surface border-border-base border shadow-none;
+  }
+
+  .ideasui-card--filled {
+    @apply bg-surface-muted border-0 shadow-none;
+  }
+
+  .ideasui-card--ghost {
+    @apply border-0 bg-transparent shadow-none;
+  }
+
+  /* ── Color tints ─────────────────────────────────────────────────────────── */
+  .ideasui-card--primary {
+    @apply bg-primary-subtle;
+  }
+
+  .ideasui-card--neutral {
+    @apply bg-neutral-subtle;
+  }
+
+  .ideasui-card--success {
+    @apply bg-success-subtle;
+  }
+
+  .ideasui-card--warning {
+    @apply bg-warning-subtle;
+  }
+
+  .ideasui-card--danger {
+    @apply bg-danger-subtle;
+  }
+
+  /* ── Radius ──────────────────────────────────────────────────────────────── */
+  .ideasui-card--radius-none {
+    @apply rounded-none;
+  }
+
+  .ideasui-card--radius-sm {
+    @apply rounded-sm;
+  }
+
+  .ideasui-card--radius-md {
+    @apply rounded-md;
+  }
+
+  .ideasui-card--radius-lg {
+    @apply rounded-lg;
+  }
+
+  .ideasui-card--radius-xl {
+    @apply rounded-xl;
+  }
+
+  .ideasui-card--radius-2xl {
+    @apply rounded-2xl;
+  }
+
+  /* ── Shadow overrides ────────────────────────────────────────────────────── */
+  .ideasui-card--shadow-none {
+    @apply shadow-none;
+  }
+
+  .ideasui-card--shadow-sm {
+    @apply shadow-sm;
+  }
+
+  .ideasui-card--shadow-md {
+    @apply shadow-md;
+  }
+
+  .ideasui-card--shadow-lg {
+    @apply shadow-lg;
+  }
+
+  .ideasui-card--shadow-xl {
+    @apply shadow-xl;
+  }
+
+  /* ── States ──────────────────────────────────────────────────────────────── */
+  .ideasui-card--hoverable {
+    @apply cursor-pointer hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0 active:shadow-md;
+  }
+
+  .ideasui-card--hoverable.ideasui-card--outlined:hover {
+    @apply border-border-strong shadow-md;
+  }
+
+  .ideasui-card--pressable {
+    @apply focus-visible:ring-border-focus cursor-pointer select-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98] active:shadow-sm;
+  }
+
+  .ideasui-card--disabled {
+    @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+
+  .ideasui-card--blurred {
+    @apply backdrop-blur-md backdrop-saturate-150;
+  }
+
+  /* ── Slots ───────────────────────────────────────────────────────────────── */
+  .ideasui-card__header {
+    @apply flex shrink-0 items-center gap-3;
+  }
+
+  .ideasui-card__header--divider {
+    @apply border-border-base border-b;
+  }
+
+  .ideasui-card__body {
+    @apply flex flex-1 flex-col gap-2 overflow-y-auto;
+  }
+
+  .ideasui-card__footer {
+    @apply flex shrink-0 items-center gap-3;
+  }
+
+  .ideasui-card__footer--divider {
+    @apply border-border-base border-t;
+  }
+
+  .ideasui-card__footer--start {
+    @apply justify-start;
+  }
+
+  .ideasui-card__footer--center {
+    @apply justify-center;
+  }
+
+  .ideasui-card__footer--end {
+    @apply justify-end;
+  }
+
+  .ideasui-card__footer--between {
+    @apply justify-between;
+  }
+
+  .ideasui-card__media {
+    @apply relative w-full shrink-0 overflow-hidden;
+  }
+
+  .ideasui-card__media img,
+  .ideasui-card__media video {
+    @apply block h-full w-full transition-transform duration-300 ease-out;
+  }
+
+  .ideasui-card--hoverable:hover .ideasui-card__media--zoomed img,
+  .ideasui-card--hoverable:hover .ideasui-card__media--zoomed video {
+    transform: scale(1.1);
+  }
+
+  .ideasui-card__title {
+    @apply text-content-primary leading-snug font-semibold;
+  }
+
+  .ideasui-card__description {
+    @apply text-content-secondary text-sm leading-relaxed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-card,
+    .ideasui-card__media img,
+    .ideasui-card__media video {
+      transition: none;
+    }
+
+    .ideasui-card--hoverable:hover,
+    .ideasui-card--pressable:active {
+      transform: none;
+    }
+  }
+}

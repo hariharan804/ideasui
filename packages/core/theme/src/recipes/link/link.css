@@ -1,0 +1,103 @@
+/**
+ * Link Component CSS
+ * Standalone BEM styles using Tailwind CSS v4 @apply directives inside @layer components
+ * so consumer utility overrides in `className` always win by cascade layer.
+ */
+
+@layer components {
+  /* ── Root ────────────────────────────────────────────────────────────────── */
+  .ideasui-link {
+    @apply inline-flex cursor-pointer items-center gap-1 rounded-sm no-underline transition-colors duration-150;
+  }
+
+  .ideasui-link:focus-visible {
+    @apply outline-border-focus outline-2 outline-offset-2;
+  }
+
+  /* ── Variants ────────────────────────────────────────────────────────────── */
+  .ideasui-link--default {
+    @apply no-underline;
+  }
+
+  .ideasui-link--underline {
+    @apply underline decoration-current underline-offset-2;
+  }
+
+  .ideasui-link--hover-underline {
+    @apply no-underline;
+  }
+
+  .ideasui-link--hover-underline:hover {
+    @apply underline decoration-current underline-offset-2;
+  }
+
+  .ideasui-link--ghost {
+    @apply opacity-70 transition-opacity;
+  }
+
+  .ideasui-link--ghost:hover {
+    @apply opacity-100;
+  }
+
+  /* ── Colors ──────────────────────────────────────────────────────────────── */
+  .ideasui-link--primary {
+    @apply text-primary hover:opacity-80;
+  }
+
+  .ideasui-link--neutral {
+    @apply text-neutral hover:opacity-80;
+  }
+
+  .ideasui-link--success {
+    @apply text-success hover:opacity-80;
+  }
+
+  .ideasui-link--warning {
+    @apply text-warning hover:opacity-80;
+  }
+
+  .ideasui-link--danger {
+    @apply text-danger hover:opacity-80;
+  }
+
+  .ideasui-link--inherit {
+    @apply text-inherit hover:opacity-80;
+  }
+
+  /* ── Sizes ───────────────────────────────────────────────────────────────── */
+  .ideasui-link--sm {
+    @apply text-xs;
+  }
+
+  .ideasui-link--md {
+    @apply text-sm;
+  }
+
+  .ideasui-link--lg {
+    @apply text-base;
+  }
+
+  /* ── Modifiers ───────────────────────────────────────────────────────────── */
+  .ideasui-link--bold {
+    @apply font-semibold;
+  }
+
+  .ideasui-link--block {
+    @apply flex w-full;
+  }
+
+  .ideasui-link--disabled {
+    @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+
+  /* ── External icon ───────────────────────────────────────────────────────── */
+  .ideasui-link__external-icon {
+    @apply inline-flex shrink-0 items-center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-link {
+      transition: none;
+    }
+  }
+}
