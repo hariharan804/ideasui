@@ -59,6 +59,11 @@
     "react-dom": ">=18"
   },
   "dependencies": {
+    "@ideasui/card": "workspace:*",
+    "@ideasui/grid": "workspace:*",
+    "@ideasui/link": "workspace:*",
+    "@ideasui/stack": "workspace:*",
+    "@ideasui/box": "workspace:*",
     "@ideasui/badge": "workspace:*",
     "@ideasui/chip": "workspace:*",
     "@ideasui/divider": "workspace:*",

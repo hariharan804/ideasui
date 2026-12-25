@@ -1,0 +1,85 @@
+---
+title: Card
+description: Compound, theme-aware surface container supporting elevated, outlined, filled, and ghost variants plus hoverable, pressable, linkable, media, and glassmorphism modes.
+category: layout
+links:
+  npm: true
+  source: card/src/card.tsx
+  recipe: core/theme/src/recipes/card/card.ts
+  storybook: Components/Card
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound card with header, body, and footer slots.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Variants',
+      description: 'Elevated, outlined, filled, and ghost surface variants.',
+      href: '#variants',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Keyboard activation, heading levels, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Card without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Card and CardMedia.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/card" />
+
+## Import
+
+```tsx
+import {
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  CardMedia,
+  CardTitle,
+  CardDescription,
+} from '@ideasui/react';
+```
+
+## Basic Usage
+
+<Preview name="card-default" />
+
+## Variants
+
+<Preview name="card-variants" />
+
+## Accessibility
+
+- Pressable cards render `role="button"`, `tabIndex={0}`, and activate on `Enter` and `Space`.
+- Linkable cards render a native `<a>` and automatically merge `noopener noreferrer` when `target="_blank"`.
+- `CardMedia` enforces a required `alt` prop at the TypeScript level.
+- Hover lift, press scale, and image zoom transitions respect `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="card" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="card" />
+
+## API Reference
+
+<APIReferenceViewer componentName="card" />

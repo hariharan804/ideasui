@@ -1,0 +1,78 @@
+---
+title: Box
+description: Polymorphic, theme-aware layout primitive mapping spacing, sizing, surface, border, radius, shadow, and positioning props to IdeasUI OKLCH tokens.
+category: layout
+links:
+  npm: true
+  source: box/src/box.tsx
+  recipe: core/theme/src/recipes/box/box.ts
+  storybook: Primitives/Box
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Foundational layout container with surface and spacing tokens.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Surfaces',
+      description: 'Semantic OKLCH surface background tokens.',
+      href: '#surfaces',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Semantic HTML landmarks, aria-disabled, and srOnly.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Box without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Box.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/box" />
+
+## Import
+
+```tsx
+import { Box } from '@ideasui/react';
+// or
+import { Box } from '@ideasui/box';
+```
+
+## Basic Usage
+
+<Preview name="box-default" />
+
+## Surfaces
+
+<Preview name="box-surfaces" />
+
+## Accessibility
+
+- Use semantic HTML via the `as` prop (`section`, `article`, `main`, `nav`, `aside`, `header`, `footer`).
+- Use `srOnly` to visually hide text while keeping it accessible to screen readers.
+- `isDisabled` sets `aria-disabled="true"` and preserves any explicit consumer `aria-disabled` when `isDisabled` is `false`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="box" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="box" />
+
+## API Reference
+
+<APIReferenceViewer componentName="box" />

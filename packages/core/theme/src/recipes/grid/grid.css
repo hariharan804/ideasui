@@ -1,0 +1,364 @@
+/**
+ * Grid Component CSS
+ * Standalone BEM styles inside @layer components so consumer Tailwind utility overrides win.
+ */
+
+@layer components {
+  /* ── Grid root ───────────────────────────────────────────────────────────── */
+  .ideasui-grid {
+    @apply grid;
+  }
+
+  .ideasui-grid--inline {
+    @apply inline-grid;
+  }
+
+  /* ── Columns ─────────────────────────────────────────────────────────────── */
+  .ideasui-grid--cols-1 {
+    @apply grid-cols-1;
+  }
+
+  .ideasui-grid--cols-2 {
+    @apply grid-cols-2;
+  }
+
+  .ideasui-grid--cols-3 {
+    @apply grid-cols-3;
+  }
+
+  .ideasui-grid--cols-4 {
+    @apply grid-cols-4;
+  }
+
+  .ideasui-grid--cols-5 {
+    @apply grid-cols-5;
+  }
+
+  .ideasui-grid--cols-6 {
+    @apply grid-cols-6;
+  }
+
+  .ideasui-grid--cols-7 {
+    @apply grid-cols-7;
+  }
+
+  .ideasui-grid--cols-8 {
+    @apply grid-cols-8;
+  }
+
+  .ideasui-grid--cols-9 {
+    @apply grid-cols-9;
+  }
+
+  .ideasui-grid--cols-10 {
+    @apply grid-cols-10;
+  }
+
+  .ideasui-grid--cols-11 {
+    @apply grid-cols-11;
+  }
+
+  .ideasui-grid--cols-12 {
+    @apply grid-cols-12;
+  }
+
+  .ideasui-grid--cols-none {
+    @apply grid-cols-none;
+  }
+
+  /* ── Rows ────────────────────────────────────────────────────────────────── */
+  .ideasui-grid--rows-1 {
+    @apply grid-rows-1;
+  }
+
+  .ideasui-grid--rows-2 {
+    @apply grid-rows-2;
+  }
+
+  .ideasui-grid--rows-3 {
+    @apply grid-rows-3;
+  }
+
+  .ideasui-grid--rows-4 {
+    @apply grid-rows-4;
+  }
+
+  .ideasui-grid--rows-5 {
+    @apply grid-rows-5;
+  }
+
+  .ideasui-grid--rows-6 {
+    @apply grid-rows-6;
+  }
+
+  .ideasui-grid--rows-none {
+    @apply grid-rows-none;
+  }
+
+  /* ── Align & Justify ─────────────────────────────────────────────────────── */
+  .ideasui-grid--align-start {
+    @apply items-start;
+  }
+
+  .ideasui-grid--align-center {
+    @apply items-center;
+  }
+
+  .ideasui-grid--align-end {
+    @apply items-end;
+  }
+
+  .ideasui-grid--align-stretch {
+    @apply items-stretch;
+  }
+
+  .ideasui-grid--align-baseline {
+    @apply items-baseline;
+  }
+
+  .ideasui-grid--justify-start {
+    @apply justify-items-start;
+  }
+
+  .ideasui-grid--justify-center {
+    @apply justify-items-center;
+  }
+
+  .ideasui-grid--justify-end {
+    @apply justify-items-end;
+  }
+
+  .ideasui-grid--justify-stretch {
+    @apply justify-items-stretch;
+  }
+
+  .ideasui-grid--align-content-start {
+    @apply content-start;
+  }
+
+  .ideasui-grid--align-content-center {
+    @apply content-center;
+  }
+
+  .ideasui-grid--align-content-end {
+    @apply content-end;
+  }
+
+  .ideasui-grid--align-content-stretch {
+    @apply content-stretch;
+  }
+
+  .ideasui-grid--align-content-between {
+    @apply content-between;
+  }
+
+  .ideasui-grid--align-content-around {
+    @apply content-around;
+  }
+
+  .ideasui-grid--align-content-evenly {
+    @apply content-evenly;
+  }
+
+  .ideasui-grid--justify-content-start {
+    @apply justify-start;
+  }
+
+  .ideasui-grid--justify-content-center {
+    @apply justify-center;
+  }
+
+  .ideasui-grid--justify-content-end {
+    @apply justify-end;
+  }
+
+  .ideasui-grid--justify-content-stretch {
+    @apply justify-stretch;
+  }
+
+  .ideasui-grid--justify-content-between {
+    @apply justify-between;
+  }
+
+  .ideasui-grid--justify-content-around {
+    @apply justify-around;
+  }
+
+  .ideasui-grid--justify-content-evenly {
+    @apply justify-evenly;
+  }
+
+  /* ── Auto flow & track sizing ────────────────────────────────────────────── */
+  .ideasui-grid--flow-row {
+    @apply grid-flow-row;
+  }
+
+  .ideasui-grid--flow-col {
+    @apply grid-flow-col;
+  }
+
+  .ideasui-grid--flow-dense {
+    @apply grid-flow-dense;
+  }
+
+  .ideasui-grid--flow-row-dense {
+    @apply grid-flow-row-dense;
+  }
+
+  .ideasui-grid--flow-col-dense {
+    @apply grid-flow-col-dense;
+  }
+
+  .ideasui-grid--auto-cols-auto {
+    @apply auto-cols-auto;
+  }
+
+  .ideasui-grid--auto-cols-min {
+    @apply auto-cols-min;
+  }
+
+  .ideasui-grid--auto-cols-max {
+    @apply auto-cols-max;
+  }
+
+  .ideasui-grid--auto-cols-fr {
+    @apply auto-cols-fr;
+  }
+
+  .ideasui-grid--auto-rows-auto {
+    @apply auto-rows-auto;
+  }
+
+  .ideasui-grid--auto-rows-min {
+    @apply auto-rows-min;
+  }
+
+  .ideasui-grid--auto-rows-max {
+    @apply auto-rows-max;
+  }
+
+  .ideasui-grid--auto-rows-fr {
+    @apply auto-rows-fr;
+  }
+
+  /* ── GridItem spanning & alignment ───────────────────────────────────────── */
+  .ideasui-grid-item--col-span-1 {
+    @apply col-span-1;
+  }
+
+  .ideasui-grid-item--col-span-2 {
+    @apply col-span-2;
+  }
+
+  .ideasui-grid-item--col-span-3 {
+    @apply col-span-3;
+  }
+
+  .ideasui-grid-item--col-span-4 {
+    @apply col-span-4;
+  }
+
+  .ideasui-grid-item--col-span-5 {
+    @apply col-span-5;
+  }
+
+  .ideasui-grid-item--col-span-6 {
+    @apply col-span-6;
+  }
+
+  .ideasui-grid-item--col-span-7 {
+    @apply col-span-7;
+  }
+
+  .ideasui-grid-item--col-span-8 {
+    @apply col-span-8;
+  }
+
+  .ideasui-grid-item--col-span-9 {
+    @apply col-span-9;
+  }
+
+  .ideasui-grid-item--col-span-10 {
+    @apply col-span-10;
+  }
+
+  .ideasui-grid-item--col-span-11 {
+    @apply col-span-11;
+  }
+
+  .ideasui-grid-item--col-span-12 {
+    @apply col-span-12;
+  }
+
+  .ideasui-grid-item--col-span-full {
+    @apply col-span-full;
+  }
+
+  .ideasui-grid-item--row-span-1 {
+    @apply row-span-1;
+  }
+
+  .ideasui-grid-item--row-span-2 {
+    @apply row-span-2;
+  }
+
+  .ideasui-grid-item--row-span-3 {
+    @apply row-span-3;
+  }
+
+  .ideasui-grid-item--row-span-4 {
+    @apply row-span-4;
+  }
+
+  .ideasui-grid-item--row-span-5 {
+    @apply row-span-5;
+  }
+
+  .ideasui-grid-item--row-span-6 {
+    @apply row-span-6;
+  }
+
+  .ideasui-grid-item--row-span-full {
+    @apply row-span-full;
+  }
+
+  .ideasui-grid-item--align-self-auto {
+    @apply self-auto;
+  }
+
+  .ideasui-grid-item--align-self-start {
+    @apply self-start;
+  }
+
+  .ideasui-grid-item--align-self-center {
+    @apply self-center;
+  }
+
+  .ideasui-grid-item--align-self-end {
+    @apply self-end;
+  }
+
+  .ideasui-grid-item--align-self-stretch {
+    @apply self-stretch;
+  }
+
+  .ideasui-grid-item--justify-self-auto {
+    @apply justify-self-auto;
+  }
+
+  .ideasui-grid-item--justify-self-start {
+    @apply justify-self-start;
+  }
+
+  .ideasui-grid-item--justify-self-center {
+    @apply justify-self-center;
+  }
+
+  .ideasui-grid-item--justify-self-end {
+    @apply justify-self-end;
+  }
+
+  .ideasui-grid-item--justify-self-stretch {
+    @apply justify-self-stretch;
+  }
+}

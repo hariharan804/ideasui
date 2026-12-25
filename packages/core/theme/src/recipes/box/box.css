@@ -1,0 +1,128 @@
+/**
+ * Box Component CSS
+ * Standalone BEM styles using Tailwind CSS v4 @apply directives and IdeasUI semantic tokens.
+ */
+
+@layer components {
+  /* ── Root ────────────────────────────────────────────────────────────────── */
+  .ideasui-box {
+    @apply box-border;
+  }
+
+  /* ── Surface tokens ──────────────────────────────────────────────────────── */
+  .ideasui-box--surface-default {
+    @apply bg-surface;
+  }
+
+  .ideasui-box--surface-muted {
+    @apply bg-surface-muted;
+  }
+
+  .ideasui-box--surface-subtle {
+    @apply bg-surface-subtle;
+  }
+
+  .ideasui-box--surface-raised {
+    @apply bg-surface-strong;
+  }
+
+  .ideasui-box--surface-overlay {
+    @apply bg-surface-overlay;
+  }
+
+  /* ── Border radius ───────────────────────────────────────────────────────── */
+  .ideasui-box--radius-none {
+    @apply rounded-none;
+  }
+
+  .ideasui-box--radius-sm {
+    @apply rounded-sm;
+  }
+
+  .ideasui-box--radius-md {
+    @apply rounded-md;
+  }
+
+  .ideasui-box--radius-lg {
+    @apply rounded-lg;
+  }
+
+  .ideasui-box--radius-xl {
+    @apply rounded-xl;
+  }
+
+  .ideasui-box--radius-2xl {
+    @apply rounded-2xl;
+  }
+
+  .ideasui-box--radius-full {
+    @apply rounded-full;
+  }
+
+  /* ── Shadow ──────────────────────────────────────────────────────────────── */
+  .ideasui-box--shadow-none {
+    @apply shadow-none;
+  }
+
+  .ideasui-box--shadow-sm {
+    @apply shadow-sm;
+  }
+
+  .ideasui-box--shadow-md {
+    @apply shadow-md;
+  }
+
+  .ideasui-box--shadow-lg {
+    @apply shadow-lg;
+  }
+
+  .ideasui-box--shadow-xl {
+    @apply shadow-xl;
+  }
+
+  /* ── Border ──────────────────────────────────────────────────────────────── */
+  .ideasui-box--border {
+    @apply border border-solid;
+  }
+
+  .ideasui-box--border-dashed {
+    @apply border-dashed;
+  }
+
+  .ideasui-box--border-dotted {
+    @apply border-dotted;
+  }
+
+  .ideasui-box--border-default {
+    @apply border-border-base;
+  }
+
+  .ideasui-box--border-primary {
+    @apply border-primary;
+  }
+
+  .ideasui-box--border-neutral {
+    @apply border-neutral;
+  }
+
+  .ideasui-box--border-success {
+    @apply border-success;
+  }
+
+  .ideasui-box--border-warning {
+    @apply border-warning;
+  }
+
+  .ideasui-box--border-danger {
+    @apply border-danger;
+  }
+
+  /* ── State ───────────────────────────────────────────────────────────────── */
+  .ideasui-box--disabled {
+    @apply pointer-events-none cursor-not-allowed opacity-50;
+  }
+
+  .ideasui-box--sr-only {
+    @apply sr-only;
+  }
+}

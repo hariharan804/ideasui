@@ -1,0 +1,78 @@
+---
+title: Stack
+description: One-dimensional flex layout primitive (Stack, HStack, VStack) built on top of Box with gap, alignment, wrap, and divider injection.
+category: layout
+links:
+  npm: true
+  source: stack/src/stack.tsx
+  recipe: core/theme/src/recipes/stack/stack.ts
+  storybook: Primitives/Stack
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Horizontal and vertical flex stacking with HStack and VStack.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'With Divider',
+      description: 'Automatically inject dividers between valid children.',
+      href: '#with-divider',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Landmarks, list semantics, and focus order guidance.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Stack without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Stack.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/stack" />
+
+## Import
+
+```tsx
+import { Stack, HStack, VStack } from '@ideasui/react';
+// or
+import { Stack, HStack, VStack } from '@ideasui/stack';
+```
+
+## Basic Usage
+
+<Preview name="stack-default" />
+
+## With Divider
+
+<Preview name="stack-with-divider" />
+
+## Accessibility
+
+- Injected divider wrappers always carry `aria-hidden="true"` and `data-slot="stack-divider"`.
+- Avoid `direction="row-reverse"` or `direction="column-reverse"` with interactive children to preserve WCAG 2.4.3 focus order.
+- Use `as="nav"` with `aria-label` or `as="ul"` with `Box as="li"` children for proper landmark and list semantics.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="stack" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="stack" />
+
+## API Reference
+
+<APIReferenceViewer componentName="stack" />
