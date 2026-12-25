@@ -1,0 +1,100 @@
+---
+title: Skeleton
+description: Animated shimmer and pulse loading placeholders (Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton) with OKLCH tokens and reduced-motion support.
+category: feedback
+links:
+  npm: true
+  source: skeleton/src/skeleton.tsx
+  recipe: core/theme/src/recipes/skeleton/skeleton.ts
+  storybook: Components/Skeleton
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Simple placeholder shapes that mirror your content.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Animation Modes',
+      description: 'Shimmer, pulse, and static placeholder options.',
+      href: '#animation-modes',
+    },
+    {
+      title: 'Compound Components',
+      description: 'SkeletonText, SkeletonAvatar, and SkeletonButton.',
+      href: '#compound-components',
+    },
+    {
+      title: 'Interactive Loading State',
+      description: 'Smooth isLoaded crossfade inside a real Card layout.',
+      href: '#interactive-loading-state',
+    },
+    {
+      title: 'Accessibility',
+      description: 'aria-hidden shapes, aria-busy containers, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Skeleton without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Skeleton and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/skeleton" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton } from '@ideasui/react';
+
+// Compound dot notation
+<Skeleton.Text lines={3} />
+<Skeleton.Avatar size="md" hasLabel />
+<Skeleton.Button size="md" />
+```
+
+## Basic Usage
+
+<Preview name="skeleton-default" />
+
+## Animation Modes
+
+<Preview name="skeleton-animations" />
+
+## Compound Components
+
+<Preview name="skeleton-compounds" />
+
+## Interactive Loading State
+
+<Preview name="skeleton-card-loading" />
+
+## Accessibility
+
+- All placeholder shapes carry `aria-hidden="true"` so screen readers ignore decorative shimmer elements.
+- Wrap loading regions in a container with `role="status"`, `aria-busy={!isLoaded}`, and an `aria-label` describing what is loading.
+- Shimmer, pulse, and fade-in animations automatically respect `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="skeleton" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="skeleton" />
+
+## API Reference
+
+<APIReferenceViewer componentName="skeleton" />

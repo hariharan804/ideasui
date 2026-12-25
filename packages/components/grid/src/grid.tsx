@@ -139,11 +139,14 @@ const GridInner = <T extends ElementType = 'div'>(
   );
 };
 
-export const Grid = forwardRef(GridInner) as (<T extends ElementType = 'div'>(
+export type GridComponent = (<T extends ElementType = 'div'>(
   props: GridProps<T>,
 ) => JSX.Element) & {
   displayName?: string;
+  Item: typeof GridItem;
 };
+
+export const Grid = forwardRef(GridInner) as unknown as GridComponent;
 
 Grid.displayName = 'IdeasUI.Grid';
 
@@ -208,3 +211,5 @@ export const GridItem = forwardRef(GridItemInner) as (<T extends ElementType = '
 };
 
 GridItem.displayName = 'IdeasUI.GridItem';
+
+Grid.Item = GridItem;

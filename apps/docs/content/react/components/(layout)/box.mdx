@@ -22,6 +22,44 @@ links:
       href: '#surfaces',
     },
     {
+      title: 'Spacing',
+      description: 'Padding, margin, and gap mapped to the design-system scale.',
+      href: '#spacing',
+    },
+    { title: 'Border', description: 'Semantic border colors and line styles.', href: '#border' },
+    {
+      title: 'Border Radius',
+      description: 'Scale from none to full pill corners.',
+      href: '#border-radius',
+    },
+    { title: 'Shadow', description: 'Layered elevation shadows from none to xl.', href: '#shadow' },
+    {
+      title: 'Flex Layout',
+      description: 'One-dimensional flex alignment, distribution, and wrapping.',
+      href: '#flex-layout',
+    },
+    {
+      title: 'Grid Layout',
+      description: 'Equal-column and custom CSS Grid containers.',
+      href: '#grid-layout',
+    },
+    {
+      title: 'Semantic HTML',
+      description: 'Polymorphic landmarks via the as prop.',
+      href: '#semantic-html',
+    },
+    {
+      title: 'Card Composition',
+      description: 'Build cards and panels by composing Box primitives.',
+      href: '#card-composition',
+    },
+    { title: 'Overflow', description: 'Scrollable and clipped containers.', href: '#overflow' },
+    {
+      title: 'Disabled & SR-Only',
+      description: 'Accessible hidden text and disabled regions.',
+      href: '#disabled--sr-only',
+    },
+    {
       title: 'Accessibility',
       description: 'Semantic HTML landmarks, aria-disabled, and srOnly.',
       href: '#accessibility',
@@ -46,26 +84,95 @@ links:
 ## Import
 
 ```tsx
+// Master bundle (recommended)
 import { Box } from '@ideasui/react';
-// or
+
+// Individual package
 import { Box } from '@ideasui/box';
 ```
 
 ## Basic Usage
 
+`Box` renders a `<div>` by default and applies design-system tokens for spacing, surfaces, borders, radii, shadows, and layout.
+
 <Preview name="box-default" />
 
 ## Surfaces
 
+Use the `surface` prop to apply semantic OKLCH background tokens: `default`, `muted`, `subtle`, `raised`, and `overlay`.
+
 <Preview name="box-surfaces" />
+
+## Spacing
+
+Padding (`p`, `px`, `py`, `pt`, `pr`, `pb`, `pl`) and margin (`m`, `mx`, `my`, `mt`, `mr`, `mb`, `ml`) props map directly to the Tailwind spacing scale.
+
+<Preview name="box-spacing" />
+
+## Border
+
+Enable a 1px border with `border`, then customize with `borderColor` and `borderStyle`. Both are ignored when `border` is `false`.
+
+<Preview name="box-border" />
+
+## Border Radius
+
+Control corner rounding with `radius`: `none`, `sm`, `md`, `lg`, `xl`, `2xl`, or `full`.
+
+<Preview name="box-radius" />
+
+## Shadow
+
+Apply elevation using `shadow`: `none`, `sm`, `md`, `lg`, or `xl`.
+
+<Preview name="box-shadow" />
+
+## Flex Layout
+
+Set `display="flex"` (or `"inline-flex"`) and compose `direction`, `align`, `justify`, `wrap`, and `gap`.
+
+<Preview name="box-flex-layout" />
+
+## Grid Layout
+
+Set `display="grid"` with numeric `cols` (1–12) or custom track strings (applied cleanly via inline `style`).
+
+<Preview name="box-grid-layout" />
+
+## Semantic HTML
+
+Use the polymorphic `as` prop to render proper landmark elements such as `header`, `aside`, `main`, `section`, `article`, `nav`, or `footer`.
+
+<Preview name="box-semantic-html" />
+
+## Card Composition
+
+Combine `Box` with IdeasUI components like `Text`, `Chip`, and `Button` to compose full UI surfaces.
+
+<Preview name="box-card-composition" />
+
+## Overflow
+
+Use `overflow`, `overflowX`, or `overflowY` with sizing props to create clipped or scrollable regions.
+
+<Preview name="box-overflow" />
+
+## Disabled & SR-Only
+
+Use `isDisabled` to mark a region disabled (`aria-disabled="true"` + reduced opacity + disabled pointer events), and `srOnly` to visually hide text while keeping it accessible to screen readers.
+
+<Preview name="box-states" />
 
 ## Accessibility
 
-- Use semantic HTML via the `as` prop (`section`, `article`, `main`, `nav`, `aside`, `header`, `footer`).
-- Use `srOnly` to visually hide text while keeping it accessible to screen readers.
-- `isDisabled` sets `aria-disabled="true"` and preserves any explicit consumer `aria-disabled` when `isDisabled` is `false`.
+- **Semantic landmarks:** Always choose the right HTML tag via `as` (`main`, `nav`, `aside`, `section`, `article`, `header`, `footer`). Add `aria-label` when multiple landmarks of the same type exist.
+- **`isDisabled`:** Sets `aria-disabled="true"` and preserves any explicit consumer `aria-disabled` when `isDisabled` is `false`. Add `tabIndex={-1}` to focusable children when they should be skipped.
+- **`srOnly` vs `display="none"`:** Use `srOnly` to hide visually while keeping content in the accessibility tree; use `display="none"` to remove content completely.
+- **Interactive primitives:** Prefer `<Link>` for navigation and `<Button>` for actions over `<Box as="a">` or `<Box as="button">`.
 
 ## Standalone CSS
+
+Box can be used in non-Tailwind projects via the pre-compiled `@ideasui/styles` package.
 
 <StandaloneCSS componentName="box" />
 

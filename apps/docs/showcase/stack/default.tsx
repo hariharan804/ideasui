@@ -1,19 +1,28 @@
 'use client';
 
-import { Box, HStack, Text, VStack } from '@ideasui/react';
+import { Box, HStack, Text } from '@ideasui/react';
 
 export function Default() {
   return (
-    <VStack gap="4" w="full">
-      <HStack gap="3">
-        {['Alpha', 'Beta', 'Gamma'].map((label) => (
-          <Box key={label} border px="4" py="2" radius="md" surface="raised">
-            <Text size="sm" weight="medium">
-              {label}
-            </Text>
-          </Box>
-        ))}
-      </HStack>
-    </VStack>
+    <HStack gap="2">
+      {['A', 'B', 'C'].map((label) => (
+        <Box
+          key={label}
+          border
+          align="center"
+          display="flex"
+          h="10"
+          justify="center"
+          radius="lg"
+          shadow="sm"
+          surface="raised"
+          w="12"
+        >
+          <Text size="sm" weight="medium">
+            {label}
+          </Text>
+        </Box>
+      ))}
+    </HStack>
   );
 }

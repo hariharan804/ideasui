@@ -1,35 +1,16 @@
 'use client';
 
-import {
-  Button,
-  Card,
-  CardBody,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@ideasui/react';
+import { Card, CardBody, CardDescription, CardTitle } from '@ideasui/react';
 
 export function Default() {
   return (
-    <Card className="max-w-sm">
-      <CardHeader hasDivider>
-        <CardTitle>IdeasUI Card</CardTitle>
-      </CardHeader>
+    <Card className="w-full max-w-[210px]" size="sm" variant="elevated">
       <CardBody>
-        <CardDescription>
-          A compound, theme-aware surface container supporting static, hoverable, pressable, and
-          linkable modes.
+        <CardTitle>IdeasUI Card</CardTitle>
+        <CardDescription lineClamp={2}>
+          Theme-aware surface container with slots and elevation.
         </CardDescription>
       </CardBody>
-      <CardFooter hasDivider justify="end">
-        <Button color="neutral" size="sm" variant="ghost">
-          Cancel
-        </Button>
-        <Button color="primary" size="sm" variant="solid">
-          Continue
-        </Button>
-      </CardFooter>
     </Card>
   );
 }

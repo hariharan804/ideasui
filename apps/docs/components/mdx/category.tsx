@@ -58,7 +58,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'Layout',
     title: 'Layout',
-    components: ['card', 'separator', 'surface', 'toolbar'],
+    components: ['box', 'stack', 'grid', 'card', 'separator', 'surface', 'toolbar'],
   },
 ] as const;
 

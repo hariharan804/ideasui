@@ -8,7 +8,7 @@ import { tv } from 'tailwind-variants';
 export const stack = tv({
   slots: {
     base: 'ideasui-stack flex',
-    divider: 'ideasui-stack__divider flex shrink-0',
+    divider: 'ideasui-stack__divider flex shrink-0 items-center justify-center',
   },
 
   variants: {

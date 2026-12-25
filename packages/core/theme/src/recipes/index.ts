@@ -1,4 +1,5 @@
 /* ### EXPORT RECIPES HERE ### */
+export * from './skeleton';
 export * from './card';
 export * from './grid';
 export * from './link';

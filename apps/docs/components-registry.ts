@@ -105,18 +105,78 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: '',
     title: 'Divider',
   },
+  box: {
+    category: 'layout',
+    description:
+      'Polymorphic, theme-aware layout primitive mapping spacing, sizing, surface, border, radius, and shadow tokens',
+    href: '/react/docs/components/box',
+    name: 'box',
+    status: 'new',
+    title: 'Box',
+  },
+  stack: {
+    category: 'layout',
+    description:
+      'One-dimensional flex layout primitive (Stack, HStack, VStack) with gap, alignment, wrapping, and divider injection',
+    href: '/react/docs/components/stack',
+    name: 'stack',
+    status: 'new',
+    title: 'Stack',
+  },
+  grid: {
+    category: 'layout',
+    description:
+      'Two-dimensional CSS Grid layout primitive (Grid and GridItem) with numeric shorthand, templates, areas, and spanning',
+    href: '/react/docs/components/grid',
+    name: 'grid',
+    status: 'new',
+    title: 'Grid',
+  },
+  card: {
+    category: 'layout',
+    description:
+      'Compound, theme-aware surface container supporting elevated, outlined, filled, ghost, hoverable, pressable, and linkable modes',
+    href: '/react/docs/components/card',
+    name: 'card',
+    status: 'new',
+    title: 'Card',
+  },
+  link: {
+    category: 'navigation',
+    description:
+      'Accessible, SEO-ready anchor component with router render prop integration and automatic external link security',
+    href: '/react/docs/components/link',
+    name: 'link',
+    status: 'new',
+    title: 'Link',
+  },
+  skeleton: {
+    category: 'feedback',
+    description:
+      'Animated shimmer and pulse loading placeholders (Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton)',
+    href: '/react/docs/components/skeleton',
+    name: 'skeleton',
+    status: 'new',
+    title: 'Skeleton',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
 const componentRelationships: Record<string, string[]> = {
   avatar: ['image', 'divider', 'text'],
+  box: ['stack', 'grid', 'card'],
   button: ['buttongroup', 'inputfield', 'text'],
   buttongroup: ['button', 'inputfield', 'divider'],
+  card: ['box', 'stack', 'grid'],
   checkbox: ['radio', 'switch', 'inputfield'],
   divider: ['text', 'button', 'image'],
+  grid: ['box', 'stack', 'card'],
   image: ['avatar', 'divider', 'text'],
   inputfield: ['textarea', 'button', 'checkbox'],
+  link: ['text', 'button', 'card'],
   radio: ['checkbox', 'switch', 'inputfield'],
+  skeleton: ['card', 'avatar', 'text'],
+  stack: ['box', 'grid', 'divider'],
   switch: ['checkbox', 'radio', 'inputfield'],
   text: ['button', 'divider', 'inputfield'],
   textarea: ['inputfield', 'button', 'text'],

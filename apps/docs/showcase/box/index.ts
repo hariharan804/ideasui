@@ -1,2 +1,12 @@
 export { Default } from './default';
 export { Surfaces } from './surfaces';
+export { Spacing } from './spacing';
+export { Border } from './border';
+export { Radius } from './radius';
+export { Shadow } from './shadow';
+export { FlexLayout } from './flex-layout';
+export { GridLayout } from './grid-layout';
+export { SemanticHtml } from './semantic-html';
+export { CardComposition } from './card-composition';
+export { Overflow } from './overflow';
+export { States } from './states';

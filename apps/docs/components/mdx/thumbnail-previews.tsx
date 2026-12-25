@@ -1,7 +1,26 @@
 'use client';
 
 import * as React from 'react';
-import { Button, Checkbox, InputField, Radio, Switch, Textarea, Text, Image } from '@ideasui/react';
+import {
+  Box,
+  Button,
+  Card,
+  CardBody,
+  CardDescription,
+  CardTitle,
+  Checkbox,
+  Grid,
+  GridItem,
+  HStack,
+  Image,
+  InputField,
+  Link,
+  Radio,
+  Skeleton,
+  Switch,
+  Text,
+  Textarea,
+} from '@ideasui/react';
 import { Mail } from 'lucide-react';
 
 interface ThumbnailPreviewProps {
@@ -121,6 +140,128 @@ export function ComponentThumbnailPreview({
           <Text color="tertiary" size="xs" variant="body">
             Accessible & type-safe
           </Text>
+        </div>
+      );
+    }
+
+    case 'link': {
+      return (
+        <HStack gap="4" justify="center">
+          <Link href="#underline" size="sm" variant="underline">
+            Underline
+          </Link>
+          <Link isExternal showExternalIcon href="https://github.com" size="sm">
+            External
+          </Link>
+        </HStack>
+      );
+    }
+
+    case 'box': {
+      return (
+        <Box
+          border
+          className="w-full max-w-[180px] text-center"
+          p="4"
+          radius="xl"
+          shadow="sm"
+          surface="raised"
+        >
+          <Text size="sm" weight="medium">
+            Box Container
+          </Text>
+          <Text color="muted" size="xs">
+            Layout primitive
+          </Text>
+        </Box>
+      );
+    }
+
+    case 'stack': {
+      return (
+        <HStack gap="2">
+          {['A', 'B', 'C'].map((label) => (
+            <Box
+              key={label}
+              border
+              align="center"
+              display="flex"
+              h="10"
+              justify="center"
+              radius="lg"
+              shadow="sm"
+              surface="raised"
+              w="12"
+            >
+              <Text size="sm" weight="medium">
+                {label}
+              </Text>
+            </Box>
+          ))}
+        </HStack>
+      );
+    }
+
+    case 'grid': {
+      return (
+        <Grid className="w-full max-w-[180px]" cols={3} gap="2">
+          <GridItem
+            border
+            className="flex h-8 items-center justify-center"
+            colSpan={2}
+            radius="md"
+            shadow="sm"
+            surface="raised"
+          >
+            <Text size="xs" weight="medium">
+              Span 2
+            </Text>
+          </GridItem>
+          <GridItem
+            border
+            className="flex h-8 items-center justify-center"
+            radius="md"
+            shadow="sm"
+            surface="raised"
+          >
+            <Text size="xs">1</Text>
+          </GridItem>
+          {['2', '3', '4'].map((item) => (
+            <GridItem
+              key={item}
+              border
+              className="flex h-8 items-center justify-center"
+              radius="md"
+              surface="subtle"
+            >
+              <Text size="xs">{item}</Text>
+            </GridItem>
+          ))}
+        </Grid>
+      );
+    }
+
+    case 'card': {
+      return (
+        <Card className="w-full max-w-[190px]" size="sm" variant="elevated">
+          <CardBody>
+            <CardTitle>IdeasUI Card</CardTitle>
+            <CardDescription lineClamp={2}>
+              Surface container with slots and elevation.
+            </CardDescription>
+          </CardBody>
+        </Card>
+      );
+    }
+
+    case 'skeleton': {
+      return (
+        <div className="border-border-base bg-surface flex w-full max-w-[190px] items-center gap-3 rounded-xl border p-3 shadow-sm">
+          <Skeleton h="9" radius="full" w="9" />
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Skeleton h="3" radius="md" w="3/4" />
+            <Skeleton h="2.5" radius="md" w="full" />
+          </div>
         </div>
       );
     }

@@ -14,7 +14,13 @@ import { forwardRef, useCallback, useMemo } from 'react';
 import { card as cardRecipe } from '@ideasui/theme/recipes';
 import { cn } from '@ideasui/utils';
 
+import { CardBody } from './card-body';
 import { CardContext } from './card-context';
+import { CardDescription } from './card-description';
+import { CardFooter } from './card-footer';
+import { CardHeader } from './card-header';
+import { CardMedia } from './card-media';
+import { CardTitle } from './card-title';
 
 function resolveRel(rel: string | undefined, target: string | undefined): string | undefined {
   const parts = new Set(rel ? rel.split(/\s+/).filter(Boolean) : []);
@@ -31,7 +37,7 @@ function resolveRel(rel: string | undefined, target: string | undefined): string
  * Card is a compound, theme-aware surface container supporting static,
  * hoverable, pressable (`role="button"`), and linkable (`<a>`) modes.
  */
-export const Card = forwardRef<HTMLElement, CardProps>((props, reference): JSX.Element => {
+export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): JSX.Element => {
   const {
     variant = 'elevated',
     color = 'default',
@@ -155,4 +161,22 @@ export const Card = forwardRef<HTMLElement, CardProps>((props, reference): JSX.E
   );
 });
 
-Card.displayName = 'IdeasUI.Card';
+CardBase.displayName = 'IdeasUI.Card';
+
+export type CardComponent = typeof CardBase & {
+  Header: typeof CardHeader;
+  Body: typeof CardBody;
+  Footer: typeof CardFooter;
+  Media: typeof CardMedia;
+  Title: typeof CardTitle;
+  Description: typeof CardDescription;
+};
+
+export const Card = CardBase as CardComponent;
+
+Card.Header = CardHeader;
+Card.Body = CardBody;
+Card.Footer = CardFooter;
+Card.Media = CardMedia;
+Card.Title = CardTitle;
+Card.Description = CardDescription;

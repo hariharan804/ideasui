@@ -11,7 +11,7 @@
 
   /* ── Variants ────────────────────────────────────────────────────────────── */
   .ideasui-card--elevated {
-    @apply bg-surface-strong border-0 shadow-md;
+    @apply bg-surface border-0 shadow-md;
   }
 
   .ideasui-card--outlined {

@@ -1,3 +1,4 @@
+export * from '@ideasui/skeleton';
 export * from '@ideasui/card';
 export * from '@ideasui/grid';
 export * from '@ideasui/link';

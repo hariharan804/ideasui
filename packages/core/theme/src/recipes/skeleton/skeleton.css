@@ -1,0 +1,153 @@
+/**
+ * Skeleton Component CSS
+ * Standalone BEM styles inside @layer components with OKLCH shimmer and reduced-motion support.
+ */
+
+@keyframes ideasui-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ideasui-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ideasui-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  /* ── Base ────────────────────────────────────────────────────────────────── */
+  .ideasui-skeleton {
+    @apply bg-surface-muted relative overflow-hidden;
+  }
+
+  /* ── Animations ──────────────────────────────────────────────────────────── */
+  .ideasui-skeleton--shimmer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(var(--ideasui-color-surface-overlay) / 0.55) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: ideasui-shimmer 1.5s infinite;
+  }
+
+  .ideasui-skeleton--pulse {
+    animation: ideasui-pulse 1.8s ease-in-out infinite;
+  }
+
+  .ideasui-skeleton--none::before {
+    display: none;
+  }
+
+  /* ── Speeds ──────────────────────────────────────────────────────────────── */
+  .ideasui-skeleton--slow::before,
+  .ideasui-skeleton--slow.ideasui-skeleton--pulse {
+    animation-duration: 2.5s;
+  }
+
+  .ideasui-skeleton--normal::before,
+  .ideasui-skeleton--normal.ideasui-skeleton--pulse {
+    animation-duration: 1.5s;
+  }
+
+  .ideasui-skeleton--fast::before,
+  .ideasui-skeleton--fast.ideasui-skeleton--pulse {
+    animation-duration: 0.8s;
+  }
+
+  /* ── Colors ──────────────────────────────────────────────────────────────── */
+  .ideasui-skeleton--default {
+    @apply bg-surface-muted;
+  }
+
+  .ideasui-skeleton--primary {
+    @apply bg-primary-subtle;
+  }
+
+  .ideasui-skeleton--neutral {
+    @apply bg-neutral-subtle;
+  }
+
+  /* ── Radius ──────────────────────────────────────────────────────────────── */
+  .ideasui-skeleton--radius-none {
+    @apply rounded-none;
+  }
+
+  .ideasui-skeleton--radius-sm {
+    @apply rounded-sm;
+  }
+
+  .ideasui-skeleton--radius-md {
+    @apply rounded-md;
+  }
+
+  .ideasui-skeleton--radius-lg {
+    @apply rounded-lg;
+  }
+
+  .ideasui-skeleton--radius-xl {
+    @apply rounded-xl;
+  }
+
+  .ideasui-skeleton--radius-2xl {
+    @apply rounded-2xl;
+  }
+
+  .ideasui-skeleton--radius-full {
+    @apply rounded-full;
+  }
+
+  /* ── States & Compounds ──────────────────────────────────────────────────── */
+  .ideasui-skeleton--loaded {
+    @apply pointer-events-none opacity-0;
+  }
+
+  .ideasui-skeleton-loaded-content {
+    animation: ideasui-fade-in 300ms ease-out forwards;
+  }
+
+  .ideasui-skeleton-text {
+    @apply flex flex-col;
+  }
+
+  .ideasui-skeleton-avatar {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-skeleton--shimmer::before {
+      animation: none;
+      background: none;
+    }
+
+    .ideasui-skeleton--pulse {
+      animation: none;
+    }
+
+    .ideasui-skeleton-loaded-content {
+      animation: none;
+      opacity: 1;
+    }
+  }
+}

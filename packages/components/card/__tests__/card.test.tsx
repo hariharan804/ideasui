@@ -26,6 +26,12 @@ describe('Card Component Suite', () => {
       expect(CardMedia.displayName).toBe('IdeasUI.CardMedia');
       expect(CardTitle.displayName).toBe('IdeasUI.CardTitle');
       expect(CardDescription.displayName).toBe('IdeasUI.CardDescription');
+      expect(Card.Header).toBe(CardHeader);
+      expect(Card.Body).toBe(CardBody);
+      expect(Card.Footer).toBe(CardFooter);
+      expect(Card.Media).toBe(CardMedia);
+      expect(Card.Title).toBe(CardTitle);
+      expect(Card.Description).toBe(CardDescription);
     });
 
     it('renders data-slot attributes across all compound slots', () => {

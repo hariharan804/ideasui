@@ -22,6 +22,36 @@ links:
       href: '#variants',
     },
     {
+      title: 'Colors',
+      description: 'Semantic OKLCH color tints for status and emphasis.',
+      href: '#colors',
+    },
+    {
+      title: 'Sizes',
+      description: 'Small, medium, and large padding and typography scales.',
+      href: '#sizes',
+    },
+    {
+      title: 'Media & Hover Zoom',
+      description: 'Flush image slot with aspect ratio and smooth zoom.',
+      href: '#media--hover-zoom',
+    },
+    {
+      title: 'Pressable Cards',
+      description: 'Interactive plan selector with keyboard activation.',
+      href: '#pressable-cards',
+    },
+    {
+      title: 'Linkable Cards',
+      description: 'SEO-correct full-card navigation using native anchors.',
+      href: '#linkable-cards',
+    },
+    {
+      title: 'Glassmorphism',
+      description: 'Frosted glass blur effect over OKLCH gradients.',
+      href: '#glassmorphism',
+    },
+    {
       title: 'Accessibility',
       description: 'Keyboard activation, heading levels, and reduced motion.',
       href: '#accessibility',
@@ -33,7 +63,7 @@ links:
     },
     {
       title: 'API Reference',
-      description: 'Complete prop reference for Card and CardMedia.',
+      description: 'Complete prop reference for Card and all sub-components.',
       href: '#api-reference',
     },
   ]}
@@ -46,6 +76,7 @@ links:
 ## Import
 
 ```tsx
+// Master bundle (recommended)
 import {
   Card,
   CardHeader,
@@ -55,6 +86,17 @@ import {
   CardTitle,
   CardDescription,
 } from '@ideasui/react';
+
+// Individual package
+import {
+  Card,
+  CardHeader,
+  CardBody,
+  CardFooter,
+  CardMedia,
+  CardTitle,
+  CardDescription,
+} from '@ideasui/card';
 ```
 
 ## Basic Usage
@@ -64,6 +106,30 @@ import {
 ## Variants
 
 <Preview name="card-variants" />
+
+## Colors
+
+<Preview name="card-colors" />
+
+## Sizes
+
+<Preview name="card-sizes" />
+
+## Media & Hover Zoom
+
+<Preview name="card-media" />
+
+## Pressable Cards
+
+<Preview name="card-pressable" />
+
+## Linkable Cards
+
+<Preview name="card-linkable" />
+
+## Glassmorphism
+
+<Preview name="card-glassmorphism" />
 
 ## Accessibility
 

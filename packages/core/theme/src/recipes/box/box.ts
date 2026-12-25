@@ -14,7 +14,7 @@ export const box = tv({
       default: 'ideasui-box--surface-default bg-surface',
       muted: 'ideasui-box--surface-muted bg-surface-muted',
       subtle: 'ideasui-box--surface-subtle bg-surface-subtle',
-      raised: 'ideasui-box--surface-raised bg-surface-strong',
+      raised: 'ideasui-box--surface-raised bg-surface',
       overlay: 'ideasui-box--surface-overlay bg-surface-overlay',
     },
 
