@@ -30,6 +30,7 @@ const COMPONENT_GROUPS = [
       'radio',
       'radio-group',
       'search-field',
+      'select',
       'switch',
       'textfield',
       'textarea',
@@ -38,7 +39,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'Media',
     title: 'Media & Display',
-    components: ['image', 'avatar', 'divider'],
+    components: ['image', 'avatar', 'divider', 'chip', 'badge'],
   },
   {
     category: 'Typography',
@@ -48,7 +49,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'Navigation',
     title: 'Navigation',
-    components: ['accordion', 'breadcrumbs', 'disclosure', 'link', 'pagination', 'tabs'],
+    components: ['accordion', 'breadcrumb', 'disclosure', 'link', 'pagination', 'tabs'],
   },
   {
     category: 'Feedback',
@@ -59,6 +60,11 @@ const COMPONENT_GROUPS = [
     category: 'Layout',
     title: 'Layout',
     components: ['box', 'stack', 'grid', 'card', 'separator', 'surface', 'toolbar'],
+  },
+  {
+    category: 'Overlays',
+    title: 'Overlays',
+    components: ['modal', 'popover', 'tooltip', 'dropdown-menu'],
   },
 ] as const;
 

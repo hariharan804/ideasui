@@ -1,0 +1,195 @@
+---
+title: Select
+description: Accessible single and multiple select component with InputField prop parity, labelScope/valueScope mapping, defaultOpen, and auto-flip @ideasui/overlay positioning.
+category: inputs
+links:
+  npm: true
+  source: select/src/select.tsx
+  recipe: core/theme/src/recipes/select/select.ts
+  storybook: Components/Select
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound select with label, popover, listbox, and description.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass items, label, and description directly to <Select />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Multiple Selection',
+      description: 'Select multiple items displayed as dismissible Chip tags.',
+      href: '#multiple-selection',
+    },
+    {
+      title: 'Label & Value Scopes',
+      description: 'Bind arbitrary API objects with labelScope and valueScope.',
+      href: '#label--value-scopes',
+    },
+    {
+      title: 'Variants',
+      description: 'Outline, filled, flushed, unstyled, and shadow surfaces.',
+      href: '#variants',
+    },
+    {
+      title: 'Label Variants',
+      description: 'Default, inside-fixed, inside-floating, and floating labels.',
+      href: '#label-variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'Small, medium, and large trigger and option scales.',
+      href: '#sizes',
+    },
+    {
+      title: 'Placement & Auto-Flip',
+      description: 'Automatic bottom-to-top flip via @ideasui/overlay.',
+      href: '#placement--auto-flip',
+    },
+    {
+      title: 'Icons & Adornments',
+      description: 'Compose startContent icons, descriptions, and Chip badges.',
+      href: '#icons--adornments',
+    },
+    {
+      title: 'Controlled Mode',
+      description: 'Control selectedKey and isOpen state externally.',
+      href: '#controlled-mode',
+    },
+    {
+      title: 'Inside Modal',
+      description: 'Single and multiple Select layered cleanly inside a Modal.',
+      href: '#inside-modal',
+    },
+    {
+      title: 'States',
+      description: 'Required, invalid, disabled, and read-only form states.',
+      href: '#states',
+    },
+    {
+      title: 'Sections & Descriptions',
+      description: 'Group options with Select.Section and option descriptions.',
+      href: '#sections--descriptions',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Keyboard navigation, ARIA listbox roles, and auto-flip placement.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Select without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Select and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/select" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Select } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Select
+  label="Framework"
+  placeholder="Select a framework"
+  items={[
+    { id: 'react', label: 'React' },
+    { id: 'vue', label: 'Vue' },
+  ]}
+/>;
+```
+
+## Basic Usage
+
+<Preview name="select-default" />
+
+## Single Component (Shorthand)
+
+Mirrors `<InputField />` props (`variant`, `labelVariant`, `size`, `label`, `placeholder`, `description`, `errorMessage`, `startContent`, `endContent`, `isRequired`, `isDisabled`, `isReadOnly`, `isInvalid`).
+
+<Preview name="select-shorthand" />
+
+## Multiple Selection
+
+Set `selectionMode="multiple"` to allow toggling multiple options without closing the listbox. Selected items render as dismissible `Chip` tags.
+
+<Preview name="select-multiple" />
+
+## Label & Value Scopes
+
+Use `labelScope` and `valueScope` (property key or getter function) to bind raw API arrays directly without remapping.
+
+<Preview name="select-scopes" />
+
+## Variants
+
+<Preview name="select-variants" />
+
+## Label Variants
+
+<Preview name="select-label-variants" />
+
+## Sizes
+
+<Preview name="select-sizes" />
+
+## Placement & Auto-Flip
+
+<Preview name="select-placement" />
+
+## Icons & Adornments
+
+<Preview name="select-icons" />
+
+## Controlled Mode
+
+<Preview name="select-controlled" />
+
+## Inside Modal
+
+Compose single and multiple `Select` controls inside a `Modal` dialog — dropdown positioning and stacking are handled seamlessly.
+
+<Preview name="select-in-modal" />
+
+## States
+
+<Preview name="select-states" />
+
+## Sections & Descriptions
+
+<Preview name="select-sections" />
+
+## Accessibility
+
+- Built on React Aria `DialogTrigger` + `ListBox` and the shared `@ideasui/overlay` `OverlayPositioner` (`shouldFlip={true}` automatically opens above the trigger when bottom viewport space is unavailable).
+- Supports `Enter`, `Space`, arrow keys, `Home`, `End`, typeahead search, and `Escape` to close.
+- Disabled options are skipped during keyboard navigation; invalid state exposes `aria-invalid="true"` and renders `SelectError` with `role="alert"`.
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="select" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="select" />
+
+## API Reference
+
+<APIReferenceViewer componentName="select" />

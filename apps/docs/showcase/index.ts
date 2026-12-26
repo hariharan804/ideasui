@@ -22,6 +22,9 @@ import * as SkeletonDemos from './skeleton';
 import * as TabsDemos from './tabs';
 import * as BreadcrumbDemos from './breadcrumb';
 import * as AccordionDemos from './accordion';
+import * as SelectDemos from './select';
+import * as ModalDemos from './modal';
+import * as DropdownMenuDemos from './dropdown-menu';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -975,6 +978,144 @@ export const demos: Record<string, DemoItem> = {
   'accordion-shorthand': {
     component: AccordionDemos.Shorthand,
     file: 'accordion/shorthand.tsx',
+  },
+
+  // Select demos
+  'select-default': {
+    component: SelectDemos.Default,
+    file: 'select/default.tsx',
+  },
+  'select-shorthand': {
+    component: SelectDemos.Shorthand,
+    file: 'select/shorthand.tsx',
+  },
+  'select-multiple': {
+    component: SelectDemos.Multiple,
+    file: 'select/multiple.tsx',
+  },
+  'select-scopes': {
+    component: SelectDemos.Scopes,
+    file: 'select/scopes.tsx',
+  },
+  'select-variants': {
+    component: SelectDemos.Variants,
+    file: 'select/variants.tsx',
+  },
+  'select-sizes': {
+    component: SelectDemos.Sizes,
+    file: 'select/sizes.tsx',
+  },
+  'select-states': {
+    component: SelectDemos.States,
+    file: 'select/states.tsx',
+  },
+  'select-sections': {
+    component: SelectDemos.Sections,
+    file: 'select/sections.tsx',
+  },
+  'select-label-variants': {
+    component: SelectDemos.LabelVariants,
+    file: 'select/label-variants.tsx',
+  },
+  'select-placement': {
+    component: SelectDemos.Placement,
+    file: 'select/placement.tsx',
+  },
+  'select-icons': {
+    component: SelectDemos.Icons,
+    file: 'select/icons.tsx',
+  },
+  'select-controlled': {
+    component: SelectDemos.Controlled,
+    file: 'select/controlled.tsx',
+  },
+  'select-in-modal': {
+    component: SelectDemos.InModal,
+    file: 'select/in-modal.tsx',
+  },
+
+  // Modal demos
+  'modal-default': {
+    component: ModalDemos.Default,
+    file: 'modal/default.tsx',
+  },
+  'modal-shorthand': {
+    component: ModalDemos.Shorthand,
+    file: 'modal/shorthand.tsx',
+  },
+  'modal-sizes': {
+    component: ModalDemos.Sizes,
+    file: 'modal/sizes.tsx',
+  },
+  'modal-backdrop': {
+    component: ModalDemos.Backdrop,
+    file: 'modal/backdrop.tsx',
+  },
+  'modal-placement': {
+    component: ModalDemos.Placement,
+    file: 'modal/placement.tsx',
+  },
+  'modal-scroll': {
+    component: ModalDemos.Scroll,
+    file: 'modal/scroll.tsx',
+  },
+  'modal-alert': {
+    component: ModalDemos.Alert,
+    file: 'modal/alert.tsx',
+  },
+  'modal-form': {
+    component: ModalDemos.Form,
+    file: 'modal/form.tsx',
+  },
+  'modal-non-dismissable': {
+    component: ModalDemos.NonDismissable,
+    file: 'modal/non-dismissable.tsx',
+  },
+
+  // DropdownMenu demos
+  'dropdown-menu-default': {
+    component: DropdownMenuDemos.Default,
+    file: 'dropdown-menu/default.tsx',
+  },
+  'dropdown-menu-shorthand': {
+    component: DropdownMenuDemos.Shorthand,
+    file: 'dropdown-menu/shorthand.tsx',
+  },
+  'dropdown-menu-icons-shortcuts': {
+    component: DropdownMenuDemos.IconsShortcuts,
+    file: 'dropdown-menu/icons-shortcuts.tsx',
+  },
+  'dropdown-menu-sections': {
+    component: DropdownMenuDemos.Sections,
+    file: 'dropdown-menu/sections.tsx',
+  },
+  'dropdown-menu-selection-single': {
+    component: DropdownMenuDemos.SelectionSingle,
+    file: 'dropdown-menu/selection-single.tsx',
+  },
+  'dropdown-menu-selection-multi': {
+    component: DropdownMenuDemos.SelectionMulti,
+    file: 'dropdown-menu/selection-multi.tsx',
+  },
+  'dropdown-menu-submenu': {
+    component: DropdownMenuDemos.Submenu,
+    file: 'dropdown-menu/submenu.tsx',
+  },
+  'dropdown-menu-placement': {
+    component: DropdownMenuDemos.Placement,
+    file: 'dropdown-menu/placement.tsx',
+  },
+  'dropdown-menu-sizes': {
+    component: DropdownMenuDemos.Sizes,
+    file: 'dropdown-menu/sizes.tsx',
+  },
+  'dropdown-menu-disabled': {
+    component: DropdownMenuDemos.Disabled,
+    file: 'dropdown-menu/disabled.tsx',
+  },
+  'dropdown-menu-in-modal': {
+    component: DropdownMenuDemos.InModal,
+    file: 'dropdown-menu/in-modal.tsx',
   },
 };
 

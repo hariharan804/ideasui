@@ -2273,6 +2273,195 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  select: [
+    {
+      componentName: 'Select',
+      title: 'Select BEM Classes',
+      description: 'Namespaced BEM classes for Select and all sub-components.',
+      classes: [
+        {
+          name: '.ideasui-select',
+          target: 'Root',
+          description: 'Root form field wrapper.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-select__label',
+          target: 'Label',
+          description: 'Accessible field label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__trigger',
+          target: 'Trigger',
+          description: 'Button trigger opening the dropdown.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__value',
+          target: 'Value',
+          description: 'Selected value, Chip list, or placeholder.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__indicator',
+          target: 'Indicator',
+          description: 'Rotating chevron icon.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__popover',
+          target: 'Popover',
+          description: 'Floating auto-flip overlay (via @ideasui/overlay).',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__listbox',
+          target: 'ListBox',
+          description: 'Scrollable role="listbox" container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__option',
+          target: 'Option',
+          description: 'Individual selectable option item.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__section',
+          target: 'Section',
+          description: 'Grouped option section wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__description',
+          target: 'Description',
+          description: 'Helper text linked via aria-describedby.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-select__error',
+          target: 'Error',
+          description: 'Validation error alert text.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  modal: [
+    {
+      componentName: 'Modal',
+      title: 'Modal BEM Classes',
+      description: 'Namespaced BEM classes for Modal and all sub-components.',
+      classes: [
+        {
+          name: '.ideasui-modal__overlay',
+          target: 'Overlay',
+          description: 'Backdrop & positioning overlay (z-[70]).',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__dialog',
+          target: 'Dialog',
+          description: 'Main modal surface container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__header',
+          target: 'Header',
+          description: 'Top heading wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__title',
+          target: 'Title',
+          description: 'Dialog heading element.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__description',
+          target: 'Description',
+          description: 'Accessible description text.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__body',
+          target: 'Body',
+          description: 'Scrollable content area.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__footer',
+          target: 'Footer',
+          description: 'Bottom action button bar.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-modal__close-button',
+          target: 'CloseButton',
+          description: 'Top-right accessible close button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  'dropdown-menu': [
+    {
+      componentName: 'DropdownMenu',
+      title: 'DropdownMenu BEM Classes',
+      description: 'Contextual dropdown menu powered by @ideasui/overlay and React Aria.',
+      classes: [
+        {
+          name: '.ideasui-dropdown-menu__popover',
+          target: 'Popover',
+          description: 'Floating overlay surface container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__menu',
+          target: 'Menu',
+          description: 'Scrollable role="menu" list.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__section',
+          target: 'Section',
+          description: 'Group wrapper for related menu items.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__label',
+          target: 'Label',
+          description: 'Non-interactive section heading.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__item',
+          target: 'Item',
+          description: 'Interactive action, link, or selectable item.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__description',
+          target: 'Description',
+          description: 'Secondary helper text under item label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__shortcut',
+          target: 'Shortcut',
+          description: 'Trailing keyboard shortcut hint.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-dropdown-menu__separator',
+          target: 'Separator',
+          description: 'Horizontal divider between menu groups.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;

@@ -1,0 +1,151 @@
+---
+title: Modal
+description: Accessible dialog modal built on @ideasui/overlay and React Aria with sizes, backdrops, placements, scroll modes, alertdialog, and shorthand props.
+category: overlays
+links:
+  npm: true
+  source: modal/src/modal.tsx
+  recipe: core/theme/src/recipes/modal/modal.ts
+  storybook: Components/Modal
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound modal with header, body, and footer slots.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass title, description, and footer directly to <Modal />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Sizes',
+      description: 'Width presets from xs through 2xl and full viewport.',
+      href: '#sizes',
+    },
+    {
+      title: 'Backdrop Variants',
+      description: 'Opaque dimmer, frosted blur, or transparent backdrop.',
+      href: '#backdrop-variants',
+    },
+    {
+      title: 'Placement',
+      description: 'Anchor dialogs to center, top, or bottom.',
+      href: '#placement',
+    },
+    {
+      title: 'Scroll Behavior',
+      description: 'Keep header and footer pinned while body scrolls.',
+      href: '#scroll-behavior',
+    },
+    {
+      title: 'Non-Dismissable (Outside Click)',
+      description: 'Prevent backdrop clicks from closing with isDismissable={false}.',
+      href: '#non-dismissable-outside-click',
+    },
+    {
+      title: 'Alert Dialog',
+      description: 'Destructive confirmation with role="alertdialog".',
+      href: '#alert-dialog',
+    },
+    {
+      title: 'Form Composition',
+      description: 'Compose InputField and Select cleanly inside a Modal.',
+      href: '#form-composition',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Focus trap, restoration, Escape dismissal, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Modal without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Modal and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/modal" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Modal } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Modal
+  isOpen={isOpen}
+  onOpenChange={setIsOpen}
+  title="Update profile"
+  description="Changes take effect immediately."
+>
+  Modal body content.
+</Modal>;
+```
+
+## Basic Usage
+
+<Preview name="modal-default" />
+
+## Single Component (Shorthand)
+
+<Preview name="modal-shorthand" />
+
+## Sizes
+
+<Preview name="modal-sizes" />
+
+## Backdrop Variants
+
+<Preview name="modal-backdrop" />
+
+## Placement
+
+<Preview name="modal-placement" />
+
+## Scroll Behavior
+
+<Preview name="modal-scroll" />
+
+## Non-Dismissable (Outside Click)
+
+<Preview name="modal-non-dismissable" />
+
+## Alert Dialog
+
+<Preview name="modal-alert" />
+
+## Form Composition
+
+<Preview name="modal-form" />
+
+## Accessibility
+
+- Built on React Aria `ModalOverlay`, `Modal`, and `Dialog` with `@ideasui/overlay` z-index layering (`z-[70]`).
+- Automatically traps focus inside the open dialog, marks background content inert, and restores focus to the trigger on close.
+- Supports `role="dialog"` (default) and `role="alertdialog"`, `Escape` key dismissal, and `aria-label="Close"` on the close button.
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="modal" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="modal" />
+
+## API Reference
+
+<APIReferenceViewer componentName="modal" />

@@ -703,6 +703,34 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/dropdown-menu:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/grid:
     dependencies:
       '@ideasui/box':
@@ -794,6 +822,34 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/modal:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/radio:
     dependencies:
       '@ideasui/theme':
@@ -802,6 +858,37 @@ importers:
       '@ideasui/utils':
         specifier: workspace:*
         version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/select:
+    dependencies:
+      '@ideasui/chip':
+        specifier: workspace:*
+        version: link:../chip
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
     devDependencies:
       clean-package:
         specifier: ^2.2.0
@@ -932,6 +1019,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/core/overlay:
+    dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/core/react:
     dependencies:
       '@ideasui/accordion':
@@ -964,6 +1076,9 @@ importers:
       '@ideasui/divider':
         specifier: workspace:*
         version: link:../../components/divider
+      '@ideasui/dropdown-menu':
+        specifier: workspace:*
+        version: link:../../components/dropdown-menu
       '@ideasui/grid':
         specifier: workspace:*
         version: link:../../components/grid
@@ -976,9 +1091,18 @@ importers:
       '@ideasui/link':
         specifier: workspace:*
         version: link:../../components/link
+      '@ideasui/modal':
+        specifier: workspace:*
+        version: link:../../components/modal
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../overlay
       '@ideasui/radio':
         specifier: workspace:*
         version: link:../../components/radio
+      '@ideasui/select':
+        specifier: workspace:*
+        version: link:../../components/select
       '@ideasui/skeleton':
         specifier: workspace:*
         version: link:../../components/skeleton

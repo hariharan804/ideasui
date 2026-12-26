@@ -1,4 +1,8 @@
 /* ### EXPORT RECIPES HERE ### */
+export * from './dropdown-menu';
+export * from './modal';
+export * from './select';
+export * from './overlay';
 export * from './accordion';
 export * from './breadcrumb';
 export * from './tabs';

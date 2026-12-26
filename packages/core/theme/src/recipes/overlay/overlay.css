@@ -1,0 +1,77 @@
+/**
+ * Overlay Component CSS
+ * Shared standalone BEM styles for SelectPopover, Popover, Tooltip, Modal, Drawer, and Toast.
+ */
+
+@layer components {
+  :root {
+    --ideasui-z-sticky: 20;
+    --ideasui-z-dropdown: 50;
+    --ideasui-z-popover: 60;
+    --ideasui-z-modal: 70;
+    --ideasui-z-drawer: 70;
+    --ideasui-z-tooltip: 80;
+    --ideasui-z-toast: 90;
+  }
+
+  .ideasui-overlay__surface {
+    @apply border-border-base bg-surface-overlay text-content-primary box-border border outline-none;
+  }
+
+  .ideasui-overlay__positioner {
+    @apply box-border flex flex-col overflow-hidden;
+    transition:
+      opacity 150ms ease-out,
+      transform 150ms ease-out;
+  }
+
+  .ideasui-overlay__positioner[data-match-width='true'] {
+    width: var(--trigger-width);
+  }
+
+  .ideasui-overlay__positioner[data-entering],
+  .ideasui-overlay__positioner[data-exiting] {
+    opacity: 0;
+  }
+
+  .ideasui-overlay__positioner[data-placement='bottom'][data-entering],
+  .ideasui-overlay__positioner[data-placement='bottom'][data-exiting] {
+    transform: translateY(-4px);
+  }
+
+  .ideasui-overlay__positioner[data-placement='top'][data-entering],
+  .ideasui-overlay__positioner[data-placement='top'][data-exiting] {
+    transform: translateY(4px);
+  }
+
+  .ideasui-overlay__positioner[data-placement='left'][data-entering],
+  .ideasui-overlay__positioner[data-placement='left'][data-exiting] {
+    transform: translateX(4px);
+  }
+
+  .ideasui-overlay__positioner[data-placement='right'][data-entering],
+  .ideasui-overlay__positioner[data-placement='right'][data-exiting] {
+    transform: translateX(-4px);
+  }
+
+  .ideasui-overlay__backdrop {
+    @apply bg-neutral/40 fixed inset-0 outline-none;
+    transition: opacity 200ms ease-out;
+  }
+
+  .ideasui-overlay__backdrop[data-entering],
+  .ideasui-overlay__backdrop[data-exiting] {
+    opacity: 0;
+  }
+
+  .ideasui-overlay__arrow {
+    @apply fill-surface-overlay stroke-border-base;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-overlay__positioner,
+    .ideasui-overlay__backdrop {
+      transition: none;
+    }
+  }
+}

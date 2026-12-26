@@ -1,3 +1,7 @@
+export * from '@ideasui/dropdown-menu';
+export * from '@ideasui/modal';
+export * from '@ideasui/select';
+export * from '@ideasui/overlay';
 export * from '@ideasui/accordion';
 export * from '@ideasui/breadcrumb';
 export * from '@ideasui/tabs';

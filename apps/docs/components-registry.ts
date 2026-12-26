@@ -204,6 +204,33 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Accordion',
   },
+  select: {
+    category: 'inputs',
+    description:
+      'Accessible single and multiple select component with InputField prop parity, labelScope/valueScope, defaultOpen, and auto-flip overlay positioning',
+    href: '/react/docs/components/select',
+    name: 'select',
+    status: 'new',
+    title: 'Select',
+  },
+  modal: {
+    category: 'overlays',
+    description:
+      'Accessible dialog modal built on @ideasui/overlay and React Aria with sizes, backdrops, scroll modes, alertdialog, and shorthand props',
+    href: '/react/docs/components/modal',
+    name: 'modal',
+    status: 'new',
+    title: 'Modal',
+  },
+  dropdownmenu: {
+    category: 'overlays',
+    description:
+      'Accessible contextual dropdown menu built on @ideasui/overlay and React Aria with sections, shortcuts, selection modes, and submenus',
+    href: '/react/docs/components/dropdown-menu',
+    name: 'dropdown-menu',
+    status: 'new',
+    title: 'Dropdown Menu',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -219,11 +246,14 @@ const componentRelationships: Record<string, string[]> = {
   checkbox: ['radio', 'switch', 'inputfield'],
   chip: ['badge', 'avatar', 'button'],
   divider: ['text', 'button', 'image'],
+  dropdownmenu: ['modal', 'select', 'button'],
   grid: ['box', 'stack', 'card'],
   image: ['avatar', 'divider', 'text'],
   inputfield: ['textarea', 'button', 'checkbox'],
   link: ['text', 'button', 'card'],
+  modal: ['button', 'card', 'select'],
   radio: ['checkbox', 'switch', 'inputfield'],
+  select: ['inputfield', 'checkbox', 'chip'],
   skeleton: ['card', 'avatar', 'text'],
   stack: ['box', 'grid', 'divider'],
   switch: ['checkbox', 'radio', 'inputfield'],

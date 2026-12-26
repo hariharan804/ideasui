@@ -1,0 +1,166 @@
+---
+title: Dropdown Menu
+description: Accessible contextual dropdown menu built on @ideasui/overlay and React Aria with sections, shortcuts, selection modes, submenus, and shorthand props.
+category: overlays
+links:
+  npm: true
+  source: dropdown-menu/src/dropdown-menu.tsx
+  recipe: core/theme/src/recipes/dropdown-menu/dropdown-menu.ts
+  storybook: Components/DropdownMenu
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound dropdown menu with icons and actions.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass trigger and items directly to <DropdownMenu />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Icons & Shortcuts',
+      description: 'Rich items with descriptions and keyboard shortcut hints.',
+      href: '#icons--shortcuts',
+    },
+    {
+      title: 'Sections & Labels',
+      description: 'Organize menu items with grouped headings and dividers.',
+      href: '#sections--labels',
+    },
+    {
+      title: 'Single Selection',
+      description: 'Radio-style single option selection.',
+      href: '#single-selection',
+    },
+    {
+      title: 'Multiple Selection',
+      description: 'Checkbox-style multi-select that stays open.',
+      href: '#multiple-selection',
+    },
+    {
+      title: 'Nested Submenu',
+      description: 'Cascading submenus via DropdownMenu.Submenu.',
+      href: '#nested-submenu',
+    },
+    {
+      title: 'Placement',
+      description: 'Anchor menus to bottom/top start/end with auto-flip.',
+      href: '#placement',
+    },
+    { title: 'Sizes', description: 'Density presets from sm to lg.', href: '#sizes' },
+    {
+      title: 'Disabled Items',
+      description: 'Disable individual items while keeping keyboard flow.',
+      href: '#disabled-items',
+    },
+    {
+      title: 'Inside Modal',
+      description: 'Stack DropdownMenu cleanly inside a Modal dialog.',
+      href: '#inside-modal',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Keyboard navigation, ARIA roles, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use DropdownMenu without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for DropdownMenu and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/dropdown-menu" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Button, DropdownMenu } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<DropdownMenu
+  trigger={<Button variant="outline">Actions</Button>}
+  items={[
+    { id: 'edit', label: 'Edit', shortcut: '⌘E' },
+    { id: 'delete', label: 'Delete', color: 'danger' },
+  ]}
+  onAction={(key) => console.log(key)}
+/>;
+```
+
+## Basic Usage
+
+<Preview name="dropdown-menu-default" />
+
+## Single Component (Shorthand)
+
+<Preview name="dropdown-menu-shorthand" />
+
+## Icons & Shortcuts
+
+<Preview name="dropdown-menu-icons-shortcuts" />
+
+## Sections & Labels
+
+<Preview name="dropdown-menu-sections" />
+
+## Single Selection
+
+<Preview name="dropdown-menu-selection-single" />
+
+## Multiple Selection
+
+<Preview name="dropdown-menu-selection-multi" />
+
+## Nested Submenu
+
+<Preview name="dropdown-menu-submenu" />
+
+## Placement
+
+<Preview name="dropdown-menu-placement" />
+
+## Sizes
+
+<Preview name="dropdown-menu-sizes" />
+
+## Disabled Items
+
+<Preview name="dropdown-menu-disabled" />
+
+## Inside Modal
+
+<Preview name="dropdown-menu-in-modal" />
+
+## Accessibility
+
+- Built on React Aria `MenuTrigger`, `Menu`, `MenuItem`, `MenuSection`, `SubmenuTrigger`, `Header`, and `Separator` with `@ideasui/overlay` positioning.
+- Full keyboard navigation: `ArrowDown`/`ArrowUp` move between enabled items, `ArrowRight`/`ArrowLeft` open/close submenus, `Home`/`End` jump to edges, `Escape` closes and restores trigger focus, plus typeahead search.
+- Automatically assigns `menuitem`, `menuitemradio`, or `menuitemcheckbox` roles with `aria-checked` state.
+- Defaults `isNonModal={true}` to prevent page scrollbar lock/blink on open.
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="dropdown-menu" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="dropdown-menu" />
+
+## API Reference
+
+<APIReferenceViewer componentName="dropdownMenu" />

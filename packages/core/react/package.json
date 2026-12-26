@@ -59,6 +59,10 @@
     "react-dom": ">=18"
   },
   "dependencies": {
+    "@ideasui/dropdown-menu": "workspace:*",
+    "@ideasui/modal": "workspace:*",
+    "@ideasui/select": "workspace:*",
+    "@ideasui/overlay": "workspace:*",
     "@ideasui/accordion": "workspace:*",
     "@ideasui/breadcrumb": "workspace:*",
     "@ideasui/tabs": "workspace:*",

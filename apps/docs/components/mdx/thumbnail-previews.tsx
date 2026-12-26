@@ -22,6 +22,7 @@ import {
   InputField,
   Link,
   Radio,
+  Select,
   Skeleton,
   Switch,
   Tabs,
@@ -307,12 +308,12 @@ export function ComponentThumbnailPreview({
 
     case 'badge': {
       return (
-        <div className="flex items-center gap-4">
-          <Badge color="primary" content="5">
-            <Avatar initials="IU" size="sm" />
+        <div className="flex items-center justify-center gap-6">
+          <Badge bordered badgeContent="5" color="primary" overlap="circular" size="sm">
+            <Avatar initials="IU" size="md" />
           </Badge>
-          <Badge isDot color="success">
-            <Avatar initials="OK" size="sm" />
+          <Badge bordered isDot color="success" overlap="circular" size="md">
+            <Avatar initials="OK" size="md" />
           </Badge>
         </div>
       );
@@ -358,6 +359,52 @@ export function ComponentThumbnailPreview({
             <Accordion.Content className="px-3 pb-2 text-[11px]">OKLCH colors.</Accordion.Content>
           </Accordion.Item>
         </Accordion>
+      );
+    }
+
+    case 'select': {
+      return (
+        <div className="w-full max-w-[180px]">
+          <Select
+            defaultSelectedKey="react"
+            items={[
+              { id: 'react', label: 'React' },
+              { id: 'vue', label: 'Vue' },
+            ]}
+            label="Framework"
+            size="sm"
+          />
+        </div>
+      );
+    }
+
+    case 'modal': {
+      return (
+        <div className="border-border-base bg-surface-overlay flex w-full max-w-[180px] flex-col gap-2 rounded-xl border p-3 shadow-md">
+          <div className="text-content-primary text-xs font-semibold">Confirm Action</div>
+          <div className="text-content-muted text-[11px]">Are you sure you want to continue?</div>
+          <div className="flex justify-end gap-1.5 pt-1">
+            <Button size="xs" variant="ghost">
+              Cancel
+            </Button>
+            <Button size="xs" variant="solid">
+              OK
+            </Button>
+          </div>
+        </div>
+      );
+    }
+
+    case 'dropdown-menu': {
+      return (
+        <div className="border-border-base bg-surface-overlay flex w-full max-w-[168px] flex-col gap-0.5 rounded-xl border p-1.5 shadow-md">
+          <div className="bg-surface-muted text-content-primary rounded-md px-2 py-1 text-[11px] font-medium">
+            Edit item
+          </div>
+          <div className="text-content-secondary rounded-md px-2 py-1 text-[11px]">Duplicate</div>
+          <div className="bg-border-base my-0.5 h-px" />
+          <div className="text-danger rounded-md px-2 py-1 text-[11px]">Delete</div>
+        </div>
       );
     }
 
