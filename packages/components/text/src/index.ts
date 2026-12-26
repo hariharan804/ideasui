@@ -1,3 +1,5 @@
+'use client';
+
 export { Text } from './text';
 export type {
   TextProps,

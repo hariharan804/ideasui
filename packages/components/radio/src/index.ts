@@ -1,3 +1,5 @@
+'use client';
+
 export { Radio } from './radio';
 export { RadioGroup } from './radio-group';
 export { RadioGroupLabel } from './radio-group-label';

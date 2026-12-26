@@ -35,7 +35,21 @@ export interface CardMediaRenderProps {
 }
 
 /** Props for the root Card component. */
-export interface CardProps extends HTMLAttributes<HTMLElement> {
+export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  /** Shorthand card title rendered inside `CardHeader` / `CardTitle`. */
+  readonly title?: ReactNode;
+  /** Shorthand card description rendered inside `CardHeader` / `CardDescription`. */
+  readonly description?: ReactNode;
+  /** Shorthand custom header content (overrides `title` / `description` header). */
+  readonly header?: ReactNode;
+  /** Shorthand footer content rendered inside `CardFooter`. */
+  readonly footer?: ReactNode;
+  /** Adds a bottom divider to the shorthand header. @default false */
+  readonly hasHeaderDivider?: boolean;
+  /** Adds a top divider to the shorthand footer. @default false */
+  readonly hasFooterDivider?: boolean;
+  /** Horizontal alignment for the shorthand footer. @default 'start' */
+  readonly footerJustify?: CardFooterJustify;
   /** Visual style variant. @default 'elevated' */
   readonly variant?: CardVariant;
   /** Semantic color tint scheme. @default 'default' */

@@ -1,3 +1,5 @@
+'use client';
+
 export { Badge } from './badge';
 export { BadgeAnchor } from './badge-anchor';
 

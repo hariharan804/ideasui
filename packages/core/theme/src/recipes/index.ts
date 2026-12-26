@@ -1,4 +1,7 @@
 /* ### EXPORT RECIPES HERE ### */
+export * from './accordion';
+export * from './breadcrumb';
+export * from './tabs';
 export * from './skeleton';
 export * from './card';
 export * from './grid';

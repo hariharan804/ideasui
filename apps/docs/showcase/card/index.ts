@@ -6,3 +6,4 @@ export { Media } from './media';
 export { Pressable } from './pressable';
 export { Linkable } from './linkable';
 export { Glassmorphism } from './glassmorphism';
+export { Shorthand } from './shorthand';

@@ -1,3 +1,5 @@
+'use client';
+
 export { Avatar } from './avatar';
 export { AvatarGroup } from './avatar-group';
 export { AvatarImage } from './avatar-image';

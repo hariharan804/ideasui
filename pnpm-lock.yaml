@@ -468,6 +468,31 @@ importers:
         specifier: 4.1.2
         version: 4.1.2(@opentelemetry/api@1.9.1)(@types/node@24.13.2)(@vitest/browser-playwright@4.1.2)(@vitest/ui@4.1.2)(jsdom@29.1.1)(vite@7.3.6(@types/node@24.13.2)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.101.0)(terser@5.48.0)(yaml@2.9.0))
 
+  packages/components/accordion:
+    dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/avatar:
     dependencies:
       '@ideasui/image':
@@ -517,6 +542,31 @@ importers:
 
   packages/components/box:
     dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/breadcrumb:
+    dependencies:
+      '@ideasui/link':
+        specifier: workspace:*
+        version: link:../link
       '@ideasui/theme':
         specifier: workspace:*
         version: link:../../core/theme
@@ -835,6 +885,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/tabs:
+    dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/text:
     dependencies:
       '@ideasui/theme':
@@ -859,6 +934,9 @@ importers:
 
   packages/core/react:
     dependencies:
+      '@ideasui/accordion':
+        specifier: workspace:*
+        version: link:../../components/accordion
       '@ideasui/avatar':
         specifier: workspace:*
         version: link:../../components/avatar
@@ -868,6 +946,9 @@ importers:
       '@ideasui/box':
         specifier: workspace:*
         version: link:../../components/box
+      '@ideasui/breadcrumb':
+        specifier: workspace:*
+        version: link:../../components/breadcrumb
       '@ideasui/button':
         specifier: workspace:*
         version: link:../../components/button
@@ -907,6 +988,9 @@ importers:
       '@ideasui/switch':
         specifier: workspace:*
         version: link:../../components/switch
+      '@ideasui/tabs':
+        specifier: workspace:*
+        version: link:../../components/tabs
       '@ideasui/text':
         specifier: workspace:*
         version: link:../../components/text

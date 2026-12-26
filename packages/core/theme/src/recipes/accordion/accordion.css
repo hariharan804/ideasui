@@ -1,0 +1,82 @@
+/**
+ * Accordion Component CSS
+ * Standalone BEM styles inside @layer components with reduced-motion support.
+ */
+
+@layer components {
+  .ideasui-accordion {
+    @apply flex w-full flex-col;
+  }
+
+  .ideasui-accordion--default {
+    @apply divide-border-base divide-y;
+  }
+
+  .ideasui-accordion--bordered {
+    @apply border-border-base divide-border-base divide-y overflow-hidden rounded-xl border;
+  }
+
+  .ideasui-accordion--splitted {
+    @apply gap-3;
+  }
+
+  .ideasui-accordion--shadow {
+    @apply gap-3;
+  }
+
+  .ideasui-accordion__item {
+    @apply flex flex-col;
+  }
+
+  .ideasui-accordion__trigger {
+    @apply text-content-primary hover:bg-surface-subtle data-[focus-visible]:outline-border-focus flex w-full cursor-pointer items-center justify-between gap-3 text-left font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2;
+  }
+
+  .ideasui-accordion__trigger[data-disabled],
+  .ideasui-accordion__trigger:disabled {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .ideasui-accordion__indicator {
+    @apply text-content-secondary inline-flex shrink-0 origin-center items-center justify-center transition-transform duration-200 ease-out will-change-transform;
+  }
+
+  .ideasui-accordion__item[data-expanded] .ideasui-accordion__indicator {
+    rotate: 180deg;
+  }
+
+  .ideasui-accordion__content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 250ms ease-out,
+      opacity 200ms ease-out,
+      visibility 250ms ease-out;
+  }
+
+  .ideasui-accordion__item[data-expanded] > .ideasui-accordion__content {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ideasui-accordion__content-viewport {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .ideasui-accordion__content-inner {
+    @apply text-content-secondary text-sm leading-relaxed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-accordion__trigger,
+    .ideasui-accordion__indicator,
+    .ideasui-accordion__content {
+      transition: none;
+    }
+  }
+}

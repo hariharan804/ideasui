@@ -1,3 +1,5 @@
+'use client';
+
 export { Checkbox } from './checkbox';
 export { CheckboxGroup } from './checkbox-group';
 export { CheckboxGroupLabel } from './checkbox-group-label';

@@ -105,6 +105,24 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: '',
     title: 'Divider',
   },
+  chip: {
+    category: 'media',
+    description:
+      'Compact interactive element for tags, filters, and selections with avatar, icon, and dismiss support',
+    href: '/react/docs/components/chip',
+    name: 'chip',
+    status: 'new',
+    title: 'Chip',
+  },
+  badge: {
+    category: 'media',
+    description:
+      'Compact indicator for counts, status labels, dot indicators, and anchored overlays',
+    href: '/react/docs/components/badge',
+    name: 'badge',
+    status: 'new',
+    title: 'Badge',
+  },
   box: {
     category: 'layout',
     description:
@@ -159,16 +177,47 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Skeleton',
   },
+  tabs: {
+    category: 'navigation',
+    description:
+      'Accessible tabbed navigation (Tabs, TabList, Tab, TabPanel) built on React Aria with solid, underline, bordered, and light variants',
+    href: '/react/docs/components/tabs',
+    name: 'tabs',
+    status: 'new',
+    title: 'Tabs',
+  },
+  breadcrumb: {
+    category: 'navigation',
+    description:
+      'Hierarchical navigation trail (Breadcrumb, BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis) with router integration and collapse',
+    href: '/react/docs/components/breadcrumb',
+    name: 'breadcrumb',
+    status: 'new',
+    title: 'Breadcrumb',
+  },
+  accordion: {
+    category: 'navigation',
+    description:
+      'Accessible disclosure accordion (Accordion, AccordionItem, AccordionTrigger, AccordionContent) built on React Aria with single/multiple expansion',
+    href: '/react/docs/components/accordion',
+    name: 'accordion',
+    status: 'new',
+    title: 'Accordion',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
 const componentRelationships: Record<string, string[]> = {
+  accordion: ['tabs', 'card', 'divider'],
   avatar: ['image', 'divider', 'text'],
+  badge: ['avatar', 'chip', 'button'],
   box: ['stack', 'grid', 'card'],
+  breadcrumb: ['link', 'tabs', 'divider'],
   button: ['buttongroup', 'inputfield', 'text'],
   buttongroup: ['button', 'inputfield', 'divider'],
   card: ['box', 'stack', 'grid'],
   checkbox: ['radio', 'switch', 'inputfield'],
+  chip: ['badge', 'avatar', 'button'],
   divider: ['text', 'button', 'image'],
   grid: ['box', 'stack', 'card'],
   image: ['avatar', 'divider', 'text'],
@@ -178,6 +227,7 @@ const componentRelationships: Record<string, string[]> = {
   skeleton: ['card', 'avatar', 'text'],
   stack: ['box', 'grid', 'divider'],
   switch: ['checkbox', 'radio', 'inputfield'],
+  tabs: ['link', 'card', 'button'],
   text: ['button', 'divider', 'inputfield'],
   textarea: ['inputfield', 'button', 'text'],
 };

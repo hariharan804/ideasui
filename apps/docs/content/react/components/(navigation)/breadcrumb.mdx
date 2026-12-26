@@ -1,0 +1,186 @@
+---
+title: Breadcrumb
+description: Hierarchical navigation trail with semantic nav/ol/li markup, router integration via @ideasui/link, custom separators, and overflow collapse.
+category: navigation
+links:
+  npm: true
+  source: breadcrumb/src/breadcrumb.tsx
+  recipe: core/theme/src/recipes/breadcrumb/breadcrumb.ts
+  storybook: Components/Breadcrumb
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Semantic 3-level breadcrumb navigation trail.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass items array directly to <Breadcrumb />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Variants',
+      description: 'Default, solid, and bordered container styles.',
+      href: '#variants',
+    },
+    { title: 'Sizes', description: 'Small, medium, and large typography scales.', href: '#sizes' },
+    {
+      title: 'Custom Separators',
+      description: 'Use slash, chevron, arrow, dot, or any ReactNode.',
+      href: '#custom-separators',
+    },
+    {
+      title: 'With Icons',
+      description: 'Add leading icons using startContent on BreadcrumbItem.',
+      href: '#with-icons',
+    },
+    {
+      title: 'Collapsed Overflow',
+      description: 'Truncate long paths automatically with maxItems.',
+      href: '#collapsed-overflow',
+    },
+    {
+      title: 'Custom Ellipsis',
+      description: 'Customize Breadcrumb.Ellipsis and collapse ratios.',
+      href: '#custom-ellipsis',
+    },
+    {
+      title: 'Truncated Labels',
+      description: 'Safely truncate long filenames and resource paths.',
+      href: '#truncated-labels',
+    },
+    {
+      title: 'Disabled States',
+      description: 'Disable a single item or the entire breadcrumb trail.',
+      href: '#disabled-states',
+    },
+    {
+      title: 'Router Integration',
+      description: 'Forward links through Next.js or React Router via as.',
+      href: '#router-integration',
+    },
+    {
+      title: 'Page Header Composition',
+      description: 'Real-world app header combining Breadcrumb, Card, Chip, and Button.',
+      href: '#page-header-composition',
+    },
+    {
+      title: 'Accessibility',
+      description: 'WCAG landmark, ordered list, aria-current, and aria-hidden separators.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Breadcrumb without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Breadcrumb and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/breadcrumb" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbSeparator,
+  BreadcrumbEllipsis,
+} from '@ideasui/react';
+
+// Compound dot notation
+<Breadcrumb>
+  <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
+  <Breadcrumb.Item href="/components">Components</Breadcrumb.Item>
+  <Breadcrumb.Item isCurrent>Breadcrumb</Breadcrumb.Item>
+</Breadcrumb>;
+```
+
+## Basic Usage
+
+<Preview name="breadcrumb-default" />
+
+## Single Component (Shorthand)
+
+Pass an `items` array directly to `<Breadcrumb />` without writing individual `<Breadcrumb.Item>` elements.
+
+<Preview name="breadcrumb-shorthand" />
+
+## Variants
+
+<Preview name="breadcrumb-variants" />
+
+## Sizes
+
+<Preview name="breadcrumb-sizes" />
+
+## Custom Separators
+
+<Preview name="breadcrumb-separators" />
+
+## With Icons
+
+<Preview name="breadcrumb-icons" />
+
+## Collapsed Overflow
+
+Use `maxItems`, `itemsBeforeCollapse`, and `itemsAfterCollapse` to collapse long paths with an accessible ellipsis indicator.
+
+<Preview name="breadcrumb-collapsed" />
+
+## Custom Ellipsis
+
+Adjust collapse ratios or render `Breadcrumb.Ellipsis` explicitly with a custom icon and `aria-label`.
+
+<Preview name="breadcrumb-custom-ellipsis" />
+
+## Truncated Labels
+
+<Preview name="breadcrumb-end-content" />
+
+## Disabled States
+
+<Preview name="breadcrumb-disabled" />
+
+## Router Integration
+
+Use the `as` render prop on `Breadcrumb.Item` (forwarded to `@ideasui/link`) to integrate with client-side routers such as Next.js `Link` or React Router.
+
+<Preview name="breadcrumb-router-link" />
+
+## Page Header Composition
+
+Combine `Breadcrumb` with `Card`, `Chip`, and `Button` to build contextual application headers.
+
+<Preview name="breadcrumb-page-header" />
+
+## Accessibility
+
+- Wraps items in `<nav aria-label="Breadcrumb"><ol>` so screen readers announce the navigation landmark and list depth.
+- Active leaf items render as non-interactive text with `aria-current="page"`.
+- Separators render as `<li role="presentation" aria-hidden="true">` to maintain valid HTML5 `<ol>` semantics while hiding decorative glyphs from assistive technology.
+- Parent links reuse `@ideasui/link` for consistent keyboard focus rings and router integration via the `as` render prop.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="breadcrumb" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="breadcrumb" />
+
+## API Reference
+
+<APIReferenceViewer componentName="breadcrumb" />

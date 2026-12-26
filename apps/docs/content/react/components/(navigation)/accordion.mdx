@@ -1,0 +1,190 @@
+---
+title: Accordion
+description: Accessible, high-performance disclosure accordion built on React Aria with single/multiple expansion, controlled state, and semantic headings.
+category: navigation
+links:
+  npm: true
+  source: accordion/src/accordion.tsx
+  recipe: core/theme/src/recipes/accordion/accordion.ts
+  storybook: Components/Accordion
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'FAQ accordion with single expanded item by default.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass items array directly to <Accordion />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Variants',
+      description: 'Default, bordered, splitted, and shadow visual styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Multiple Selection',
+      description: 'Keep multiple panels open simultaneously.',
+      href: '#multiple-selection',
+    },
+    {
+      title: 'Sizes',
+      description: 'Small, medium, and large padding and typography scales.',
+      href: '#sizes',
+    },
+    {
+      title: 'Icons & Custom Indicator',
+      description: 'Add startContent icons and override the indicator.',
+      href: '#icons--custom-indicator',
+    },
+    {
+      title: 'Controlled Mode',
+      description: 'Synchronize expandedKeys with Expand All / Collapse All.',
+      href: '#controlled-mode',
+    },
+    {
+      title: 'Disabled States',
+      description: 'Disable a single item or the entire accordion.',
+      href: '#disabled-states',
+    },
+    {
+      title: 'Hide Dividers',
+      description: 'Remove horizontal dividers between items.',
+      href: '#hide-dividers',
+    },
+    {
+      title: 'Hide Indicator',
+      description: 'Minimal disclosure trigger without a chevron.',
+      href: '#hide-indicator',
+    },
+    {
+      title: 'Heading Levels',
+      description: 'Configure semantic heading tags (h2–h6) on triggers.',
+      href: '#heading-levels',
+    },
+    {
+      title: 'Nested Accordion',
+      description: 'Compose nested disclosures for hierarchical content.',
+      href: '#nested-accordion',
+    },
+    {
+      title: 'Rich Content',
+      description: 'Settings accordion combining Chip, Switch, and Button.',
+      href: '#rich-content',
+    },
+    {
+      title: 'Accessibility',
+      description: 'React Aria DisclosureGroup, heading levels, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Accordion without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Accordion and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/accordion" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@ideasui/react';
+
+// Compound dot notation
+<Accordion defaultExpandedKeys={['faq-1']} variant="bordered">
+  <Accordion.Item id="faq-1">
+    <Accordion.Trigger>What is IdeasUI?</Accordion.Trigger>
+    <Accordion.Content>Accessible React components with OKLCH tokens.</Accordion.Content>
+  </Accordion.Item>
+</Accordion>;
+```
+
+## Basic Usage
+
+<Preview name="accordion-default" />
+
+## Single Component (Shorthand)
+
+Pass an `items` array directly to `<Accordion />` to render disclosures without manually nesting sub-components.
+
+<Preview name="accordion-shorthand" />
+
+## Variants
+
+<Preview name="accordion-variants" />
+
+## Multiple Selection
+
+<Preview name="accordion-multiple" />
+
+## Sizes
+
+<Preview name="accordion-sizes" />
+
+## Icons & Custom Indicator
+
+<Preview name="accordion-icons" />
+
+## Controlled Mode
+
+<Preview name="accordion-controlled" />
+
+## Disabled States
+
+<Preview name="accordion-disabled" />
+
+## Hide Dividers
+
+<Preview name="accordion-hide-dividers" />
+
+## Hide Indicator
+
+<Preview name="accordion-hide-indicator" />
+
+## Heading Levels
+
+<Preview name="accordion-heading-levels" />
+
+## Nested Accordion
+
+<Preview name="accordion-nested" />
+
+## Rich Content
+
+Compose `Accordion` with `Chip`, `Switch`, and `Button` for interactive settings panels.
+
+<Preview name="accordion-rich-content" />
+
+## Accessibility
+
+- Built on `react-aria-components` `DisclosureGroup`, `Disclosure`, `Button`, and `DisclosurePanel`.
+- Trigger buttons are wrapped in semantic headings (`<h3>` by default, configurable via `as="h2".."h6"`).
+- Manages `aria-expanded`, `aria-controls`, `role="region"`, and `aria-labelledby` automatically.
+- Uses `data-[focus-visible]` so focus rings appear only on keyboard navigation, never on pointer press.
+- Indicator rotation and hover transitions respect `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="accordion" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="accordion" />
+
+## API Reference
+
+<APIReferenceViewer componentName="accordion" />

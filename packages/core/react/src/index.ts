@@ -1,3 +1,6 @@
+export * from '@ideasui/accordion';
+export * from '@ideasui/breadcrumb';
+export * from '@ideasui/tabs';
 export * from '@ideasui/skeleton';
 export * from '@ideasui/card';
 export * from '@ideasui/grid';

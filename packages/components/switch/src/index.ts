@@ -1,3 +1,5 @@
+'use client';
+
 export { Switch } from './switch';
 export { SwitchGroup } from './switch-group';
 export { SwitchGroupLabel } from './switch-group-label';
