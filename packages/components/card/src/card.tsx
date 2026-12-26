@@ -33,11 +33,77 @@ function resolveRel(rel: string | undefined, target: string | undefined): string
   return parts.size > 0 ? [...parts].join(' ') : undefined;
 }
 
+function renderCardShorthand(props: CardProps): {
+  readonly content: CardProps['children'];
+  readonly domProps: Omit<
+    CardProps,
+    | 'title'
+    | 'description'
+    | 'header'
+    | 'footer'
+    | 'hasHeaderDivider'
+    | 'hasFooterDivider'
+    | 'footerJustify'
+    | 'children'
+  >;
+} {
+  const {
+    title,
+    description,
+    header,
+    footer,
+    hasHeaderDivider = false,
+    hasFooterDivider = false,
+    footerJustify = 'start',
+    children,
+    ...domProps
+  } = props;
+
+  const hasShorthand =
+    title !== undefined ||
+    description !== undefined ||
+    header !== undefined ||
+    footer !== undefined;
+
+  if (!hasShorthand) {
+    return { content: children, domProps };
+  }
+
+  let renderedHeader: JSX.Element | null = null;
+
+  if (header !== undefined) {
+    renderedHeader = <CardHeader hasDivider={hasHeaderDivider}>{header}</CardHeader>;
+  } else if (title !== undefined || description !== undefined) {
+    renderedHeader = (
+      <CardHeader hasDivider={hasHeaderDivider}>
+        {title === undefined ? null : <CardTitle>{title}</CardTitle>}
+        {description === undefined ? null : <CardDescription>{description}</CardDescription>}
+      </CardHeader>
+    );
+  }
+
+  return {
+    domProps,
+    content: (
+      <>
+        {renderedHeader}
+        {children ? <CardBody>{children}</CardBody> : null}
+        {footer === undefined ? null : (
+          <CardFooter hasDivider={hasFooterDivider} justify={footerJustify}>
+            {footer}
+          </CardFooter>
+        )}
+      </>
+    ),
+  };
+}
+
 /**
  * Card is a compound, theme-aware surface container supporting static,
  * hoverable, pressable (`role="button"`), and linkable (`<a>`) modes.
  */
 export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): JSX.Element => {
+  const { content: cardContent, domProps } = renderCardShorthand(props);
   const {
     variant = 'elevated',
     color = 'default',
@@ -55,11 +121,10 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
     isBlurred = false,
     className,
     style,
-    children,
     onClick,
     onKeyDown,
     ...rest
-  } = props;
+  } = domProps;
 
   const styles = useMemo(
     () =>
@@ -132,7 +197,7 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
           target={target}
           onClick={handleClick}
         >
-          {children}
+          {cardContent}
         </a>
       </CardContext.Provider>
     );
@@ -155,7 +220,7 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
         onClick={isPressable || onClick ? handleClick : undefined}
         onKeyDown={isPressable || onKeyDown ? handleKeyDown : undefined}
       >
-        {children}
+        {cardContent}
       </div>
     </CardContext.Provider>
   );

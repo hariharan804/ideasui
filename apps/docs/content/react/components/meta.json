@@ -28,6 +28,10 @@
     "(media)/chip",
     "(media)/badge",
     "---Feedback---",
-    "(feedback)/skeleton"
+    "(feedback)/skeleton",
+    "---Navigation---",
+    "(navigation)/tabs",
+    "(navigation)/breadcrumb",
+    "(navigation)/accordion"
   ]
 }

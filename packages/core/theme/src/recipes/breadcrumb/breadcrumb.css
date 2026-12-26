@@ -1,0 +1,38 @@
+/**
+ * Breadcrumb Component CSS
+ * Standalone BEM styles inside @layer components.
+ */
+
+@layer components {
+  .ideasui-breadcrumb {
+    @apply inline-flex max-w-full;
+  }
+
+  .ideasui-breadcrumb--solid {
+    @apply bg-surface-muted rounded-lg px-3 py-1.5;
+  }
+
+  .ideasui-breadcrumb--bordered {
+    @apply border-border-base bg-surface rounded-lg border px-3 py-1.5;
+  }
+
+  .ideasui-breadcrumb__list {
+    @apply m-0 flex list-none flex-wrap items-center gap-1.5 p-0;
+  }
+
+  .ideasui-breadcrumb__item {
+    @apply text-content-secondary inline-flex items-center gap-1.5;
+  }
+
+  .ideasui-breadcrumb__item[data-current='true'] {
+    @apply text-content-primary font-medium;
+  }
+
+  .ideasui-breadcrumb__separator {
+    @apply text-content-muted inline-flex shrink-0 items-center select-none;
+  }
+
+  .ideasui-breadcrumb__ellipsis {
+    @apply text-content-muted inline-flex shrink-0 items-center px-1 select-none;
+  }
+}

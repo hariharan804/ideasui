@@ -22,18 +22,53 @@ links:
       href: '#animation-modes',
     },
     {
+      title: 'Animation Speed',
+      description: 'Slow (2.5s), normal (1.5s), and fast (0.8s) shimmer speeds.',
+      href: '#animation-speed',
+    },
+    {
+      title: 'Colors & Radius',
+      description: 'Semantic OKLCH base colors and full radius scale.',
+      href: '#colors--radius',
+    },
+    {
       title: 'Compound Components',
       description: 'SkeletonText, SkeletonAvatar, and SkeletonButton.',
       href: '#compound-components',
     },
     {
-      title: 'Interactive Loading State',
-      description: 'Smooth isLoaded crossfade inside a real Card layout.',
-      href: '#interactive-loading-state',
+      title: 'Card Loading State',
+      description: 'Interactive isLoaded crossfade inside a real Card layout.',
+      href: '#card-loading-state',
+    },
+    {
+      title: 'Profile Row',
+      description: 'Toggle between loading skeleton and real Avatar/Chip/Button.',
+      href: '#profile-row',
+    },
+    {
+      title: 'Activity List',
+      description: 'Accessible feed skeleton with simulated reload transition.',
+      href: '#activity-list',
+    },
+    {
+      title: 'Data Table',
+      description: 'Aligned multi-column table loading placeholder.',
+      href: '#data-table',
+    },
+    {
+      title: 'Dashboard Layout',
+      description: 'KPI cards, chart placeholder, and summary lines.',
+      href: '#dashboard-layout',
+    },
+    {
+      title: 'Page Header',
+      description: 'Breadcrumb, display heading, description, and CTA actions.',
+      href: '#page-header',
     },
     {
       title: 'Accessibility',
-      description: 'aria-hidden shapes, aria-busy containers, and reduced motion.',
+      description: 'aria-hidden shapes, role="status" containers, and reduced motion.',
       href: '#accessibility',
     },
     {
@@ -73,13 +108,45 @@ import { Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton } from '@ideasui
 
 <Preview name="skeleton-animations" />
 
+## Animation Speed
+
+<Preview name="skeleton-speed" />
+
+## Colors & Radius
+
+<Preview name="skeleton-colors-radius" />
+
 ## Compound Components
 
 <Preview name="skeleton-compounds" />
 
-## Interactive Loading State
+## Card Loading State
 
 <Preview name="skeleton-card-loading" />
+
+## Profile Row
+
+Toggle loading state with the `Switch` control to preview the crossfade from `SkeletonAvatar`, `Skeleton`, and `SkeletonButton` to real content.
+
+<Preview name="skeleton-profile-row" />
+
+## Activity List
+
+Click **Reload** to simulate an async fetch with proper `role="status"` and `aria-busy` announcements.
+
+<Preview name="skeleton-list-loading" />
+
+## Data Table
+
+<Preview name="skeleton-table-loading" />
+
+## Dashboard Layout
+
+<Preview name="skeleton-dashboard-loading" />
+
+## Page Header
+
+<Preview name="skeleton-page-header" />
 
 ## Accessibility
 

@@ -1,4 +1,11 @@
 export { Default } from './default';
 export { Animations } from './animations';
+export { Speed } from './speed';
+export { ColorsRadius } from './colors-radius';
 export { Compounds } from './compounds';
 export { CardLoading } from './card-loading';
+export { ProfileRow } from './profile-row';
+export { ListLoading } from './list-loading';
+export { TableLoading } from './table-loading';
+export { DashboardLoading } from './dashboard-loading';
+export { PageHeader } from './page-header';

@@ -1,3 +1,5 @@
+'use client';
+
 export * from './input-field';
 export * from './input-field-label';
 export * from './input-field-input';

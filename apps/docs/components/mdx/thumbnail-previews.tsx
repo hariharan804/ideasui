@@ -2,13 +2,19 @@
 
 import * as React from 'react';
 import {
+  Accordion,
+  Avatar,
+  Badge,
   Box,
+  Breadcrumb,
   Button,
   Card,
   CardBody,
   CardDescription,
   CardTitle,
   Checkbox,
+  Chip,
+  Divider,
   Grid,
   GridItem,
   HStack,
@@ -18,6 +24,7 @@ import {
   Radio,
   Skeleton,
   Switch,
+  Tabs,
   Text,
   Textarea,
 } from '@ideasui/react';
@@ -263,6 +270,94 @@ export function ComponentThumbnailPreview({
             <Skeleton h="2.5" radius="md" w="full" />
           </div>
         </div>
+      );
+    }
+
+    case 'avatar': {
+      return (
+        <div className="flex items-center gap-2">
+          <Avatar initials="AB" size="sm" />
+          <Avatar color="primary" initials="IU" size="md" />
+          <Avatar color="success" initials="OK" size="sm" />
+        </div>
+      );
+    }
+
+    case 'divider': {
+      return (
+        <div className="flex w-full max-w-[180px] flex-col gap-3">
+          <Divider />
+          <Divider label="OR" />
+        </div>
+      );
+    }
+
+    case 'chip': {
+      return (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Chip color="primary" size="sm" variant="soft">
+            React
+          </Chip>
+          <Chip color="success" size="sm" variant="soft">
+            WCAG AA
+          </Chip>
+        </div>
+      );
+    }
+
+    case 'badge': {
+      return (
+        <div className="flex items-center gap-4">
+          <Badge color="primary" content="5">
+            <Avatar initials="IU" size="sm" />
+          </Badge>
+          <Badge isDot color="success">
+            <Avatar initials="OK" size="sm" />
+          </Badge>
+        </div>
+      );
+    }
+
+    case 'tabs': {
+      return (
+        <Tabs className="w-full max-w-[196px]" defaultSelectedKey="a" size="sm" variant="solid">
+          <Tabs.List aria-label="Tabs preview">
+            <Tabs.Tab id="a">Overview</Tabs.Tab>
+            <Tabs.Tab id="b">Settings</Tabs.Tab>
+          </Tabs.List>
+        </Tabs>
+      );
+    }
+
+    case 'breadcrumb': {
+      return (
+        <Breadcrumb size="sm" variant="bordered">
+          <Breadcrumb.Item href="#home">Home</Breadcrumb.Item>
+          <Breadcrumb.Item href="#docs">Docs</Breadcrumb.Item>
+          <Breadcrumb.Item isCurrent>UI</Breadcrumb.Item>
+        </Breadcrumb>
+      );
+    }
+
+    case 'accordion': {
+      return (
+        <Accordion
+          className="w-full max-w-[196px]"
+          defaultExpandedKeys={['1']}
+          size="sm"
+          variant="bordered"
+        >
+          <Accordion.Item id="1">
+            <Accordion.Trigger className="px-3 py-2 text-xs">Overview</Accordion.Trigger>
+            <Accordion.Content className="px-3 pb-2 text-[11px]">
+              Accessible disclosure.
+            </Accordion.Content>
+          </Accordion.Item>
+          <Accordion.Item id="2">
+            <Accordion.Trigger className="px-3 py-2 text-xs">Tokens</Accordion.Trigger>
+            <Accordion.Content className="px-3 pb-2 text-[11px]">OKLCH colors.</Accordion.Content>
+          </Accordion.Item>
+        </Accordion>
       );
     }
 

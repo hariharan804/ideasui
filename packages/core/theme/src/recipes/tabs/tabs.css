@@ -1,0 +1,58 @@
+/**
+ * Tabs Component CSS
+ * Standalone BEM styles inside @layer components with reduced-motion support.
+ */
+
+@layer components {
+  .ideasui-tabs {
+    @apply flex w-full gap-4;
+  }
+
+  .ideasui-tabs[data-orientation='horizontal'],
+  .ideasui-tabs--horizontal {
+    @apply flex-col;
+  }
+
+  .ideasui-tabs[data-orientation='vertical'],
+  .ideasui-tabs--vertical {
+    @apply flex-row items-start;
+  }
+
+  .ideasui-tabs__list {
+    @apply relative inline-flex w-fit max-w-full shrink-0 items-center;
+  }
+
+  .ideasui-tabs__list--solid {
+    @apply bg-surface-muted gap-1 rounded-xl p-1;
+  }
+
+  .ideasui-tabs__list--underline {
+    @apply border-border-base gap-4;
+  }
+
+  .ideasui-tabs__list--bordered {
+    @apply border-border-base bg-surface gap-1 rounded-xl border p-1;
+  }
+
+  .ideasui-tabs__list--light {
+    @apply gap-1;
+  }
+
+  .ideasui-tabs__tab {
+    @apply text-content-secondary data-[focus-visible]:outline-border-focus not-data-[selected]:hover:text-content-primary relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
+  }
+
+  .ideasui-tabs__tab[data-disabled] {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .ideasui-tabs__panel {
+    @apply text-content-primary flex-1 outline-none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-tabs__tab {
+      transition: none;
+    }
+  }
+}

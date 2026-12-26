@@ -1,3 +1,5 @@
+'use client';
+
 export { Chip } from './chip';
 export { ChipGroup } from './chip-group';
 export { ChipAvatar } from './chip-avatar';

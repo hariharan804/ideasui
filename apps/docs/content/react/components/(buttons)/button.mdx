@@ -208,6 +208,12 @@ The Button component supports compound components for more flexible composition:
 
 Compound components allow individual parts of the Button to be customized or omitted without introducing additional configuration props.
 
+## Accessibility
+
+- Renders a native `<button>` via React Aria for full keyboard (`Enter`/`Space`) and screen-reader support.
+- Icon-only buttons require an explicit `aria-label` enforced at the TypeScript level.
+- Disabled and loading states expose `aria-disabled`/`aria-busy` and prevent duplicate activations.
+
 ## Standalone CSS
 
 `Button` can also be used in non-Tailwind projects via the pre-compiled `@ideasui/styles` package.

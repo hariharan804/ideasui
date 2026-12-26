@@ -19,6 +19,9 @@ import * as GridDemos from './grid';
 import * as CardDemos from './card';
 import * as LinkDemos from './link';
 import * as SkeletonDemos from './skeleton';
+import * as TabsDemos from './tabs';
+import * as BreadcrumbDemos from './breadcrumb';
+import * as AccordionDemos from './accordion';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -735,6 +738,10 @@ export const demos: Record<string, DemoItem> = {
     component: CardDemos.Glassmorphism,
     file: 'card/glassmorphism.tsx',
   },
+  'card-shorthand': {
+    component: CardDemos.Shorthand,
+    file: 'card/shorthand.tsx',
+  },
 
   // Link demos
   'link-default': {
@@ -775,6 +782,14 @@ export const demos: Record<string, DemoItem> = {
     component: SkeletonDemos.Animations,
     file: 'skeleton/animations.tsx',
   },
+  'skeleton-speed': {
+    component: SkeletonDemos.Speed,
+    file: 'skeleton/speed.tsx',
+  },
+  'skeleton-colors-radius': {
+    component: SkeletonDemos.ColorsRadius,
+    file: 'skeleton/colors-radius.tsx',
+  },
   'skeleton-compounds': {
     component: SkeletonDemos.Compounds,
     file: 'skeleton/compounds.tsx',
@@ -782,6 +797,184 @@ export const demos: Record<string, DemoItem> = {
   'skeleton-card-loading': {
     component: SkeletonDemos.CardLoading,
     file: 'skeleton/card-loading.tsx',
+  },
+  'skeleton-profile-row': {
+    component: SkeletonDemos.ProfileRow,
+    file: 'skeleton/profile-row.tsx',
+  },
+  'skeleton-list-loading': {
+    component: SkeletonDemos.ListLoading,
+    file: 'skeleton/list-loading.tsx',
+  },
+  'skeleton-table-loading': {
+    component: SkeletonDemos.TableLoading,
+    file: 'skeleton/table-loading.tsx',
+  },
+  'skeleton-dashboard-loading': {
+    component: SkeletonDemos.DashboardLoading,
+    file: 'skeleton/dashboard-loading.tsx',
+  },
+  'skeleton-page-header': {
+    component: SkeletonDemos.PageHeader,
+    file: 'skeleton/page-header.tsx',
+  },
+
+  // Tabs demos
+  'tabs-default': {
+    component: TabsDemos.Default,
+    file: 'tabs/default.tsx',
+  },
+  'tabs-variants': {
+    component: TabsDemos.Variants,
+    file: 'tabs/variants.tsx',
+  },
+  'tabs-colors': {
+    component: TabsDemos.Colors,
+    file: 'tabs/colors.tsx',
+  },
+  'tabs-sizes': {
+    component: TabsDemos.Sizes,
+    file: 'tabs/sizes.tsx',
+  },
+  'tabs-vertical': {
+    component: TabsDemos.Vertical,
+    file: 'tabs/vertical.tsx',
+  },
+  'tabs-icons': {
+    component: TabsDemos.Icons,
+    file: 'tabs/icons.tsx',
+  },
+  'tabs-controlled': {
+    component: TabsDemos.Controlled,
+    file: 'tabs/controlled.tsx',
+  },
+  'tabs-disabled': {
+    component: TabsDemos.Disabled,
+    file: 'tabs/disabled.tsx',
+  },
+  'tabs-full-width': {
+    component: TabsDemos.FullWidth,
+    file: 'tabs/full-width.tsx',
+  },
+  'tabs-dynamic': {
+    component: TabsDemos.Dynamic,
+    file: 'tabs/dynamic.tsx',
+  },
+  'tabs-color-variants': {
+    component: TabsDemos.ColorVariants,
+    file: 'tabs/color-variants.tsx',
+  },
+  'tabs-card-composition': {
+    component: TabsDemos.CardComposition,
+    file: 'tabs/card-composition.tsx',
+  },
+  'tabs-shorthand': {
+    component: TabsDemos.Shorthand,
+    file: 'tabs/shorthand.tsx',
+  },
+
+  // Breadcrumb demos
+  'breadcrumb-default': {
+    component: BreadcrumbDemos.Default,
+    file: 'breadcrumb/default.tsx',
+  },
+  'breadcrumb-variants': {
+    component: BreadcrumbDemos.Variants,
+    file: 'breadcrumb/variants.tsx',
+  },
+  'breadcrumb-sizes': {
+    component: BreadcrumbDemos.Sizes,
+    file: 'breadcrumb/sizes.tsx',
+  },
+  'breadcrumb-separators': {
+    component: BreadcrumbDemos.Separators,
+    file: 'breadcrumb/separators.tsx',
+  },
+  'breadcrumb-icons': {
+    component: BreadcrumbDemos.Icons,
+    file: 'breadcrumb/icons.tsx',
+  },
+  'breadcrumb-collapsed': {
+    component: BreadcrumbDemos.Collapsed,
+    file: 'breadcrumb/collapsed.tsx',
+  },
+  'breadcrumb-disabled': {
+    component: BreadcrumbDemos.Disabled,
+    file: 'breadcrumb/disabled.tsx',
+  },
+  'breadcrumb-custom-ellipsis': {
+    component: BreadcrumbDemos.CustomEllipsis,
+    file: 'breadcrumb/custom-ellipsis.tsx',
+  },
+  'breadcrumb-router-link': {
+    component: BreadcrumbDemos.RouterLink,
+    file: 'breadcrumb/router-link.tsx',
+  },
+  'breadcrumb-page-header': {
+    component: BreadcrumbDemos.PageHeader,
+    file: 'breadcrumb/page-header.tsx',
+  },
+  'breadcrumb-end-content': {
+    component: BreadcrumbDemos.EndContent,
+    file: 'breadcrumb/end-content.tsx',
+  },
+  'breadcrumb-shorthand': {
+    component: BreadcrumbDemos.Shorthand,
+    file: 'breadcrumb/shorthand.tsx',
+  },
+
+  // Accordion demos
+  'accordion-default': {
+    component: AccordionDemos.Default,
+    file: 'accordion/default.tsx',
+  },
+  'accordion-variants': {
+    component: AccordionDemos.Variants,
+    file: 'accordion/variants.tsx',
+  },
+  'accordion-multiple': {
+    component: AccordionDemos.Multiple,
+    file: 'accordion/multiple.tsx',
+  },
+  'accordion-sizes': {
+    component: AccordionDemos.Sizes,
+    file: 'accordion/sizes.tsx',
+  },
+  'accordion-icons': {
+    component: AccordionDemos.Icons,
+    file: 'accordion/icons.tsx',
+  },
+  'accordion-controlled': {
+    component: AccordionDemos.Controlled,
+    file: 'accordion/controlled.tsx',
+  },
+  'accordion-disabled': {
+    component: AccordionDemos.Disabled,
+    file: 'accordion/disabled.tsx',
+  },
+  'accordion-hide-dividers': {
+    component: AccordionDemos.HideDividers,
+    file: 'accordion/hide-dividers.tsx',
+  },
+  'accordion-hide-indicator': {
+    component: AccordionDemos.HideIndicator,
+    file: 'accordion/hide-indicator.tsx',
+  },
+  'accordion-heading-levels': {
+    component: AccordionDemos.HeadingLevels,
+    file: 'accordion/heading-levels.tsx',
+  },
+  'accordion-nested': {
+    component: AccordionDemos.Nested,
+    file: 'accordion/nested.tsx',
+  },
+  'accordion-rich-content': {
+    component: AccordionDemos.RichContent,
+    file: 'accordion/rich-content.tsx',
+  },
+  'accordion-shorthand': {
+    component: AccordionDemos.Shorthand,
+    file: 'accordion/shorthand.tsx',
   },
 };
 

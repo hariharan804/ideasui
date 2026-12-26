@@ -1,0 +1,203 @@
+---
+title: Tabs
+description: Accessible, keyboard-navigable tab interface built on React Aria with solid, underline, bordered, and light variants.
+category: navigation
+links:
+  npm: true
+  source: tabs/src/tabs.tsx
+  recipe: core/theme/src/recipes/tabs/tabs.ts
+  storybook: Components/Tabs
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Switch between related views with default solid tabs.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass items array directly to <Tabs />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Variants',
+      description: 'Solid, underline, bordered, and light tab styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Colors',
+      description: 'Semantic OKLCH color schemes for the active indicator.',
+      href: '#colors',
+    },
+    {
+      title: 'Bordered & Light Colors',
+      description: 'All five semantic colors across bordered and light variants.',
+      href: '#bordered--light-colors',
+    },
+    {
+      title: 'Sizes',
+      description: 'Small, medium, and large padding and typography scales.',
+      href: '#sizes',
+    },
+    {
+      title: 'Auto Width vs Full Width',
+      description: 'Content-hugging w-fit default vs equal-width fullWidth layout.',
+      href: '#auto-width-vs-full-width',
+    },
+    {
+      title: 'Vertical Layout',
+      description: 'Sidebar-style vertical tabs inside a Card.',
+      href: '#vertical-layout',
+    },
+    {
+      title: 'Icons & Counts',
+      description: 'Compose startContent icons and endContent Chip counters.',
+      href: '#icons--counts',
+    },
+    {
+      title: 'Dynamic Collections',
+      description: 'Render tabs from data using the items prop.',
+      href: '#dynamic-collections',
+    },
+    {
+      title: 'Controlled & Full Width',
+      description: 'Drive active state externally with full-width triggers.',
+      href: '#controlled--full-width',
+    },
+    {
+      title: 'Disabled Tabs',
+      description: 'Skip disabled keys cleanly during keyboard navigation.',
+      href: '#disabled-tabs',
+    },
+    {
+      title: 'Card Composition',
+      description: 'Real-world deployment card combining Card, Tabs, Chip, and Button.',
+      href: '#card-composition',
+    },
+    {
+      title: 'Accessibility',
+      description: 'React Aria ARIA roles, arrow keys, and aria-label requirements.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Tabs without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Tabs, TabList, Tab, and TabPanel.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/tabs" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Tabs, TabList, Tab, TabPanel } from '@ideasui/react';
+
+// Compound dot notation
+<Tabs defaultSelectedKey="overview">
+  <Tabs.List aria-label="Sections">
+    <Tabs.Tab id="overview">Overview</Tabs.Tab>
+    <Tabs.Tab id="settings">Settings</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel id="overview">Overview content</Tabs.Panel>
+  <Tabs.Panel id="settings">Settings content</Tabs.Panel>
+</Tabs>;
+```
+
+## Basic Usage
+
+<Preview name="tabs-default" />
+
+## Single Component (Shorthand)
+
+Pass an `items` array directly to `<Tabs />` to automatically render `TabList`, `Tab`, and `TabPanel`.
+
+<Preview name="tabs-shorthand" />
+
+## Variants
+
+<Preview name="tabs-variants" />
+
+## Colors
+
+<Preview name="tabs-colors" />
+
+## Bordered & Light Colors
+
+<Preview name="tabs-color-variants" />
+
+## Sizes
+
+<Preview name="tabs-sizes" />
+
+## Auto Width vs Full Width
+
+By default, `solid`, `bordered`, and `light` tab lists shrink to fit their content (`w-fit max-w-full`). Set `fullWidth` to stretch triggers equally across the container.
+
+<Preview name="tabs-full-width" />
+
+## Vertical Layout
+
+Set `orientation="vertical"` for settings sidebars or master-detail views.
+
+<Preview name="tabs-vertical" />
+
+## Icons & Counts
+
+Use `startContent` and `endContent` on `Tab` to place icons or inline `Chip` counters cleanly.
+
+<Preview name="tabs-icons" />
+
+## Dynamic Collections
+
+Pass an array to `items` on `TabList` with a render function to generate tabs from data.
+
+<Preview name="tabs-dynamic" />
+
+## Controlled & Full Width
+
+Combine `selectedKey`, `onSelectionChange`, and `fullWidth` to synchronize Tabs with external controls or multi-step flows.
+
+<Preview name="tabs-controlled" />
+
+## Disabled Tabs
+
+Pass `disabledKeys` to disable individual tabs; keyboard arrow navigation automatically skips them.
+
+<Preview name="tabs-disabled" />
+
+## Card Composition
+
+Combine `Tabs` with `Card`, `Chip`, and `Button` to build real-world dashboard panels.
+
+<Preview name="tabs-card-composition" />
+
+## Accessibility
+
+- Built on `react-aria-components` `Tabs`, providing `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-selected`, and `aria-controls` automatically.
+- Always provide an `aria-label` (or `aria-labelledby`) on `TabList` so screen readers announce the purpose of the tab group.
+- Supports `ArrowLeft` / `ArrowRight` (or `ArrowUp` / `ArrowDown` when `orientation="vertical"`), `Home`, and `End` keyboard navigation while skipping disabled keys.
+- Active indicator transitions automatically respect `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="tabs" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="tabs" />
+
+## API Reference
+
+<APIReferenceViewer componentName="tabs" />

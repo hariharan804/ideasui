@@ -2082,6 +2082,197 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  tabs: [
+    {
+      componentName: 'Tabs',
+      title: 'Tabs BEM Classes',
+      description: 'Namespaced BEM classes for Tabs, TabList, Tab, and TabPanel.',
+      classes: [
+        {
+          name: '.ideasui-tabs',
+          target: 'Root',
+          description: 'Root Tabs container.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-tabs--horizontal',
+          target: 'Root',
+          description: 'Horizontal axis layout.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs--vertical',
+          target: 'Root',
+          description: 'Vertical axis layout.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs__list',
+          target: 'List',
+          description: 'Tab list container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-tabs__list--solid',
+          target: 'List',
+          description: 'Segmented pill variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs__list--underline',
+          target: 'List',
+          description: 'Underline indicator variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs__list--bordered',
+          target: 'List',
+          description: 'Bordered container variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs__list--light',
+          target: 'List',
+          description: 'Subtle tinted light variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-tabs__tab',
+          target: 'Tab',
+          description: 'Interactive tab trigger button.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-tabs__panel',
+          target: 'Panel',
+          description: 'Tab content panel.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  breadcrumb: [
+    {
+      componentName: 'Breadcrumb',
+      title: 'Breadcrumb BEM Classes',
+      description:
+        'Namespaced BEM classes for Breadcrumb, BreadcrumbItem, BreadcrumbSeparator, and BreadcrumbEllipsis.',
+      classes: [
+        {
+          name: '.ideasui-breadcrumb',
+          target: 'Root',
+          description: 'Root `<nav>` wrapper.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-breadcrumb--default',
+          target: 'Root',
+          description: 'Plain minimal variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-breadcrumb--solid',
+          target: 'Root',
+          description: 'Subtle muted surface container variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-breadcrumb--bordered',
+          target: 'Root',
+          description: 'Outlined surface container variant.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-breadcrumb__list',
+          target: 'List',
+          description: 'Ordered `<ol>` list wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-breadcrumb__item',
+          target: 'Item',
+          description: 'Individual `<li>` entry.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-breadcrumb__separator',
+          target: 'Separator',
+          description: 'Decorative `aria-hidden` separator between items.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-breadcrumb__ellipsis',
+          target: 'Ellipsis',
+          description: 'Collapsed overflow indicator.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  accordion: [
+    {
+      componentName: 'Accordion',
+      title: 'Accordion BEM Classes',
+      description:
+        'Namespaced BEM classes for Accordion, AccordionItem, AccordionTrigger, and AccordionContent.',
+      classes: [
+        {
+          name: '.ideasui-accordion',
+          target: 'Root',
+          description: 'Root disclosure group container.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-accordion--default',
+          target: 'Root',
+          description: 'Flat list with dividers.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-accordion--bordered',
+          target: 'Root',
+          description: 'Rounded bordered container with dividers.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-accordion--splitted',
+          target: 'Root',
+          description: 'Separated card items with spacing.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-accordion--shadow',
+          target: 'Root',
+          description: 'Separated card items with elevation shadow.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-accordion__item',
+          target: 'Item',
+          description: 'Individual disclosure wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-accordion__trigger',
+          target: 'Trigger',
+          description: 'Interactive heading button.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-accordion__indicator',
+          target: 'Indicator',
+          description: 'Rotating chevron icon wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-accordion__content',
+          target: 'Content',
+          description: 'Collapsible region panel.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;
