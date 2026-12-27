@@ -10,3 +10,4 @@ export { default as AnchorOrigin } from './anchor-origin';
 export { default as Overlap } from './overlap';
 export { default as AvatarStatus } from './avatar-status';
 export { default as Notification } from './notification';
+export { Rtl } from './rtl';

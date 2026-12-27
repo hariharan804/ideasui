@@ -30,12 +30,17 @@
     "(media)/badge",
     "---Feedback---",
     "(feedback)/skeleton",
+    "(feedback)/spinner",
     "---Navigation---",
     "(navigation)/tabs",
     "(navigation)/breadcrumb",
     "(navigation)/accordion",
+    "(navigation)/pagination",
+    "(navigation)/sidebar",
     "---Overlays---",
     "(overlays)/modal",
-    "(overlays)/dropdown-menu"
+    "(overlays)/dropdown-menu",
+    "(overlays)/tooltip",
+    "(overlays)/popover"
   ]
 }

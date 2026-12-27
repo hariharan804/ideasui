@@ -8,3 +8,4 @@ export { Scroll } from './scroll';
 export { Alert } from './alert';
 export { Form } from './form';
 export { NonDismissable } from './non-dismissable';
+export { Rtl } from './rtl';

@@ -5,3 +5,4 @@ export { Spanning } from './spanning';
 export { AutoFill } from './auto-fill';
 export { NamedAreas } from './named-areas';
 export { AutoFlowDense } from './auto-flow-dense';
+export { Rtl } from './rtl';

@@ -10,3 +10,4 @@ export { Sizes } from './sizes';
 export { Disabled } from './disabled';
 export { InModal } from './in-modal';
 export { IconTrigger } from './icon-trigger';
+export { Rtl } from './rtl';

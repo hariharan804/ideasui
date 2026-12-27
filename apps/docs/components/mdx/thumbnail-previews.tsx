@@ -408,6 +408,86 @@ export function ComponentThumbnailPreview({
       );
     }
 
+    case 'tooltip': {
+      return (
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="bg-neutral text-on-neutral relative rounded-lg px-2.5 py-1 text-[11px] font-medium shadow-md">
+            Copy link
+          </div>
+          <Button size="xs" variant="outline">
+            Hover me
+          </Button>
+        </div>
+      );
+    }
+
+    case 'popover': {
+      return (
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="border-border-base bg-surface-overlay flex w-full max-w-[164px] flex-col gap-1 rounded-xl border p-2.5 shadow-md">
+            <div className="text-content-primary text-[11px] font-semibold">Filters</div>
+            <div className="bg-surface-muted h-4 rounded-md" />
+          </div>
+          <Button size="xs" variant="outline">
+            Open
+          </Button>
+        </div>
+      );
+    }
+
+    case 'spinner': {
+      return (
+        <div className="flex items-center justify-center gap-4">
+          <div className="border-primary/25 border-t-primary size-6 animate-spin rounded-full border-2" />
+          <div className="flex items-center gap-1">
+            <span className="bg-primary size-1.5 rounded-full opacity-40" />
+            <span className="bg-primary size-1.5 rounded-full opacity-75" />
+            <span className="bg-primary size-1.5 rounded-full" />
+          </div>
+        </div>
+      );
+    }
+
+    case 'pagination': {
+      return (
+        <div className="flex items-center justify-center gap-1.5">
+          <span className="bg-surface-muted/70 text-content-muted inline-flex size-6 items-center justify-center rounded-md text-[11px]">
+            ‹
+          </span>
+          <span className="bg-surface-muted/70 text-content-primary inline-flex size-6 items-center justify-center rounded-md text-[11px] font-medium">
+            1
+          </span>
+          <span className="bg-primary text-on-primary inline-flex size-6 items-center justify-center rounded-md text-[11px] font-semibold">
+            2
+          </span>
+          <span className="bg-surface-muted/70 text-content-primary inline-flex size-6 items-center justify-center rounded-md text-[11px] font-medium">
+            3
+          </span>
+          <span className="bg-surface-muted/70 text-content-muted inline-flex size-6 items-center justify-center rounded-md text-[11px]">
+            ›
+          </span>
+        </div>
+      );
+    }
+
+    case 'sidebar': {
+      return (
+        <div className="border-border-base bg-surface flex h-20 w-full max-w-[180px] overflow-hidden rounded-lg border shadow-xs">
+          <div className="border-border-base bg-surface-subtle flex w-14 flex-col gap-1.5 border-r p-2">
+            <div className="bg-primary-subtle h-2.5 w-full rounded" />
+            <div className="bg-surface-muted h-2 w-4/5 rounded" />
+            <div className="bg-surface-muted h-2 w-full rounded" />
+            <div className="bg-surface-muted mt-auto h-2 w-3/4 rounded" />
+          </div>
+          <div className="flex flex-1 flex-col gap-1.5 p-2">
+            <div className="bg-surface-muted h-2.5 w-2/3 rounded" />
+            <div className="bg-surface-muted/60 h-2 w-full rounded" />
+            <div className="bg-surface-muted/60 h-2 w-4/5 rounded" />
+          </div>
+        </div>
+      );
+    }
+
     default: {
       if (DemoComponent) {
         return (

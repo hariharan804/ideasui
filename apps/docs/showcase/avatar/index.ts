@@ -7,3 +7,4 @@ export { default as Bordered } from './bordered';
 export { default as Group } from './group';
 export { default as IconFallback } from './icon-fallback';
 export { default as CustomImage } from './custom-image';
+export { Rtl } from './rtl';

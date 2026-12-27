@@ -49,7 +49,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'Navigation',
     title: 'Navigation',
-    components: ['accordion', 'breadcrumb', 'disclosure', 'link', 'pagination', 'tabs'],
+    components: ['accordion', 'breadcrumb', 'disclosure', 'link', 'pagination', 'sidebar', 'tabs'],
   },
   {
     category: 'Feedback',

@@ -11,3 +11,4 @@ export { Placement } from './placement';
 export { Icons } from './icons';
 export { Controlled } from './controlled';
 export { InModal } from './in-modal';
+export { Rtl } from './rtl';

@@ -12,3 +12,4 @@ export * from './controlled';
 export * from './group';
 export * from './custom-icons';
 export * from './customization';
+export { Rtl } from './rtl';

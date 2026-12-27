@@ -1,0 +1,191 @@
+---
+title: Spinner
+description: Indeterminate loading indicator with circular, ring, dots, bars, and gradient variants powered by OKLCH tokens and reduced-motion support.
+category: feedback
+links:
+  npm: true
+  source: spinner/src/spinner.tsx
+  recipe: core/theme/src/recipes/spinner/spinner.ts
+  storybook: Components/Spinner
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Default accessible indeterminate spinner.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Variants',
+      description:
+        '30 animation variants including dash-arc, chase-dots, text-circle, loading-text, and logo.',
+      href: '#variants',
+    },
+    {
+      title: 'Logo & Text Loaders',
+      description: 'Company logo loader, circular rotating text, and shimmer loading text.',
+      href: '#logo--text-loaders',
+    },
+    {
+      title: 'Thickness',
+      description: 'Stroke thickness presets (thin, normal, thick).',
+      href: '#thickness',
+    },
+    { title: 'Sizes', description: 'Diameter scale from xs through xl.', href: '#sizes' },
+    { title: 'Colors', description: 'Semantic OKLCH color presets plus current.', href: '#colors' },
+    {
+      title: 'Label Placement',
+      description: 'Position visible status text top, bottom, start, or end.',
+      href: '#label-placement',
+    },
+    {
+      title: 'With Description',
+      description: 'Enterprise loading state with label and helper description.',
+      href: '#with-description',
+    },
+    {
+      title: 'Speeds',
+      description: 'Slow, normal, fast, or custom millisecond animation timing.',
+      href: '#speeds',
+    },
+    {
+      title: 'Anti-Flicker Delay',
+      description: 'Delay display so ultra-fast requests do not flash a spinner.',
+      href: '#anti-flicker-delay',
+    },
+    {
+      title: 'In Button',
+      description: 'Inline loading indicator inheriting button color.',
+      href: '#in-button',
+    },
+    {
+      title: 'Overlay Wrapper',
+      description: 'Wrap any card or section with isSpinning and aria-busy.',
+      href: '#overlay-wrapper',
+    },
+    {
+      title: 'Modes & Backdrops',
+      description:
+        'visualVariant (inline, full, overlay) with Modal-aligned backdrop (blur, solid, opaque, transparent).',
+      href: '#modes--backdrops',
+    },
+    {
+      title: 'Card Overlay',
+      description: 'Smooth loading state layered above a Card.',
+      href: '#card-overlay',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Live region semantics, sr-only fallback, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored layout, logical spacing, and right-to-left text direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Spinner without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Spinner.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/spinner" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Spinner } from '@ideasui/react';
+
+<Spinner label="Loading projects..." size="md" color="primary" />;
+```
+
+## Basic Usage
+
+<Preview name="spinner-default" />
+
+## Variants
+
+<Preview name="spinner-variants" />
+
+## Logo & Text Loaders
+
+<Preview name="spinner-logo-and-text" />
+
+## Thickness
+
+<Preview name="spinner-thickness" />
+
+## Sizes
+
+<Preview name="spinner-sizes" />
+
+## Colors
+
+<Preview name="spinner-colors" />
+
+## Label Placement
+
+<Preview name="spinner-labels" />
+
+## With Description
+
+<Preview name="spinner-with-description" />
+
+## Speeds
+
+<Preview name="spinner-speeds" />
+
+## Anti-Flicker Delay
+
+<Preview name="spinner-delay" />
+
+## In Button
+
+<Preview name="spinner-in-button" />
+
+## Overlay Wrapper
+
+<Preview name="spinner-overlay-wrapper" />
+
+## Modes & Backdrops
+
+<Preview name="spinner-modes" />
+
+## Card Overlay
+
+<Preview name="spinner-overlay-card" />
+
+## RTL Support
+
+<Preview name="spinner-rtl" />
+
+## Accessibility
+
+- Exposes `role="status"` and `aria-live="polite"` so assistive technologies announce pending state non-intrusively.
+- Renders an automatic `sr-only` fallback containing `aria-label` (default `"Loading"`) when no visible `label` is provided.
+- Marks decorative SVG/dot/bar indicators as `aria-hidden="true"`.
+- Softens motion to a gentle pulse under `prefers-reduced-motion: reduce` instead of hiding the loading indicator.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="spinner" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="spinner" />
+
+## API Reference
+
+<APIReferenceViewer componentName="spinner" />

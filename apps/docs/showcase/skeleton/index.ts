@@ -9,3 +9,4 @@ export { ListLoading } from './list-loading';
 export { TableLoading } from './table-loading';
 export { DashboardLoading } from './dashboard-loading';
 export { PageHeader } from './page-header';
+export { Rtl } from './rtl';

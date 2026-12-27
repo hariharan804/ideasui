@@ -11,3 +11,4 @@ export { Dynamic } from './dynamic';
 export { ColorVariants } from './color-variants';
 export { CardComposition } from './card-composition';
 export { Shorthand } from './shorthand';
+export { Rtl } from './rtl';

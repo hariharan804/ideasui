@@ -25,6 +25,11 @@ import * as AccordionDemos from './accordion';
 import * as SelectDemos from './select';
 import * as ModalDemos from './modal';
 import * as DropdownMenuDemos from './dropdown-menu';
+import * as TooltipDemos from './tooltip';
+import * as PopoverDemos from './popover';
+import * as SpinnerDemos from './spinner';
+import * as PaginationDemos from './pagination';
+import * as SidebarDemos from './sidebar';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -1124,6 +1129,366 @@ export const demos: Record<string, DemoItem> = {
   'dropdown-menu-icon-trigger': {
     component: DropdownMenuDemos.IconTrigger,
     file: 'dropdown-menu/icon-trigger.tsx',
+  },
+
+  // Tooltip demos
+  'tooltip-default': {
+    component: TooltipDemos.Default,
+    file: 'tooltip/default.tsx',
+  },
+  'tooltip-compound': {
+    component: TooltipDemos.Compound,
+    file: 'tooltip/compound.tsx',
+  },
+  'tooltip-placements': {
+    component: TooltipDemos.Placements,
+    file: 'tooltip/placements.tsx',
+  },
+  'tooltip-colors': {
+    component: TooltipDemos.Colors,
+    file: 'tooltip/colors.tsx',
+  },
+  'tooltip-sizes': {
+    component: TooltipDemos.Sizes,
+    file: 'tooltip/sizes.tsx',
+  },
+  'tooltip-arrow': {
+    component: TooltipDemos.Arrow,
+    file: 'tooltip/arrow.tsx',
+  },
+  'tooltip-delays': {
+    component: TooltipDemos.Delays,
+    file: 'tooltip/delays.tsx',
+  },
+  'tooltip-controlled': {
+    component: TooltipDemos.Controlled,
+    file: 'tooltip/controlled.tsx',
+  },
+  'tooltip-rich-content': {
+    component: TooltipDemos.RichContent,
+    file: 'tooltip/rich-content.tsx',
+  },
+  'tooltip-in-modal': {
+    component: TooltipDemos.InModal,
+    file: 'tooltip/in-modal.tsx',
+  },
+
+  // Popover demos
+  'popover-default': {
+    component: PopoverDemos.Default,
+    file: 'popover/default.tsx',
+  },
+  'popover-shorthand': {
+    component: PopoverDemos.Shorthand,
+    file: 'popover/shorthand.tsx',
+  },
+  'popover-placements': {
+    component: PopoverDemos.Placements,
+    file: 'popover/placements.tsx',
+  },
+  'popover-arrow': {
+    component: PopoverDemos.Arrow,
+    file: 'popover/arrow.tsx',
+  },
+  'popover-sizes': {
+    component: PopoverDemos.Sizes,
+    file: 'popover/sizes.tsx',
+  },
+  'popover-form': {
+    component: PopoverDemos.Form,
+    file: 'popover/form.tsx',
+  },
+  'popover-controlled': {
+    component: PopoverDemos.Controlled,
+    file: 'popover/controlled.tsx',
+  },
+  'popover-dismissable': {
+    component: PopoverDemos.Dismissable,
+    file: 'popover/dismissable.tsx',
+  },
+  'popover-in-modal': {
+    component: PopoverDemos.InModal,
+    file: 'popover/in-modal.tsx',
+  },
+
+  // Spinner demos
+  'spinner-default': {
+    component: SpinnerDemos.Default,
+    file: 'spinner/default.tsx',
+  },
+  'spinner-variants': {
+    component: SpinnerDemos.Variants,
+    file: 'spinner/variants.tsx',
+  },
+  'spinner-sizes': {
+    component: SpinnerDemos.Sizes,
+    file: 'spinner/sizes.tsx',
+  },
+  'spinner-colors': {
+    component: SpinnerDemos.Colors,
+    file: 'spinner/colors.tsx',
+  },
+  'spinner-labels': {
+    component: SpinnerDemos.Labels,
+    file: 'spinner/labels.tsx',
+  },
+  'spinner-speeds': {
+    component: SpinnerDemos.Speeds,
+    file: 'spinner/speeds.tsx',
+  },
+  'spinner-in-button': {
+    component: SpinnerDemos.InButton,
+    file: 'spinner/in-button.tsx',
+  },
+  'spinner-overlay-card': {
+    component: SpinnerDemos.OverlayCard,
+    file: 'spinner/overlay-card.tsx',
+  },
+  'spinner-thickness': {
+    component: SpinnerDemos.Thickness,
+    file: 'spinner/thickness.tsx',
+  },
+  'spinner-with-description': {
+    component: SpinnerDemos.WithDescription,
+    file: 'spinner/with-description.tsx',
+  },
+  'spinner-delay': {
+    component: SpinnerDemos.Delay,
+    file: 'spinner/delay.tsx',
+  },
+  'spinner-overlay-wrapper': {
+    component: SpinnerDemos.OverlayWrapper,
+    file: 'spinner/overlay-wrapper.tsx',
+  },
+  'spinner-modes': {
+    component: SpinnerDemos.Modes,
+    file: 'spinner/modes.tsx',
+  },
+  'spinner-logo-and-text': {
+    component: SpinnerDemos.LogoAndText,
+    file: 'spinner/logo-and-text.tsx',
+  },
+
+  // Pagination demos
+  'pagination-default': {
+    component: PaginationDemos.Default,
+    file: 'pagination/default.tsx',
+  },
+  'pagination-compound': {
+    component: PaginationDemos.Compound,
+    file: 'pagination/compound.tsx',
+  },
+  'pagination-variants': {
+    component: PaginationDemos.Variants,
+    file: 'pagination/variants.tsx',
+  },
+  'pagination-colors': {
+    component: PaginationDemos.Colors,
+    file: 'pagination/colors.tsx',
+  },
+  'pagination-sizes': {
+    component: PaginationDemos.Sizes,
+    file: 'pagination/sizes.tsx',
+  },
+  'pagination-radius': {
+    component: PaginationDemos.Radius,
+    file: 'pagination/radius.tsx',
+  },
+  'pagination-controls': {
+    component: PaginationDemos.Controls,
+    file: 'pagination/controls.tsx',
+  },
+  'pagination-compact': {
+    component: PaginationDemos.Compact,
+    file: 'pagination/compact.tsx',
+  },
+  'pagination-controlled': {
+    component: PaginationDemos.Controlled,
+    file: 'pagination/controlled.tsx',
+  },
+  'pagination-disabled': {
+    component: PaginationDemos.Disabled,
+    file: 'pagination/disabled.tsx',
+  },
+  'pagination-with-summary': {
+    component: PaginationDemos.WithSummary,
+    file: 'pagination/with-summary.tsx',
+  },
+  'pagination-enterprise': {
+    component: PaginationDemos.Enterprise,
+    file: 'pagination/enterprise.tsx',
+  },
+  'pagination-layouts': {
+    component: PaginationDemos.Layouts,
+    file: 'pagination/layouts.tsx',
+  },
+  'pagination-siblings-boundaries': {
+    component: PaginationDemos.SiblingsBoundaries,
+    file: 'pagination/siblings-boundaries.tsx',
+  },
+  'pagination-custom-summary': {
+    component: PaginationDemos.CustomSummary,
+    file: 'pagination/custom-summary.tsx',
+  },
+  'pagination-link-routing': {
+    component: PaginationDemos.LinkRouting,
+    file: 'pagination/link-routing.tsx',
+  },
+  'pagination-jump-to-page': {
+    component: PaginationDemos.JumpToPage,
+    file: 'pagination/jump-to-page.tsx',
+  },
+  'pagination-custom-hook': {
+    component: PaginationDemos.CustomHook,
+    file: 'pagination/custom-hook.tsx',
+  },
+
+  // Sidebar demos
+  'sidebar-default': {
+    component: SidebarDemos.Default,
+    file: 'sidebar/default.tsx',
+  },
+  'sidebar-shorthand': {
+    component: SidebarDemos.Shorthand,
+    file: 'sidebar/shorthand.tsx',
+  },
+  'sidebar-collapsible-icon': {
+    component: SidebarDemos.CollapsibleIcon,
+    file: 'sidebar/collapsible-icon.tsx',
+  },
+  'sidebar-offcanvas': {
+    component: SidebarDemos.Offcanvas,
+    file: 'sidebar/offcanvas.tsx',
+  },
+  'sidebar-variants': {
+    component: SidebarDemos.Variants,
+    file: 'sidebar/variants.tsx',
+  },
+  'sidebar-right': {
+    component: SidebarDemos.Right,
+    file: 'sidebar/right.tsx',
+  },
+  'sidebar-submenu': {
+    component: SidebarDemos.Submenu,
+    file: 'sidebar/submenu.tsx',
+  },
+  'sidebar-controlled': {
+    component: SidebarDemos.Controlled,
+    file: 'sidebar/controlled.tsx',
+  },
+
+  // RTL showcases
+  'accordion-rtl': {
+    component: AccordionDemos.Rtl,
+    file: 'accordion/rtl.tsx',
+  },
+  'avatar-rtl': {
+    component: AvatarDemos.Rtl,
+    file: 'avatar/rtl.tsx',
+  },
+  'badge-rtl': {
+    component: BadgeDemos.Rtl,
+    file: 'badge/rtl.tsx',
+  },
+  'box-rtl': {
+    component: BoxDemos.Rtl,
+    file: 'box/rtl.tsx',
+  },
+  'breadcrumb-rtl': {
+    component: BreadcrumbDemos.Rtl,
+    file: 'breadcrumb/rtl.tsx',
+  },
+  'button-rtl': {
+    component: ButtonDemos.Rtl,
+    file: 'button/rtl.tsx',
+  },
+  'card-rtl': {
+    component: CardDemos.Rtl,
+    file: 'card/rtl.tsx',
+  },
+  'checkbox-rtl': {
+    component: CheckboxDemos.Rtl,
+    file: 'checkbox/rtl.tsx',
+  },
+  'chip-rtl': {
+    component: ChipDemos.Rtl,
+    file: 'chip/rtl.tsx',
+  },
+  'divider-rtl': {
+    component: DividerDemos.Rtl,
+    file: 'divider/rtl.tsx',
+  },
+  'dropdown-menu-rtl': {
+    component: DropdownMenuDemos.Rtl,
+    file: 'dropdown-menu/rtl.tsx',
+  },
+  'grid-rtl': {
+    component: GridDemos.Rtl,
+    file: 'grid/rtl.tsx',
+  },
+  'image-rtl': {
+    component: ImageDemos.Rtl,
+    file: 'image/rtl.tsx',
+  },
+  'input-field-rtl': {
+    component: InputFieldDemos.Rtl,
+    file: 'input-field/rtl.tsx',
+  },
+  'link-rtl': {
+    component: LinkDemos.Rtl,
+    file: 'link/rtl.tsx',
+  },
+  'modal-rtl': {
+    component: ModalDemos.Rtl,
+    file: 'modal/rtl.tsx',
+  },
+  'pagination-rtl': {
+    component: PaginationDemos.Rtl,
+    file: 'pagination/rtl.tsx',
+  },
+  'popover-rtl': {
+    component: PopoverDemos.Rtl,
+    file: 'popover/rtl.tsx',
+  },
+  'radio-rtl': {
+    component: RadioDemos.Rtl,
+    file: 'radio/rtl.tsx',
+  },
+  'select-rtl': {
+    component: SelectDemos.Rtl,
+    file: 'select/rtl.tsx',
+  },
+  'sidebar-rtl': {
+    component: SidebarDemos.Rtl,
+    file: 'sidebar/rtl.tsx',
+  },
+  'skeleton-rtl': {
+    component: SkeletonDemos.Rtl,
+    file: 'skeleton/rtl.tsx',
+  },
+  'spinner-rtl': {
+    component: SpinnerDemos.Rtl,
+    file: 'spinner/rtl.tsx',
+  },
+  'stack-rtl': {
+    component: StackDemos.Rtl,
+    file: 'stack/rtl.tsx',
+  },
+  'switch-rtl': {
+    component: SwitchDemos.Rtl,
+    file: 'switch/rtl.tsx',
+  },
+  'tabs-rtl': {
+    component: TabsDemos.Rtl,
+    file: 'tabs/rtl.tsx',
+  },
+  'text-rtl': {
+    component: TextDemos.Rtl,
+    file: 'text/rtl.tsx',
+  },
+  'tooltip-rtl': {
+    component: TooltipDemos.Rtl,
+    file: 'tooltip/rtl.tsx',
   },
 };
 

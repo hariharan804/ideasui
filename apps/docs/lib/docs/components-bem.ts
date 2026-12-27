@@ -2468,6 +2468,267 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  tooltip: [
+    {
+      componentName: 'Tooltip',
+      title: 'Tooltip BEM Classes',
+      description: 'Namespaced BEM classes for Tooltip and arrow slots.',
+      classes: [
+        {
+          name: '.ideasui-tooltip__content',
+          target: 'Content',
+          description: 'Floating role="tooltip" surface positioned at z-[80].',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-tooltip__arrow',
+          target: 'Arrow',
+          description: 'Directional SVG pointer arrow.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  popover: [
+    {
+      componentName: 'Popover',
+      title: 'Popover BEM Classes',
+      description: 'Namespaced BEM classes for Popover and all sub-components.',
+      classes: [
+        {
+          name: '.ideasui-popover__content',
+          target: 'Content',
+          description: 'Floating overlay surface container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__dialog',
+          target: 'Dialog',
+          description: 'Inner role="dialog" layout wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__arrow',
+          target: 'Arrow',
+          description: 'Directional SVG pointer arrow.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__header',
+          target: 'Header',
+          description: 'Top heading section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__title',
+          target: 'Title',
+          description: 'Dialog title linked via aria-labelledby.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__description',
+          target: 'Description',
+          description: 'Helper text linked via aria-describedby.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__body',
+          target: 'Body',
+          description: 'Main content region.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__footer',
+          target: 'Footer',
+          description: 'Bottom action row.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-popover__close-button',
+          target: 'CloseButton',
+          description: 'Top-right accessible close button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  spinner: [
+    {
+      componentName: 'Spinner',
+      title: 'Spinner BEM Classes',
+      description: 'Namespaced BEM classes for Spinner indicator and label slots.',
+      classes: [
+        {
+          name: '.ideasui-spinner',
+          target: 'Root',
+          description: 'Status wrapper container (role="status").',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-spinner__indicator',
+          target: 'Indicator',
+          description: 'Sized animation container hosting variant graphics.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-spinner__label',
+          target: 'Label',
+          description: 'Optional visible loading label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-spinner__text',
+          target: 'Text',
+          description: 'Container grouping visible label and helper description.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-spinner__description',
+          target: 'Description',
+          description: 'Optional secondary helper text rendered below the label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-spinner__wrapper',
+          target: 'Wrapper',
+          description: 'Relative container wrapping children when used as an overlay.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-spinner__overlay',
+          target: 'Overlay',
+          description: 'Backdrop overlay positioning the spinner over content or full viewport.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  pagination: [
+    {
+      componentName: 'Pagination',
+      title: 'Pagination BEM Classes',
+      description: 'Namespaced BEM classes for Pagination and all sub-components.',
+      classes: [
+        {
+          name: '.ideasui-pagination',
+          target: 'Root',
+          description: 'Navigation landmark wrapper (<nav>).',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-pagination__list',
+          target: 'List',
+          description: 'Semantic <ul> container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__item',
+          target: 'Item',
+          description: 'Page button or anchor link.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__ellipsis',
+          target: 'Ellipsis',
+          description: 'Truncated range indicator.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__info',
+          target: 'Info',
+          description: 'Optional live-region summary text.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__meta',
+          target: 'Meta',
+          description: 'Wrapper grouping summary text and rows-per-page selector.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__page-size',
+          target: 'PageSize',
+          description: 'Container for the rows-per-page label and select control.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__page-size-label',
+          target: 'PageSizeLabel',
+          description: 'Label associated with the rows-per-page select.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-pagination__page-size-select',
+          target: 'PageSizeSelect',
+          description: 'Styled select control for changing rows per page.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  sidebar: [
+    {
+      componentName: 'Sidebar',
+      title: 'Sidebar BEM Classes',
+      description: 'Namespaced BEM classes for Sidebar and all layout slots.',
+      classes: [
+        {
+          name: '.ideasui-sidebar__provider',
+          target: 'Provider',
+          description: 'Outer flex layout shell hosting CSS width variables.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar',
+          target: 'Root',
+          description: 'Collapsible <aside> navigation panel.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-sidebar__header',
+          target: 'Header',
+          description: 'Pinned top header region.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__content',
+          target: 'Content',
+          description: 'Scrollable <nav> region.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__footer',
+          target: 'Footer',
+          description: 'Pinned bottom footer region.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__item',
+          target: 'Item',
+          description: 'Navigation link or action button.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__trigger',
+          target: 'Trigger',
+          description: 'Collapse/expand toggle button.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__rail',
+          target: 'Rail',
+          description: 'Interactive vertical edge rail.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-sidebar__inset',
+          target: 'Inset',
+          description: 'Main workspace sibling container.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;

@@ -8,3 +8,4 @@ export * from './controlled';
 export * from './group';
 export * from './indeterminate';
 export * from './custom-icons';
+export { Rtl } from './rtl';

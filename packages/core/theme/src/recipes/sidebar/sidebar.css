@@ -1,31 +1,96 @@
+/**
+ * Sidebar Component CSS
+ * Standalone BEM styles inside @layer components with reduced-motion support.
+ */
+
 @layer components {
-  .ideasui-sidebar {
-    @apply border-border-base bg-surface text-content-primary relative flex h-full w-64 shrink-0 flex-col border-e transition-[width] duration-200 ease-out;
+  .ideasui-sidebar__provider {
+    --sidebar-width: 16rem;
+    --sidebar-width-icon: 3.5rem;
+    --sidebar-width-mobile: 18rem;
+    @apply relative flex min-h-0 w-full;
   }
 
-  .ideasui-sidebar[data-collapsed='true'] {
-    @apply w-16;
+  .ideasui-sidebar {
+    @apply bg-surface text-content-primary relative flex shrink-0 flex-col overflow-hidden;
+    width: var(--sidebar-width);
+    transition:
+      width 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      margin 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-width 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ideasui-sidebar[data-collapsible='icon'][data-state='collapsed'] {
+    width: var(--sidebar-width-icon);
+  }
+
+  .ideasui-sidebar[data-collapsible='offcanvas'][data-state='collapsed'] {
+    width: 0;
+    margin: 0;
+    border-width: 0;
   }
 
   .ideasui-sidebar__header {
-    @apply border-border-base flex shrink-0 items-center gap-2 overflow-hidden border-b px-4 py-3;
+    @apply flex shrink-0 items-center gap-2 px-3 py-3;
   }
 
   .ideasui-sidebar__content {
-    @apply flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3;
+    @apply flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-2 py-2;
   }
 
   .ideasui-sidebar__footer {
-    @apply border-border-base flex shrink-0 items-center gap-2 overflow-hidden border-t px-4 py-3;
+    @apply mt-auto flex shrink-0 items-center gap-2 px-3 py-3;
+  }
+
+  .ideasui-sidebar__group {
+    @apply flex flex-col gap-1;
+  }
+
+  .ideasui-sidebar__group-label {
+    @apply text-content-muted truncate px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase;
+  }
+
+  .ideasui-sidebar__menu {
+    @apply m-0 flex list-none flex-col gap-0.5 p-0;
   }
 
   .ideasui-sidebar__item {
-    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary data-[active=true]:bg-primary-subtle data-[active=true]:text-primary flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent];
+    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary focus-visible:outline-border-focus data-[active=true]:bg-primary-subtle data-[active=true]:text-primary flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium no-underline transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45;
+  }
+
+  .ideasui-sidebar__item-label {
+    @apply min-w-0 flex-1 truncate text-start;
+  }
+
+  .ideasui-sidebar__item-badge {
+    @apply bg-surface-muted text-content-secondary ms-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-semibold;
+  }
+
+  .ideasui-sidebar__submenu-list {
+    @apply border-border-base ms-4 flex flex-col gap-0.5 border-s ps-2 pt-0.5;
+  }
+
+  .ideasui-sidebar__trigger {
+    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary focus-visible:outline-border-focus inline-flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 outline-none focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .ideasui-sidebar__rail {
+    @apply hover:bg-primary/25 absolute inset-y-0 z-10 w-1.5 cursor-col-resize border-0 bg-transparent p-0 transition-colors;
+  }
+
+  .ideasui-sidebar__separator {
+    @apply bg-border-base my-1 h-px w-full border-0;
+  }
+
+  .ideasui-sidebar__inset {
+    @apply bg-background flex min-w-0 flex-1 flex-col;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ideasui-sidebar,
-    .ideasui-sidebar__item {
+    .ideasui-sidebar__item,
+    .ideasui-sidebar__trigger,
+    .ideasui-sidebar__rail {
       transition: none;
     }
   }

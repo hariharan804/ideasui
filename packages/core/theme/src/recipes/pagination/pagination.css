@@ -1,25 +1,48 @@
+/**
+ * Pagination Component CSS
+ * Standalone BEM styles inside @layer components with reduced-motion support.
+ */
+
 @layer components {
   .ideasui-pagination {
-    @apply flex w-full flex-wrap items-center gap-3;
+    @apply flex flex-wrap items-center gap-3;
   }
 
   .ideasui-pagination__list {
-    @apply flex flex-wrap items-center gap-1;
+    @apply flex flex-wrap items-center gap-1.5;
   }
 
   .ideasui-pagination__item {
-    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary focus-visible:outline-border-focus inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-md px-2.5 text-sm font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45;
-  }
-
-  .ideasui-pagination__item--active {
-    @apply bg-primary text-on-primary;
+    @apply text-content-primary focus-visible:outline-border-focus inline-flex cursor-pointer items-center justify-center font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40;
   }
 
   .ideasui-pagination__ellipsis {
-    @apply text-content-muted inline-flex h-9 min-w-9 items-center justify-center select-none;
+    @apply text-content-muted inline-flex items-center justify-center select-none;
   }
 
   .ideasui-pagination__info {
-    @apply text-content-secondary text-sm;
+    @apply text-content-secondary text-sm tabular-nums;
+  }
+
+  .ideasui-pagination__meta {
+    @apply flex flex-wrap items-center gap-4;
+  }
+
+  .ideasui-pagination__page-size {
+    @apply flex items-center gap-2;
+  }
+
+  .ideasui-pagination__page-size-label {
+    @apply text-content-secondary text-sm whitespace-nowrap;
+  }
+
+  .ideasui-pagination__page-size-select {
+    @apply border-border-base bg-surface text-content-primary hover:border-border-strong focus-visible:outline-border-focus h-8 cursor-pointer appearance-none rounded-md border pr-7 pl-2.5 text-sm font-medium outline-none focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-pagination__item {
+      transition: none;
+    }
   }
 }

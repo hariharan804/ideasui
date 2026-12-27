@@ -10,3 +10,4 @@ export { RouterLink } from './router-link';
 export { PageHeader } from './page-header';
 export { EndContent } from './end-content';
 export { Shorthand } from './shorthand';
+export { Rtl } from './rtl';

@@ -177,6 +177,15 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Skeleton',
   },
+  spinner: {
+    category: 'feedback',
+    description:
+      'Indeterminate loading indicator with circular, ring, dots, bars, and gradient variants using OKLCH semantic tokens',
+    href: '/react/docs/components/spinner',
+    name: 'spinner',
+    status: 'new',
+    title: 'Spinner',
+  },
   tabs: {
     category: 'navigation',
     description:
@@ -203,6 +212,24 @@ const componentsMap: Record<string, ComponentInfo> = {
     name: 'accordion',
     status: 'new',
     title: 'Accordion',
+  },
+  pagination: {
+    category: 'navigation',
+    description:
+      'Accessible page navigation bar with smart range truncation, variants, compact mode, loop controls, and link routing',
+    href: '/react/docs/components/pagination',
+    name: 'pagination',
+    status: 'new',
+    title: 'Pagination',
+  },
+  sidebar: {
+    category: 'navigation',
+    description:
+      'Collapsible, responsive navigation sidebar shell supporting icon rail and offcanvas collapse, floating/inset variants, and submenus',
+    href: '/react/docs/components/sidebar',
+    name: 'sidebar',
+    status: 'new',
+    title: 'Sidebar',
   },
   select: {
     category: 'inputs',
@@ -231,6 +258,24 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Dropdown Menu',
   },
+  tooltip: {
+    category: 'overlays',
+    description:
+      'Accessible contextual tooltip built on @ideasui/overlay and React Aria with smart flipping, arrows, colors, delays, and compound slots',
+    href: '/react/docs/components/tooltip',
+    name: 'tooltip',
+    status: 'new',
+    title: 'Tooltip',
+  },
+  popover: {
+    category: 'overlays',
+    description:
+      'Accessible floating popover built on @ideasui/overlay and React Aria with smart flipping, arrows, forms, and compound slots',
+    href: '/react/docs/components/popover',
+    name: 'popover',
+    status: 'new',
+    title: 'Popover',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -252,13 +297,18 @@ const componentRelationships: Record<string, string[]> = {
   inputfield: ['textarea', 'button', 'checkbox'],
   link: ['text', 'button', 'card'],
   modal: ['button', 'card', 'select'],
+  pagination: ['tabs', 'breadcrumb', 'button'],
+  popover: ['modal', 'tooltip', 'dropdownmenu'],
   radio: ['checkbox', 'switch', 'inputfield'],
   select: ['inputfield', 'checkbox', 'chip'],
+  sidebar: ['breadcrumb', 'tabs', 'link'],
   skeleton: ['card', 'avatar', 'text'],
+  spinner: ['skeleton', 'button', 'card'],
   stack: ['box', 'grid', 'divider'],
   switch: ['checkbox', 'radio', 'inputfield'],
   tabs: ['link', 'card', 'button'],
   text: ['button', 'divider', 'inputfield'],
+  tooltip: ['modal', 'dropdownmenu', 'button'],
   textarea: ['inputfield', 'button', 'text'],
 };
 

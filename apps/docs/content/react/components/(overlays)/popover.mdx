@@ -1,0 +1,157 @@
+---
+title: Popover
+description: Accessible floating popover built on @ideasui/overlay and React Aria with smart placement flipping, arrows, sizes, forms, and compound slots.
+category: overlays
+links:
+  npm: true
+  source: popover/src/popover.tsx
+  recipe: core/theme/src/recipes/popover/popover.ts
+  storybook: Components/Popover
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound popover with header, title, description, body, and arrow.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass trigger, title, description, and footer directly to <Popover />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Placements',
+      description: 'Anchor popovers to top, bottom, start, end, and aligned edges.',
+      href: '#placements',
+    },
+    {
+      title: 'Arrow Indicator',
+      description: 'Toggle the directional arrow with showArrow.',
+      href: '#arrow-indicator',
+    },
+    { title: 'Sizes', description: 'Width presets from xs through lg.', href: '#sizes' },
+    {
+      title: 'Form Composition',
+      description: 'Compose InputField and Switch inside a Popover.',
+      href: '#form-composition',
+    },
+    {
+      title: 'Controlled',
+      description: 'Manage open state externally with isOpen and onOpenChange.',
+      href: '#controlled',
+    },
+    {
+      title: 'Outside Click (isDismissable)',
+      description: 'Compare dismissable vs. non-dismissable outside clicks.',
+      href: '#outside-click-isdismissable',
+    },
+    {
+      title: 'Inside Modal',
+      description: 'Stacks cleanly above Modal dialogs without closing them.',
+      href: '#inside-modal',
+    },
+    {
+      title: 'Accessibility',
+      description: 'ARIA dialog linking, Escape dismissal, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored layout, logical spacing, and right-to-left text direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Popover without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Popover and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/popover" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Button, Popover } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Popover
+  trigger={<Button variant="outline">Quick Edit</Button>}
+  title="Rename item"
+  description="Update the display name shown across your workspace."
+  showArrow
+>
+  Popover content.
+</Popover>;
+```
+
+## Basic Usage
+
+<Preview name="popover-default" />
+
+## Single Component (Shorthand)
+
+<Preview name="popover-shorthand" />
+
+## Placements
+
+<Preview name="popover-placements" />
+
+## Arrow Indicator
+
+<Preview name="popover-arrow" />
+
+## Sizes
+
+<Preview name="popover-sizes" />
+
+## Form Composition
+
+<Preview name="popover-form" />
+
+## Controlled
+
+<Preview name="popover-controlled" />
+
+## Outside Click (isDismissable)
+
+<Preview name="popover-dismissable" />
+
+## Inside Modal
+
+<Preview name="popover-in-modal" />
+
+## RTL Support
+
+<Preview name="popover-rtl" />
+
+## Accessibility
+
+- Built on React Aria `DialogTrigger`, `Popover`, and `Dialog` (`role="dialog"`) with `@ideasui/overlay` positioning.
+- Automatically links `PopoverTitle` to `aria-labelledby` and `PopoverDescription` to `aria-describedby`.
+- Defaults `isNonModal={true}` to prevent page scrollbar blink while still dismissing on outside click when `isDismissable={true}`.
+- Dismisses via `Escape` unless `isKeyboardDismissDisabled={true}`.
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="popover" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="popover" />
+
+## API Reference
+
+<APIReferenceViewer componentName="popover" />

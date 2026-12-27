@@ -8,3 +8,4 @@ export * from './controlled';
 export * from './input-filter';
 export * from './input-types';
 export * from './input-number-buttons';
+export { Rtl } from './rtl';

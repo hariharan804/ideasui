@@ -1,0 +1,151 @@
+---
+title: Sidebar
+description: Collapsible, responsive application navigation shell supporting icon rail and offcanvas collapse, floating/inset variants, nested submenus, and Cmd/Ctrl+B shortcut.
+category: navigation
+links:
+  npm: true
+  source: sidebar/src/sidebar.tsx
+  recipe: core/theme/src/recipes/sidebar/sidebar.ts
+  storybook: Components/Sidebar
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Compound sidebar with header, groups, separator, and footer.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass items, header, footer, and activeKey directly.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Icon Rail Collapse',
+      description: 'Collapse smoothly to a compact icon-only rail.',
+      href: '#icon-rail-collapse',
+    },
+    {
+      title: 'Offcanvas Collapse',
+      description: 'Slide sidebar completely off-screen for full-width content.',
+      href: '#offcanvas-collapse',
+    },
+    {
+      title: 'Variants',
+      description: 'Sidebar, floating, and inset layout framing.',
+      href: '#variants',
+    },
+    {
+      title: 'Right Placement',
+      description: 'Anchor a sidebar or inspector panel on the right edge.',
+      href: '#right-placement',
+    },
+    {
+      title: 'Nested Submenus',
+      description: 'Expandable multi-level navigation groups.',
+      href: '#nested-submenus',
+    },
+    {
+      title: 'Controlled & Shortcut',
+      description: 'Manage collapse state externally or press Ctrl/Cmd+B.',
+      href: '#controlled--shortcut',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Semantic landmarks, aria-current, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored layout, logical spacing, and right-to-left text direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Sidebar without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Sidebar and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/sidebar" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Sidebar } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Sidebar.Provider>
+  <Sidebar activeKey="home" header="Workspace" items={[{ id: 'home', label: 'Home' }]} />
+  <Sidebar.Inset>
+    <Sidebar.Trigger />
+  </Sidebar.Inset>
+</Sidebar.Provider>;
+```
+
+## Basic Usage
+
+<Preview name="sidebar-default" />
+
+## Single Component (Shorthand)
+
+<Preview name="sidebar-shorthand" />
+
+## Icon Rail Collapse
+
+<Preview name="sidebar-collapsible-icon" />
+
+## Offcanvas Collapse
+
+<Preview name="sidebar-offcanvas" />
+
+## Variants
+
+<Preview name="sidebar-variants" />
+
+## Right Placement
+
+<Preview name="sidebar-right" />
+
+## Nested Submenus
+
+<Preview name="sidebar-submenu" />
+
+## Controlled & Shortcut
+
+<Preview name="sidebar-controlled" />
+
+## RTL Support
+
+<Preview name="sidebar-rtl" />
+
+## Accessibility
+
+- Uses semantic `<aside>`, `<nav aria-label>`, `<ul>` / `<li>`, `<a>` (links), `<button>` (actions/toggles), and `<main>` (`Sidebar.Inset`).
+- Active navigation item exposes `aria-current="page"`.
+- Collapsed `icon`-mode items keep their accessible names via `aria-label`.
+- Submenu toggles expose `aria-expanded` and `aria-controls`.
+- Supports `Cmd+B` / `Ctrl+B` keyboard shortcut toggle (disable with `enableShortcut={false}`).
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="sidebar" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="sidebar" />
+
+## API Reference
+
+<APIReferenceViewer componentName="sidebar" />

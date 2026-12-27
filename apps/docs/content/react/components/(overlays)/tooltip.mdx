@@ -1,0 +1,156 @@
+---
+title: Tooltip
+description: Accessible contextual tooltip built on @ideasui/overlay and React Aria with smart placement flipping, arrows, colors, delays, and compound slots.
+category: overlays
+links:
+  npm: true
+  source: tooltip/src/tooltip.tsx
+  recipe: core/theme/src/recipes/tooltip/tooltip.ts
+  storybook: Components/Tooltip
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Shorthand tooltip triggered on hover and keyboard focus.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Compound API',
+      description: 'Compose Tooltip.Trigger, Content, and Arrow manually.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Placements',
+      description: 'Anchor tooltips to top, bottom, start, end, and aligned edges.',
+      href: '#placements',
+    },
+    { title: 'Colors', description: 'Semantic inverse and status color presets.', href: '#colors' },
+    { title: 'Sizes', description: 'Padding and text scale from sm to lg.', href: '#sizes' },
+    {
+      title: 'Arrow Indicator',
+      description: 'Toggle the directional arrow with showArrow.',
+      href: '#arrow-indicator',
+    },
+    {
+      title: 'Delays',
+      description: 'Customize open delay and exit closeDelay timing.',
+      href: '#delays',
+    },
+    {
+      title: 'Controlled',
+      description: 'Manage open state with isOpen and onOpenChange.',
+      href: '#controlled',
+    },
+    {
+      title: 'Rich Content',
+      description: 'Render multi-line hints with titles and keyboard shortcuts.',
+      href: '#rich-content',
+    },
+    {
+      title: 'Inside Modal',
+      description: 'Stacks cleanly at z-[80] above Modal dialogs.',
+      href: '#inside-modal',
+    },
+    {
+      title: 'Accessibility',
+      description: 'WCAG 1.4.13 compliance, Escape dismissal, and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored layout, logical spacing, and right-to-left text direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Tooltip without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Tooltip and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/tooltip" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Button, Tooltip } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Tooltip content="Copy link" placement="top" showArrow>
+  <Button variant="outline">Copy</Button>
+</Tooltip>;
+```
+
+## Basic Usage
+
+<Preview name="tooltip-default" />
+
+## Compound API
+
+<Preview name="tooltip-compound" />
+
+## Placements
+
+<Preview name="tooltip-placements" />
+
+## Colors
+
+<Preview name="tooltip-colors" />
+
+## Sizes
+
+<Preview name="tooltip-sizes" />
+
+## Arrow Indicator
+
+<Preview name="tooltip-arrow" />
+
+## Delays
+
+<Preview name="tooltip-delays" />
+
+## Controlled
+
+<Preview name="tooltip-controlled" />
+
+## Rich Content
+
+<Preview name="tooltip-rich-content" />
+
+## Inside Modal
+
+<Preview name="tooltip-in-modal" />
+
+## RTL Support
+
+<Preview name="tooltip-rtl" />
+
+## Accessibility
+
+- Built on React Aria `TooltipTrigger` and `Tooltip` (`role="tooltip"`) with automatic `aria-describedby` linking.
+- Meets **WCAG 1.4.13 (Content on Hover or Focus)**: dismissible via `Escape`, hoverable, and persistent until hover/focus leaves.
+- Stacks at `z-[80]` (`OVERLAY_Z_INDEX.tooltip`) so tooltips appear cleanly above `DropdownMenu`, `Popover`, and `Modal`.
+- Respects `prefers-reduced-motion: reduce`.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="tooltip" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="tooltip" />
+
+## API Reference
+
+<APIReferenceViewer componentName="tooltip" />

@@ -1,26 +1,48 @@
+/**
+ * Popover Component CSS
+ * Standalone BEM styles inside @layer components with reduced-motion support.
+ */
+
 @layer components {
-  .ideasui-popover__content {
-    @apply border-border-base bg-surface-overlay text-content-primary z-[65] rounded-xl border shadow-lg outline-none;
-    transition:
-      opacity 140ms ease-out,
-      transform 140ms ease-out;
+  @keyframes ideasui-popover-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
-  .ideasui-popover__content[data-entering],
+  .ideasui-popover__content {
+    @apply border-border-base bg-surface-overlay text-content-primary rounded-2xl border shadow-xl outline-none;
+    animation: ideasui-popover-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
   .ideasui-popover__content[data-exiting] {
     opacity: 0;
+    transform: scale(0.97);
+    transition:
+      opacity 110ms ease-out,
+      transform 110ms ease-out;
   }
 
   .ideasui-popover__dialog {
     @apply relative flex flex-col outline-none;
   }
 
+  .ideasui-popover__arrow {
+    position: absolute;
+    pointer-events: none;
+  }
+
   .ideasui-popover__header {
-    @apply flex flex-col gap-1 px-4 pt-3.5 pb-2;
+    @apply flex flex-col gap-0.5 px-4 pt-4 pb-2;
   }
 
   .ideasui-popover__title {
-    @apply text-content-primary pe-7 text-sm leading-snug font-semibold;
+    @apply text-content-primary pr-6 text-sm leading-snug font-semibold;
   }
 
   .ideasui-popover__description {
@@ -28,20 +50,21 @@
   }
 
   .ideasui-popover__body {
-    @apply text-content-secondary px-4 py-2.5 text-sm leading-relaxed;
+    @apply text-content-secondary px-4 py-3 text-sm leading-relaxed;
   }
 
   .ideasui-popover__footer {
-    @apply flex flex-wrap items-center gap-2 px-4 pt-2 pb-3.5;
+    @apply flex flex-wrap items-center gap-2 px-4 pt-2 pb-4;
   }
 
   .ideasui-popover__close-button {
-    @apply text-content-muted hover:bg-surface-muted hover:text-content-primary data-[focus-visible]:outline-border-focus absolute end-2.5 top-2.5 inline-flex size-7 cursor-pointer items-center justify-center rounded-md transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
+    @apply text-content-muted hover:bg-surface-muted hover:text-content-primary data-[focus-visible]:outline-border-focus absolute top-3 right-3 inline-flex size-7 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ideasui-popover__content,
     .ideasui-popover__close-button {
+      animation: none;
       transition: none;
     }
   }
