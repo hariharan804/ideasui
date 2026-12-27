@@ -66,9 +66,9 @@ export const stepper = tv({
     item: ['ideasui-stepper__item', 'relative flex min-w-0'],
     trigger: [
       'ideasui-stepper__trigger',
-      'group flex min-w-0 items-center gap-3 rounded-xl px-1.5 py-1 text-start transition-all duration-150',
+      'group relative z-10 flex min-w-0 items-center gap-3 rounded-xl px-1.5 py-1 text-start transition-all duration-150',
       'hover:bg-surface-subtle/70 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent',
-      'focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2',
+      'focus-visible:outline-border-focus/60 focus-visible:outline-2 focus-visible:outline-offset-2',
       '[-webkit-tap-highlight-color:transparent]',
     ],
     indicator: [
@@ -102,11 +102,11 @@ export const stepper = tv({
       },
       vertical: {
         base: 'ideasui-stepper--vertical',
-        list: 'flex-col gap-0.5',
-        item: 'flex-col items-stretch',
-        trigger: 'w-fit self-start',
-        separator: 'ms-[21px] my-1 h-5 w-0.5',
-        content: 'ms-[44px] pb-3 pt-1',
+        list: 'flex-col gap-0',
+        item: 'flex-col items-stretch pb-6 last:pb-0',
+        trigger: 'w-fit items-start self-start',
+        separator: 'absolute start-[21px] top-[42px] bottom-[2px] w-0.5',
+        content: 'ms-[44px] pt-2 pb-1',
       },
     },
     variant: {
@@ -239,12 +239,12 @@ export const stepper = tv({
     {
       orientation: 'vertical',
       size: 'sm',
-      class: { separator: 'ms-[19px]', content: 'ms-[40px]' },
+      class: { separator: 'start-[19px] top-[38px] bottom-[2px]', content: 'ms-[40px]' },
     },
     {
       orientation: 'vertical',
       size: 'lg',
-      class: { separator: 'ms-[25px]', content: 'ms-[52px]' },
+      class: { separator: 'start-[25px] top-[50px] bottom-[2px]', content: 'ms-[52px]' },
     },
   ],
   defaultVariants: {

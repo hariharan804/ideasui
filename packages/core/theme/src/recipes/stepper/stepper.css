@@ -113,7 +113,23 @@
   }
 
   .ideasui-stepper--vertical .ideasui-stepper__trigger {
-    @apply w-fit self-start;
+    @apply relative z-10 w-fit items-start self-start;
+  }
+
+  .ideasui-stepper--vertical .ideasui-stepper__item {
+    @apply pb-6 last:pb-0;
+  }
+
+  .ideasui-stepper--vertical .ideasui-stepper__separator {
+    @apply absolute start-[21px] top-[42px] bottom-[2px] w-0.5;
+  }
+
+  .ideasui-stepper--vertical.ideasui-stepper--sm .ideasui-stepper__separator {
+    @apply start-[19px] top-[38px] bottom-[2px];
+  }
+
+  .ideasui-stepper--vertical.ideasui-stepper--lg .ideasui-stepper__separator {
+    @apply start-[25px] top-[50px] bottom-[2px];
   }
 
   .ideasui-stepper--bar .ideasui-stepper__indicator {
