@@ -17,6 +17,9 @@ function getCollapsedItems(
   maxItems: number | undefined,
   before: number,
   after: number,
+  ellipsisProps?: BreadcrumbProps['slotProps'] extends undefined
+    ? undefined
+    : NonNullable<BreadcrumbProps['slotProps']>['ellipsis'],
 ): readonly ReactNode[] {
   if (!maxItems || items.length <= maxItems || before + after >= items.length) {
     return items;
@@ -25,7 +28,7 @@ function getCollapsedItems(
   const head = items.slice(0, Math.max(0, before));
   const tail = items.slice(items.length - Math.max(0, after));
 
-  return [...head, <BreadcrumbEllipsis key="breadcrumb-ellipsis" />, ...tail];
+  return [...head, <BreadcrumbEllipsis key="breadcrumb-ellipsis" {...ellipsisProps} />, ...tail];
 }
 
 /**
@@ -46,6 +49,7 @@ const BreadcrumbBase = forwardRef<HTMLElement, BreadcrumbProps>(
       isDisabled = false,
       items,
       classNames,
+      slotProps,
       className,
       children,
       ...rest
@@ -64,6 +68,7 @@ const BreadcrumbBase = forwardRef<HTMLElement, BreadcrumbProps>(
         ? items.map((item, index) => (
             <BreadcrumbItem
               key={item.href ?? index}
+              {...slotProps?.item}
               as={item.as}
               endContent={item.endContent}
               href={item.href}
@@ -82,6 +87,7 @@ const BreadcrumbBase = forwardRef<HTMLElement, BreadcrumbProps>(
       maxItems,
       itemsBeforeCollapse,
       itemsAfterCollapse,
+      slotProps?.ellipsis,
     );
 
     return (
@@ -93,10 +99,14 @@ const BreadcrumbBase = forwardRef<HTMLElement, BreadcrumbProps>(
           className={cn(styles.base(), classNames?.base, className)}
           data-slot="breadcrumb"
         >
-          <ol className={cn(styles.list(), classNames?.list)} data-slot="breadcrumb-list">
+          <ol
+            data-slot="breadcrumb-list"
+            {...slotProps?.list}
+            className={cn(styles.list(), classNames?.list, slotProps?.list?.className)}
+          >
             {visibleItems.map((child, index) => (
               <Fragment key={isValidElement(child) && child.key !== null ? child.key : index}>
-                {index > 0 ? <BreadcrumbSeparator /> : null}
+                {index > 0 ? <BreadcrumbSeparator {...slotProps?.separator} /> : null}
                 {child}
               </Fragment>
             ))}

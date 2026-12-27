@@ -44,6 +44,7 @@ function renderCardShorthand(props: CardProps): {
     | 'hasHeaderDivider'
     | 'hasFooterDivider'
     | 'footerJustify'
+    | 'slotProps'
     | 'children'
   >;
 } {
@@ -55,6 +56,7 @@ function renderCardShorthand(props: CardProps): {
     hasHeaderDivider = false,
     hasFooterDivider = false,
     footerJustify = 'start',
+    slotProps,
     children,
     ...domProps
   } = props;
@@ -72,12 +74,18 @@ function renderCardShorthand(props: CardProps): {
   let renderedHeader: JSX.Element | null = null;
 
   if (header !== undefined) {
-    renderedHeader = <CardHeader hasDivider={hasHeaderDivider}>{header}</CardHeader>;
+    renderedHeader = (
+      <CardHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
+        {header}
+      </CardHeader>
+    );
   } else if (title !== undefined || description !== undefined) {
     renderedHeader = (
-      <CardHeader hasDivider={hasHeaderDivider}>
-        {title === undefined ? null : <CardTitle>{title}</CardTitle>}
-        {description === undefined ? null : <CardDescription>{description}</CardDescription>}
+      <CardHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
+        {title === undefined ? null : <CardTitle {...slotProps?.title}>{title}</CardTitle>}
+        {description === undefined ? null : (
+          <CardDescription {...slotProps?.description}>{description}</CardDescription>
+        )}
       </CardHeader>
     );
   }
@@ -87,9 +95,9 @@ function renderCardShorthand(props: CardProps): {
     content: (
       <>
         {renderedHeader}
-        {children ? <CardBody>{children}</CardBody> : null}
+        {children ? <CardBody {...slotProps?.body}>{children}</CardBody> : null}
         {footer === undefined ? null : (
-          <CardFooter hasDivider={hasFooterDivider} justify={footerJustify}>
+          <CardFooter hasDivider={hasFooterDivider} justify={footerJustify} {...slotProps?.footer}>
             {footer}
           </CardFooter>
         )}

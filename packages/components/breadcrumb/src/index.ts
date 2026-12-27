@@ -19,5 +19,6 @@ export type {
   BreadcrumbProps,
   BreadcrumbSeparatorProps,
   BreadcrumbSize,
+  BreadcrumbSlotProps,
   BreadcrumbVariant,
 } from './breadcrumb.types';

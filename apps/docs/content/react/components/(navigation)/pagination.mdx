@@ -1,0 +1,238 @@
+---
+title: Pagination
+description: Accessible page navigation bar with smart range truncation, variants, compact mode, loop controls, anchor-link routing, and compound slots.
+category: navigation
+links:
+  npm: true
+  source: pagination/src/pagination.tsx
+  recipe: core/theme/src/recipes/pagination/pagination.ts
+  storybook: Components/Pagination
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Single-component shorthand pagination with auto ellipsis.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'With Summary',
+      description: 'Enterprise split bar with record range summary and labeled controls.',
+      href: '#with-summary',
+    },
+    {
+      title: 'Enterprise (Rows per Page)',
+      description:
+        'Full data-table footer with totalRecords, pageSize selector, and edge controls.',
+      href: '#enterprise-rows-per-page',
+    },
+    {
+      title: 'Compound API',
+      description: 'Compose Info, List, Previous, Item, Ellipsis, and Next.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Variants',
+      description: 'Solid, flat, outline, ghost, bordered, minimal, and pill button styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Colors',
+      description: 'Primary, secondary, tertiary, and neutral accents.',
+      href: '#colors',
+    },
+    {
+      title: 'Sizes',
+      description: 'Compact to spacious button heights from sm to lg.',
+      href: '#sizes',
+    },
+    {
+      title: 'Radius',
+      description: 'Corner presets from none to full pill circles.',
+      href: '#radius',
+    },
+    {
+      title: 'Controls & Loop',
+      description: 'Edge jump buttons with wrap-around navigation.',
+      href: '#controls--loop',
+    },
+    {
+      title: 'Compact Mode',
+      description: 'Joined segmented toolbar layout.',
+      href: '#compact-mode',
+    },
+    {
+      title: 'Controlled',
+      description: 'Drive active page externally with page and onChange.',
+      href: '#controlled',
+    },
+    {
+      title: 'Layouts',
+      description: 'Default, split, and centered pagination bar alignment.',
+      href: '#layouts',
+    },
+    {
+      title: 'Siblings & Boundaries',
+      description: 'Control how many neighboring and edge page numbers appear.',
+      href: '#siblings--boundaries',
+    },
+    {
+      title: 'Custom Summary',
+      description: 'Format the summary label with formatSummary.',
+      href: '#custom-summary',
+    },
+    {
+      title: 'Link Routing',
+      description: 'Render semantic anchor tags via getHref for SSR/SEO.',
+      href: '#link-routing',
+    },
+    {
+      title: 'Jump to Page',
+      description: 'Combine Pagination with InputField and Button to jump directly.',
+      href: '#jump-to-page',
+    },
+    {
+      title: 'Disabled',
+      description: 'Disable all pagination controls cleanly.',
+      href: '#disabled',
+    },
+    {
+      title: 'Custom Hook',
+      description: 'Build any custom UI with the headless usePagination hook.',
+      href: '#custom-hook-usepagination',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Semantic nav landmark, aria-current, and focus rings.',
+      href: '#accessibility',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored layout, logical spacing, and right-to-left text direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Pagination without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Pagination and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/pagination" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Pagination, usePagination } from '@ideasui/react';
+
+// Single Component (Shorthand)
+<Pagination total={20} defaultPage={1} showControls showEdges />;
+```
+
+## Basic Usage
+
+<Preview name="pagination-default" />
+
+## With Summary
+
+<Preview name="pagination-with-summary" />
+
+## Enterprise (Rows per Page)
+
+<Preview name="pagination-enterprise" />
+
+## Compound API
+
+<Preview name="pagination-compound" />
+
+## Variants
+
+<Preview name="pagination-variants" />
+
+## Colors
+
+<Preview name="pagination-colors" />
+
+## Sizes
+
+<Preview name="pagination-sizes" />
+
+## Radius
+
+<Preview name="pagination-radius" />
+
+## Controls & Loop
+
+<Preview name="pagination-controls" />
+
+## Compact Mode
+
+<Preview name="pagination-compact" />
+
+## Controlled
+
+<Preview name="pagination-controlled" />
+
+## Layouts
+
+<Preview name="pagination-layouts" />
+
+## Siblings & Boundaries
+
+<Preview name="pagination-siblings-boundaries" />
+
+## Custom Summary
+
+<Preview name="pagination-custom-summary" />
+
+## Link Routing
+
+<Preview name="pagination-link-routing" />
+
+## Jump to Page
+
+<Preview name="pagination-jump-to-page" />
+
+## Disabled
+
+<Preview name="pagination-disabled" />
+
+## Custom Hook (usePagination)
+
+Use `usePagination` when you want complete control over markup and styling while keeping IdeasUI's clamping, range truncation, loop wrapping, and flicker-free slot keys.
+
+<Preview name="pagination-custom-hook" />
+
+## RTL Support
+
+<Preview name="pagination-rtl" />
+
+## Accessibility
+
+- Wrapped in `<nav aria-label="Pagination">` containing a semantic `<ul>` / `<li>` list.
+- Active page sets `aria-current="page"` with clear accessible names (`"Current page, page 3"`, `"Go to page 4"`).
+- Control buttons expose explicit labels (`"First page"`, `"Previous page"`, `"Next page"`, `"Last page"`).
+- Ellipsis items use `aria-hidden="true"` inside `<li role="presentation">`.
+- Supports anchor-link navigation via `getHref={(page) => ...}` for SSR/SEO routes.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="pagination" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="pagination" />
+
+## API Reference
+
+<APIReferenceViewer componentName="pagination" />

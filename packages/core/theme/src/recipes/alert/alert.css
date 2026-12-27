@@ -1,0 +1,194 @@
+@layer components {
+  .ideasui-alert {
+    @apply relative flex w-full items-start gap-3 text-start transition-colors duration-200;
+  }
+
+  .ideasui-alert__icon {
+    @apply mt-0.5 inline-flex shrink-0 items-center justify-center;
+  }
+
+  .ideasui-alert__content {
+    @apply flex min-w-0 flex-1 flex-col gap-1;
+  }
+
+  .ideasui-alert__title {
+    @apply leading-snug font-medium;
+  }
+
+  .ideasui-alert__description {
+    @apply leading-relaxed opacity-90;
+  }
+
+  .ideasui-alert__action {
+    @apply flex shrink-0 flex-wrap items-center gap-2 self-center;
+  }
+
+  .ideasui-alert__close-button {
+    @apply ms-auto inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md p-1 opacity-70 transition-opacity hover:opacity-100;
+    @apply focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Sizes */
+  .ideasui-alert--sm {
+    @apply gap-2.5 px-3 py-2 text-xs;
+  }
+
+  .ideasui-alert--md {
+    @apply gap-3 px-4 py-3 text-sm;
+  }
+
+  .ideasui-alert--lg {
+    @apply gap-3.5 px-5 py-4 text-base;
+  }
+
+  /* Radius */
+  .ideasui-alert--radius-none {
+    @apply rounded-none;
+  }
+
+  .ideasui-alert--radius-sm {
+    @apply rounded-sm;
+  }
+
+  .ideasui-alert--radius-md {
+    @apply rounded-md;
+  }
+
+  .ideasui-alert--radius-lg {
+    @apply rounded-lg;
+  }
+
+  .ideasui-alert--radius-full {
+    @apply rounded-full px-5;
+  }
+
+  /* Soft */
+  .ideasui-alert--soft.ideasui-alert--default {
+    @apply bg-surface-muted text-content-primary;
+  }
+
+  .ideasui-alert--soft.ideasui-alert--info {
+    @apply bg-info-subtle text-content-primary;
+  }
+
+  .ideasui-alert--soft.ideasui-alert--success {
+    @apply bg-success-subtle text-content-primary;
+  }
+
+  .ideasui-alert--soft.ideasui-alert--warning {
+    @apply bg-warning-subtle text-content-primary;
+  }
+
+  .ideasui-alert--soft.ideasui-alert--danger {
+    @apply bg-danger-subtle text-content-primary;
+  }
+
+  /* Solid */
+  .ideasui-alert--solid.ideasui-alert--default {
+    @apply bg-content-primary text-content-inverse;
+  }
+
+  .ideasui-alert--solid.ideasui-alert--info {
+    @apply bg-info text-on-info;
+  }
+
+  .ideasui-alert--solid.ideasui-alert--success {
+    @apply bg-success text-on-success;
+  }
+
+  .ideasui-alert--solid.ideasui-alert--warning {
+    @apply bg-warning text-on-warning;
+  }
+
+  .ideasui-alert--solid.ideasui-alert--danger {
+    @apply bg-danger text-on-danger;
+  }
+
+  /* Outline */
+  .ideasui-alert--outline {
+    @apply border bg-transparent;
+  }
+
+  .ideasui-alert--outline.ideasui-alert--default {
+    @apply border-border-base text-content-primary;
+  }
+
+  .ideasui-alert--outline.ideasui-alert--info {
+    @apply border-info text-content-primary;
+  }
+
+  .ideasui-alert--outline.ideasui-alert--success {
+    @apply border-success text-content-primary;
+  }
+
+  .ideasui-alert--outline.ideasui-alert--warning {
+    @apply border-warning text-content-primary;
+  }
+
+  .ideasui-alert--outline.ideasui-alert--danger {
+    @apply border-danger text-content-primary;
+  }
+
+  /* Bordered */
+  .ideasui-alert--bordered {
+    @apply bg-surface border;
+  }
+
+  .ideasui-alert--bordered.ideasui-alert--default {
+    @apply border-border-base text-content-primary;
+  }
+
+  .ideasui-alert--bordered.ideasui-alert--info {
+    @apply border-info/40 text-content-primary;
+  }
+
+  .ideasui-alert--bordered.ideasui-alert--success {
+    @apply border-success/40 text-content-primary;
+  }
+
+  .ideasui-alert--bordered.ideasui-alert--warning {
+    @apply border-warning/40 text-content-primary;
+  }
+
+  .ideasui-alert--bordered.ideasui-alert--danger {
+    @apply border-danger/40 text-content-primary;
+  }
+
+  /* Subtle */
+  .ideasui-alert--subtle {
+    @apply border-border-base bg-surface-subtle text-content-primary border;
+  }
+
+  /* Accent */
+  .ideasui-alert--accent {
+    @apply bg-surface-subtle text-content-primary border-s-4;
+  }
+
+  .ideasui-alert--accent.ideasui-alert--default {
+    @apply border-s-border-base;
+  }
+
+  .ideasui-alert--accent.ideasui-alert--info {
+    @apply border-s-info;
+  }
+
+  .ideasui-alert--accent.ideasui-alert--success {
+    @apply border-s-success;
+  }
+
+  .ideasui-alert--accent.ideasui-alert--warning {
+    @apply border-s-warning;
+  }
+
+  .ideasui-alert--accent.ideasui-alert--danger {
+    @apply border-s-danger;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-alert,
+    .ideasui-alert__close-button {
+      transition: none;
+    }
+  }
+}

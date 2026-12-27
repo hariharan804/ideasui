@@ -66,7 +66,6 @@ export function renderMainImage({
   return (
     <img
       alt={alt}
-      className={imgClass}
       crossOrigin={crossOrigin}
       data-slot="image"
       decoding={decoding}
@@ -77,9 +76,10 @@ export function renderMainImage({
       sizes={sizes}
       src={src}
       srcSet={srcSet}
-      style={imgStyle}
       width={width}
       {...slotProps?.img}
+      className={imgClass}
+      style={imgStyle}
       onError={handleError}
       onLoad={handleLoad}
     />
@@ -172,8 +172,8 @@ export function renderContent(options: ContentRenderOptions): ReactNode {
       return (
         <ImageFallback
           aria-label={fallbackAriaLabel}
-          className={classNamesFallback}
           {...slotPropsFallback}
+          className={cn(classNamesFallback, slotPropsFallback?.className)}
         >
           {fallback}
         </ImageFallback>
@@ -184,8 +184,8 @@ export function renderContent(options: ContentRenderOptions): ReactNode {
       children ?? (
         <ImageFallback
           aria-label={fallbackAriaLabel}
-          className={classNamesFallback}
           {...slotPropsFallback}
+          className={cn(classNamesFallback, slotPropsFallback?.className)}
         />
       )
     );

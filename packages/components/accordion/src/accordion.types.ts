@@ -28,6 +28,13 @@ export interface AccordionClassNames {
   readonly content?: string;
 }
 
+/** Additional props forwarded to internal Accordion shorthand slots. */
+export interface AccordionSlotProps {
+  readonly item?: Partial<AccordionItemProps>;
+  readonly trigger?: AccordionTriggerProps;
+  readonly content?: AccordionContentProps;
+}
+
 type OmittedAriaProps = 'className' | 'style' | 'children';
 
 /** Shorthand configuration for an Accordion item when using `items` prop. */
@@ -75,6 +82,8 @@ export interface AccordionProps extends Omit<
   readonly hideDividers?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: AccordionClassNames;
+  /** Additional props forwarded to internal shorthand slots (`item`, `trigger`, `content`). */
+  readonly slotProps?: AccordionSlotProps;
   /** Custom class names merged onto the root container. */
   readonly className?: string;
   /** Inline style overrides for the root element. */

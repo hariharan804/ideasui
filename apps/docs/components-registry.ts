@@ -177,6 +177,15 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Skeleton',
   },
+  spinner: {
+    category: 'feedback',
+    description:
+      'Indeterminate loading indicator with circular, ring, dots, bars, and gradient variants using OKLCH semantic tokens',
+    href: '/react/docs/components/spinner',
+    name: 'spinner',
+    status: 'new',
+    title: 'Spinner',
+  },
   tabs: {
     category: 'navigation',
     description:
@@ -204,11 +213,147 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Accordion',
   },
+  pagination: {
+    category: 'navigation',
+    description:
+      'Accessible page navigation bar with smart range truncation, variants, compact mode, loop controls, and link routing',
+    href: '/react/docs/components/pagination',
+    name: 'pagination',
+    status: 'new',
+    title: 'Pagination',
+  },
+  sidebar: {
+    category: 'navigation',
+    description:
+      'Collapsible, responsive navigation sidebar shell supporting icon rail and offcanvas collapse, floating/inset variants, and submenus',
+    href: '/react/docs/components/sidebar',
+    name: 'sidebar',
+    status: 'new',
+    title: 'Sidebar',
+  },
+  select: {
+    category: 'inputs',
+    description:
+      'Accessible single and multiple select component with InputField prop parity, labelScope/valueScope, defaultOpen, and auto-flip overlay positioning',
+    href: '/react/docs/components/select',
+    name: 'select',
+    status: 'new',
+    title: 'Select',
+  },
+  modal: {
+    category: 'overlays',
+    description:
+      'Accessible dialog modal built on @ideasui/overlay and React Aria with sizes, backdrops, scroll modes, alertdialog, and shorthand props',
+    href: '/react/docs/components/modal',
+    name: 'modal',
+    status: 'new',
+    title: 'Modal',
+  },
+  dropdownmenu: {
+    category: 'overlays',
+    description:
+      'Accessible contextual dropdown menu built on @ideasui/overlay and React Aria with sections, shortcuts, selection modes, and submenus',
+    href: '/react/docs/components/dropdown-menu',
+    name: 'dropdown-menu',
+    status: 'new',
+    title: 'Dropdown Menu',
+  },
+  tooltip: {
+    category: 'overlays',
+    description:
+      'Accessible contextual tooltip built on @ideasui/overlay and React Aria with smart flipping, arrows, colors, delays, and compound slots',
+    href: '/react/docs/components/tooltip',
+    name: 'tooltip',
+    status: 'new',
+    title: 'Tooltip',
+  },
+  popover: {
+    category: 'overlays',
+    description:
+      'Accessible floating popover built on @ideasui/overlay and React Aria with smart flipping, arrows, forms, and compound slots',
+    href: '/react/docs/components/popover',
+    name: 'popover',
+    status: 'new',
+    title: 'Popover',
+  },
+  table: {
+    category: 'data-display',
+    description:
+      'Accessible, customizable enterprise table with compound and shorthand APIs, framing variants, sticky headers, and empty/loading states',
+    href: '/react/docs/components/table',
+    name: 'table',
+    status: 'new',
+    title: 'Table',
+  },
+  alert: {
+    category: 'feedback',
+    description:
+      'Accessible inline alert banner with compound and shorthand APIs, semantic statuses, visual variants, actions, and dismiss support',
+    href: '/react/docs/components/alert',
+    name: 'alert',
+    status: 'new',
+    title: 'Alert',
+  },
+  progressbar: {
+    category: 'feedback',
+    description:
+      'Accessible GPU-accelerated progress bar built on React Aria with determinate/indeterminate modes, striped/animated/gradient variants, and RTL support',
+    href: '/react/docs/components/progress-bar',
+    name: 'progress-bar',
+    status: 'new',
+    title: 'Progress Bar',
+  },
+  emptystate: {
+    category: 'data-display',
+    description:
+      'Accessible empty state placeholder with compound and shorthand APIs, media variants, custom heading tags, and Table composition',
+    href: '/react/docs/components/empty-state',
+    name: 'empty-state',
+    status: 'new',
+    title: 'Empty State',
+  },
+  drawer: {
+    category: 'overlays',
+    description:
+      'Accessible slide-over drawer overlay built on React Aria with logical start/end/top/bottom placement, sizes, backdrops, and RTL support',
+    href: '/react/docs/components/drawer',
+    name: 'drawer',
+    status: 'new',
+    title: 'Drawer',
+  },
+  fileupload: {
+    category: 'inputs',
+    description:
+      'Enterprise-grade accessible drag-and-drop file upload with client-side validation, image thumbnail previews, and full form state support',
+    href: '/react/docs/components/file-upload',
+    name: 'file-upload',
+    status: 'new',
+    title: 'File Upload',
+  },
+  stepper: {
+    category: 'navigation',
+    description:
+      'Accessible multi-step stepper with compound and shorthand APIs, horizontal/vertical layouts, linear mode, and RTL keyboard navigation',
+    href: '/react/docs/components/stepper',
+    name: 'stepper',
+    status: 'new',
+    title: 'Stepper',
+  },
+  toast: {
+    category: 'overlays',
+    description:
+      'Enterprise Sonner-style toast notification system with imperative API, stacking, swipe-to-dismiss, richColors, promises, and multi-toaster support',
+    href: '/react/docs/components/toast',
+    name: 'toast',
+    status: 'new',
+    title: 'Toast',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
 const componentRelationships: Record<string, string[]> = {
   accordion: ['tabs', 'card', 'divider'],
+  alert: ['spinner', 'badge', 'button'],
   avatar: ['image', 'divider', 'text'],
   badge: ['avatar', 'chip', 'button'],
   box: ['stack', 'grid', 'card'],
@@ -219,16 +364,31 @@ const componentRelationships: Record<string, string[]> = {
   checkbox: ['radio', 'switch', 'inputfield'],
   chip: ['badge', 'avatar', 'button'],
   divider: ['text', 'button', 'image'],
+  drawer: ['modal', 'popover', 'button'],
+  dropdownmenu: ['modal', 'select', 'button'],
+  emptystate: ['table', 'card', 'button'],
+  fileupload: ['button', 'alert', 'progress-bar'],
   grid: ['box', 'stack', 'card'],
   image: ['avatar', 'divider', 'text'],
   inputfield: ['textarea', 'button', 'checkbox'],
   link: ['text', 'button', 'card'],
+  modal: ['button', 'card', 'select'],
+  pagination: ['tabs', 'breadcrumb', 'button'],
+  popover: ['modal', 'tooltip', 'dropdownmenu'],
+  progressbar: ['spinner', 'skeleton', 'alert'],
   radio: ['checkbox', 'switch', 'inputfield'],
+  select: ['inputfield', 'checkbox', 'chip'],
+  sidebar: ['breadcrumb', 'tabs', 'link'],
   skeleton: ['card', 'avatar', 'text'],
+  spinner: ['skeleton', 'button', 'card'],
   stack: ['box', 'grid', 'divider'],
+  stepper: ['tabs', 'progress-bar', 'button'],
   switch: ['checkbox', 'radio', 'inputfield'],
+  table: ['pagination', 'card', 'chip'],
   tabs: ['link', 'card', 'button'],
   text: ['button', 'divider', 'inputfield'],
+  toast: ['alert', 'modal', 'drawer'],
+  tooltip: ['modal', 'dropdownmenu', 'button'],
   textarea: ['inputfield', 'button', 'text'],
 };
 

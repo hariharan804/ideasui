@@ -9,3 +9,4 @@ export { default as Dismissible } from './dismissible';
 export { default as Group } from './group';
 export { default as SingleSelect } from './single-select';
 export { default as Disabled } from './disabled';
+export { Rtl } from './rtl';

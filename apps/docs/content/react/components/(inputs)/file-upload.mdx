@@ -1,0 +1,184 @@
+---
+title: File Upload
+description: Enterprise-grade accessible drag-and-drop file upload with client-side validation, thumbnail previews, and full form state support.
+category: inputs
+links:
+  npm: true
+  source: file-upload/src/file-upload.tsx
+  recipe: core/theme/src/recipes/file-upload/file-upload.ts
+  storybook: Forms/FileUpload
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/file-upload or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation, named exports, and utility helpers.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic drag-and-drop file picker with selected file list.',
+      href: '#usage',
+    },
+    {
+      title: 'Variants',
+      description: 'dropzone, card, compact, and button layouts.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'sm, md, and lg density presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Multiple Files',
+      description: 'Select multiple files with maxFiles and maxSize limits.',
+      href: '#multiple-files',
+    },
+    {
+      title: 'Validation & Rejections',
+      description: 'Surface rejected files cleanly with Alert.',
+      href: '#validation--rejections',
+    },
+    {
+      title: 'Form States',
+      description: 'isRequired, isDisabled, isReadOnly, and isInvalid states.',
+      href: '#form-states',
+    },
+    {
+      title: 'Controlled',
+      description: 'Manage selected files externally with clear button.',
+      href: '#controlled',
+    },
+    {
+      title: 'Compound API',
+      description: 'Custom dropzone composition with FileUpload.* slots.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Avatar Upload',
+      description: 'Profile photo picker pairing Avatar and button variant.',
+      href: '#avatar-upload',
+    },
+    {
+      title: 'With Progress',
+      description: 'Combined FileUpload and ProgressBar upload feedback.',
+      href: '#with-progress',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Logical alignment and RTL mirroring under dir="rtl".',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Keyboard activation, aria-describedby, and vitest-axe.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for FileUpload and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/file-upload" />
+
+## Import
+
+```tsx
+import { FileUpload } from '@ideasui/react';
+
+// Or named exports and pure validation helpers
+import {
+  FileUpload,
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadItemInfo,
+  FileUploadItemPreview,
+  FileUploadItemRemove,
+  FileUploadList,
+  FileUploadTrigger,
+  formatBytes,
+  matchesAccept,
+  validateFiles,
+} from '@ideasui/file-upload';
+```
+
+## Usage
+
+<Preview name="file-upload-default" />
+
+## Variants
+
+<Preview name="file-upload-variants" />
+
+## Sizes
+
+<Preview name="file-upload-sizes" />
+
+## Multiple Files
+
+<Preview name="file-upload-multiple" />
+
+## Validation & Rejections
+
+<Preview name="file-upload-validation" />
+
+## Form States
+
+<Preview name="file-upload-states" />
+
+## Controlled
+
+<Preview name="file-upload-controlled" />
+
+## Compound API
+
+<Preview name="file-upload-compound" />
+
+## Avatar Upload
+
+<Preview name="file-upload-avatar-upload" />
+
+## With Progress
+
+<Preview name="file-upload-with-progress" />
+
+## RTL Support
+
+<Preview name="file-upload-rtl" />
+
+## Accessibility
+
+- Hidden `<input type="file">` stays labeled via `<label htmlFor>` and linked to description/error via `aria-describedby`.
+- Dropzone supports `Enter` and `Space` keyboard activation with crisp focus-visible outline.
+- Error messages expose `role="alert"` and `aria-invalid="true"`.
+- `FileUploadItemPreview` automatically revokes object URLs on unmount to avoid memory leaks.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="file-upload" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="fileUpload" />
+
+## API Reference
+
+<APIReferenceViewer componentName="fileUpload" />

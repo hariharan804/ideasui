@@ -4,42 +4,55 @@ export type StatusChipStatus = 'new' | 'new-dot' | 'preview' | 'updated' | 'plan
 
 interface StatusChipProperties {
   readonly status: StatusChipStatus;
+  readonly variant?: 'pill' | 'minimal';
   readonly className?: string;
 }
 
-export function StatusChip({ className, status }: StatusChipProperties) {
-  const commonClasses =
-    'inline-flex h-4 items-center rounded-full px-1.5 text-[9px] font-bold tracking-wider uppercase transition-all select-none leading-none';
+const STATUS_LABELS: Partial<Record<StatusChipStatus, string>> = {
+  new: 'New',
+  updated: 'Updated',
+  preview: 'Preview',
+  planned: 'Planned',
+};
 
-  if (status === 'new') {
-    return (
-      <span className={cn(commonClasses, 'bg-success-subtle text-success', className)}>New</span>
-    );
+const PILL_CLASSES: Partial<Record<StatusChipStatus, string>> = {
+  new: 'bg-success-subtle text-success',
+  updated: 'bg-warning-subtle text-warning',
+  preview: 'bg-surface-muted text-content-secondary',
+  planned: 'bg-info-subtle text-info',
+};
+
+export function StatusChip({ className, status, variant = 'pill' }: StatusChipProperties) {
+  const label = STATUS_LABELS[status];
+
+  if (!label) {
+    return null;
   }
 
-  if (status === 'updated') {
+  if (variant === 'minimal') {
     return (
-      <span className={cn(commonClasses, 'bg-warning-subtle text-warning', className)}>
-        Updated
+      <span
+        className={cn(
+          'text-content-muted text-[10px] leading-none font-medium tracking-wider uppercase select-none',
+          className,
+        )}
+      >
+        {label}
       </span>
     );
   }
 
-  if (status === 'preview') {
-    return (
-      <span className={cn(commonClasses, 'bg-surface-muted text-content-secondary', className)}>
-        Preview
-      </span>
-    );
-  }
-
-  if (status === 'planned') {
-    return (
-      <span className={cn(commonClasses, 'bg-info-subtle text-info', className)}>Planned</span>
-    );
-  }
-
-  return null;
+  return (
+    <span
+      className={cn(
+        'inline-flex h-4 items-center rounded-full px-1.5 text-[9px] leading-none font-bold tracking-wider uppercase transition-all select-none',
+        PILL_CLASSES[status],
+        className,
+      )}
+    >
+      {label}
+    </span>
+  );
 }
 
 export default StatusChip;

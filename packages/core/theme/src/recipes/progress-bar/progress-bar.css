@@ -1,0 +1,164 @@
+@layer components {
+  .ideasui-progress-bar {
+    @apply flex w-full flex-col gap-2;
+  }
+
+  .ideasui-progress-bar__header {
+    @apply flex items-center justify-between gap-3 text-sm leading-none;
+  }
+
+  .ideasui-progress-bar__label {
+    @apply text-content-primary font-medium;
+  }
+
+  .ideasui-progress-bar__value {
+    @apply text-content-secondary shrink-0 font-mono text-xs font-medium tabular-nums;
+  }
+
+  .ideasui-progress-bar__track {
+    @apply bg-surface-muted relative w-full overflow-hidden;
+  }
+
+  .ideasui-progress-bar__indicator {
+    @apply h-full w-full transition-transform duration-300 ease-out;
+    transform-origin: left center;
+    will-change: transform;
+  }
+
+  [dir='rtl'] .ideasui-progress-bar__indicator {
+    transform-origin: right center;
+  }
+
+  /* Sizes */
+  .ideasui-progress-bar--xs .ideasui-progress-bar__track {
+    @apply h-1;
+  }
+
+  .ideasui-progress-bar--sm .ideasui-progress-bar__track {
+    @apply h-1.5;
+  }
+
+  .ideasui-progress-bar--md .ideasui-progress-bar__track {
+    @apply h-2;
+  }
+
+  .ideasui-progress-bar--lg .ideasui-progress-bar__track {
+    @apply h-3;
+  }
+
+  /* Radius */
+  .ideasui-progress-bar--radius-none .ideasui-progress-bar__track,
+  .ideasui-progress-bar--radius-none .ideasui-progress-bar__indicator {
+    @apply rounded-none;
+  }
+
+  .ideasui-progress-bar--radius-sm .ideasui-progress-bar__track,
+  .ideasui-progress-bar--radius-sm .ideasui-progress-bar__indicator {
+    @apply rounded-sm;
+  }
+
+  .ideasui-progress-bar--radius-md .ideasui-progress-bar__track,
+  .ideasui-progress-bar--radius-md .ideasui-progress-bar__indicator {
+    @apply rounded-md;
+  }
+
+  .ideasui-progress-bar--radius-lg .ideasui-progress-bar__track,
+  .ideasui-progress-bar--radius-lg .ideasui-progress-bar__indicator {
+    @apply rounded-lg;
+  }
+
+  .ideasui-progress-bar--radius-full .ideasui-progress-bar__track,
+  .ideasui-progress-bar--radius-full .ideasui-progress-bar__indicator {
+    @apply rounded-full;
+  }
+
+  /* Striped & Animated */
+  .ideasui-progress-bar__indicator--striped,
+  .ideasui-progress-bar__indicator--animated {
+    background-image: linear-gradient(
+      -45deg,
+      oklch(1 0 0 / 0.22) 25%,
+      transparent 25%,
+      transparent 50%,
+      oklch(1 0 0 / 0.22) 50%,
+      oklch(1 0 0 / 0.22) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 1rem 1rem;
+  }
+
+  .ideasui-progress-bar__indicator--animated {
+    animation: ideasui-progress-stripe 0.8s linear infinite;
+  }
+
+  .ideasui-progress-bar__indicator--gradient {
+    background-image: linear-gradient(90deg, transparent 0%, oklch(1 0 0 / 0.22) 100%);
+  }
+
+  /* Indeterminate */
+  .ideasui-progress-bar__indicator--indeterminate {
+    width: 40%;
+    transform: translateX(-110%);
+    transition: none;
+    animation: ideasui-progress-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  [dir='rtl'] .ideasui-progress-bar__indicator--indeterminate {
+    transform: translateX(110%);
+    animation-name: ideasui-progress-indeterminate-rtl;
+  }
+
+  @keyframes ideasui-progress-stripe {
+    from {
+      background-position: 1rem 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+
+  @keyframes ideasui-progress-indeterminate {
+    0% {
+      transform: translateX(-110%);
+    }
+    100% {
+      transform: translateX(260%);
+    }
+  }
+
+  @keyframes ideasui-progress-indeterminate-rtl {
+    0% {
+      transform: translateX(110%);
+    }
+    100% {
+      transform: translateX(-260%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-progress-bar__indicator {
+      transition: none;
+    }
+
+    .ideasui-progress-bar__indicator--animated {
+      animation: none;
+    }
+
+    .ideasui-progress-bar__indicator--indeterminate {
+      width: 100%;
+      transform: none;
+      animation: ideasui-progress-pulse 1.8s ease-in-out infinite;
+    }
+  }
+
+  @keyframes ideasui-progress-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.9;
+    }
+  }
+}

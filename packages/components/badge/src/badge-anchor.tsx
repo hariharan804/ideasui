@@ -34,22 +34,22 @@ export const BadgeAnchor = forwardRef<HTMLSpanElement, BadgeAnchorProps>(
     return (
       <span
         ref={reference}
-        className={cn(styles.anchor(), classNames?.root, className, slotProps?.root?.className)}
         data-slot="badge-anchor"
-        style={{ ...style, ...slotProps?.root?.style }}
         {...properties}
         {...slotProps?.root}
+        className={cn(styles.anchor(), classNames?.root, slotProps?.root?.className, className)}
+        style={{ ...slotProps?.root?.style, ...style }}
       >
         {children}
         <span
+          data-slot="badge-wrapper"
+          {...slotProps?.badgeWrapper}
           className={cn(
             styles.badgeWrapper(),
             classNames?.badgeWrapper,
             slotProps?.badgeWrapper?.className,
           )}
-          data-slot="badge-wrapper"
           style={{ ...offsetStyle, ...slotProps?.badgeWrapper?.style }}
-          {...slotProps?.badgeWrapper}
         >
           {badge}
         </span>

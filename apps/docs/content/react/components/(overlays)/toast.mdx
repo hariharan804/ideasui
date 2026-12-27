@@ -1,0 +1,180 @@
+---
+title: Toast
+description: Enterprise Sonner-style toast notification system with imperative API, stacking, swipe-to-dismiss, richColors, promises, and multi-toaster support.
+category: overlays
+links:
+  npm: true
+  source: toast/src/toaster.tsx
+  recipe: core/theme/src/recipes/toast/toast.ts
+  storybook: Overlays/Toast
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/toast or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Mount <Toaster /> once and call toast() anywhere.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic toast trigger with title and description.',
+      href: '#usage',
+    },
+    {
+      title: 'Types',
+      description: 'default, success, info, warning, error, and loading.',
+      href: '#types',
+    },
+    {
+      title: 'Rich Colors',
+      description: 'Semantic OKLCH colored surfaces via richColors.',
+      href: '#rich-colors',
+    },
+    {
+      title: 'Positions',
+      description: '6 viewport corners with adaptive swipe direction.',
+      href: '#positions',
+    },
+    {
+      title: 'Expand & Stacking',
+      description: 'Stacked deck by default with hover/expand toggle.',
+      href: '#expand--stacking',
+    },
+    {
+      title: 'Actions & Cancel',
+      description: 'Interactive Undo/Dismiss buttons with custom styles.',
+      href: '#actions--cancel',
+    },
+    {
+      title: 'Promises',
+      description: 'Auto-transition loading to success or error.',
+      href: '#promises',
+    },
+    {
+      title: 'Invert',
+      description: 'High-contrast inverted surface polarity.',
+      href: '#invert',
+    },
+    {
+      title: 'Inside Full-Screen Modal',
+      description: 'Toasts float cleanly above full-screen Modal overlays.',
+      href: '#inside-full-screen-modal',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored alignment and RTL writing direction.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Live region semantics, pause-on-hover, and vitest-axe.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for Toaster and toast().',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/toast" />
+
+## Import
+
+> **Mount `<Toaster />` once at the root layout level.** Do **not** add multiple `<Toaster />` components across pages or components — render it once in `app/layout.tsx` (Next.js) or `App.tsx` (Vite/React), then call `toast(...)` from anywhere in your app.
+
+```tsx
+// app/layout.tsx (mount once)
+import { Toaster } from '@ideasui/react';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <Toaster position="bottom-right" richColors />
+      </body>
+    </html>
+  );
+}
+
+// Anywhere in your app — no <Toaster /> or id needed
+import { toast } from '@ideasui/react';
+
+toast('Event has been created');
+toast.success('Settings saved!');
+```
+
+## Usage
+
+<Preview name="toast-default" />
+
+## Types
+
+<Preview name="toast-types" />
+
+## Rich Colors
+
+<Preview name="toast-rich-colors" />
+
+## Positions
+
+<Preview name="toast-positions" />
+
+## Expand & Stacking
+
+<Preview name="toast-expand" />
+
+## Actions & Cancel
+
+<Preview name="toast-actions" />
+
+## Promises
+
+<Preview name="toast-promise" />
+
+## Invert
+
+<Preview name="toast-invert" />
+
+## Inside Full-Screen Modal
+
+<Preview name="toast-in-modal" />
+
+## RTL Support
+
+<Preview name="toast-rtl" />
+
+## Accessibility
+
+- Region renders `<section aria-label={containerAriaLabel} aria-live="polite" tabIndex={-1}>` (defaults to `'Notifications'`).
+- `error` and `warning` toasts use `role="alert"` (`aria-live="assertive"`); others use `role="status"` (`aria-live="polite"`).
+- Auto-dismiss timers pause automatically on hover, keyboard focus, and when the tab is hidden (`visibilitychange`).
+- Respects `@media (prefers-reduced-motion: reduce)`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="toast" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="toaster" />
+
+## API Reference
+
+<APIReferenceViewer componentName="toaster" />

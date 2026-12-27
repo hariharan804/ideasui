@@ -16,6 +16,14 @@ export interface BreadcrumbClassNames {
   readonly ellipsis?: string;
 }
 
+/** Additional props forwarded to internal Breadcrumb shorthand slots. */
+export interface BreadcrumbSlotProps {
+  readonly list?: HTMLAttributes<HTMLOListElement>;
+  readonly item?: BreadcrumbItemProps;
+  readonly separator?: BreadcrumbSeparatorProps;
+  readonly ellipsis?: BreadcrumbEllipsisProps;
+}
+
 /** Shorthand configuration for a Breadcrumb item when using `items` prop. */
 export interface BreadcrumbItemConfig {
   /** Visible item label. */
@@ -54,6 +62,8 @@ export interface BreadcrumbProps extends HTMLAttributes<HTMLElement> {
   readonly isDisabled?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: BreadcrumbClassNames;
+  /** Additional props forwarded to internal slots (`list`, `item`, `separator`, `ellipsis`). */
+  readonly slotProps?: BreadcrumbSlotProps;
   /** Custom class names merged onto the root `<nav>` element. */
   readonly className?: string;
   /** Inline style overrides for the root element. */

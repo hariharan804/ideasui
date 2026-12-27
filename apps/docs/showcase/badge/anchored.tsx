@@ -32,7 +32,7 @@ export default function BadgeAnchoredDemo(): JSX.Element {
           }
           placement={placement}
         >
-          <AvatarPlaceholder name="Jane Doe" />
+          <AvatarPlaceholder name="Sunder" />
         </BadgeAnchor>
       ))}
 

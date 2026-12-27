@@ -11,3 +11,4 @@ export { HeadingLevels } from './heading-levels';
 export { Nested } from './nested';
 export { RichContent } from './rich-content';
 export { Shorthand } from './shorthand';
+export { Rtl } from './rtl';

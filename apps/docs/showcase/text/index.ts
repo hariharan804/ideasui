@@ -5,3 +5,4 @@ export { TextSizes } from './sizes';
 export { TextWeights } from './weights';
 export { TextPolymorphic } from './polymorphic';
 export { TextTruncation } from './truncation';
+export { Rtl } from './rtl';

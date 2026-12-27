@@ -13,6 +13,7 @@ export {
 
 export type {
   SwitchProps,
+  SwitchSlotProps,
   SwitchComponent,
   SwitchGroupProps,
   SwitchGroupLabelProps,

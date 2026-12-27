@@ -67,6 +67,9 @@ A comprehensive, step-by-step checklist for creating, developing, testing, docum
 - [ ] **Compound + Shorthand APIs**:
   - For multi-part components, attach dot-notation sub-components (`Component.Sub = SubComponent`) **and** export standalone named sub-components (`SubComponent`).
   - Provide **Single Component (Shorthand)** props where appropriate (`items` for `Accordion`/`Tabs`/`Breadcrumb`; `title`/`description`/`header`/`footer` for `Card`).
+  - **Support `classNames` & `slotProps` on Shorthand Components:** Expose `classNames` and `slotProps` so consumers can customize any internal slot (props, `aria-*`, `data-*`, event handlers, `className`) without switching to compound mode.
+    - Always spread `{...slotProps?.<slot>}` **before** `className={cn(styles.<slot>(), classNames?.<slot>, slotProps?.<slot>?.className, className)}` so `slotProps.<slot>.className` merges cleanly instead of overwriting recipe styles.
+    - Always compose event handlers (e.g., call `slotProps?.<slot>?.onClick?.(event)` before `onClick?.(event)` and respect `event.defaultPrevented`).
 - [ ] **Monorepo Barrel Exports**:
   - Export public API and types from `packages/components/<name>/src/index.ts`.
   - Re-export the package from `packages/core/react/src/index.ts`.

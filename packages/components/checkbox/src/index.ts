@@ -13,6 +13,7 @@ export {
 
 export type {
   CheckboxProps,
+  CheckboxSlotProps,
   CheckboxComponent,
   CheckboxGroupProps,
   CheckboxGroupLabelProps,

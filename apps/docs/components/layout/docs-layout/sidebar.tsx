@@ -179,7 +179,9 @@ export function SidebarItem({
       ? (icon as StatusChipStatus)
       : undefined);
 
-  const statusBadge = status ? <StatusChip className="shrink-0" status={status} /> : undefined;
+  const statusBadge = status ? (
+    <StatusChip className="shrink-0" status={status} variant="minimal" />
+  ) : undefined;
 
   let renderedIcon = icon;
 

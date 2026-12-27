@@ -1,0 +1,74 @@
+@layer components {
+  .ideasui-file-upload {
+    @apply flex w-full flex-col gap-2;
+  }
+
+  .ideasui-file-upload__label {
+    @apply text-content-primary inline-flex items-center gap-1 text-sm leading-none font-medium;
+  }
+
+  .ideasui-file-upload__dropzone {
+    @apply border-border-base bg-surface-subtle/50 text-content-secondary relative flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed text-center transition-colors duration-200;
+    @apply hover:border-border-focus hover:bg-primary-subtle/30;
+    @apply focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .ideasui-file-upload__dropzone[data-drag-active='true'] {
+    @apply border-primary bg-primary-subtle/50;
+  }
+
+  .ideasui-file-upload__dropzone[data-invalid='true'] {
+    @apply border-border-danger bg-danger-subtle/30;
+  }
+
+  .ideasui-file-upload__dropzone[data-disabled='true'] {
+    @apply pointer-events-none opacity-50;
+  }
+
+  .ideasui-file-upload__trigger {
+    @apply border-border-base bg-surface text-content-primary hover:bg-surface-muted inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border font-medium shadow-xs transition-colors duration-150;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+    @apply focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ideasui-file-upload__list {
+    @apply flex flex-col gap-2;
+  }
+
+  .ideasui-file-upload__item {
+    @apply border-border-base bg-surface flex items-center gap-3 rounded-xl border p-2.5 shadow-xs;
+  }
+
+  .ideasui-file-upload__item-preview {
+    @apply bg-surface-subtle text-content-secondary flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg;
+  }
+
+  .ideasui-file-upload__item-info {
+    @apply flex min-w-0 flex-1 flex-col gap-0.5 text-start;
+  }
+
+  .ideasui-file-upload__item-remove {
+    @apply text-content-muted hover:bg-surface-muted hover:text-danger ms-auto inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors;
+    @apply disabled:pointer-events-none disabled:opacity-40;
+    @apply focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ideasui-file-upload__description {
+    @apply text-content-muted text-xs leading-relaxed;
+  }
+
+  .ideasui-file-upload__error {
+    @apply text-danger text-xs leading-relaxed font-medium;
+  }
+
+  /* Variants */
+  .ideasui-file-upload--card .ideasui-file-upload__dropzone {
+    @apply bg-surface hover:bg-surface-subtle/60 border-solid shadow-xs;
+  }
+
+  .ideasui-file-upload--compact .ideasui-file-upload__dropzone {
+    @apply flex-row justify-between gap-3 rounded-xl border-solid px-4 py-2.5 text-start;
+  }
+}

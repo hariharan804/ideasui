@@ -1,0 +1,181 @@
+---
+title: Stepper
+description: Accessible multi-step stepper with compound and shorthand APIs, horizontal/vertical layouts, linear mode, and RTL keyboard navigation.
+category: navigation
+links:
+  npm: true
+  source: stepper/src/stepper.tsx
+  recipe: core/theme/src/recipes/stepper/stepper.ts
+  storybook: Navigation/Stepper
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/stepper or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation and named sub-component exports.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic horizontal stepper with Back/Continue controls.',
+      href: '#usage',
+    },
+    {
+      title: 'Orientations',
+      description: 'Horizontal and vertical step layouts.',
+      href: '#orientations',
+    },
+    {
+      title: 'Variants',
+      description: 'default, outline, solid, bar, and dots styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'sm, md, and lg density presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Colors',
+      description: 'Semantic OKLCH accent colors via CSS variables.',
+      href: '#colors',
+    },
+    {
+      title: 'Custom Icons',
+      description: 'Replace default step numbers with Lucide icons.',
+      href: '#custom-icons',
+    },
+    {
+      title: 'Step States',
+      description: 'completed, loading, error, optional, and disabled.',
+      href: '#step-states',
+    },
+    {
+      title: 'Linear Mode',
+      description: 'Prevent jumping ahead to uncompleted steps.',
+      href: '#linear-mode',
+    },
+    {
+      title: 'Compound API',
+      description: 'Vertical stepper with inline Stepper.Content panels.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Checkout Flow',
+      description: 'Real-world segmented bar checkout card.',
+      href: '#checkout-flow',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored alignment and RTL-aware arrow-key navigation.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Ordered list semantics, aria-current, and vitest-axe.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for Stepper and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/stepper" />
+
+## Import
+
+```tsx
+import { Stepper } from '@ideasui/react';
+
+// Or named sub-component exports
+import {
+  Stepper,
+  StepperContent,
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+} from '@ideasui/stepper';
+```
+
+## Usage
+
+<Preview name="stepper-default" />
+
+## Orientations
+
+<Preview name="stepper-orientations" />
+
+## Variants
+
+<Preview name="stepper-variants" />
+
+## Sizes
+
+<Preview name="stepper-sizes" />
+
+## Colors
+
+<Preview name="stepper-colors" />
+
+## Custom Icons
+
+<Preview name="stepper-icons" />
+
+## Step States
+
+<Preview name="stepper-states" />
+
+## Linear Mode
+
+<Preview name="stepper-linear" />
+
+## Compound API
+
+<Preview name="stepper-compound" />
+
+## Checkout Flow
+
+<Preview name="stepper-checkout" />
+
+## RTL Support
+
+<Preview name="stepper-rtl" />
+
+## Accessibility
+
+- Renders semantic `<nav aria-label="Progress steps">` wrapping an ordered list `<ol>` / `<li>`.
+- Active step trigger sets `aria-current="step"`.
+- Supports arrow-key navigation (automatically reversed in RTL), `Home`, and `End`.
+- Respects `@media (prefers-reduced-motion: reduce)`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="stepper" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="stepper" />
+
+## API Reference
+
+<APIReferenceViewer componentName="stepper" />

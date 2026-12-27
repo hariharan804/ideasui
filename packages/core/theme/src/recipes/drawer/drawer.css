@@ -1,0 +1,180 @@
+@layer components {
+  .ideasui-drawer__overlay {
+    @apply fixed inset-0 z-[70] flex overscroll-none outline-none;
+  }
+
+  .ideasui-drawer__overlay--opaque {
+    background-color: oklch(0 0 0 / 0.5);
+  }
+
+  .ideasui-drawer__overlay--blur {
+    background-color: oklch(0 0 0 / 0.35);
+    backdrop-filter: blur(4px);
+  }
+
+  .ideasui-drawer__overlay--transparent {
+    background-color: transparent;
+  }
+
+  .ideasui-drawer__overlay[data-entering] {
+    animation: ideasui-drawer-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ideasui-drawer__overlay[data-exiting] {
+    animation: ideasui-drawer-fade-in 160ms ease-in reverse forwards;
+  }
+
+  .ideasui-drawer__content {
+    @apply bg-surface border-border-base text-content-primary relative flex max-h-dvh w-full flex-col shadow-2xl outline-none;
+    will-change: transform;
+  }
+
+  .ideasui-drawer__content--default {
+    @apply overflow-hidden;
+  }
+
+  .ideasui-drawer__content--default.ideasui-drawer__content--end {
+    @apply rounded-s-2xl;
+  }
+
+  .ideasui-drawer__content--default.ideasui-drawer__content--start {
+    @apply rounded-e-2xl;
+  }
+
+  .ideasui-drawer__content--default.ideasui-drawer__content--top {
+    @apply rounded-b-2xl;
+  }
+
+  .ideasui-drawer__content--default.ideasui-drawer__content--bottom {
+    @apply rounded-t-2xl;
+  }
+
+  .ideasui-drawer__content--default.ideasui-drawer__content--full {
+    @apply rounded-none;
+  }
+
+  .ideasui-drawer__overlay--floating {
+    @apply p-3 sm:p-4;
+  }
+
+  .ideasui-drawer__content--floating {
+    @apply overflow-hidden rounded-2xl border shadow-2xl;
+  }
+
+  .ideasui-drawer__content--floating.ideasui-drawer__content--start,
+  .ideasui-drawer__content--floating.ideasui-drawer__content--end {
+    @apply h-full max-h-full;
+  }
+
+  .ideasui-drawer__content--floating.ideasui-drawer__content--top,
+  .ideasui-drawer__content--floating.ideasui-drawer__content--bottom {
+    @apply max-h-full;
+  }
+
+  .ideasui-drawer__content--glass {
+    @apply bg-surface-overlay/80 backdrop-blur-xl;
+  }
+
+  .ideasui-drawer__content--flat {
+    @apply shadow-none;
+  }
+
+  .ideasui-drawer__dialog {
+    @apply flex min-h-0 flex-1 flex-col outline-none;
+  }
+
+  /* Directional slide animations */
+  .ideasui-drawer__content--end[data-entering] {
+    animation: ideasui-drawer-in-end 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ideasui-drawer__content--end[data-exiting] {
+    animation: ideasui-drawer-in-end 180ms ease-in reverse forwards;
+  }
+
+  .ideasui-drawer__content--start[data-entering] {
+    animation: ideasui-drawer-in-start 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ideasui-drawer__content--start[data-exiting] {
+    animation: ideasui-drawer-in-start 180ms ease-in reverse forwards;
+  }
+
+  .ideasui-drawer__content--top[data-entering] {
+    animation: ideasui-drawer-in-top 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ideasui-drawer__content--top[data-exiting] {
+    animation: ideasui-drawer-in-top 180ms ease-in reverse forwards;
+  }
+
+  .ideasui-drawer__content--bottom[data-entering] {
+    animation: ideasui-drawer-in-bottom 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ideasui-drawer__content--bottom[data-exiting] {
+    animation: ideasui-drawer-in-bottom 180ms ease-in reverse forwards;
+  }
+
+  /* RTL flip for start/end slides */
+  [dir='rtl'] .ideasui-drawer__content--end[data-entering] {
+    animation-name: ideasui-drawer-in-start;
+  }
+  [dir='rtl'] .ideasui-drawer__content--end[data-exiting] {
+    animation-name: ideasui-drawer-in-start;
+  }
+  [dir='rtl'] .ideasui-drawer__content--start[data-entering] {
+    animation-name: ideasui-drawer-in-end;
+  }
+  [dir='rtl'] .ideasui-drawer__content--start[data-exiting] {
+    animation-name: ideasui-drawer-in-end;
+  }
+
+  @keyframes ideasui-drawer-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ideasui-drawer-in-end {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes ideasui-drawer-in-start {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes ideasui-drawer-in-top {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes ideasui-drawer-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-drawer__content[data-entering],
+    .ideasui-drawer__content[data-exiting] {
+      animation: ideasui-drawer-fade-in 140ms ease;
+    }
+  }
+}

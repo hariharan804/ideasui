@@ -27,6 +27,7 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(
       hideDividers = false,
       items,
       classNames,
+      slotProps,
       className,
       children,
       ...rest
@@ -46,8 +47,14 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(
     const content =
       items && items.length > 0 && !children
         ? items.map((item) => (
-            <AccordionItem key={item.id} id={item.id} isDisabled={item.isDisabled}>
+            <AccordionItem
+              key={item.id}
+              {...slotProps?.item}
+              id={item.id}
+              isDisabled={item.isDisabled}
+            >
               <AccordionTrigger
+                {...slotProps?.trigger}
                 as={item.as}
                 hideIndicator={item.hideIndicator}
                 indicator={item.indicator}
@@ -55,7 +62,7 @@ const AccordionBase = forwardRef<HTMLDivElement, AccordionProps>(
               >
                 {item.title}
               </AccordionTrigger>
-              <AccordionContent>{item.content}</AccordionContent>
+              <AccordionContent {...slotProps?.content}>{item.content}</AccordionContent>
             </AccordionItem>
           ))
         : children;

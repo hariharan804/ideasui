@@ -10,3 +10,4 @@ export { SemanticHtml } from './semantic-html';
 export { CardComposition } from './card-composition';
 export { Overflow } from './overflow';
 export { States } from './states';
+export { Rtl } from './rtl';

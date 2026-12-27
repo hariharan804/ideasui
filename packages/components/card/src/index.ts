@@ -10,6 +10,7 @@ export { CardDescription } from './card-description';
 
 export type {
   CardProps,
+  CardSlotProps,
   CardHeaderProps,
   CardBodyProps,
   CardFooterProps,
