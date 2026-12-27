@@ -52,6 +52,14 @@ export interface DropdownMenuClassNames {
   readonly separator?: string;
 }
 
+/** Additional props forwarded to internal DropdownMenu shorthand slots. */
+export interface DropdownMenuSlotProps {
+  readonly content?: DropdownMenuContentProps;
+  readonly item?: DropdownMenuItemProps;
+  readonly separator?: DropdownMenuSeparatorProps;
+  readonly submenu?: Partial<DropdownMenuSubmenuProps>;
+}
+
 /** Props for the root DropdownMenu component (supports Compound and Shorthand APIs). */
 export interface DropdownMenuProps {
   /** Controlled open state. */
@@ -86,8 +94,12 @@ export interface DropdownMenuProps {
   readonly closeOnSelect?: boolean;
   /** Prevents scroll-lock blink on page open. @default true */
   readonly isNonModal?: boolean;
+  /** Disables closing with the Escape key. @default false */
+  readonly isKeyboardDismissDisabled?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: DropdownMenuClassNames;
+  /** Additional props forwarded to internal shorthand slots (`content`, `item`, `separator`, `submenu`). */
+  readonly slotProps?: DropdownMenuSlotProps;
   /** Custom class names merged onto the menu list. */
   readonly className?: string;
   /** Inline style overrides for the popover surface. */
@@ -126,6 +138,8 @@ export interface DropdownMenuContentProps {
   readonly closeOnSelect?: boolean;
   /** Prevents scroll-lock blink on page open. @default true */
   readonly isNonModal?: boolean;
+  /** Disables closing with the Escape key. @default false */
+  readonly isKeyboardDismissDisabled?: boolean;
   /** Custom class names merged onto the menu list. */
   readonly className?: string;
   /** Inline style overrides for the popover surface. */

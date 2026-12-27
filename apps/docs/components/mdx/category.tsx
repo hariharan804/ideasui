@@ -22,6 +22,7 @@ const COMPONENT_GROUPS = [
       'checkbox-group',
       'description',
       'error-message',
+      'file-upload',
       'form',
       'input',
       'input-field',
@@ -42,6 +43,11 @@ const COMPONENT_GROUPS = [
     components: ['image', 'avatar', 'divider', 'chip', 'badge'],
   },
   {
+    category: 'DataDisplay',
+    title: 'Data Display',
+    components: ['table', 'empty-state'],
+  },
+  {
     category: 'Typography',
     title: 'Typography',
     components: ['text', 'kbd'],
@@ -49,7 +55,16 @@ const COMPONENT_GROUPS = [
   {
     category: 'Navigation',
     title: 'Navigation',
-    components: ['accordion', 'breadcrumb', 'disclosure', 'link', 'pagination', 'sidebar', 'tabs'],
+    components: [
+      'accordion',
+      'breadcrumb',
+      'disclosure',
+      'link',
+      'pagination',
+      'sidebar',
+      'stepper',
+      'tabs',
+    ],
   },
   {
     category: 'Feedback',
@@ -64,7 +79,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'Overlays',
     title: 'Overlays',
-    components: ['modal', 'popover', 'tooltip', 'dropdown-menu'],
+    components: ['modal', 'drawer', 'toast', 'popover', 'tooltip', 'dropdown-menu'],
   },
 ] as const;
 

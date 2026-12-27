@@ -1,0 +1,186 @@
+---
+title: Empty State
+description: Accessible empty state placeholder with compound and shorthand APIs, media variants, custom heading hierarchy, and Table composition.
+category: data-display
+links:
+  npm: true
+  source: empty-state/src/empty-state.tsx
+  recipe: core/theme/src/recipes/empty-state/empty-state.ts
+  storybook: Data Display/EmptyState
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/empty-state or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation and named exports.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Standard empty state with icon, copy, and primary CTA.',
+      href: '#usage',
+    },
+    {
+      title: 'Variants',
+      description: 'default, bordered, surface, and minimal framing.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'sm, md, and lg density presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Media Variants',
+      description: 'default, icon, and outline media containers.',
+      href: '#media-variants',
+    },
+    {
+      title: 'Actions',
+      description: 'Primary and secondary call-to-action buttons.',
+      href: '#actions',
+    },
+    {
+      title: 'In Table',
+      description: 'Composed inside <Table emptyContent={...} />.',
+      href: '#in-table',
+    },
+    {
+      title: 'Compound API',
+      description: 'Start-aligned layout with custom heading element.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Search Results',
+      description: 'Live filtering card transitioning into an empty state.',
+      href: '#search-results',
+    },
+    {
+      title: 'Error State',
+      description: 'Network recovery card with semantic danger icon badge.',
+      href: '#error-state',
+    },
+    {
+      title: 'Inbox Zero',
+      description: 'Celebratory all-caught-up state with success accent.',
+      href: '#inbox-zero',
+    },
+    {
+      title: 'Slot Props Customization',
+      description: 'Customize internal slots in shorthand mode via slotProps.',
+      href: '#slot-props-customization',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Logical alignment and wrapping under dir="rtl".',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Heading hierarchy, decorative media, and vitest-axe.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for EmptyState and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/empty-state" />
+
+## Import
+
+```tsx
+import { EmptyState } from '@ideasui/react';
+
+// Or named sub-component exports
+import {
+  EmptyState,
+  EmptyStateActions,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStateTitle,
+} from '@ideasui/empty-state';
+```
+
+## Usage
+
+<Preview name="empty-state-default" />
+
+## Variants
+
+<Preview name="empty-state-variants" />
+
+## Sizes
+
+<Preview name="empty-state-sizes" />
+
+## Media Variants
+
+<Preview name="empty-state-media" />
+
+## Actions
+
+<Preview name="empty-state-actions" />
+
+## In Table
+
+<Preview name="empty-state-in-table" />
+
+## Compound API
+
+<Preview name="empty-state-compound" />
+
+## Search Results
+
+<Preview name="empty-state-search-results" />
+
+## Error State
+
+<Preview name="empty-state-error-state" />
+
+## Inbox Zero
+
+<Preview name="empty-state-inbox-zero" />
+
+## Slot Props Customization
+
+<Preview name="empty-state-slot-props" />
+
+## RTL Support
+
+<Preview name="empty-state-rtl" />
+
+## Accessibility
+
+- Uses semantic heading (`<h3>` by default, overrideable via `as`) and `<p>` elements to preserve document outline.
+- Decorative icons inside `EmptyStateMedia` render with `aria-hidden="true"`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="empty-state" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="emptyState" />
+
+## API Reference
+
+<APIReferenceViewer componentName="emptyState" />

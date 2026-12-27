@@ -105,6 +105,7 @@ export const PopoverContent = forwardRef<HTMLElement, PopoverContentProps>(
         className={cn(styles.content(), context.classNames?.content, className)}
         crossOffset={crossOffset ?? context.crossOffset}
         data-slot="popover-content"
+        isKeyboardDismissDisabled={resolvedIsKeyboardDismissDisabled}
         isNonModal={resolvedIsNonModal}
         layer="popover"
         offset={offset ?? context.offset}

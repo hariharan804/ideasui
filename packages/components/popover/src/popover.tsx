@@ -6,6 +6,7 @@ import type { JSX } from 'react';
 import { useId, useMemo } from 'react';
 import { DialogTrigger as AriaDialogTrigger } from 'react-aria-components';
 import { popover as popoverRecipe } from '@ideasui/theme/recipes';
+import { cn } from '@ideasui/utils';
 
 import { PopoverArrow } from './popover-arrow';
 import { PopoverContent } from './popover-content';
@@ -30,24 +31,25 @@ function renderShorthandContent(props: PopoverProps): JSX.Element {
     hasFooterDivider = false,
     footerJustify = 'end',
     hideCloseButton = false,
+    slotProps,
     children,
   } = props;
 
   return (
     <>
-      {showArrow ? <PopoverArrow /> : null}
-      {hideCloseButton ? null : <PopoverCloseButton />}
+      {showArrow ? <PopoverArrow {...slotProps?.arrow} /> : null}
+      {hideCloseButton ? null : <PopoverCloseButton {...slotProps?.closeButton} />}
       {title !== undefined || description !== undefined ? (
-        <PopoverHeader hasDivider={hasHeaderDivider}>
-          {title === undefined ? null : <PopoverTitle>{title}</PopoverTitle>}
+        <PopoverHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
+          {title === undefined ? null : <PopoverTitle {...slotProps?.title}>{title}</PopoverTitle>}
           {description === undefined ? null : (
-            <PopoverDescription>{description}</PopoverDescription>
+            <PopoverDescription {...slotProps?.description}>{description}</PopoverDescription>
           )}
         </PopoverHeader>
       ) : null}
-      {children ? <PopoverBody>{children}</PopoverBody> : null}
+      {children ? <PopoverBody {...slotProps?.body}>{children}</PopoverBody> : null}
       {footer === undefined ? null : (
-        <PopoverFooter hasDivider={hasFooterDivider} justify={footerJustify}>
+        <PopoverFooter hasDivider={hasFooterDivider} justify={footerJustify} {...slotProps?.footer}>
           {footer}
         </PopoverFooter>
       )}
@@ -75,6 +77,7 @@ function PopoverBase(props: PopoverProps): JSX.Element {
     isKeyboardDismissDisabled = false,
     isNonModal = true,
     classNames,
+    slotProps,
     className,
     style,
     children,
@@ -121,7 +124,15 @@ function PopoverBase(props: PopoverProps): JSX.Element {
         {isShorthand ? (
           <>
             <PopoverTrigger>{trigger}</PopoverTrigger>
-            <PopoverContent className={className} style={style}>
+            <PopoverContent
+              {...slotProps?.content}
+              className={cn(slotProps?.content?.className, className)}
+              style={
+                slotProps?.content?.style || style
+                  ? { ...slotProps?.content?.style, ...style }
+                  : undefined
+              }
+            >
               {renderShorthandContent(props)}
             </PopoverContent>
           </>

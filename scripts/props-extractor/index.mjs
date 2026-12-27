@@ -190,18 +190,17 @@ class PropsExtractor {
     let deprecated = false;
     let reason = '';
 
-    const lines = text
-      .replace(/^\/\*+/, '')
-      .replace(/\*\/$/, '')
+    const cleanText = text.replace(/^\/\*+/, '').replace(/\*\/$/, '');
+    const lines = cleanText
       .split('\n')
       .map((line) => line.replace(/^\s*\*\s?/, '').trim())
       .filter((line) => line && !line.startsWith('@'));
     if (lines.length) description = lines.join(' ');
 
-    const defaultMatch = text.match(/@default\s+(.+)/);
+    const defaultMatch = cleanText.match(/@default\s+(.+)/);
     if (defaultMatch) defaultValue = defaultMatch[1].trim();
 
-    const deprecatedMatch = text.match(/@deprecated\s*(.*)/);
+    const deprecatedMatch = cleanText.match(/@deprecated\s*(.*)/);
     if (deprecatedMatch) {
       deprecated = true;
       reason = deprecatedMatch[1].trim();

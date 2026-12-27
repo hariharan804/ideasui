@@ -8,6 +8,7 @@ export type {
   SpinnerLabelPlacement,
   SpinnerProps,
   SpinnerSize,
+  SpinnerSlotProps,
   SpinnerSpeed,
   SpinnerThickness,
   SpinnerVariant,

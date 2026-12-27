@@ -1,0 +1,183 @@
+---
+title: Alert
+description: Displays prominent contextual inline feedback messages with semantic statuses, visual variants, actions, and dismiss support.
+category: feedback
+links:
+  npm: true
+  source: alert/src/alert.tsx
+  recipe: core/theme/src/recipes/alert/alert.ts
+  storybook: Feedback/Alert
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/alert or use the unified bundle.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation and named sub-component exports.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic inline alert banner with icon, title, and description.',
+      href: '#usage',
+    },
+    {
+      title: 'Statuses',
+      description: 'default, info, success, warning, and danger semantic tones.',
+      href: '#statuses',
+    },
+    {
+      title: 'Variants',
+      description: 'soft, solid, outline, bordered, subtle, and accent treatments.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'sm, md, and lg density presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Radius',
+      description: 'none, sm, md, lg, and full corner radii.',
+      href: '#radius',
+    },
+    {
+      title: 'Custom Icon',
+      description: 'Replace default status icons or hide the icon slot.',
+      href: '#custom-icon',
+    },
+    {
+      title: 'Dismissable',
+      description: 'Controlled and uncontrolled dismissal with restore action.',
+      href: '#dismissable',
+    },
+    {
+      title: 'With Action',
+      description: 'Compose buttons, links, and chips inside alert banners.',
+      href: '#with-action',
+    },
+    {
+      title: 'Compound API',
+      description: 'Full layout control with Alert.* sub-components.',
+      href: '#compound-api',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Automatic logical mirroring for right-to-left locales.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Live-region roles, keyboard focus, and vitest-axe compliance.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for Alert and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/alert" />
+
+## Import
+
+```tsx
+// Compound & shorthand API
+import { Alert } from '@ideasui/react';
+
+// Or named sub-component exports
+import {
+  Alert,
+  AlertAction,
+  AlertCloseButton,
+  AlertContent,
+  AlertDescription,
+  AlertIcon,
+  AlertTitle,
+} from '@ideasui/alert';
+```
+
+## Usage
+
+<Preview name="alert-default" />
+
+## Statuses
+
+Use `status` to convey semantic tone (`default`, `info`, `success`, `warning`, `danger`).
+
+<Preview name="alert-statuses" />
+
+## Variants
+
+Choose from `soft`, `solid`, `outline`, `bordered`, `subtle`, and `accent` (logical start-edge bar).
+
+<Preview name="alert-variants" />
+
+## Sizes
+
+<Preview name="alert-sizes" />
+
+## Radius
+
+<Preview name="alert-radius" />
+
+## Custom Icon
+
+Override the default status icon with `icon` or omit it completely with `hideIcon`.
+
+<Preview name="alert-custom-icon" />
+
+## Dismissable
+
+Enable user dismissal with `isDismissable`, controlled via `isVisible` + `onClose` or uncontrolled via `defaultVisible`.
+
+<Preview name="alert-dismissable" />
+
+## With Action
+
+<Preview name="alert-with-action" />
+
+## Compound API
+
+Compose individual slots for full layout flexibility.
+
+<Preview name="alert-compound" />
+
+## RTL Support
+
+Logical properties (`border-s-4`, `ms-auto`, `text-start`) ensure accents, icons, and close triggers mirror cleanly under `dir="rtl"`.
+
+<Preview name="alert-rtl" />
+
+## Accessibility
+
+- Assigns `role="alert"` (`aria-live="assertive"`) automatically for `warning` and `danger`, and `role="status"` (`aria-live="polite"`) for `default`, `info`, and `success`.
+- Decorative default icons render with `aria-hidden="true"`.
+- `AlertCloseButton` renders a native `<button type="button">` with customizable `aria-label` / `closeLabel`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="alert" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="alert" />
+
+## API Reference
+
+<APIReferenceViewer componentName="alert" />

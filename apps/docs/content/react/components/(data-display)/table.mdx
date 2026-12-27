@@ -1,0 +1,236 @@
+---
+title: Table
+description: Accessible, customizable enterprise Table component with compound and shorthand APIs, framing variants, sticky headers, empty/loading states, and RTL support.
+category: data-display
+links:
+  npm: true
+  source: table/src/table.tsx
+  recipe: core/theme/src/recipes/table/table.ts
+  storybook: Components/Table
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Basic Usage',
+      description: 'Semantic compound table with caption, header, and body.',
+      href: '#basic-usage',
+    },
+    {
+      title: 'Single Component (Shorthand)',
+      description: 'Pass columns, rows, and caption directly to <Table />.',
+      href: '#single-component-shorthand',
+    },
+    {
+      title: 'Variants',
+      description:
+        'default, inset, floating, glass, soft, bordered, striped, minimal, elevated, and compact.',
+      href: '#variants',
+    },
+    {
+      title: 'Sorting',
+      description: 'Sortable column headers with ascending/descending toggle.',
+      href: '#sorting',
+    },
+    {
+      title: 'Row Selection',
+      description: 'Single or multiple row selection with select-all checkbox.',
+      href: '#row-selection',
+    },
+    {
+      title: 'Expandable Rows',
+      description: 'Hierarchical nested rows with chevron toggle and indentation.',
+      href: '#expandable-rows',
+    },
+    {
+      title: 'Column Resizing',
+      description: 'Drag-to-resize column headers with minWidth constraints.',
+      href: '#column-resizing',
+    },
+    {
+      title: 'With Pagination',
+      description: 'Compose Table with Pagination, summary text, and page size control.',
+      href: '#with-pagination',
+    },
+    {
+      title: 'Custom Cells',
+      description: 'Copyable IDs, Avatar member cells, status Chips, and action icon buttons.',
+      href: '#custom-cells',
+    },
+    {
+      title: 'Pinned Columns (Start & End)',
+      description: 'Sticky logical start and end columns during horizontal scrolling.',
+      href: '#pinned-columns-start-end',
+    },
+    {
+      title: 'Sizes',
+      description: 'Density presets in sm, md, and lg.',
+      href: '#sizes',
+    },
+    {
+      title: 'Hoverable & Row Click',
+      description: 'Interactive row highlighting with onRowClick.',
+      href: '#hoverable-row-click',
+    },
+    {
+      title: 'Footer Totals',
+      description: 'Summary footer row using Table.Footer.',
+      href: '#footer-totals',
+    },
+    {
+      title: 'Sticky Header',
+      description: 'Vertically scrollable table with pinned thead.',
+      href: '#sticky-header',
+    },
+    {
+      title: 'Empty & Loading States',
+      description: 'Spanning fallback content for empty and loading states.',
+      href: '#empty-loading-states',
+    },
+    {
+      title: 'Rich Cell Composition',
+      description: 'Compose Avatar, Chip, and Button inside table cells.',
+      href: '#rich-cell-composition',
+    },
+    {
+      title: 'Responsive Overflow',
+      description: 'Horizontal scrolling inside narrow containers.',
+      href: '#responsive-overflow',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Logical alignment and border utilities for right-to-left layouts.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Semantic HTML, scope attributes, and keyboard scrolling.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Use Table without Tailwind via @ideasui/styles.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete prop reference for Table and all sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/table" />
+
+## Import
+
+```tsx
+// Master bundle (recommended)
+import { Table } from '@ideasui/react';
+
+// Named exports
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableRow,
+  TableHead,
+  TableCell,
+  TableCaption,
+} from '@ideasui/react';
+```
+
+## Basic Usage
+
+<Preview name="table-default" />
+
+## Single Component (Shorthand)
+
+<Preview name="table-shorthand" />
+
+## Variants
+
+<Preview name="table-variants" />
+
+## Sorting
+
+<Preview name="table-sorting" />
+
+## Row Selection
+
+<Preview name="table-selection" />
+
+## Expandable Rows
+
+<Preview name="table-expandable-rows" />
+
+## Column Resizing
+
+<Preview name="table-column-resizing" />
+
+## With Pagination
+
+<Preview name="table-with-pagination" />
+
+## Custom Cells
+
+<Preview name="table-custom-cells" />
+
+## Pinned Columns (Start & End)
+
+<Preview name="table-pinned-columns" />
+
+## Sizes
+
+<Preview name="table-sizes" />
+
+## Hoverable & Row Click
+
+<Preview name="table-hoverable" />
+
+## Footer Totals
+
+<Preview name="table-footer" />
+
+## Sticky Header
+
+<Preview name="table-sticky-header" />
+
+## Empty & Loading States
+
+<Preview name="table-empty" />
+
+## Rich Cell Composition
+
+<Preview name="table-rich-cells" />
+
+## Responsive Overflow
+
+<Preview name="table-responsive" />
+
+## RTL Support
+
+<Preview name="table-rtl" />
+
+## Accessibility
+
+- Uses native semantic HTML elements (`<table>`, `<caption>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, `<td>`).
+- `TableHead` defaults to `scope="col"` and supports `scope="row"` for row headers.
+- Logical alignment utilities (`text-start`, `text-center`, `text-end`) ensure correct RTL rendering.
+- Scroll wrapper is keyboard-focusable (`tabIndex={0}`) with a visible focus ring for horizontal scrolling on narrow viewports.
+- `emptyContent` and `loadingContent` render inside a spanning `<td colSpan={columns.length}>` cell to preserve valid table markup.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="table" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="table" />
+
+## API Reference
+
+<APIReferenceViewer componentName="table" />

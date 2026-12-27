@@ -40,6 +40,19 @@ export interface ModalClassNames {
   readonly handle?: string;
 }
 
+/** Additional props forwarded to internal Modal shorthand slots. */
+export interface ModalSlotProps {
+  readonly overlay?: HTMLAttributes<HTMLDivElement>;
+  readonly dialog?: HTMLAttributes<HTMLDivElement>;
+  readonly header?: ModalHeaderProps;
+  readonly title?: ModalTitleProps;
+  readonly description?: ModalDescriptionProps;
+  readonly body?: ModalBodyProps;
+  readonly footer?: ModalFooterProps;
+  readonly closeButton?: ModalCloseButtonProps;
+  readonly handle?: HTMLAttributes<HTMLDivElement>;
+}
+
 /** Props for the root Modal component (supports both Compound and Shorthand APIs). */
 export interface ModalProps {
   /** Controlled open state. */
@@ -88,6 +101,8 @@ export interface ModalProps {
   readonly footerJustify?: ModalFooterJustify;
   /** Slot class name overrides. */
   readonly classNames?: ModalClassNames;
+  /** Additional props forwarded to internal slots (`overlay`, `dialog`, `header`, `title`, `description`, `body`, `footer`, `closeButton`, `handle`). */
+  readonly slotProps?: ModalSlotProps;
   /** Custom class names merged onto the dialog surface. */
   readonly className?: string;
   /** Inline style overrides for the dialog surface. */

@@ -5,6 +5,7 @@ import type { JSX } from 'react';
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { tooltip as tooltipRecipe } from '@ideasui/theme/recipes';
+import { cn } from '@ideasui/utils';
 
 import { TooltipArrow } from './tooltip-arrow';
 import { TooltipContent } from './tooltip-content';
@@ -82,6 +83,17 @@ function useTooltipTimers(
   return { openWithDelay, openImmediate, closeWithDelay, closeImmediate, cancelClose };
 }
 
+function mergeTooltipStyle(
+  slotStyle?: TooltipProps['style'],
+  style?: TooltipProps['style'],
+): TooltipProps['style'] {
+  if (!slotStyle && !style) {
+    return undefined;
+  }
+
+  return { ...slotStyle, ...style };
+}
+
 /**
  * Tooltip displays brief, contextual hints on hover or keyboard focus.
  * Built on `@ideasui/overlay` (`OverlayArrow`, `z-[80]`) and React Aria `Tooltip`.
@@ -105,6 +117,7 @@ function TooltipBase(props: TooltipProps): JSX.Element {
     isDisabled = false,
     trigger: triggerMode = 'hover',
     classNames,
+    slotProps,
     className,
     style,
     children,
@@ -198,8 +211,12 @@ function TooltipBase(props: TooltipProps): JSX.Element {
         {isShorthand ? (
           <>
             <TooltipTrigger>{children}</TooltipTrigger>
-            <TooltipContent className={className} style={style}>
-              {showArrow ? <TooltipArrow /> : null}
+            <TooltipContent
+              {...slotProps?.content}
+              className={cn(slotProps?.content?.className, className)}
+              style={mergeTooltipStyle(slotProps?.content?.style, style)}
+            >
+              {showArrow ? <TooltipArrow {...slotProps?.arrow} /> : null}
               {content}
             </TooltipContent>
           </>

@@ -20,6 +20,7 @@ export type {
   AccordionProps,
   AccordionSelectionMode,
   AccordionSize,
+  AccordionSlotProps,
   AccordionTriggerProps,
   AccordionVariant,
 } from './accordion.types';

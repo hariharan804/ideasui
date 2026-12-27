@@ -20,9 +20,18 @@ export const SelectPopover = forwardRef<HTMLElement, SelectPopoverProps>(
     reference,
   ): JSX.Element => {
     const context = useRequiredSelectContext('SelectPopover');
-    const { isOpen, setIsOpen, triggerId, styles, classNames } = context;
+    const {
+      isOpen,
+      setIsOpen,
+      triggerId,
+      isKeyboardDismissDisabled: contextKeyboardDismissDisabled,
+      styles,
+      classNames,
+    } = context;
     const popoverRef = useRef<HTMLElement | null>(null);
     const resolvedIsNonModal = rest.isNonModal ?? true;
+    const resolvedIsKeyboardDismissDisabled =
+      rest.isKeyboardDismissDisabled ?? contextKeyboardDismissDisabled;
 
     useEffect(() => {
       if (!resolvedIsNonModal || !isOpen) {
@@ -72,6 +81,7 @@ export const SelectPopover = forwardRef<HTMLElement, SelectPopoverProps>(
         ref={setMergedRef}
         className={cn(styles.popover(), classNames?.popover, className)}
         data-slot="select-popover"
+        isKeyboardDismissDisabled={resolvedIsKeyboardDismissDisabled}
         isNonModal={resolvedIsNonModal}
         layer="dropdown"
         matchTriggerWidth={matchTriggerWidth}

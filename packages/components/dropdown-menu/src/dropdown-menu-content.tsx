@@ -27,6 +27,7 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
       onSelectionChange,
       onAction,
       isNonModal,
+      isKeyboardDismissDisabled,
       className,
       style,
       children,
@@ -37,6 +38,8 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
     const state = useContext(OverlayTriggerStateContext);
     const popoverReference = useRef<HTMLElement>(null);
     const resolvedIsNonModal = isNonModal ?? context.isNonModal;
+    const resolvedIsKeyboardDismissDisabled =
+      isKeyboardDismissDisabled ?? context.isKeyboardDismissDisabled;
     const resolvedSelectionMode = selectionMode ?? context.selectionMode;
     const resolvedOnAction = onAction ?? context.onAction;
 
@@ -75,6 +78,7 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuConten
         ref={popoverReference}
         className={cn(context.styles.popover(), context.classNames?.popover)}
         data-slot="dropdown-menu-content"
+        isKeyboardDismissDisabled={resolvedIsKeyboardDismissDisabled}
         isNonModal={resolvedIsNonModal}
         layer="dropdown"
         offset={offset ?? context.offset}

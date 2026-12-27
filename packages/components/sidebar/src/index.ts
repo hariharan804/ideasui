@@ -29,6 +29,7 @@ export type {
   SidebarSectionProps,
   SidebarSeparatorProps,
   SidebarSide,
+  SidebarSlotProps,
   SidebarSubmenuProps,
   SidebarTriggerProps,
   SidebarVariant,

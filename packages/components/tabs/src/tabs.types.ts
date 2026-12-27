@@ -27,6 +27,13 @@ export interface TabsClassNames {
   readonly panel?: string;
 }
 
+/** Additional props forwarded to internal Tabs shorthand slots. */
+export interface TabsSlotProps {
+  readonly list?: TabListProps;
+  readonly tab?: Partial<TabProps>;
+  readonly panel?: Partial<TabPanelProps>;
+}
+
 type OmittedAriaProps = 'className' | 'style' | 'children';
 
 /** Shorthand configuration for a Tab item when using `items` prop on `Tabs`. */
@@ -63,6 +70,8 @@ export interface TabsProps extends Omit<AriaTabsProps, OmittedAriaProps> {
   readonly fullWidth?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: TabsClassNames;
+  /** Additional props forwarded to internal shorthand slots (`list`, `tab`, `panel`). */
+  readonly slotProps?: TabsSlotProps;
   /** Custom class names merged onto the root element. */
   readonly className?: string;
   /** Inline style overrides for the root element. */

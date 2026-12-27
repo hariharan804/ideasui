@@ -17,4 +17,5 @@ export type {
   TabsSize,
   TabsOrientation,
   TabsClassNames,
+  TabsSlotProps,
 } from './tabs.types';

@@ -119,7 +119,8 @@ describe('Select Component Suite', () => {
 
       const trigger = screen.getByRole('button', { name: /Framework/ });
 
-      trigger.focus();
+      await user.tab();
+      expect(trigger).toHaveFocus();
 
       await user.keyboard('{ArrowDown}');
       expect(trigger).toHaveAttribute('aria-expanded', 'true');

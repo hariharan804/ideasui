@@ -28,12 +28,13 @@ function renderShorthandItems(
   items: readonly SidebarItemConfig[],
   activeKey: Key | undefined,
   onNavigate: ((key: Key) => void) | undefined,
+  itemSlotProps?: NonNullable<SidebarProps['slotProps']>['item'],
 ): JSX.Element[] {
   return items.map((item) => {
     if (item.children && item.children.length > 0) {
       return (
         <SidebarSubmenu key={item.id} icon={item.icon} label={item.label}>
-          {renderShorthandItems(item.children, activeKey, onNavigate)}
+          {renderShorthandItems(item.children, activeKey, onNavigate, itemSlotProps)}
         </SidebarSubmenu>
       );
     }
@@ -41,17 +42,77 @@ function renderShorthandItems(
     return (
       <SidebarItem
         key={item.id}
+        {...itemSlotProps}
         badge={item.badge}
         href={item.href}
         icon={item.icon}
         isActive={activeKey !== undefined && activeKey === item.id}
         isDisabled={item.isDisabled}
-        onClick={onNavigate ? () => onNavigate(item.id) : undefined}
+        onClick={onNavigate ? () => onNavigate(item.id) : itemSlotProps?.onClick}
       >
         {item.label}
       </SidebarItem>
     );
   });
+}
+
+function renderSidebarEdge<T extends { readonly className?: string }>(
+  slotProps: T | undefined,
+  baseClassName: string | undefined,
+  content: SidebarProps['header'],
+  Component: typeof SidebarHeader,
+): JSX.Element | null {
+  if (content === undefined) {
+    return null;
+  }
+
+  return (
+    <Component {...slotProps} className={cn(baseClassName, slotProps?.className)}>
+      {content}
+    </Component>
+  );
+}
+
+function SidebarShorthandContent(options: {
+  readonly header?: SidebarProps['header'];
+  readonly footer?: SidebarProps['footer'];
+  readonly ariaLabel: string;
+  readonly collapsible: NonNullable<SidebarProps['collapsible']>;
+  readonly classNames?: SidebarProps['classNames'];
+  readonly slotProps?: SidebarProps['slotProps'];
+  readonly renderedItems: JSX.Element[] | null;
+}): JSX.Element {
+  const { header, footer, ariaLabel, collapsible, classNames, slotProps, renderedItems } = options;
+
+  return (
+    <>
+      {renderSidebarEdge(slotProps?.header, classNames?.header, header, SidebarHeader)}
+      <SidebarContent
+        aria-label={ariaLabel}
+        {...slotProps?.content}
+        className={cn(classNames?.content, slotProps?.content?.className)}
+      >
+        <SidebarGroup
+          {...slotProps?.group}
+          className={cn(classNames?.group, slotProps?.group?.className)}
+        >
+          <SidebarMenu
+            {...slotProps?.menu}
+            className={cn(classNames?.menu, slotProps?.menu?.className)}
+          >
+            {renderedItems}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+      {renderSidebarEdge(slotProps?.footer, classNames?.footer, footer, SidebarFooter)}
+      {collapsible === 'none' ? null : (
+        <SidebarRail
+          {...slotProps?.rail}
+          className={cn(classNames?.rail, slotProps?.rail?.className)}
+        />
+      )}
+    </>
+  );
 }
 
 /**
@@ -70,6 +131,7 @@ const SidebarBase = forwardRef<HTMLElement, SidebarProps>((props, reference): JS
     onNavigate,
     'aria-label': ariaLabel = 'Sidebar navigation',
     classNames,
+    slotProps,
     className,
     children,
     ...rest
@@ -82,8 +144,11 @@ const SidebarBase = forwardRef<HTMLElement, SidebarProps>((props, reference): JS
   );
   const state = isCollapsed && collapsible !== 'none' ? 'collapsed' : 'expanded';
   const renderedItems = useMemo(
-    () => (items === undefined ? null : renderShorthandItems(items, activeKey, onNavigate)),
-    [items, activeKey, onNavigate],
+    () =>
+      items === undefined
+        ? null
+        : renderShorthandItems(items, activeKey, onNavigate, slotProps?.item),
+    [items, activeKey, onNavigate, slotProps?.item],
   );
   const isShorthand = items !== undefined;
 
@@ -100,20 +165,15 @@ const SidebarBase = forwardRef<HTMLElement, SidebarProps>((props, reference): JS
       data-variant={variant}
     >
       {isShorthand ? (
-        <>
-          {header === undefined ? null : (
-            <SidebarHeader className={classNames?.header}>{header}</SidebarHeader>
-          )}
-          <SidebarContent aria-label={ariaLabel} className={classNames?.content}>
-            <SidebarGroup className={classNames?.group}>
-              <SidebarMenu className={classNames?.menu}>{renderedItems}</SidebarMenu>
-            </SidebarGroup>
-          </SidebarContent>
-          {footer === undefined ? null : (
-            <SidebarFooter className={classNames?.footer}>{footer}</SidebarFooter>
-          )}
-          {collapsible === 'none' ? null : <SidebarRail className={classNames?.rail} />}
-        </>
+        <SidebarShorthandContent
+          ariaLabel={ariaLabel}
+          classNames={classNames}
+          collapsible={collapsible}
+          footer={footer}
+          header={header}
+          renderedItems={renderedItems}
+          slotProps={slotProps}
+        />
       ) : (
         children
       )}

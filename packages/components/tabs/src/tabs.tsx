@@ -28,6 +28,7 @@ const TabsBase = forwardRef<HTMLDivElement, TabsProps>(
       items,
       'aria-label': ariaLabel = 'Tabs',
       classNames,
+      slotProps,
       className,
       children,
       ...rest
@@ -47,10 +48,11 @@ const TabsBase = forwardRef<HTMLDivElement, TabsProps>(
     const content =
       items && items.length > 0 && !children ? (
         <>
-          <TabList aria-label={ariaLabel}>
+          <TabList aria-label={ariaLabel} {...slotProps?.list}>
             {items.map((item) => (
               <Tab
                 key={item.id}
+                {...slotProps?.tab}
                 endContent={item.endContent}
                 id={item.id}
                 isDisabled={item.isDisabled}
@@ -61,7 +63,7 @@ const TabsBase = forwardRef<HTMLDivElement, TabsProps>(
             ))}
           </TabList>
           {items.map((item) => (
-            <TabPanel key={item.id} id={item.id}>
+            <TabPanel key={item.id} {...slotProps?.panel} id={item.id}>
               {item.content}
             </TabPanel>
           ))}

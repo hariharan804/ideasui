@@ -26,6 +26,7 @@ export type {
   PopoverPlacement,
   PopoverProps,
   PopoverSize,
+  PopoverSlotProps,
   PopoverTitleProps,
   PopoverTriggerProps,
 } from './popover.types';

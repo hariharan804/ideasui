@@ -21,6 +21,16 @@ export interface DividerClassNames {
 }
 
 /**
+ * Granular HTML prop overrides for individual Divider slots.
+ */
+export interface DividerSlotProps {
+  /** Props forwarded to line segment(s). */
+  readonly line?: HTMLAttributes<HTMLSpanElement>;
+  /** Props forwarded to the label wrapper. */
+  readonly label?: HTMLAttributes<HTMLSpanElement>;
+}
+
+/**
  * Props for the Divider component.
  */
 export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'color'> {
@@ -118,6 +128,11 @@ export interface DividerProps extends Omit<HTMLAttributes<HTMLElement>, 'color'>
    * Custom class names for individual component slots.
    */
   readonly classNames?: DividerClassNames;
+
+  /**
+   * Additional props forwarded to internal slots (`line`, `label`).
+   */
+  readonly slotProps?: DividerSlotProps;
 
   /**
    * Additional CSS class name merged into the root slot.

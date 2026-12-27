@@ -27,5 +27,6 @@ export type {
   ModalRole,
   ModalScrollBehavior,
   ModalSize,
+  ModalSlotProps,
   ModalTitleProps,
 } from './modal.types';

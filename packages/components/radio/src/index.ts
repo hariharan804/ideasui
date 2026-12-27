@@ -13,6 +13,7 @@ export {
 
 export type {
   RadioProps,
+  RadioSlotProps,
   RadioComponent,
   RadioGroupProps,
   RadioGroupLabelProps,

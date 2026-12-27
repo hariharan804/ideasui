@@ -57,8 +57,9 @@ function renderSpinnerText(options: {
   readonly ariaLabel: string;
   readonly styles: ReturnType<typeof spinnerRecipe>;
   readonly classNames?: SpinnerProps['classNames'];
+  readonly slotProps?: SpinnerProps['slotProps'];
 }): JSX.Element {
-  const { label, description, ariaLabel, styles, classNames } = options;
+  const { label, description, ariaLabel, styles, classNames, slotProps } = options;
   const hasLabel = isRenderable(label);
   const hasDescription = isRenderable(description);
 
@@ -71,16 +72,29 @@ function renderSpinnerText(options: {
   }
 
   return (
-    <span className={cn(styles.text(), classNames?.text)} data-slot="spinner-text">
+    <span
+      data-slot="spinner-text"
+      {...slotProps?.text}
+      className={cn(styles.text(), classNames?.text, slotProps?.text?.className)}
+    >
       {hasLabel ? (
-        <span className={cn(styles.label(), classNames?.label)} data-slot="spinner-label">
+        <span
+          data-slot="spinner-label"
+          {...slotProps?.label}
+          className={cn(styles.label(), classNames?.label, slotProps?.label?.className)}
+        >
           {label}
         </span>
       ) : null}
       {hasDescription ? (
         <span
-          className={cn(styles.description(), classNames?.description)}
           data-slot="spinner-description"
+          {...slotProps?.description}
+          className={cn(
+            styles.description(),
+            classNames?.description,
+            slotProps?.description?.className,
+          )}
         >
           {description}
         </span>
@@ -138,16 +152,24 @@ function renderBackdropOverlay(options: {
   readonly resolvedBackdrop: SpinnerBackdrop;
   readonly resolvedVisualVariant: SpinnerVisualVariant;
   readonly isWindowOverlay: boolean;
+  readonly overlayProps?: NonNullable<SpinnerProps['slotProps']>['overlay'];
   readonly spinnerNode: JSX.Element;
 }): JSX.Element {
-  const { className, resolvedBackdrop, resolvedVisualVariant, isWindowOverlay, spinnerNode } =
-    options;
+  const {
+    className,
+    resolvedBackdrop,
+    resolvedVisualVariant,
+    isWindowOverlay,
+    overlayProps,
+    spinnerNode,
+  } = options;
   const overlayElement = (
     <div
-      className={className}
       data-backdrop={resolvedBackdrop}
       data-slot="spinner-overlay"
       data-visual-variant={resolvedVisualVariant}
+      {...overlayProps}
+      className={cn(className, overlayProps?.className)}
     >
       {spinnerNode}
     </div>
@@ -177,6 +199,124 @@ function renderLogoOverlay(
       {content}
     </span>
   );
+}
+
+function mergeOptionalStyle(
+  first?: CSSProperties,
+  second?: CSSProperties,
+): CSSProperties | undefined {
+  if (!first && !second) {
+    return undefined;
+  }
+
+  return { ...first, ...second };
+}
+
+function resolveIndicatorClass(
+  styles: ReturnType<typeof spinnerRecipe>,
+  variant: SpinnerProps['variant'],
+  classNames: SpinnerProps['classNames'],
+  slotProps: SpinnerProps['slotProps'],
+): string {
+  const textSizeOverride =
+    variant === 'loading-text' || variant === 'shimmer-text' ? 'h-auto w-auto' : undefined;
+
+  return cn(
+    styles.indicator(),
+    textSizeOverride,
+    classNames?.indicator,
+    slotProps?.indicator?.className,
+  );
+}
+
+interface SpinnerStatusProps {
+  readonly hasChildren: boolean;
+  readonly rest: Record<string, unknown>;
+  readonly ariaLive: SpinnerProps['aria-live'];
+  readonly ariaLabel: string;
+  readonly variant: NonNullable<SpinnerProps['variant']>;
+  readonly thickness: NonNullable<SpinnerProps['thickness']>;
+  readonly logo: SpinnerProps['logo'];
+  readonly circleText: SpinnerProps['circleText'];
+  readonly label: SpinnerProps['label'];
+  readonly description: SpinnerProps['description'];
+  readonly className?: string;
+  readonly style?: CSSProperties;
+  readonly indicatorStyle?: CSSProperties;
+  readonly styles: ReturnType<typeof spinnerRecipe>;
+  readonly classNames?: SpinnerProps['classNames'];
+  readonly slotProps?: SpinnerProps['slotProps'];
+}
+
+const SpinnerStatusNode = forwardRef<HTMLDivElement, SpinnerStatusProps>(
+  (options, reference): JSX.Element => {
+    const {
+      hasChildren,
+      rest,
+      ariaLive,
+      ariaLabel,
+      variant,
+      thickness,
+      logo,
+      circleText,
+      label,
+      description,
+      className,
+      style,
+      indicatorStyle,
+      styles,
+      classNames,
+      slotProps,
+    } = options;
+
+    return (
+      <div
+        {...rest}
+        ref={reference}
+        aria-live={ariaLive}
+        className={cn(styles.base(), classNames?.base, hasChildren ? undefined : className)}
+        data-slot="spinner"
+        data-variant={variant}
+        role="status"
+        style={hasChildren ? undefined : style}
+      >
+        <span
+          data-slot="spinner-track"
+          {...slotProps?.indicator}
+          className={resolveIndicatorClass(styles, variant, classNames, slotProps)}
+          style={mergeOptionalStyle(slotProps?.indicator?.style, indicatorStyle)}
+        >
+          {renderIndicator({
+            variant,
+            strokeWidth: STROKE_WIDTH_MAP[thickness],
+            logo,
+            circleText,
+          })}
+          {renderLogoOverlay(logo, variant)}
+        </span>
+        {renderSpinnerText({ label, description, ariaLabel, styles, classNames, slotProps })}
+      </div>
+    );
+  },
+);
+
+SpinnerStatusNode.displayName = 'IdeasUI.SpinnerStatusNode';
+
+function resolveSpinnerSlotClasses(
+  styles: ReturnType<typeof spinnerRecipe>,
+  classNames?: SpinnerProps['classNames'],
+  slotProps?: SpinnerProps['slotProps'],
+  className?: string,
+): { wrapperClass: string; overlayClass: string } {
+  return {
+    wrapperClass: cn(
+      styles.wrapper(),
+      classNames?.wrapper,
+      slotProps?.wrapper?.className,
+      className,
+    ),
+    overlayClass: cn(styles.overlay(), classNames?.overlay, slotProps?.overlay?.className),
+  };
 }
 
 /**
@@ -209,6 +349,7 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
       'aria-label': ariaLabel = 'Loading',
       'aria-live': ariaLive = 'polite',
       classNames,
+      slotProps,
       className,
       style,
       ...rest
@@ -243,49 +384,47 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
     const indicatorStyle = resolveIndicatorStyle(speed);
 
     const spinnerNode = isVisible ? (
-      <div
-        {...rest}
+      <SpinnerStatusNode
         ref={hasChildren ? undefined : reference}
-        aria-live={ariaLive}
-        className={cn(styles.base(), classNames?.base, hasChildren ? undefined : className)}
-        data-slot="spinner"
-        data-variant={variant}
-        role="status"
-        style={hasChildren ? undefined : style}
-      >
-        <span
-          className={cn(
-            styles.indicator(),
-            variant === 'loading-text' || variant === 'shimmer-text' ? 'h-auto w-auto' : undefined,
-            classNames?.indicator,
-          )}
-          data-slot="spinner-track"
-          style={indicatorStyle}
-        >
-          {renderIndicator({
-            variant,
-            strokeWidth: STROKE_WIDTH_MAP[thickness],
-            logo,
-            circleText,
-          })}
-          {renderLogoOverlay(logo, variant)}
-        </span>
-        {renderSpinnerText({ label, description, ariaLabel, styles, classNames })}
-      </div>
+        ariaLabel={ariaLabel}
+        ariaLive={ariaLive}
+        circleText={circleText}
+        className={className}
+        classNames={classNames}
+        description={description}
+        hasChildren={hasChildren}
+        indicatorStyle={indicatorStyle}
+        label={label}
+        logo={logo}
+        rest={rest}
+        slotProps={slotProps}
+        style={style}
+        styles={styles}
+        thickness={thickness}
+        variant={variant}
+      />
     ) : null;
 
     if (hasChildren) {
+      const { wrapperClass, overlayClass } = resolveSpinnerSlotClasses(
+        styles,
+        classNames,
+        slotProps,
+        className,
+      );
+
       return (
         <div
           ref={reference}
           aria-busy={isVisible}
-          className={cn(styles.wrapper(), classNames?.wrapper, className)}
           data-slot="spinner-wrapper"
-          style={style}
+          {...slotProps?.wrapper}
+          className={wrapperClass}
+          style={mergeOptionalStyle(slotProps?.wrapper?.style, style)}
         >
           {children}
           {spinnerNode ? (
-            <div className={cn(styles.overlay(), classNames?.overlay)} data-slot="spinner-overlay">
+            <div data-slot="spinner-overlay" {...slotProps?.overlay} className={overlayClass}>
               {spinnerNode}
             </div>
           ) : null}
@@ -299,6 +438,7 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
         resolvedBackdrop,
         resolvedVisualVariant,
         isWindowOverlay,
+        overlayProps: slotProps?.overlay,
         spinnerNode,
       });
     }

@@ -1,0 +1,197 @@
+---
+title: Progress Bar
+description: GPU-accelerated, accessible progress bar built on React Aria with determinate/indeterminate modes, striped/animated/gradient variants, and RTL support.
+category: feedback
+links:
+  npm: true
+  source: progress-bar/src/progress-bar.tsx
+  recipe: core/theme/src/recipes/progress-bar/progress-bar.ts
+  storybook: Feedback/ProgressBar
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/progress-bar or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation and named sub-component exports.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic determinate progress bar with label and percentage.',
+      href: '#usage',
+    },
+    {
+      title: 'Colors',
+      description: 'Semantic OKLCH color presets.',
+      href: '#colors',
+    },
+    {
+      title: 'Sizes',
+      description: 'xs, sm, md, and lg track heights.',
+      href: '#sizes',
+    },
+    {
+      title: 'Variants',
+      description: 'solid, striped, animated, and gradient styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Indeterminate',
+      description: 'GPU-composited loading animation when duration is unknown.',
+      href: '#indeterminate',
+    },
+    {
+      title: 'Value Formatting',
+      description: 'Custom valueLabel and Intl formatOptions support.',
+      href: '#value-formatting',
+    },
+    {
+      title: 'Controlled',
+      description: 'Update progress interactively with IdeasUI buttons.',
+      href: '#controlled',
+    },
+    {
+      title: 'Compound API',
+      description: 'Custom layout with ProgressBar.* sub-components.',
+      href: '#compound-api',
+    },
+    {
+      title: 'Upload Queue',
+      description: 'Real-world multi-file upload card with status chips.',
+      href: '#upload-queue',
+    },
+    {
+      title: 'Storage Quota',
+      description: 'Workspace usage breakdown card with upgrade CTA.',
+      href: '#storage-quota',
+    },
+    {
+      title: 'Onboarding Card',
+      description: 'Interactive checklist updating progress in real time.',
+      href: '#onboarding-card',
+    },
+    {
+      title: 'Customization',
+      description: 'Override individual slots via classNames or compound API.',
+      href: '#customization',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored fill origin and indeterminate keyframes for RTL.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'React Aria live progressbar semantics and reduced motion.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for ProgressBar and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/progress-bar" />
+
+## Import
+
+```tsx
+import { ProgressBar } from '@ideasui/react';
+
+// Or named sub-component exports
+import {
+  ProgressBar,
+  ProgressBarHeader,
+  ProgressBarIndicator,
+  ProgressBarLabel,
+  ProgressBarTrack,
+  ProgressBarValue,
+} from '@ideasui/progress-bar';
+```
+
+## Usage
+
+<Preview name="progress-bar-default" />
+
+## Colors
+
+<Preview name="progress-bar-colors" />
+
+## Sizes
+
+<Preview name="progress-bar-sizes" />
+
+## Variants
+
+<Preview name="progress-bar-variants" />
+
+## Indeterminate
+
+<Preview name="progress-bar-indeterminate" />
+
+## Value Formatting
+
+<Preview name="progress-bar-value-format" />
+
+## Controlled
+
+<Preview name="progress-bar-controlled" />
+
+## Compound API
+
+<Preview name="progress-bar-compound" />
+
+## Upload Queue
+
+<Preview name="progress-bar-upload-queue" />
+
+## Storage Quota
+
+<Preview name="progress-bar-storage-quota" />
+
+## Onboarding Card
+
+<Preview name="progress-bar-onboarding-card" />
+
+## Customization
+
+<Preview name="progress-bar-customization" />
+
+## RTL Support
+
+<Preview name="progress-bar-rtl" />
+
+## Accessibility
+
+- Uses `react-aria-components` `ProgressBar` for native `role="progressbar"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and `aria-valuetext`.
+- Automatically omits `aria-valuenow` in indeterminate mode per WAI-ARIA.
+- Determinate progress animates via GPU-composited `transform: scaleX(...)` rather than layout-triggering `width`.
+- Respects `@media (prefers-reduced-motion: reduce)` by calming striped and indeterminate animations.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="progress-bar" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="progressBar" />
+
+## API Reference
+
+<APIReferenceViewer componentName="progressBar" />

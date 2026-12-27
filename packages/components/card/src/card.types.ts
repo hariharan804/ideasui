@@ -34,6 +34,15 @@ export interface CardMediaRenderProps {
   readonly style?: CSSProperties;
 }
 
+/** Additional props forwarded to internal Card shorthand slots. */
+export interface CardSlotProps {
+  readonly header?: CardHeaderProps;
+  readonly title?: CardTitleProps;
+  readonly description?: CardDescriptionProps;
+  readonly body?: CardBodyProps;
+  readonly footer?: CardFooterProps;
+}
+
 /** Props for the root Card component. */
 export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** Shorthand card title rendered inside `CardHeader` / `CardTitle`. */
@@ -78,6 +87,8 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   readonly isDisabled?: boolean;
   /** Applies frosted glass `backdrop-filter: blur(12px)` surface effect. @default false */
   readonly isBlurred?: boolean;
+  /** Additional props forwarded to internal shorthand slots (`header`, `title`, `description`, `body`, `footer`). */
+  readonly slotProps?: CardSlotProps;
   /** Custom class names merged onto the root element. */
   readonly className?: string;
   /** Inline style overrides for the root element. */

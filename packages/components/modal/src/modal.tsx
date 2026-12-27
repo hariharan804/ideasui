@@ -76,25 +76,48 @@ function renderModalShorthand(props: ModalProps): JSX.Element {
     hasHeaderDivider = false,
     hasFooterDivider = false,
     footerJustify = 'end',
+    slotProps,
     children,
   } = props;
 
   return (
     <>
       {title !== undefined || description !== undefined ? (
-        <ModalHeader hasDivider={hasHeaderDivider}>
-          {title === undefined ? null : <ModalTitle>{title}</ModalTitle>}
-          {description === undefined ? null : <ModalDescription>{description}</ModalDescription>}
+        <ModalHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
+          {title === undefined ? null : <ModalTitle {...slotProps?.title}>{title}</ModalTitle>}
+          {description === undefined ? null : (
+            <ModalDescription {...slotProps?.description}>{description}</ModalDescription>
+          )}
         </ModalHeader>
       ) : null}
-      {children ? <ModalBody>{children}</ModalBody> : null}
+      {children ? <ModalBody {...slotProps?.body}>{children}</ModalBody> : null}
       {footer === undefined ? null : (
-        <ModalFooter hasDivider={hasFooterDivider} justify={footerJustify}>
+        <ModalFooter hasDivider={hasFooterDivider} justify={footerJustify} {...slotProps?.footer}>
           {footer}
         </ModalFooter>
       )}
     </>
   );
+}
+
+function resolveModalSlotStyles(
+  styles: ReturnType<typeof modalRecipe>,
+  classNames: ModalProps['classNames'],
+  slotProps: ModalProps['slotProps'],
+  className: ModalProps['className'],
+  style: ModalProps['style'],
+): {
+  overlayClass: string;
+  dialogClass: string;
+  handleClass: string;
+  dialogStyle: ModalProps['style'];
+} {
+  return {
+    overlayClass: cn(styles.overlay(), classNames?.overlay, slotProps?.overlay?.className),
+    dialogClass: cn(styles.dialog(), classNames?.dialog, slotProps?.dialog?.className, className),
+    handleClass: cn(styles.handle(), classNames?.handle, slotProps?.handle?.className),
+    dialogStyle: slotProps?.dialog?.style ? { ...slotProps.dialog.style, ...style } : style,
+  };
 }
 
 /**
@@ -124,6 +147,7 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
     description,
     footer,
     classNames,
+    slotProps,
     className,
     style,
     children,
@@ -176,13 +200,21 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
     scrollBehavior,
   });
 
+  const { overlayClass, dialogClass, handleClass, dialogStyle } = resolveModalSlotStyles(
+    styles,
+    classNames,
+    slotProps,
+    className,
+    style,
+  );
   const contextValue = { size, descriptionId, close, styles, classNames };
   const hasShorthand = title !== undefined || description !== undefined || footer !== undefined;
 
   return (
     <ModalContext.Provider value={contextValue}>
       <AriaModalOverlay
-        className={cn(styles.overlay(), classNames?.overlay)}
+        {...(slotProps?.overlay as Record<string, unknown> | undefined)}
+        className={overlayClass}
         data-mobile-breakpoint={breakpointPx}
         data-mobile-placement={mobilePlacement}
         data-placement={effectivePlacement}
@@ -198,23 +230,19 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
         onOpenChange={handleOpenChange}
       >
         <AriaModal
+          {...(slotProps?.dialog as Record<string, unknown> | undefined)}
           ref={setDialogRef}
-          className={cn(styles.dialog(), classNames?.dialog, className)}
+          className={dialogClass}
           data-slot="modal-content"
-          style={style}
+          style={dialogStyle}
         >
           <AriaDialog
             aria-describedby={descriptionId}
             className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden outline-none"
             role={role}
           >
-            {renderModalHandle(
-              shouldShowHandle,
-              canDragSheet,
-              cn(styles.handle(), classNames?.handle),
-              dragHandlers,
-            )}
-            {hideCloseButton ? null : <ModalCloseButton />}
+            {renderModalHandle(shouldShowHandle, canDragSheet, handleClass, dragHandlers)}
+            {hideCloseButton ? null : <ModalCloseButton {...slotProps?.closeButton} />}
             {hasShorthand ? renderModalShorthand(props) : children}
           </AriaDialog>
         </AriaModal>

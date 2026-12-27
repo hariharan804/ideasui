@@ -47,6 +47,17 @@ export interface SidebarClassNames {
   readonly rail?: string;
 }
 
+/** Additional props forwarded to internal Sidebar shorthand slots. */
+export interface SidebarSlotProps {
+  readonly header?: SidebarSectionProps;
+  readonly content?: SidebarSectionProps;
+  readonly footer?: SidebarSectionProps;
+  readonly group?: SidebarSectionProps;
+  readonly menu?: SidebarMenuProps;
+  readonly item?: Partial<SidebarItemProps>;
+  readonly rail?: SidebarTriggerProps;
+}
+
 /** Props for SidebarProvider. */
 export interface SidebarProviderProps extends HTMLAttributes<HTMLDivElement> {
   /** Controlled desktop collapsed state. */
@@ -87,6 +98,8 @@ export interface SidebarProps extends HTMLAttributes<HTMLElement> {
   readonly 'aria-label'?: string;
   /** Slot class name overrides. */
   readonly classNames?: SidebarClassNames;
+  /** Additional props forwarded to internal shorthand slots. */
+  readonly slotProps?: SidebarSlotProps;
 }
 
 /** Props for SidebarHeader, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarInset. */

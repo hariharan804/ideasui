@@ -17,6 +17,7 @@ export interface DropdownMenuContextValue {
   readonly shouldFlip: boolean;
   readonly offset: number;
   readonly isNonModal: boolean;
+  readonly isKeyboardDismissDisabled: boolean;
   readonly selectionMode: DropdownMenuSelectionMode;
   readonly selectedKeys?: 'all' | Iterable<Key>;
   readonly defaultSelectedKeys?: 'all' | Iterable<Key>;

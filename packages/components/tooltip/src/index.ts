@@ -13,6 +13,7 @@ export type {
   TooltipPlacement,
   TooltipProps,
   TooltipSize,
+  TooltipSlotProps,
   TooltipTriggerMode,
   TooltipTriggerProps,
 } from './tooltip.types';

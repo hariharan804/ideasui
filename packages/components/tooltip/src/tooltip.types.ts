@@ -20,6 +20,12 @@ export interface TooltipClassNames {
   readonly arrow?: string;
 }
 
+/** Additional props forwarded to internal Tooltip slots. */
+export interface TooltipSlotProps {
+  readonly content?: TooltipContentProps;
+  readonly arrow?: TooltipArrowProps;
+}
+
 /** Props for the root Tooltip component (supports both Shorthand and Compound APIs). */
 export interface TooltipProps {
   /** Shorthand tooltip text or content. When provided, `children` acts as the trigger. */
@@ -54,6 +60,8 @@ export interface TooltipProps {
   readonly trigger?: TooltipTriggerMode;
   /** Slot class name overrides. */
   readonly classNames?: TooltipClassNames;
+  /** Additional props forwarded to internal slots (`content`, `arrow`). */
+  readonly slotProps?: TooltipSlotProps;
   /** Custom class names merged onto the tooltip surface. */
   readonly className?: string;
   /** Inline style overrides for the tooltip surface. */

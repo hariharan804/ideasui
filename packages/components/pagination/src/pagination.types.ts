@@ -41,6 +41,20 @@ export interface PaginationClassNames {
   readonly pageSizeSelect?: string;
 }
 
+/** Additional props forwarded to internal Pagination shorthand slots. */
+export interface PaginationSlotProps {
+  readonly meta?: HTMLAttributes<HTMLDivElement>;
+  readonly info?: PaginationInfoProps;
+  readonly pageSize?: PaginationPageSizeProps;
+  readonly list?: PaginationListProps;
+  readonly item?: Partial<PaginationItemProps>;
+  readonly previous?: PaginationControlProps;
+  readonly next?: PaginationControlProps;
+  readonly first?: PaginationControlProps;
+  readonly last?: PaginationControlProps;
+  readonly ellipsis?: PaginationEllipsisProps;
+}
+
 /** Props for the root Pagination component (supports Shorthand and Compound APIs). */
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
   /** Total number of pages (1-indexed). Optional when `totalRecords` is provided. */
@@ -101,6 +115,8 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
   readonly 'aria-label'?: string;
   /** Slot class name overrides. */
   readonly classNames?: PaginationClassNames;
+  /** Additional props forwarded to internal shorthand slots. */
+  readonly slotProps?: PaginationSlotProps;
   /** Optional compound children. */
   readonly children?: ReactNode;
 }

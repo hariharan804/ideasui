@@ -68,6 +68,46 @@ function resolveDividerLineStyle(
   return 'solid';
 }
 
+function renderLabeledDivider(options: {
+  readonly label: DividerProps['label'];
+  readonly labelPlacement: NonNullable<DividerProps['labelPlacement']>;
+  readonly styles: ReturnType<typeof dividerRecipe>;
+  readonly classNames?: DividerProps['classNames'];
+  readonly slotProps?: DividerProps['slotProps'];
+}): JSX.Element {
+  const { label, labelPlacement, styles, classNames, slotProps } = options;
+  const showStartLine = labelPlacement === 'center' || labelPlacement === 'end';
+  const showEndLine = labelPlacement === 'center' || labelPlacement === 'start';
+
+  return (
+    <>
+      {showStartLine ? (
+        <span
+          aria-hidden="true"
+          data-slot="divider-line"
+          {...slotProps?.line}
+          className={cn(styles.line(), classNames?.line, slotProps?.line?.className)}
+        />
+      ) : null}
+      <span
+        data-slot="divider-label"
+        {...slotProps?.label}
+        className={cn(styles.label(), classNames?.label, slotProps?.label?.className)}
+      >
+        {label}
+      </span>
+      {showEndLine ? (
+        <span
+          aria-hidden="true"
+          data-slot="divider-line"
+          {...slotProps?.line}
+          className={cn(styles.line(), classNames?.line, slotProps?.line?.className)}
+        />
+      ) : null}
+    </>
+  );
+}
+
 /**
  * Divider is a theme-aware visual separator for content sections, list items, or layout regions.
  * Supports horizontal and vertical orientations, line style variants, layout options (full, inset, middle),
@@ -91,6 +131,7 @@ export const Divider = forwardRef<HTMLElement, DividerProps>(
       decorative = false,
       className,
       classNames,
+      slotProps,
       style,
       ...otherProperties
     } = properties;
@@ -147,9 +188,6 @@ export const Divider = forwardRef<HTMLElement, DividerProps>(
     }
 
     // With label — render flex container with line segments
-    const showStartLine = labelPlacement === 'center' || labelPlacement === 'end';
-    const showEndLine = labelPlacement === 'center' || labelPlacement === 'start';
-
     return (
       <div
         ref={reference as React.Ref<HTMLDivElement>}
@@ -160,23 +198,7 @@ export const Divider = forwardRef<HTMLElement, DividerProps>(
         {...ariaProps}
         {...(otherProperties as React.HTMLAttributes<HTMLDivElement>)}
       >
-        {showStartLine ? (
-          <span
-            aria-hidden="true"
-            className={cn(styles.line(), classNames?.line)}
-            data-slot="divider-line"
-          />
-        ) : null}
-        <span className={cn(styles.label(), classNames?.label)} data-slot="divider-label">
-          {label}
-        </span>
-        {showEndLine ? (
-          <span
-            aria-hidden="true"
-            className={cn(styles.line(), classNames?.line)}
-            data-slot="divider-line"
-          />
-        ) : null}
+        {renderLabeledDivider({ label, labelPlacement, styles, classNames, slotProps })}
       </div>
     );
   },

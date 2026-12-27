@@ -1,0 +1,201 @@
+---
+title: Drawer
+description: Accessible slide-over drawer overlay built on React Aria with logical start/end/top/bottom placement, sizes, backdrops, and RTL support.
+category: overlays
+links:
+  npm: true
+  source: drawer/src/drawer.tsx
+  recipe: core/theme/src/recipes/drawer/drawer.ts
+  storybook: Overlays/Drawer
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/drawer or use @ideasui/react.',
+      href: '#installation',
+    },
+    {
+      title: 'Import',
+      description: 'Compound dot-notation and named exports.',
+      href: '#import',
+    },
+    {
+      title: 'Usage',
+      description: 'Basic right-aligned slide-over panel with header, body, and footer.',
+      href: '#usage',
+    },
+    {
+      title: 'Variants',
+      description: 'default, floating (all-side transparent gap), glass, and flat styles.',
+      href: '#variants',
+    },
+    {
+      title: 'Placements',
+      description: 'Logical start, end, top, and bottom viewport edges.',
+      href: '#placements',
+    },
+    {
+      title: 'Sizes',
+      description: 'xs, sm, md, lg, xl, and full panel presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Backdrop',
+      description: 'opaque, blur, and transparent scrim styles.',
+      href: '#backdrop',
+    },
+    {
+      title: 'Dismissable',
+      description: 'Control backdrop click and Escape key dismissal.',
+      href: '#dismissable',
+    },
+    {
+      title: 'Controlled',
+      description: 'Manage open state externally with React state.',
+      href: '#controlled',
+    },
+    {
+      title: 'Filter Form',
+      description: 'Real-world filter panel with InputField and Checkbox.',
+      href: '#filter-form',
+    },
+    {
+      title: 'Scrollable Body',
+      description: 'Sticky header and footer with independently scrolling body.',
+      href: '#scrollable-body',
+    },
+    {
+      title: 'Shopping Cart',
+      description: 'E-commerce slide-over cart with subtotal and checkout actions.',
+      href: '#shopping-cart',
+    },
+    {
+      title: 'User Profile',
+      description: 'Member inspection panel with Avatar, Chip, and Divider.',
+      href: '#user-profile',
+    },
+    {
+      title: 'Notifications',
+      description: 'Inbox drawer composing Alert banners and unread counter.',
+      href: '#notifications',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Automatic logical edge and animation mirroring under dir="rtl".',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Focus trapping, Escape dismissal, and vitest-axe.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for Drawer and sub-components.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/drawer" />
+
+## Import
+
+```tsx
+import { Drawer } from '@ideasui/react';
+
+// Or named sub-component exports
+import {
+  Drawer,
+  DrawerBody,
+  DrawerCloseButton,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@ideasui/drawer';
+```
+
+## Usage
+
+<Preview name="drawer-default" />
+
+## Variants
+
+<Preview name="drawer-variants" />
+
+## Placements
+
+<Preview name="drawer-placements" />
+
+## Sizes
+
+<Preview name="drawer-sizes" />
+
+## Backdrop
+
+<Preview name="drawer-backdrop" />
+
+## Dismissable
+
+<Preview name="drawer-dismissable" />
+
+## Controlled
+
+<Preview name="drawer-controlled" />
+
+## Filter Form
+
+<Preview name="drawer-form" />
+
+## Scrollable Body
+
+<Preview name="drawer-scrollable" />
+
+## Shopping Cart
+
+<Preview name="drawer-shopping-cart" />
+
+## User Profile
+
+<Preview name="drawer-user-profile" />
+
+## Notifications
+
+<Preview name="drawer-notifications" />
+
+## RTL Support
+
+<Preview name="drawer-rtl" />
+
+## Accessibility
+
+- Uses `react-aria-components` `DialogTrigger`, `ModalOverlay`, `Modal`, `Dialog`, and `Heading` for full focus trapping, `role="dialog"`, and `aria-modal="true"`.
+- Supports `Escape` key dismissal unless `isKeyboardDismissDisabled` is set.
+- `DrawerTitle` links automatically via `aria-labelledby`.
+- Logical `start`/`end` placements and keyframes mirror automatically in RTL layouts.
+- Respects `@media (prefers-reduced-motion: reduce)`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="drawer" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="drawer" />
+
+## API Reference
+
+<APIReferenceViewer componentName="drawer" />

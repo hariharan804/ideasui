@@ -23,6 +23,18 @@ export interface PopoverClassNames {
   readonly closeButton?: string;
 }
 
+/** Additional props forwarded to internal Popover shorthand slots. */
+export interface PopoverSlotProps {
+  readonly content?: PopoverContentProps;
+  readonly arrow?: PopoverArrowProps;
+  readonly header?: PopoverHeaderProps;
+  readonly title?: PopoverTitleProps;
+  readonly description?: PopoverDescriptionProps;
+  readonly body?: PopoverBodyProps;
+  readonly footer?: PopoverFooterProps;
+  readonly closeButton?: PopoverCloseButtonProps;
+}
+
 /** Props for the root Popover component (supports Compound and Shorthand APIs). */
 export interface PopoverProps {
   /** Trigger element for shorthand API. */
@@ -67,6 +79,8 @@ export interface PopoverProps {
   readonly hideCloseButton?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: PopoverClassNames;
+  /** Additional props forwarded to internal shorthand slots. */
+  readonly slotProps?: PopoverSlotProps;
   /** Custom class names merged onto the popover surface. */
   readonly className?: string;
   /** Inline style overrides for the popover surface. */

@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 
 import './globals.css';
+import { Toaster } from '@ideasui/react';
 import { ThemeProvider, ThemeScript } from '@ideasui/theme';
 import { siteConfig } from '@/config/site';
 
@@ -98,7 +99,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           search={{ SearchDialog: CustomSearchDialogClient }}
           theme={{ enabled: false }}
         >
-          <ThemeProvider defaultTheme="light">{children}</ThemeProvider>
+          <ThemeProvider defaultTheme="light">
+            {children}
+            <Toaster closeButton richColors position="bottom-right" />
+          </ThemeProvider>
         </RootProvider>
         <GoogleAnalytics />
       </body>

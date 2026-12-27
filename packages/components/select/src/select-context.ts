@@ -35,6 +35,7 @@ export interface SelectContextValue {
   readonly maxVisibleChips?: number;
   readonly placement: OverlayPlacement;
   readonly shouldFlip: boolean;
+  readonly isKeyboardDismissDisabled: boolean;
   readonly isDisabled: boolean;
   readonly isReadOnly: boolean;
   readonly isRequired: boolean;

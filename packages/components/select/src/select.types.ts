@@ -111,6 +111,8 @@ export interface SelectProps<T extends object = SelectOptionConfig> extends Omit
   readonly placement?: OverlayPlacement;
   /** Auto-flips to top when bottom space is unavailable. @default true */
   readonly shouldFlip?: boolean;
+  /** Disables closing the dropdown with the Escape key. @default false */
+  readonly isKeyboardDismissDisabled?: boolean;
   /** Leading adornment rendered inside the trigger. */
   readonly startContent?: ReactNode;
   /** Trailing adornment rendered before the chevron indicator. */
@@ -157,7 +159,10 @@ export interface SelectValueProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 /** Props for SelectPopover (delegates to `@ideasui/overlay` `OverlayPositioner`). */
-export type SelectPopoverProps = Partial<OverlayPositionerProps>;
+export interface SelectPopoverProps extends Partial<OverlayPositionerProps> {
+  /** Custom class names merged onto the floating popover surface. */
+  readonly className?: string;
+}
 
 /** Props for SelectListBox. */
 export interface SelectListBoxProps extends HTMLAttributes<HTMLDivElement> {

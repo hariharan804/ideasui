@@ -6,6 +6,7 @@ import type { JSX } from 'react';
 import { Fragment, useMemo } from 'react';
 import { MenuTrigger as AriaMenuTrigger } from 'react-aria-components';
 import { dropdownMenu as dropdownMenuRecipe } from '@ideasui/theme/recipes';
+import { cn } from '@ideasui/utils';
 
 import { DropdownMenuContent } from './dropdown-menu-content';
 import { DropdownMenuContext } from './dropdown-menu-context';
@@ -19,19 +20,24 @@ import { DropdownMenuShortcut } from './dropdown-menu-shortcut';
 import { DropdownMenuSubmenu } from './dropdown-menu-submenu';
 import { DropdownMenuTrigger } from './dropdown-menu-trigger';
 
-function renderShorthandItems(items: readonly DropdownMenuItemConfig[]): JSX.Element[] {
+function renderShorthandItems(
+  items: readonly DropdownMenuItemConfig[],
+  slotProps?: DropdownMenuProps['slotProps'],
+): JSX.Element[] {
   return items.map((item) => (
     <Fragment key={item.id}>
       {item.children && item.children.length > 0 ? (
         <DropdownMenuSubmenu
+          {...slotProps?.submenu}
           isDisabled={item.isDisabled}
           label={item.label}
           startContent={item.startContent}
         >
-          {renderShorthandItems(item.children)}
+          {renderShorthandItems(item.children, slotProps)}
         </DropdownMenuSubmenu>
       ) : (
         <DropdownMenuItem
+          {...slotProps?.item}
           color={item.color}
           description={item.description}
           endContent={item.endContent}
@@ -44,7 +50,7 @@ function renderShorthandItems(items: readonly DropdownMenuItemConfig[]): JSX.Ele
           {item.label}
         </DropdownMenuItem>
       )}
-      {item.hasSeparatorAfter ? <DropdownMenuSeparator /> : null}
+      {item.hasSeparatorAfter ? <DropdownMenuSeparator {...slotProps?.separator} /> : null}
     </Fragment>
   ));
 }
@@ -72,7 +78,9 @@ function DropdownMenuBase(props: DropdownMenuProps): JSX.Element {
     onAction,
     closeOnSelect,
     isNonModal = true,
+    isKeyboardDismissDisabled = false,
     classNames,
+    slotProps,
     className,
     style,
     children,
@@ -87,6 +95,7 @@ function DropdownMenuBase(props: DropdownMenuProps): JSX.Element {
       shouldFlip,
       offset,
       isNonModal,
+      isKeyboardDismissDisabled,
       selectionMode,
       selectedKeys,
       defaultSelectedKeys,
@@ -102,6 +111,7 @@ function DropdownMenuBase(props: DropdownMenuProps): JSX.Element {
       shouldFlip,
       offset,
       isNonModal,
+      isKeyboardDismissDisabled,
       selectionMode,
       selectedKeys,
       defaultSelectedKeys,
@@ -121,8 +131,16 @@ function DropdownMenuBase(props: DropdownMenuProps): JSX.Element {
         {isShorthand ? (
           <>
             <DropdownMenuTrigger>{trigger}</DropdownMenuTrigger>
-            <DropdownMenuContent className={className} style={style}>
-              {renderShorthandItems(items)}
+            <DropdownMenuContent
+              {...slotProps?.content}
+              className={cn(slotProps?.content?.className, className)}
+              style={
+                slotProps?.content?.style || style
+                  ? { ...slotProps?.content?.style, ...style }
+                  : undefined
+              }
+            >
+              {renderShorthandItems(items, slotProps)}
             </DropdownMenuContent>
           </>
         ) : (

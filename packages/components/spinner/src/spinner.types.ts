@@ -86,6 +86,16 @@ export interface SpinnerClassNames {
   readonly wrapper?: string;
 }
 
+/** Additional props forwarded to internal Spinner slots. */
+export interface SpinnerSlotProps {
+  readonly indicator?: HTMLAttributes<HTMLSpanElement>;
+  readonly text?: HTMLAttributes<HTMLSpanElement>;
+  readonly label?: HTMLAttributes<HTMLSpanElement>;
+  readonly description?: HTMLAttributes<HTMLSpanElement>;
+  readonly overlay?: HTMLAttributes<HTMLDivElement>;
+  readonly wrapper?: HTMLAttributes<HTMLDivElement>;
+}
+
 /** Props for the Spinner loading indicator component. */
 export interface SpinnerProps extends HTMLAttributes<HTMLDivElement> {
   /** Visual spinner animation style. @default 'circular' */
@@ -128,4 +138,6 @@ export interface SpinnerProps extends HTMLAttributes<HTMLDivElement> {
   readonly 'aria-label'?: string;
   /** Slot class name overrides. */
   readonly classNames?: SpinnerClassNames;
+  /** Additional props forwarded to internal slots (`indicator`, `text`, `label`, `description`, `overlay`, `wrapper`). */
+  readonly slotProps?: SpinnerSlotProps;
 }

@@ -26,6 +26,7 @@ export type {
   DropdownMenuSeparatorProps,
   DropdownMenuShortcutProps,
   DropdownMenuSize,
+  DropdownMenuSlotProps,
   DropdownMenuSubmenuProps,
   DropdownMenuTriggerProps,
 } from './dropdown-menu.types';

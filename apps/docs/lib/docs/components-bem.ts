@@ -2729,6 +2729,631 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  table: [
+    {
+      componentName: 'Table',
+      title: 'Table BEM Classes',
+      description: 'Namespaced BEM classes for Table and all semantic sub-components.',
+      classes: [
+        {
+          name: '.ideasui-table__wrapper',
+          target: 'Wrapper',
+          description: 'Responsive overflow-x-auto scroll container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table',
+          target: 'Table',
+          description: 'Root semantic <table> element.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-table__caption',
+          target: 'Caption',
+          description: 'Accessible <caption> title/summary element.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__header',
+          target: 'Header',
+          description: 'Semantic <thead> section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__body',
+          target: 'Body',
+          description: 'Semantic <tbody> section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__footer',
+          target: 'Footer',
+          description: 'Semantic <tfoot> summary section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__row',
+          target: 'Row',
+          description: 'Semantic <tr> table row.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__head',
+          target: 'Head',
+          description: 'Semantic <th> header cell (defaults scope="col").',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__cell',
+          target: 'Cell',
+          description: 'Semantic <td> data cell.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  alert: [
+    {
+      componentName: 'Alert',
+      title: 'Alert BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-alert',
+          target: 'Root',
+          description: 'Base alert banner container with role="status" or role="alert".',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-alert--default',
+          target: 'Status',
+          description: 'Neutral default status tone.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--info',
+          target: 'Status',
+          description: 'Informational status tone.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--success',
+          target: 'Status',
+          description: 'Positive success status tone.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--warning',
+          target: 'Status',
+          description: 'Cautionary warning status tone.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--danger',
+          target: 'Status',
+          description: 'Critical error/danger status tone.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--soft',
+          target: 'Variant',
+          description: 'Tinted soft background surface.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--solid',
+          target: 'Variant',
+          description: 'High-emphasis solid colored fill.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--outline',
+          target: 'Variant',
+          description: 'Transparent background with semantic colored border.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--bordered',
+          target: 'Variant',
+          description: 'Neutral surface with subtle semantic border.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--subtle',
+          target: 'Variant',
+          description: 'Subtle neutral surface with colored leading icon.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--accent',
+          target: 'Variant',
+          description: 'Logical start-edge accent border bar.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--sm',
+          target: 'Size',
+          description: 'Compact padding and typography.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--md',
+          target: 'Size',
+          description: 'Default comfortable padding and typography.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert--lg',
+          target: 'Size',
+          description: 'Relaxed large padding and typography.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-alert__icon',
+          target: 'Icon',
+          description: 'Leading status or custom icon slot.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-alert__content',
+          target: 'Content',
+          description: 'Flexible content column wrapping title and description.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-alert__title',
+          target: 'Title',
+          description: 'Primary alert heading text.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-alert__description',
+          target: 'Description',
+          description: 'Secondary supporting copy.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-alert__action',
+          target: 'Action',
+          description: 'Container for action buttons or links.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-alert__close-button',
+          target: 'Close Button',
+          description: 'Accessible dismiss trigger button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  progressBar: [
+    {
+      componentName: 'ProgressBar',
+      title: 'ProgressBar BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-progress-bar',
+          target: 'Root',
+          description: 'Base progressbar root container.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-progress-bar__header',
+          target: 'Header',
+          description: 'Flex row aligning label and formatted value.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-progress-bar__label',
+          target: 'Label',
+          description: 'Accessible label linked via aria-labelledby.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-progress-bar__value',
+          target: 'Value',
+          description: 'Formatted tabular numeric readout.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-progress-bar__track',
+          target: 'Track',
+          description: 'Outer full-width progress track.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-progress-bar__indicator',
+          target: 'Indicator',
+          description: 'GPU-composited fill bar transformed via scaleX.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-progress-bar--solid',
+          target: 'Variant',
+          description: 'Solid filled progress bar.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-progress-bar--striped',
+          target: 'Variant',
+          description: 'Diagonal striped progress bar.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-progress-bar--animated',
+          target: 'Variant',
+          description: 'Moving diagonal stripes for active transfers.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-progress-bar--gradient',
+          target: 'Variant',
+          description: 'Subtle linear gradient sheen over semantic fill.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-progress-bar--indeterminate',
+          target: 'State',
+          description: 'Continuous indeterminate loading animation.',
+          type: 'modifier',
+        },
+      ],
+    },
+  ],
+  emptyState: [
+    {
+      componentName: 'EmptyState',
+      title: 'EmptyState BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-empty-state',
+          target: 'Root',
+          description: 'Base flex container for empty states.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-empty-state--bordered',
+          target: 'Variant',
+          description: 'Dashed subtle border container.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-empty-state--surface',
+          target: 'Variant',
+          description: 'Elevated subtle surface backdrop.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-empty-state--minimal',
+          target: 'Variant',
+          description: 'Compact minimal container.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-empty-state__media',
+          target: 'Media',
+          description: 'Leading icon or illustration container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-empty-state__header',
+          target: 'Header',
+          description: 'Title and description stack with constrained measure.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-empty-state__title',
+          target: 'Title',
+          description: 'Semantic heading element.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-empty-state__description',
+          target: 'Description',
+          description: 'Secondary explanatory paragraph.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-empty-state__actions',
+          target: 'Actions',
+          description: 'Wrapping action row for CTA buttons and links.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  drawer: [
+    {
+      componentName: 'Drawer',
+      title: 'Drawer BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-drawer__overlay',
+          target: 'Overlay',
+          description: 'Full-viewport backdrop overlay container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__overlay--floating',
+          target: 'Variant',
+          description: 'Adds transparent outer padding around the floating panel.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content',
+          target: 'Panel',
+          description: 'Edge-anchored slide-over dialog panel.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__content--floating',
+          target: 'Variant',
+          description: 'Detached rounded card with all-side border and elevation shadow.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--glass',
+          target: 'Variant',
+          description: 'Translucent frosted surface with backdrop blur.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--flat',
+          target: 'Variant',
+          description: 'Border-only flush panel without drop shadow.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--start',
+          target: 'Placement',
+          description: 'Anchored to logical start edge (left in LTR, right in RTL).',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--end',
+          target: 'Placement',
+          description: 'Anchored to logical end edge (right in LTR, left in RTL).',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--top',
+          target: 'Placement',
+          description: 'Anchored to top viewport edge.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__content--bottom',
+          target: 'Placement',
+          description: 'Anchored to bottom viewport edge.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-drawer__header',
+          target: 'Header',
+          description: 'Top bar containing title, description, and close trigger.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__title',
+          target: 'Title',
+          description: 'Accessible dialog heading linked via aria-labelledby.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__description',
+          target: 'Description',
+          description: 'Supporting subtitle text.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__body',
+          target: 'Body',
+          description: 'Scrollable content area with overscroll containment.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__footer',
+          target: 'Footer',
+          description: 'Sticky bottom action bar.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-drawer__close-button',
+          target: 'Close Button',
+          description: 'Accessible close trigger button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  fileUpload: [
+    {
+      componentName: 'FileUpload',
+      title: 'FileUpload BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-file-upload',
+          target: 'Root',
+          description: 'Base wrapper containing label, hidden input, and helper/error messages.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-file-upload__dropzone',
+          target: 'Dropzone',
+          description: 'Interactive drag-and-drop area with data-drag-active/data-invalid states.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__trigger',
+          target: 'Trigger',
+          description: 'Button opening the native file picker.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__list',
+          target: 'List',
+          description: 'Selected files <ul> list container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__item',
+          target: 'Item',
+          description: 'Single selected file row.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__item-preview',
+          target: 'Preview',
+          description: 'Thumbnail image or SVG file icon slot.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__item-info',
+          target: 'Info',
+          description: 'Truncated filename and tabular formatted byte size.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-file-upload__item-remove',
+          target: 'Remove',
+          description: 'Accessible button removing the file entry.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  stepper: [
+    {
+      componentName: 'Stepper',
+      title: 'Stepper BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-stepper',
+          target: 'Root',
+          description: 'Base navigation landmark container.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-stepper__list',
+          target: 'List',
+          description: 'Ordered list (<ol>) preserving step count and sequence.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__item',
+          target: 'Item',
+          description: 'Single step row with data-status attribute.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__trigger',
+          target: 'Trigger',
+          description: 'Interactive step button with aria-current="step" when active.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__indicator',
+          target: 'Indicator',
+          description: 'Number, checkmark, error, loading spinner, or custom icon badge.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__title',
+          target: 'Title',
+          description: 'Visible step heading label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__description',
+          target: 'Description',
+          description: 'Optional supporting subtitle.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__separator',
+          target: 'Separator',
+          description: 'Connector line between steps.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-stepper__content',
+          target: 'Content',
+          description: 'Optional active step body panel.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  toaster: [
+    {
+      componentName: 'Toaster',
+      title: 'Toast BEM Classes',
+      description:
+        'Namespaced BEM classes and modifiers for standalone CSS styling and testing selectors.',
+      classes: [
+        {
+          name: '.ideasui-toaster',
+          target: 'Region',
+          description: 'Root fixed accessible notification region.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-toast-list',
+          target: 'List',
+          description: 'Positioned <ol> stack container per viewport corner.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-toast',
+          target: 'Toast Item',
+          description: 'Individual toast card with role="status" or role="alert".',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-toast--rich-colors',
+          target: 'Modifier',
+          description: 'Semantic OKLCH colored surface treatment.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-toast--invert',
+          target: 'Modifier',
+          description: 'High-contrast inverted foreground/background polarity.',
+          type: 'modifier',
+        },
+        {
+          name: '.ideasui-toast__action',
+          target: 'Action Button',
+          description: 'Primary action button inside toast.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-toast__cancel',
+          target: 'Cancel Button',
+          description: 'Secondary cancel button inside toast.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-toast__close-button',
+          target: 'Close Button',
+          description: 'Accessible dismiss trigger button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;

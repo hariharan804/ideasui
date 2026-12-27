@@ -13,8 +13,10 @@ export {
 
 export type {
   AvatarProps,
+  AvatarSlotProps,
   AvatarComponent,
   AvatarGroupProps,
+  AvatarGroupSlotProps,
   AvatarImageProps,
   AvatarImageRenderProps,
   AvatarFallbackProps,

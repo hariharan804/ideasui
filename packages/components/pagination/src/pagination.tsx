@@ -32,6 +32,7 @@ function renderDefaultPaginationContent(options: {
   readonly items: ReturnType<typeof usePagination>['items'];
   readonly styles: ReturnType<typeof paginationRecipe>;
   readonly classNames?: PaginationProps['classNames'];
+  readonly slotProps?: PaginationProps['slotProps'];
 }): JSX.Element {
   const {
     showSummary,
@@ -42,29 +43,36 @@ function renderDefaultPaginationContent(options: {
     items,
     styles,
     classNames,
+    slotProps,
   } = options;
   const hasMeta = showSummary || showPageSize;
 
   return (
     <>
       {hasMeta ? (
-        <div className={cn(styles.meta(), classNames?.meta)} data-slot="pagination-meta">
-          {showSummary ? <PaginationInfo /> : null}
-          {showPageSize ? <PaginationPageSize label={pageSizeLabel} /> : null}
+        <div
+          data-slot="pagination-meta"
+          {...slotProps?.meta}
+          className={cn(styles.meta(), classNames?.meta, slotProps?.meta?.className)}
+        >
+          {showSummary ? <PaginationInfo {...slotProps?.info} /> : null}
+          {showPageSize ? (
+            <PaginationPageSize label={pageSizeLabel} {...slotProps?.pageSize} />
+          ) : null}
         </div>
       ) : null}
-      <PaginationList>
-        {showEdges ? <PaginationFirst /> : null}
-        {showControls ? <PaginationPrevious /> : null}
+      <PaginationList {...slotProps?.list}>
+        {showEdges ? <PaginationFirst {...slotProps?.first} /> : null}
+        {showControls ? <PaginationPrevious {...slotProps?.previous} /> : null}
         {items.map((item) =>
           item.type === 'page' && item.page !== undefined ? (
-            <PaginationItem key={item.key} page={item.page} />
+            <PaginationItem key={item.key} {...slotProps?.item} page={item.page} />
           ) : (
-            <PaginationEllipsis key={item.key} />
+            <PaginationEllipsis key={item.key} {...slotProps?.ellipsis} />
           ),
         )}
-        {showControls ? <PaginationNext /> : null}
-        {showEdges ? <PaginationLast /> : null}
+        {showControls ? <PaginationNext {...slotProps?.next} /> : null}
+        {showEdges ? <PaginationLast {...slotProps?.last} /> : null}
       </PaginationList>
     </>
   );
@@ -106,6 +114,7 @@ const PaginationBase = forwardRef<HTMLElement, PaginationProps>((props, referenc
     getHref,
     'aria-label': ariaLabel = 'Pagination',
     classNames,
+    slotProps,
     className,
     children,
     ...rest
@@ -205,6 +214,7 @@ const PaginationBase = forwardRef<HTMLElement, PaginationProps>((props, referenc
             items: paginationState.items,
             styles,
             classNames,
+            slotProps,
           })}
       </nav>
     </PaginationContext.Provider>

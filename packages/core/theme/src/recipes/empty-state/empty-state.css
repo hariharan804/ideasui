@@ -1,0 +1,73 @@
+@layer components {
+  .ideasui-empty-state {
+    @apply flex w-full flex-col;
+  }
+
+  .ideasui-empty-state__media {
+    @apply inline-flex shrink-0 items-center justify-center;
+  }
+
+  .ideasui-empty-state__header {
+    @apply flex flex-col gap-1.5;
+  }
+
+  .ideasui-empty-state__title {
+    @apply text-content-primary font-semibold tracking-tight;
+  }
+
+  .ideasui-empty-state__description {
+    @apply text-content-secondary leading-relaxed;
+  }
+
+  .ideasui-empty-state__actions {
+    @apply flex flex-wrap items-center gap-2;
+  }
+
+  /* Variants */
+  .ideasui-empty-state--bordered {
+    @apply border-border-base rounded-2xl border border-dashed bg-transparent;
+  }
+
+  .ideasui-empty-state--surface {
+    @apply border-border-base bg-surface-subtle rounded-2xl border;
+  }
+
+  .ideasui-empty-state--minimal {
+    @apply bg-transparent;
+  }
+
+  /* Sizes */
+  .ideasui-empty-state--sm {
+    @apply gap-3 px-4 py-6;
+  }
+
+  .ideasui-empty-state--md {
+    @apply gap-4 px-6 py-10;
+  }
+
+  .ideasui-empty-state--lg {
+    @apply gap-5 px-8 py-14;
+  }
+
+  /* Alignment */
+  .ideasui-empty-state--align-center {
+    @apply items-center text-center;
+  }
+
+  .ideasui-empty-state--align-start {
+    @apply items-start text-start;
+  }
+
+  /* Media variants */
+  .ideasui-empty-state__media--default {
+    @apply text-content-muted;
+  }
+
+  .ideasui-empty-state__media--icon {
+    @apply bg-surface-muted text-content-primary size-12 rounded-2xl;
+  }
+
+  .ideasui-empty-state__media--outline {
+    @apply border-border-base bg-surface text-content-primary size-12 rounded-2xl border shadow-xs;
+  }
+}

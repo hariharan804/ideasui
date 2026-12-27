@@ -36,6 +36,7 @@ export type {
   PaginationProps,
   PaginationRadius,
   PaginationSize,
+  PaginationSlotProps,
   PaginationSummaryInfo,
   PaginationVariant,
 } from './pagination.types';
