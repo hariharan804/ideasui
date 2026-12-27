@@ -28,6 +28,8 @@
     "(media)/divider",
     "(media)/chip",
     "(media)/badge",
+    "---Data Display---",
+    "(data-display)/table",
     "---Feedback---",
     "(feedback)/skeleton",
     "(feedback)/spinner",

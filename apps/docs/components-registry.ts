@@ -276,6 +276,15 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Popover',
   },
+  table: {
+    category: 'data-display',
+    description:
+      'Accessible, customizable enterprise table with compound and shorthand APIs, framing variants, sticky headers, and empty/loading states',
+    href: '/react/docs/components/table',
+    name: 'table',
+    status: 'new',
+    title: 'Table',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -306,6 +315,7 @@ const componentRelationships: Record<string, string[]> = {
   spinner: ['skeleton', 'button', 'card'],
   stack: ['box', 'grid', 'divider'],
   switch: ['checkbox', 'radio', 'inputfield'],
+  table: ['pagination', 'card', 'chip'],
   tabs: ['link', 'card', 'button'],
   text: ['button', 'divider', 'inputfield'],
   tooltip: ['modal', 'dropdownmenu', 'button'],

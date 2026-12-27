@@ -2729,6 +2729,69 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  table: [
+    {
+      componentName: 'Table',
+      title: 'Table BEM Classes',
+      description: 'Namespaced BEM classes for Table and all semantic sub-components.',
+      classes: [
+        {
+          name: '.ideasui-table__wrapper',
+          target: 'Wrapper',
+          description: 'Responsive overflow-x-auto scroll container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table',
+          target: 'Table',
+          description: 'Root semantic <table> element.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-table__caption',
+          target: 'Caption',
+          description: 'Accessible <caption> title/summary element.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__header',
+          target: 'Header',
+          description: 'Semantic <thead> section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__body',
+          target: 'Body',
+          description: 'Semantic <tbody> section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__footer',
+          target: 'Footer',
+          description: 'Semantic <tfoot> summary section.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__row',
+          target: 'Row',
+          description: 'Semantic <tr> table row.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__head',
+          target: 'Head',
+          description: 'Semantic <th> header cell (defaults scope="col").',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-table__cell',
+          target: 'Cell',
+          description: 'Semantic <td> data cell.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;

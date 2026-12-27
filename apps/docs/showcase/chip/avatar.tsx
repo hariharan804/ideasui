@@ -6,8 +6,8 @@ import { Chip, ChipAvatar } from '@ideasui/react';
 export default function ChipAvatarDemo(): JSX.Element {
   return (
     <div className="flex flex-wrap items-center justify-center gap-4 p-4">
-      <Chip size="md" startContent={<ChipAvatar name="Jane Doe" />}>
-        Jane Doe
+      <Chip size="md" startContent={<ChipAvatar name="Hariharan" />}>
+        Hariharan
       </Chip>
       <Chip
         color="primary"

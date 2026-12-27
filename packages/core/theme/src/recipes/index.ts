@@ -1,4 +1,5 @@
 /* ### EXPORT RECIPES HERE ### */
+export * from './table';
 export * from './sidebar';
 export * from './pagination';
 export * from './spinner';

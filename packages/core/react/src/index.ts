@@ -1,3 +1,4 @@
+export * from '@ideasui/table';
 export * from '@ideasui/sidebar';
 export * from '@ideasui/pagination';
 export * from '@ideasui/spinner';

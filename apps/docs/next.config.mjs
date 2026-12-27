@@ -3,6 +3,10 @@ import { createMDX } from 'fumadocs-mdx/next';
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  onDemandEntries: {
+    maxInactiveAge: 30 * 1000,
+    pagesBufferLength: 2,
+  },
   transpilePackages: ['@ideasui/react', '@ideasui/theme', '@ideasui/utils'],
   experimental: {
     optimizePackageImports: ['lucide-react', 'fumadocs-ui', 'motion', 'framer-motion'],
@@ -69,7 +73,10 @@ const nextConfig = {
       },
     ];
   },
-  webpack: (config, { isServer }) => {
+  webpack: (config, { isServer, dev }) => {
+    if (dev && config.cache && typeof config.cache === 'object') {
+      config.cache.maxMemoryGenerations = 1;
+    }
     if (!isServer) {
       config.resolve.fallback = {
         ...config.resolve.fallback,

@@ -29,8 +29,8 @@ export function InModal(): JSX.Element {
       >
         <div className="flex items-center justify-between gap-4 py-2">
           <div>
-            <p className="text-content-primary text-sm font-medium">Ava Patel</p>
-            <p className="text-content-muted text-xs">ava@company.com</p>
+            <p className="text-content-primary text-sm font-medium">Hariharan</p>
+            <p className="text-content-muted text-xs">hari@company.com</p>
           </div>
           <DropdownMenu
             items={[

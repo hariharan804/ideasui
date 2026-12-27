@@ -59,11 +59,11 @@ export function CardLoading() {
         <CardFooter hasDivider justify="between">
           <HStack align="center" gap="2">
             <SkeletonAvatar isLoaded={isLoaded} size="sm">
-              <Avatar name="Jane Doe" size="sm" />
+              <Avatar name="Lavanya" size="sm" />
             </SkeletonAvatar>
             <Skeleton h="3" isLoaded={isLoaded} w="20">
               <Text size="xs" weight="medium">
-                Jane Doe
+                Lavanya
               </Text>
             </Skeleton>
           </HStack>

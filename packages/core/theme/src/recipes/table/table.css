@@ -1,0 +1,145 @@
+/**
+ * Table Component CSS
+ * Standalone BEM styles inside @layer components with OKLCH tokens and RTL logical alignment.
+ */
+
+@layer components {
+  .ideasui-table__wrapper {
+    @apply border-border-base bg-surface focus-visible:outline-border-focus relative w-full overflow-x-auto rounded-xl border outline-none focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .ideasui-table {
+    @apply text-content-primary w-full border-collapse text-start text-sm;
+  }
+
+  .ideasui-table[data-variant='bordered'] .ideasui-table__head,
+  .ideasui-table[data-variant='bordered'] .ideasui-table__cell {
+    @apply border-border-base border-e last:border-e-0;
+  }
+
+  .ideasui-table[data-variant='striped'] .ideasui-table__row:nth-child(even) {
+    @apply bg-surface-subtle/60;
+  }
+
+  .ideasui-table[data-variant='minimal'] .ideasui-table__header {
+    @apply border-border-base border-b bg-transparent;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='minimal']) {
+    @apply border-0 bg-transparent;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='elevated']) {
+    @apply shadow-sm;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='inset']) {
+    @apply bg-surface-subtle rounded-2xl border-0 p-2;
+  }
+
+  .ideasui-table__wrapper[data-has-pinned='true']:has(.ideasui-table[data-variant='inset']) {
+    padding-inline: 0;
+    padding-block-end: 0;
+  }
+
+  .ideasui-table[data-variant='inset'] {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .ideasui-table[data-variant='inset'] .ideasui-table__header,
+  .ideasui-table[data-variant='inset'] .ideasui-table__header .ideasui-table__row,
+  .ideasui-table[data-variant='inset'] .ideasui-table__header .ideasui-table__head {
+    background-color: transparent;
+  }
+
+  .ideasui-table[data-variant='inset'] .ideasui-table__body {
+    @apply bg-surface;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='floating']) {
+    @apply border-0 bg-transparent p-0;
+  }
+
+  .ideasui-table[data-variant='floating'] {
+    border-collapse: separate;
+    border-spacing: 0 0.5rem;
+  }
+
+  .ideasui-table[data-variant='floating'] .ideasui-table__header,
+  .ideasui-table[data-variant='floating'] .ideasui-table__header .ideasui-table__row {
+    background-color: transparent;
+  }
+
+  .ideasui-table[data-variant='floating'] .ideasui-table__body .ideasui-table__row {
+    @apply bg-surface shadow-xs;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='glass']) {
+    @apply bg-surface/65 border-border-base/50 rounded-2xl border shadow-sm backdrop-blur-md;
+  }
+
+  .ideasui-table__wrapper:has(.ideasui-table[data-variant='soft']) {
+    @apply bg-primary-subtle border-primary/20 rounded-2xl border p-2;
+  }
+
+  .ideasui-table[data-variant='soft'] {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .ideasui-table[data-variant='soft'] .ideasui-table__header,
+  .ideasui-table[data-variant='soft'] .ideasui-table__header .ideasui-table__row {
+    background-color: transparent;
+  }
+
+  .ideasui-table[data-variant='soft'] .ideasui-table__head {
+    @apply text-primary;
+  }
+
+  .ideasui-table__caption {
+    @apply text-content-muted px-4 py-2.5 text-start text-xs;
+  }
+
+  .ideasui-table__header {
+    @apply bg-surface-subtle text-content-secondary;
+  }
+
+  .ideasui-table__body {
+    @apply divide-border-base divide-y;
+  }
+
+  .ideasui-table__footer {
+    @apply bg-surface-subtle border-border-base text-content-primary border-t font-medium;
+  }
+
+  .ideasui-table__row {
+    @apply transition-colors duration-150;
+  }
+
+  .ideasui-table__head {
+    @apply text-content-secondary px-4 py-3 align-middle text-xs font-semibold whitespace-nowrap;
+  }
+
+  .ideasui-table__cell {
+    @apply text-content-primary px-4 py-3 align-middle text-sm;
+  }
+
+  .ideasui-table__sort-button {
+    @apply hover:text-content-primary focus-visible:outline-border-focus inline-flex w-full cursor-pointer items-center justify-between gap-2 rounded text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2;
+  }
+
+  .ideasui-table__selection-cell {
+    @apply w-11 px-3 text-center align-middle;
+  }
+
+  .ideasui-table__checkbox {
+    @apply inline-flex items-center justify-center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-table__row {
+      transition: none;
+    }
+  }
+}

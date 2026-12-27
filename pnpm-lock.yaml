@@ -850,6 +850,56 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/pagination:
+    dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/popover:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/radio:
     dependencies:
       '@ideasui/theme':
@@ -903,7 +953,54 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/sidebar:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/skeleton:
+    dependencies:
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/spinner:
     dependencies:
       '@ideasui/theme':
         specifier: workspace:*
@@ -972,6 +1069,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/table:
+    dependencies:
+      '@ideasui/checkbox':
+        specifier: workspace:*
+        version: link:../checkbox
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/tabs:
     dependencies:
       '@ideasui/theme':
@@ -1005,6 +1127,34 @@ importers:
       '@ideasui/utils':
         specifier: workspace:*
         version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/tooltip:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
     devDependencies:
       clean-package:
         specifier: ^2.2.0
@@ -1097,21 +1247,36 @@ importers:
       '@ideasui/overlay':
         specifier: workspace:*
         version: link:../overlay
+      '@ideasui/pagination':
+        specifier: workspace:*
+        version: link:../../components/pagination
+      '@ideasui/popover':
+        specifier: workspace:*
+        version: link:../../components/popover
       '@ideasui/radio':
         specifier: workspace:*
         version: link:../../components/radio
       '@ideasui/select':
         specifier: workspace:*
         version: link:../../components/select
+      '@ideasui/sidebar':
+        specifier: workspace:*
+        version: link:../../components/sidebar
       '@ideasui/skeleton':
         specifier: workspace:*
         version: link:../../components/skeleton
+      '@ideasui/spinner':
+        specifier: workspace:*
+        version: link:../../components/spinner
       '@ideasui/stack':
         specifier: workspace:*
         version: link:../../components/stack
       '@ideasui/switch':
         specifier: workspace:*
         version: link:../../components/switch
+      '@ideasui/table':
+        specifier: workspace:*
+        version: link:../../components/table
       '@ideasui/tabs':
         specifier: workspace:*
         version: link:../../components/tabs
@@ -1121,6 +1286,9 @@ importers:
       '@ideasui/theme':
         specifier: workspace:*
         version: link:../theme
+      '@ideasui/tooltip':
+        specifier: workspace:*
+        version: link:../../components/tooltip
       '@ideasui/utils':
         specifier: workspace:*
         version: link:../../utils

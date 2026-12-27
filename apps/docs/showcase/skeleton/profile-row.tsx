@@ -34,14 +34,14 @@ export function ProfileRow() {
             role="status"
           >
             <SkeletonAvatar isLoaded={isLoaded} size="lg">
-              <Avatar name="Jane Doe" size="lg" />
+              <Avatar name="Hariharan" size="lg" />
             </SkeletonAvatar>
 
             <VStack className="min-w-0 flex-1" gap="1.5">
               <HStack align="center" gap="2">
                 <Skeleton h="4" isLoaded={isLoaded} radius="md" w="28">
                   <Text size="sm" weight="semibold">
-                    Jane Doe
+                    Hariharan
                   </Text>
                 </Skeleton>
                 <Skeleton h="4" isLoaded={isLoaded} radius="full" w="14">

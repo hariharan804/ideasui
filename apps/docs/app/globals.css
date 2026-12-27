@@ -217,11 +217,11 @@ main:has(.hero-section) {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border) / 0.3;
+  background: oklch(var(--ideasui-color-content-muted) / 0.3);
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-border) / 0.5;
+  background: oklch(var(--ideasui-color-content-muted) / 0.5);
 }
 
 /* Hide scrollbar utility for touch scrollbars */

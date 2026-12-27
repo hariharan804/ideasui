@@ -30,6 +30,7 @@ import * as PopoverDemos from './popover';
 import * as SpinnerDemos from './spinner';
 import * as PaginationDemos from './pagination';
 import * as SidebarDemos from './sidebar';
+import * as TableDemos from './table';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -1489,6 +1490,80 @@ export const demos: Record<string, DemoItem> = {
   'tooltip-rtl': {
     component: TooltipDemos.Rtl,
     file: 'tooltip/rtl.tsx',
+  },
+
+  // Table demos
+  'table-default': {
+    component: TableDemos.Default,
+    file: 'table/default.tsx',
+  },
+  'table-shorthand': {
+    component: TableDemos.Shorthand,
+    file: 'table/shorthand.tsx',
+  },
+  'table-variants': {
+    component: TableDemos.Variants,
+    file: 'table/variants.tsx',
+  },
+  'table-sizes': {
+    component: TableDemos.Sizes,
+    file: 'table/sizes.tsx',
+  },
+  'table-hoverable': {
+    component: TableDemos.Hoverable,
+    file: 'table/hoverable.tsx',
+  },
+  'table-footer': {
+    component: TableDemos.Footer,
+    file: 'table/footer.tsx',
+  },
+  'table-sticky-header': {
+    component: TableDemos.StickyHeader,
+    file: 'table/sticky-header.tsx',
+  },
+  'table-empty': {
+    component: TableDemos.Empty,
+    file: 'table/empty.tsx',
+  },
+  'table-rich-cells': {
+    component: TableDemos.RichCells,
+    file: 'table/rich-cells.tsx',
+  },
+  'table-responsive': {
+    component: TableDemos.Responsive,
+    file: 'table/responsive.tsx',
+  },
+  'table-sorting': {
+    component: TableDemos.Sorting,
+    file: 'table/sorting.tsx',
+  },
+  'table-selection': {
+    component: TableDemos.Selection,
+    file: 'table/selection.tsx',
+  },
+  'table-expandable-rows': {
+    component: TableDemos.ExpandableRows,
+    file: 'table/expandable-rows.tsx',
+  },
+  'table-column-resizing': {
+    component: TableDemos.ColumnResizing,
+    file: 'table/column-resizing.tsx',
+  },
+  'table-with-pagination': {
+    component: TableDemos.WithPagination,
+    file: 'table/with-pagination.tsx',
+  },
+  'table-custom-cells': {
+    component: TableDemos.CustomCells,
+    file: 'table/custom-cells.tsx',
+  },
+  'table-pinned-columns': {
+    component: TableDemos.PinnedColumns,
+    file: 'table/pinned-columns.tsx',
+  },
+  'table-rtl': {
+    component: TableDemos.Rtl,
+    file: 'table/rtl.tsx',
   },
 };
 

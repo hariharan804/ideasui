@@ -42,6 +42,11 @@ const COMPONENT_GROUPS = [
     components: ['image', 'avatar', 'divider', 'chip', 'badge'],
   },
   {
+    category: 'DataDisplay',
+    title: 'Data Display',
+    components: ['table'],
+  },
+  {
     category: 'Typography',
     title: 'Typography',
     components: ['text', 'kbd'],

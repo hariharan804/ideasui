@@ -59,6 +59,7 @@
     "react-dom": ">=18"
   },
   "dependencies": {
+    "@ideasui/table": "workspace:*",
     "@ideasui/sidebar": "workspace:*",
     "@ideasui/pagination": "workspace:*",
     "@ideasui/spinner": "workspace:*",
