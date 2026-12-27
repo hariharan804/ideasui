@@ -1,0 +1,25 @@
+@layer components {
+  .ideasui-pagination {
+    @apply flex w-full flex-wrap items-center gap-3;
+  }
+
+  .ideasui-pagination__list {
+    @apply flex flex-wrap items-center gap-1;
+  }
+
+  .ideasui-pagination__item {
+    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary focus-visible:outline-border-focus inline-flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-md px-2.5 text-sm font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-45;
+  }
+
+  .ideasui-pagination__item--active {
+    @apply bg-primary text-on-primary;
+  }
+
+  .ideasui-pagination__ellipsis {
+    @apply text-content-muted inline-flex h-9 min-w-9 items-center justify-center select-none;
+  }
+
+  .ideasui-pagination__info {
+    @apply text-content-secondary text-sm;
+  }
+}

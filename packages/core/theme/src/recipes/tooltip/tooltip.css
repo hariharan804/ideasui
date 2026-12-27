@@ -1,0 +1,19 @@
+@layer components {
+  .ideasui-tooltip__content {
+    @apply z-[80] max-w-xs rounded-lg px-2.5 py-1.5 text-xs font-medium shadow-md outline-none select-none;
+    transition:
+      opacity 120ms ease-out,
+      transform 120ms ease-out;
+  }
+
+  .ideasui-tooltip__content[data-entering],
+  .ideasui-tooltip__content[data-exiting] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-tooltip__content {
+      transition: none;
+    }
+  }
+}

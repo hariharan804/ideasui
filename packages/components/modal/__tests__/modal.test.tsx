@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 
 import { createRef } from 'react';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expectAccessible } from '@ideasui/utils/test';
 import { describe, expect, it, vi } from 'vitest';
@@ -110,9 +110,122 @@ describe('Modal Component Suite', () => {
       expect(screen.getByRole('alertdialog')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
     });
+
+    it('supports bottom-sheet placement, mobilePlacement, mobileBreakpoint, and showHandle', () => {
+      const originalMatchMedia = globalThis.matchMedia;
+
+      globalThis.matchMedia = vi.fn().mockImplementation((query: string) => ({
+        matches: query.includes('767.98px'),
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }));
+
+      try {
+        const { rerender } = render(
+          <Modal isOpen showHandle placement="bottom-sheet" title="Filters">
+            Filter options
+          </Modal>,
+        );
+
+        const dialog = screen.getByRole('dialog');
+        // eslint-disable-next-line testing-library/no-node-access
+        const overlay = dialog.closest('[data-slot="modal"]');
+        // eslint-disable-next-line testing-library/no-node-access
+        const handle = dialog.querySelector('[data-slot="modal-handle"]');
+
+        expect(overlay).toHaveAttribute('data-placement', 'bottom-sheet');
+        expect(overlay).toHaveAttribute('data-mobile-placement', 'auto');
+        expect(overlay).toHaveAttribute('data-mobile-breakpoint', '640');
+        expect(overlay).toHaveClass('items-end', 'p-0');
+        expect(handle).toBeInTheDocument();
+        expect(handle).toHaveAttribute('aria-hidden', 'true');
+
+        rerender(
+          <Modal
+            isOpen
+            showHandle
+            mobileBreakpoint="md"
+            mobilePlacement="bottom"
+            placement="center"
+            title="Responsive"
+          >
+            Responsive options
+          </Modal>,
+        );
+
+        // eslint-disable-next-line testing-library/no-node-access
+        const responsiveOverlay = screen.getByRole('dialog').closest('[data-slot="modal"]');
+
+        expect(responsiveOverlay).toHaveAttribute('data-mobile-placement', 'bottom');
+        expect(responsiveOverlay).toHaveAttribute('data-mobile-breakpoint', '768');
+        expect(responsiveOverlay).toHaveAttribute('data-placement', 'bottom-sheet');
+        expect(responsiveOverlay).toHaveClass('items-end', 'p-0');
+      } finally {
+        globalThis.matchMedia = originalMatchMedia;
+      }
+    });
+    it('drags bottom-sheet handle to resize height and auto-closes below dismissHeightThreshold', () => {
+      const onOpenChange = vi.fn();
+
+      render(
+        <Modal
+          isOpen
+          showHandle
+          dismissHeightThreshold={100}
+          placement="bottom-sheet"
+          title="Draggable Sheet"
+          onOpenChange={onOpenChange}
+        >
+          Drag handle content
+        </Modal>,
+      );
+
+      const dialog = screen.getByRole('dialog');
+      // eslint-disable-next-line testing-library/no-node-access
+      const modal = dialog.closest('[data-slot="modal-content"]') as HTMLDivElement;
+      // eslint-disable-next-line testing-library/no-node-access
+      const handle = dialog.querySelector('[data-slot="modal-handle"]') as HTMLDivElement;
+
+      Object.defineProperty(modal, 'getBoundingClientRect', {
+        value: () => ({ height: 300, width: 400, top: 200, bottom: 500, left: 0, right: 400 }),
+      });
+
+      expect(handle).toHaveAttribute('data-draggable', 'true');
+
+      /* eslint-disable testing-library/prefer-user-event -- userEvent does not support coordinate-based pointer dragging */
+      fireEvent.pointerDown(handle, { pointerId: 1, clientY: 200 });
+      fireEvent.pointerMove(handle, { pointerId: 1, clientY: 120 });
+      expect(modal.style.height).toBe('380px');
+
+      fireEvent.pointerUp(handle, { pointerId: 1, clientY: 120 });
+      expect(onOpenChange).not.toHaveBeenCalled();
+
+      fireEvent.pointerDown(handle, { pointerId: 2, clientY: 120 });
+      fireEvent.pointerMove(handle, { pointerId: 2, clientY: 420 });
+      fireEvent.pointerUp(handle, { pointerId: 2, clientY: 420 });
+      /* eslint-enable testing-library/prefer-user-event */
+      expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
   });
 
   describe('Accessibility', () => {
+    it('open bottom-sheet modal has zero a11y violations', async () => {
+      const { baseElement } = render(
+        <Modal
+          isOpen
+          showHandle
+          description="Refine search results."
+          footer={<button type="button">Apply</button>}
+          placement="bottom-sheet"
+          title="Filters"
+        >
+          Choose one or more categories.
+        </Modal>,
+      );
+
+      await expectAccessible(baseElement);
+    });
     it('open shorthand modal has zero a11y violations', async () => {
       const { baseElement } = render(
         <Modal

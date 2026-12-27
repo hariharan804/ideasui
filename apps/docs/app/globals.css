@@ -30,6 +30,7 @@ html {
 html[style*='overflow: hidden'],
 body[style*='overflow: hidden'] {
   overflow-y: scroll !important;
+  overscroll-behavior: none;
   padding-right: 0 !important;
 }
 

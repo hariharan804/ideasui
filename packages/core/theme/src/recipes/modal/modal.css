@@ -12,6 +12,7 @@
   html[style*='overflow: hidden'],
   body[style*='overflow: hidden'] {
     overflow-y: scroll !important;
+    overscroll-behavior: none;
     padding-right: 0 !important;
   }
 
@@ -35,8 +36,19 @@
     }
   }
 
+  @keyframes ideasui-modal-sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   .ideasui-modal__overlay {
-    @apply fixed inset-0 z-[70] flex justify-center p-4 outline-none;
+    @apply fixed inset-0 z-[70] flex justify-center overscroll-none p-4 outline-none;
     animation: ideasui-modal-overlay-in 160ms ease-out both;
   }
 
@@ -58,12 +70,43 @@
       transform 140ms ease-out;
   }
 
+  .ideasui-modal__overlay[data-placement='bottom-sheet'] {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .ideasui-modal__overlay[data-placement='bottom-sheet'] .ideasui-modal__dialog {
+    animation: ideasui-modal-sheet-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    border-start-start-radius: var(--ideasui-radius-2xl);
+    border-start-end-radius: var(--ideasui-radius-2xl);
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    border-block-end-width: 0;
+  }
+
+  .ideasui-modal__overlay[data-placement='bottom-sheet'][data-exiting] .ideasui-modal__dialog {
+    opacity: 0;
+    transform: translateY(100%);
+    transition:
+      opacity 180ms ease-in,
+      transform 180ms cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  .ideasui-modal__handle {
+    @apply flex w-full shrink-0 cursor-grab touch-none items-center justify-center pt-3 pb-1 select-none active:cursor-grabbing;
+  }
+
+  .ideasui-modal__handle::before {
+    content: '';
+    @apply bg-border-base block h-1.5 w-10 rounded-full;
+  }
+
   .ideasui-modal__header {
     @apply flex flex-col gap-1 px-6 pt-5 pb-3;
   }
 
   .ideasui-modal__title {
-    @apply text-content-primary pr-8 text-lg leading-snug font-semibold;
+    @apply text-content-primary pe-8 text-lg leading-snug font-semibold;
   }
 
   .ideasui-modal__description {
@@ -79,12 +122,13 @@
   }
 
   .ideasui-modal__close-button {
-    @apply text-content-muted hover:bg-surface-muted hover:text-content-primary data-[focus-visible]:outline-border-focus absolute top-4 right-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
+    @apply text-content-muted hover:bg-surface-muted hover:text-content-primary data-[focus-visible]:outline-border-focus absolute end-4 top-4 inline-flex size-8 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .ideasui-modal__overlay,
     .ideasui-modal__dialog,
+    .ideasui-modal__handle,
     .ideasui-modal__close-button {
       animation: none;
       transition: none;

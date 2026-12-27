@@ -1055,6 +1055,10 @@ export const demos: Record<string, DemoItem> = {
     component: ModalDemos.Placement,
     file: 'modal/placement.tsx',
   },
+  'modal-bottom-sheet': {
+    component: ModalDemos.BottomSheet,
+    file: 'modal/bottom-sheet.tsx',
+  },
   'modal-scroll': {
     component: ModalDemos.Scroll,
     file: 'modal/scroll.tsx',
@@ -1116,6 +1120,10 @@ export const demos: Record<string, DemoItem> = {
   'dropdown-menu-in-modal': {
     component: DropdownMenuDemos.InModal,
     file: 'dropdown-menu/in-modal.tsx',
+  },
+  'dropdown-menu-icon-trigger': {
+    component: DropdownMenuDemos.IconTrigger,
+    file: 'dropdown-menu/icon-trigger.tsx',
   },
 };
 

@@ -6,7 +6,7 @@ import type { JSX } from 'react';
 import { useState } from 'react';
 import { Button, Modal } from '@ideasui/react';
 
-const PLACEMENTS: readonly ModalPlacement[] = ['center', 'top', 'bottom'];
+const PLACEMENTS: readonly ModalPlacement[] = ['center', 'top', 'bottom', 'bottom-sheet'];
 
 export function Placement(): JSX.Element {
   const [placement, setPlacement] = useState<ModalPlacement | null>(null);
@@ -33,7 +33,7 @@ export function Placement(): JSX.Element {
           }
         }}
       >
-        Anchor dialogs to the center, top, or bottom edge of the viewport.
+        Anchor dialogs to the center, top, bottom, or flush bottom-sheet edge of the viewport.
       </Modal>
     </div>
   );

@@ -1,0 +1,32 @@
+@layer components {
+  .ideasui-sidebar {
+    @apply border-border-base bg-surface text-content-primary relative flex h-full w-64 shrink-0 flex-col border-e transition-[width] duration-200 ease-out;
+  }
+
+  .ideasui-sidebar[data-collapsed='true'] {
+    @apply w-16;
+  }
+
+  .ideasui-sidebar__header {
+    @apply border-border-base flex shrink-0 items-center gap-2 overflow-hidden border-b px-4 py-3;
+  }
+
+  .ideasui-sidebar__content {
+    @apply flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3;
+  }
+
+  .ideasui-sidebar__footer {
+    @apply border-border-base flex shrink-0 items-center gap-2 overflow-hidden border-t px-4 py-3;
+  }
+
+  .ideasui-sidebar__item {
+    @apply text-content-secondary hover:bg-surface-muted hover:text-content-primary data-[active=true]:bg-primary-subtle data-[active=true]:text-primary flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-sidebar,
+    .ideasui-sidebar__item {
+      transition: none;
+    }
+  }
+}

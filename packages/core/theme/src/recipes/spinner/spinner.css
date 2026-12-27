@@ -1,0 +1,63 @@
+@layer components {
+  @keyframes ideasui-spinner-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ideasui-spinner-pulse {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ideasui-spinner-bar {
+    0%,
+    100% {
+      transform: scaleY(0.4);
+      opacity: 0.5;
+    }
+    50% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  .ideasui-spinner {
+    @apply inline-flex items-center justify-center gap-2;
+  }
+
+  .ideasui-spinner__indicator {
+    @apply relative inline-flex shrink-0 items-center justify-center;
+  }
+
+  .ideasui-spinner__svg {
+    animation: ideasui-spinner-spin var(--ideasui-spinner-duration, 750ms) linear infinite;
+  }
+
+  .ideasui-spinner__dot {
+    animation: ideasui-spinner-pulse var(--ideasui-spinner-duration, 1000ms) ease-in-out infinite;
+  }
+
+  .ideasui-spinner__bar {
+    animation: ideasui-spinner-bar var(--ideasui-spinner-duration, 900ms) ease-in-out infinite;
+  }
+
+  .ideasui-spinner__overlay {
+    @apply inset-0 z-[75] flex items-center justify-center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-spinner__indicator,
+    .ideasui-spinner__indicator * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

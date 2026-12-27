@@ -2397,6 +2397,12 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
           type: 'element',
         },
         {
+          name: '.ideasui-modal__handle',
+          target: 'Handle',
+          description: 'Optional grab-handle pill rendered at the top of bottom sheets.',
+          type: 'element',
+        },
+        {
           name: '.ideasui-modal__close-button',
           target: 'CloseButton',
           description: 'Top-right accessible close button.',

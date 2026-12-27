@@ -1,4 +1,9 @@
 /* ### IMPORT RECIPES HERE ### */
+@import './sidebar/sidebar.css';
+@import './pagination/pagination.css';
+@import './spinner/spinner.css';
+@import './popover/popover.css';
+@import './tooltip/tooltip.css';
 @import './dropdown-menu/dropdown-menu.css';
 @import './modal/modal.css';
 @import './select/select.css';

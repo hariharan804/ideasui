@@ -4,7 +4,16 @@ import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 export type ModalSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
 
 /** Vertical positioning of the modal dialog inside the viewport. */
-export type ModalPlacement = 'center' | 'top' | 'bottom';
+export type ModalPlacement = 'center' | 'top' | 'bottom' | 'bottom-sheet';
+
+/** Responsive placement behavior on mobile viewports. */
+export type ModalMobilePlacement = 'auto' | 'bottom';
+
+/** Named breakpoint presets for `mobileBreakpoint`. */
+export type ModalBreakpoint = 'sm' | 'md' | 'lg' | 'xl';
+
+/** Breakpoint (named preset or pixel width) below which `mobilePlacement="bottom"` activates. */
+export type ModalMobileBreakpoint = ModalBreakpoint | number;
 
 /** Backdrop appearance behind the modal dialog. */
 export type ModalBackdropVariant = 'opaque' | 'blur' | 'transparent';
@@ -28,6 +37,7 @@ export interface ModalClassNames {
   readonly body?: string;
   readonly footer?: string;
   readonly closeButton?: string;
+  readonly handle?: string;
 }
 
 /** Props for the root Modal component (supports both Compound and Shorthand APIs). */
@@ -42,6 +52,16 @@ export interface ModalProps {
   readonly size?: ModalSize;
   /** Vertical positioning inside the viewport. @default 'center' */
   readonly placement?: ModalPlacement;
+  /** Responsive placement below `mobileBreakpoint`. @default 'auto' */
+  readonly mobilePlacement?: ModalMobilePlacement;
+  /** Viewport width breakpoint (preset `'sm' | 'md' | 'lg' | 'xl'` or px number) below which `mobilePlacement="bottom"` activates. @default 640 */
+  readonly mobileBreakpoint?: ModalMobileBreakpoint;
+  /** Renders a top grab-handle indicator (`data-slot="modal-handle"`). @default false */
+  readonly showHandle?: boolean;
+  /** Enables dragging the bottom-sheet handle to resize height or dismiss. @default true */
+  readonly isSheetDraggable?: boolean;
+  /** Height in pixels below which releasing a dragged bottom sheet auto-closes it. @default 100 */
+  readonly dismissHeightThreshold?: number;
   /** Backdrop style. @default 'opaque' */
   readonly backdrop?: ModalBackdropVariant;
   /** Scroll container mode. @default 'inside' */

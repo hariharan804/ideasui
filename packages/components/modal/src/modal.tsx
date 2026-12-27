@@ -1,9 +1,10 @@
 'use client';
 
 import type { ModalProps } from './modal.types';
+import type { UseBottomSheetDragReturn } from './use-bottom-sheet';
 import type { JSX } from 'react';
 
-import { forwardRef, useCallback, useId, useMemo, useState } from 'react';
+import { forwardRef, useCallback, useId, useState } from 'react';
 import {
   Dialog as AriaDialog,
   Modal as AriaModal,
@@ -19,6 +20,53 @@ import { ModalDescription } from './modal-description';
 import { ModalFooter } from './modal-footer';
 import { ModalHeader } from './modal-header';
 import { ModalTitle } from './modal-title';
+import {
+  resolveBreakpointPx,
+  useBottomSheetDrag,
+  useIsBelowBreakpoint,
+  useMergedDialogRef,
+  usePreventWindowScroll,
+} from './use-bottom-sheet';
+
+const DEFAULT_DISMISS_HEIGHT_THRESHOLD = 100;
+
+function resolveModalLayout(
+  placement: NonNullable<ModalProps['placement']>,
+  mobilePlacement: NonNullable<ModalProps['mobilePlacement']>,
+  showHandle: boolean,
+  isBelowBreakpoint: boolean,
+): { effectivePlacement: NonNullable<ModalProps['placement']>; shouldShowHandle: boolean } {
+  const effectivePlacement =
+    mobilePlacement === 'bottom' && isBelowBreakpoint ? 'bottom-sheet' : placement;
+  const shouldShowHandle =
+    showHandle && (effectivePlacement === 'bottom-sheet' || mobilePlacement !== 'bottom');
+
+  return { effectivePlacement, shouldShowHandle };
+}
+
+function renderModalHandle(
+  shouldShowHandle: boolean,
+  canDragSheet: boolean,
+  className: string,
+  dragHandlers: UseBottomSheetDragReturn,
+): JSX.Element | null {
+  if (!shouldShowHandle) {
+    return null;
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={className}
+      data-draggable={canDragSheet ? 'true' : undefined}
+      data-slot="modal-handle"
+      onPointerCancel={dragHandlers.onPointerCancel}
+      onPointerDown={dragHandlers.onPointerDown}
+      onPointerMove={dragHandlers.onPointerMove}
+      onPointerUp={dragHandlers.onPointerUp}
+    />
+  );
+}
 
 function renderModalShorthand(props: ModalProps): JSX.Element {
   const {
@@ -61,6 +109,11 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
     onOpenChange,
     size = 'md',
     placement = 'center',
+    mobilePlacement = 'auto',
+    mobileBreakpoint = 640,
+    showHandle = false,
+    isSheetDraggable = true,
+    dismissHeightThreshold = DEFAULT_DISMISS_HEIGHT_THRESHOLD,
     backdrop = 'opaque',
     scrollBehavior = 'inside',
     role = 'dialog',
@@ -96,22 +149,43 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
     handleOpenChange(false);
   }, [handleOpenChange]);
 
-  const styles = useMemo(
-    () => modalRecipe({ size, placement, backdrop, scrollBehavior }),
-    [size, placement, backdrop, scrollBehavior],
-  );
+  usePreventWindowScroll(isOpen);
 
-  const contextValue = useMemo(
-    () => ({ size, descriptionId, close, styles, classNames }),
-    [size, descriptionId, close, styles, classNames],
+  const { internalDialogRef, setDialogRef } = useMergedDialogRef(reference);
+  const breakpointPx = resolveBreakpointPx(mobileBreakpoint);
+  const isBelowBreakpoint = useIsBelowBreakpoint(mobilePlacement === 'bottom', breakpointPx);
+  const { effectivePlacement, shouldShowHandle } = resolveModalLayout(
+    placement,
+    mobilePlacement,
+    showHandle,
+    isBelowBreakpoint,
   );
+  const canDragSheet = effectivePlacement === 'bottom-sheet' && isSheetDraggable;
+  const dragHandlers = useBottomSheetDrag({
+    enabled: canDragSheet,
+    isOpen,
+    dismissHeightThreshold,
+    dialogRef: internalDialogRef,
+    onDismiss: close,
+  });
 
+  const styles = modalRecipe({
+    size,
+    placement: effectivePlacement,
+    backdrop,
+    scrollBehavior,
+  });
+
+  const contextValue = { size, descriptionId, close, styles, classNames };
   const hasShorthand = title !== undefined || description !== undefined || footer !== undefined;
 
   return (
     <ModalContext.Provider value={contextValue}>
       <AriaModalOverlay
         className={cn(styles.overlay(), classNames?.overlay)}
+        data-mobile-breakpoint={breakpointPx}
+        data-mobile-placement={mobilePlacement}
+        data-placement={effectivePlacement}
         data-slot="modal"
         isDismissable={isDismissable}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
@@ -124,16 +198,22 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
         onOpenChange={handleOpenChange}
       >
         <AriaModal
-          ref={reference}
+          ref={setDialogRef}
           className={cn(styles.dialog(), classNames?.dialog, className)}
           data-slot="modal-content"
           style={style}
         >
           <AriaDialog
             aria-describedby={descriptionId}
-            className="relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden outline-none"
+            className="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden outline-none"
             role={role}
           >
+            {renderModalHandle(
+              shouldShowHandle,
+              canDragSheet,
+              cn(styles.handle(), classNames?.handle),
+              dragHandlers,
+            )}
             {hideCloseButton ? null : <ModalCloseButton />}
             {hasShorthand ? renderModalShorthand(props) : children}
           </AriaDialog>

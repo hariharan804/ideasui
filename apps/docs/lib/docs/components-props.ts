@@ -6694,11 +6694,55 @@ export const propsDocumentation: PropsDocumentation = {
         },
         {
           name: 'placement',
-          type: '"center" | "top" | "bottom"',
+          type: '"center" | "top" | "bottom" | "bottom-sheet"',
           required: false,
           defaultValue: "'center' */",
           deprecated: false,
           description: "Vertical positioning inside the viewport. @default 'center'",
+        },
+        {
+          name: 'mobilePlacement',
+          type: '"auto" | "bottom"',
+          required: false,
+          defaultValue: "'auto' */",
+          deprecated: false,
+          description: "Responsive placement below `mobileBreakpoint`. @default 'auto'",
+        },
+        {
+          name: 'mobileBreakpoint',
+          type: '"sm" | "md" | "lg" | "xl" | number',
+          required: false,
+          defaultValue: '640 */',
+          deprecated: false,
+          description:
+            "Viewport width breakpoint (preset `'sm' | 'md' | 'lg' | 'xl'` or px number) below which `mobilePlacement=\"bottom\"` activates. @default 640",
+        },
+        {
+          name: 'showHandle',
+          type: 'boolean',
+          required: false,
+          defaultValue: 'false */',
+          deprecated: false,
+          description:
+            'Renders a top grab-handle indicator (`data-slot="modal-handle"`). @default false',
+        },
+        {
+          name: 'isSheetDraggable',
+          type: 'boolean',
+          required: false,
+          defaultValue: 'true */',
+          deprecated: false,
+          description:
+            'Enables dragging the bottom-sheet handle to resize height or dismiss. @default true',
+        },
+        {
+          name: 'dismissHeightThreshold',
+          type: 'number',
+          required: false,
+          defaultValue: '100 */',
+          deprecated: false,
+          description:
+            'Height in pixels below which releasing a dragged bottom sheet auto-closes it. @default 100',
         },
         {
           name: 'backdrop',

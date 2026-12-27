@@ -1,4 +1,9 @@
 /* ### EXPORT RECIPES HERE ### */
+export * from './sidebar';
+export * from './pagination';
+export * from './spinner';
+export * from './popover';
+export * from './tooltip';
 export * from './dropdown-menu';
 export * from './modal';
 export * from './select';

@@ -3,6 +3,7 @@ export { Shorthand } from './shorthand';
 export { Sizes } from './sizes';
 export { Backdrop } from './backdrop';
 export { Placement } from './placement';
+export { BottomSheet } from './bottom-sheet';
 export { Scroll } from './scroll';
 export { Alert } from './alert';
 export { Form } from './form';
