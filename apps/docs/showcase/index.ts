@@ -40,6 +40,11 @@ import * as StepperDemos from './stepper';
 import * as ToastDemos from './toast';
 import * as DatePickerDemos from './date-picker';
 import * as TimePickerDemos from './time-picker';
+import * as CalendarDemos from './calendar';
+import * as RangeCalendarDemos from './range-calendar';
+import * as DateRangePickerDemos from './date-range-picker';
+import * as TimeClockDemos from './time-clock';
+import * as TimeClockPickerDemos from './time-clock-picker';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -2015,6 +2020,160 @@ export const demos: Record<string, DemoItem> = {
   'time-picker-rtl': {
     component: TimePickerDemos.Rtl,
     file: 'time-picker/rtl.tsx',
+  },
+
+  // Calendar demos
+  'calendar-default': {
+    component: CalendarDemos.Default,
+    file: 'calendar/default.tsx',
+  },
+  'calendar-variants': {
+    component: CalendarDemos.Variants,
+    file: 'calendar/variants.tsx',
+  },
+  'calendar-sizes': {
+    component: CalendarDemos.Sizes,
+    file: 'calendar/sizes.tsx',
+  },
+  'calendar-views': {
+    component: CalendarDemos.Views,
+    file: 'calendar/views.tsx',
+  },
+  'calendar-constraints': {
+    component: CalendarDemos.Constraints,
+    file: 'calendar/constraints.tsx',
+  },
+  'calendar-events': {
+    component: CalendarDemos.Events,
+    file: 'calendar/events.tsx',
+  },
+  'calendar-custom-day': {
+    component: CalendarDemos.CustomDay,
+    file: 'calendar/custom-day.tsx',
+  },
+  'calendar-week-numbers': {
+    component: CalendarDemos.WeekNumbers,
+    file: 'calendar/week-numbers.tsx',
+  },
+  'calendar-rtl': {
+    component: CalendarDemos.Rtl,
+    file: 'calendar/rtl.tsx',
+  },
+
+  // RangeCalendar demos
+  'range-calendar-default': {
+    component: RangeCalendarDemos.Default,
+    file: 'range-calendar/default.tsx',
+  },
+  'range-calendar-single-month': {
+    component: RangeCalendarDemos.SingleMonth,
+    file: 'range-calendar/single-month.tsx',
+  },
+  'range-calendar-page-behavior': {
+    component: RangeCalendarDemos.PageBehavior,
+    file: 'range-calendar/page-behavior.tsx',
+  },
+  'range-calendar-constraints': {
+    component: RangeCalendarDemos.Constraints,
+    file: 'range-calendar/constraints.tsx',
+  },
+  'range-calendar-custom-day': {
+    component: RangeCalendarDemos.CustomDay,
+    file: 'range-calendar/custom-day.tsx',
+  },
+  'range-calendar-rtl': {
+    component: RangeCalendarDemos.Rtl,
+    file: 'range-calendar/rtl.tsx',
+  },
+
+  // DateRangePicker demos
+  'date-range-picker-default': {
+    component: DateRangePickerDemos.Default,
+    file: 'date-range-picker/default.tsx',
+  },
+  'date-range-picker-presets': {
+    component: DateRangePickerDemos.Presets,
+    file: 'date-range-picker/presets.tsx',
+  },
+  'date-range-picker-single-month': {
+    component: DateRangePickerDemos.SingleMonth,
+    file: 'date-range-picker/single-month.tsx',
+  },
+  'date-range-picker-constraints': {
+    component: DateRangePickerDemos.Constraints,
+    file: 'date-range-picker/constraints.tsx',
+  },
+  'date-range-picker-variants-sizes': {
+    component: DateRangePickerDemos.VariantsSizes,
+    file: 'date-range-picker/variants-sizes.tsx',
+  },
+  'date-range-picker-apply-cancel': {
+    component: DateRangePickerDemos.ApplyCancel,
+    file: 'date-range-picker/apply-cancel.tsx',
+  },
+  'date-range-picker-rtl': {
+    component: DateRangePickerDemos.Rtl,
+    file: 'date-range-picker/rtl.tsx',
+  },
+
+  // TimeClock demos
+  'time-clock-default': {
+    component: TimeClockDemos.Default,
+    file: 'time-clock/default.tsx',
+  },
+  'time-clock-24h': {
+    component: TimeClockDemos.TwentyFourHour,
+    file: 'time-clock/twenty-four-hour.tsx',
+  },
+  'time-clock-minute-step': {
+    component: TimeClockDemos.MinuteStep,
+    file: 'time-clock/minute-step.tsx',
+  },
+  'time-clock-constraints': {
+    component: TimeClockDemos.Constraints,
+    file: 'time-clock/constraints.tsx',
+  },
+  'time-clock-sizes-variants': {
+    component: TimeClockDemos.SizesVariants,
+    file: 'time-clock/sizes-variants.tsx',
+  },
+  'time-clock-in-drawer': {
+    component: TimeClockDemos.InDrawer,
+    file: 'time-clock/in-drawer.tsx',
+  },
+  'time-clock-rtl': {
+    component: TimeClockDemos.Rtl,
+    file: 'time-clock/rtl.tsx',
+  },
+
+  // TimeClockPicker demos
+  'time-clock-picker-default': {
+    component: TimeClockPickerDemos.Default,
+    file: 'time-clock-picker/default.tsx',
+  },
+  'time-clock-picker-24h': {
+    component: TimeClockPickerDemos.TwentyFourHour,
+    file: 'time-clock-picker/twenty-four-hour.tsx',
+  },
+  'time-clock-picker-constraints': {
+    component: TimeClockPickerDemos.Constraints,
+    file: 'time-clock-picker/constraints.tsx',
+  },
+  'time-clock-picker-sizes-variants': {
+    component: TimeClockPickerDemos.SizesVariants,
+    file: 'time-clock-picker/sizes-variants.tsx',
+  },
+  'time-clock-picker-apply-cancel': {
+    component: TimeClockPickerDemos.ApplyCancel,
+    file: 'time-clock-picker/apply-cancel.tsx',
+  },
+  'time-clock-picker-icons': {
+    component: TimeClockPickerDemos.Icons,
+    file: 'time-clock-picker/icons.tsx',
+  },
+  'time-clock-picker-rtl': {
+    component: TimeClockPickerDemos.Rtl,
+    file: 'time-clock-picker/rtl.tsx',
   },
 };
 

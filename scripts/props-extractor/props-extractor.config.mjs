@@ -1461,6 +1461,51 @@ export const extractConfig = {
         'TimePickerProps',
       ),
     ]),
+    calendar: makeComponent('Calendar', [
+      makeInterface(
+        'Calendar',
+        'Calendar Props',
+        'Standalone interactive Calendar powered by @ideasui/date-core with month/week/year/decade views, events, ISO week numbers, and RTL support',
+        '../../packages/components/calendar/src/calendar.types.ts',
+        'CalendarProps',
+      ),
+    ]),
+    rangeCalendar: makeComponent('RangeCalendar', [
+      makeInterface(
+        'RangeCalendar',
+        'RangeCalendar Props',
+        'Standalone multi-month RangeCalendar powered by @ideasui/date-core with live hover preview, span constraints, custom day rendering, and RTL support',
+        '../../packages/components/range-calendar/src/range-calendar.types.ts',
+        'RangeCalendarProps',
+      ),
+    ]),
+    dateRangePicker: makeComponent('DateRangePicker', [
+      makeInterface(
+        'DateRangePicker',
+        'DateRangePicker Props',
+        'Accessible dual-month DateRangePicker built on @ideasui/range-calendar with presets, span constraints, Apply/Cancel mode, and RTL support',
+        '../../packages/components/date-range-picker/src/date-range-picker.types.ts',
+        'DateRangePickerProps',
+      ),
+    ]),
+    timeClock: makeComponent('TimeClock', [
+      makeInterface(
+        'TimeClock',
+        'TimeClock Props',
+        'Standalone tactile inline analog radial clock face and digital readout supporting 12h/24h dual rings, pointer drag, minute snapping, min/max bounds, and keyboard accessibility',
+        '../../packages/components/time-clock/src/time-clock.types.ts',
+        'TimeClockProps',
+      ),
+    ]),
+    timeClockPicker: makeComponent('TimeClockPicker', [
+      makeInterface(
+        'TimeClockPicker',
+        'TimeClockPicker Props',
+        'Accessible form-field TimeClockPicker wrapping TimeClock inside a floating popover with DatePicker parity',
+        '../../packages/components/time-clock-picker/src/time-clock-picker.types.ts',
+        'TimeClockPickerProps',
+      ),
+    ]),
   },
 };
 export default extractConfig;

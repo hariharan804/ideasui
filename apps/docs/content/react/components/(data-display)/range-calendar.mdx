@@ -1,0 +1,126 @@
+---
+title: Range Calendar
+description: Standalone inline multi-month RangeCalendar powered by @ideasui/date-core with live hover preview, span constraints, custom day rendering, and RTL support.
+category: data-display
+links:
+  npm: true
+  source: range-calendar/src/range-calendar.tsx
+  recipe: core/theme/src/recipes/range-calendar/range-calendar.ts
+  storybook: Data Display/RangeCalendar
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/range-calendar or @ideasui/react.',
+      href: '#installation',
+    },
+    { title: 'Import', description: 'Named exports and range helpers.', href: '#import' },
+    {
+      title: 'Usage',
+      description: 'Dual-month booking calendar with live night count.',
+      href: '#usage',
+    },
+    {
+      title: 'Single Month',
+      description: 'Compact single-month layout for sidebars and mobile.',
+      href: '#single-month',
+    },
+    {
+      title: 'Page Behavior',
+      description: 'Step by one month or all visible months.',
+      href: '#page-behavior',
+    },
+    {
+      title: 'Constraints',
+      description: 'minSpanDays, maxSpanDays, and blocked blackout dates.',
+      href: '#constraints',
+    },
+    {
+      title: 'Custom Day Cells',
+      description: 'Render nightly hotel prices with renderDay.',
+      href: '#custom-day-cells',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Automatic logical mirroring of range start/end caps.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'ARIA grid roles, live range announcements, and Escape cancel.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for RangeCalendar.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/range-calendar" />
+
+## Import
+
+```tsx
+import {
+  RangeCalendar,
+  fromISODate,
+  toISODate,
+  formatDateValue,
+  normalizeRange,
+} from '@ideasui/react';
+```
+
+## Usage
+
+<Preview name="range-calendar-default" />
+
+## Single Month
+
+<Preview name="range-calendar-single-month" />
+
+## Page Behavior
+
+<Preview name="range-calendar-page-behavior" />
+
+## Constraints
+
+<Preview name="range-calendar-constraints" />
+
+## Custom Day Cells
+
+<Preview name="range-calendar-custom-day" />
+
+## RTL Support
+
+<Preview name="range-calendar-rtl" />
+
+## Accessibility
+
+- Each visible month renders a valid `role="grid"` → `role="row"` (`display: contents`) → `role="gridcell"` → `<button>` tree labeled with the localized month and year.
+- Range endpoints expose `aria-pressed` and the footer announces updates via `role="status"` (`aria-live="polite"`).
+- Pressing `Escape` cancels an in-progress anchor selection cleanly.
+- Range caps use logical CSS rounding (`rounded-s-lg` / `rounded-e-lg`) so RTL layouts mirror automatically.
+- Zero `vitest-axe` violations in automated tests.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="range-calendar" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="rangeCalendar" />
+
+## API Reference
+
+<APIReferenceViewer componentName="rangeCalendar" />

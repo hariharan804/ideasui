@@ -1,0 +1,29 @@
+@layer components {
+  .ideasui-calendar {
+    @apply text-content-primary inline-flex flex-col gap-3 rounded-2xl p-3.5 transition-colors;
+  }
+
+  .ideasui-calendar__header {
+    @apply flex items-center justify-between gap-2;
+  }
+
+  .ideasui-calendar__cell {
+    @apply text-content-primary relative inline-flex size-8.5 cursor-pointer items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors duration-100;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ideasui-calendar__nav-button {
+    @apply border-border-base bg-surface text-content-secondary inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-calendar,
+    .ideasui-calendar__cell,
+    .ideasui-calendar__nav-button,
+    .ideasui-calendar__title,
+    .ideasui-calendar__period-cell {
+      transition: none;
+    }
+  }
+}

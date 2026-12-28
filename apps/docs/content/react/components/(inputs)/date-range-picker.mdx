@@ -1,0 +1,135 @@
+---
+title: Date Range Picker
+description: Accessible dual-month DateRangePicker built on @ideasui/range-calendar, @ideasui/date-core, and @ideasui/overlay with presets, span constraints, deferred Apply/Cancel mode, and RTL support.
+category: inputs
+links:
+  npm: true
+  source: date-range-picker/src/date-range-picker.tsx
+  recipe: core/theme/src/recipes/date-range-picker/date-range-picker.ts
+  storybook: Forms/DateRangePicker
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/date-range-picker or @ideasui/react.',
+      href: '#installation',
+    },
+    { title: 'Import', description: 'Named exports and range helpers.', href: '#import' },
+    {
+      title: 'Usage',
+      description: 'Booking check-in / check-out range selection.',
+      href: '#usage',
+    },
+    {
+      title: 'Presets',
+      description: 'Built-in and custom scrollable shortcut presets.',
+      href: '#presets',
+    },
+    {
+      title: 'Single Month',
+      description: 'Compact single-month popover mode.',
+      href: '#single-month',
+    },
+    {
+      title: 'Constraints',
+      description: 'minSpanDays, maxSpanDays, and blackout dates.',
+      href: '#constraints',
+    },
+    {
+      title: 'Variants & Sizes',
+      description: 'outline, filled, shadow, flushed with sm/md/lg.',
+      href: '#variants-sizes',
+    },
+    {
+      title: 'Apply / Cancel Mode',
+      description: 'Deferred commit workflow for heavy dashboards.',
+      href: '#apply-cancel-mode',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Mirrored Arabic layout and localized range formatting.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'ARIA grid semantics, live status updates, and Escape dismissal.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for DateRangePicker.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/date-range-picker" />
+
+## Import
+
+```tsx
+import {
+  DateRangePicker,
+  getDefaultRangePresets,
+  formatRange,
+  fromISODate,
+  toISODate,
+  normalizeRange,
+} from '@ideasui/react';
+```
+
+## Usage
+
+<Preview name="date-range-picker-default" />
+
+## Presets
+
+<Preview name="date-range-picker-presets" />
+
+## Single Month
+
+<Preview name="date-range-picker-single-month" />
+
+## Constraints
+
+<Preview name="date-range-picker-constraints" />
+
+## Variants & Sizes
+
+<Preview name="date-range-picker-variants-sizes" />
+
+## Apply / Cancel Mode
+
+<Preview name="date-range-picker-apply-cancel" />
+
+## RTL Support
+
+<Preview name="date-range-picker-rtl" />
+
+## Accessibility
+
+- Reuses `@ideasui/range-calendar` ARIA grid semantics and announces range updates via `aria-live="polite"`.
+- Supports `Enter` / `Space` selection, arrow traversal across month boundaries, and `Escape` dismissal.
+- Hidden ISO inputs (`{name}-start` and `{name}-end`) integrate cleanly with native HTML forms.
+- Zero `vitest-axe` violations in automated tests.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="date-range-picker" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="dateRangePicker" />
+
+## API Reference
+
+<APIReferenceViewer componentName="dateRangePicker" />

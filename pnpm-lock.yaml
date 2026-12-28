@@ -634,6 +634,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/calendar:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/card:
     dependencies:
       '@ideasui/theme':
@@ -720,6 +745,37 @@ importers:
       react-aria-components:
         specifier: ^1.16.0
         version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/date-range-picker:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/range-calendar':
+        specifier: workspace:*
+        version: link:../range-calendar
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
     devDependencies:
       clean-package:
         specifier: ^2.2.0
@@ -1069,6 +1125,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/range-calendar:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/select:
     dependencies:
       '@ideasui/chip':
@@ -1310,8 +1391,67 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/time-clock:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/components/time-clock-picker:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/time-clock':
+        specifier: workspace:*
+        version: link:../time-clock
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/time-picker:
     dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
       '@ideasui/overlay':
         specifier: workspace:*
         version: link:../../core/overlay
@@ -1449,6 +1589,9 @@ importers:
       '@ideasui/button':
         specifier: workspace:*
         version: link:../../components/button
+      '@ideasui/calendar':
+        specifier: workspace:*
+        version: link:../../components/calendar
       '@ideasui/card':
         specifier: workspace:*
         version: link:../../components/card
@@ -1461,6 +1604,9 @@ importers:
       '@ideasui/date-picker':
         specifier: workspace:*
         version: link:../../components/date-picker
+      '@ideasui/date-range-picker':
+        specifier: workspace:*
+        version: link:../../components/date-range-picker
       '@ideasui/divider':
         specifier: workspace:*
         version: link:../../components/divider
@@ -1506,6 +1652,9 @@ importers:
       '@ideasui/radio':
         specifier: workspace:*
         version: link:../../components/radio
+      '@ideasui/range-calendar':
+        specifier: workspace:*
+        version: link:../../components/range-calendar
       '@ideasui/select':
         specifier: workspace:*
         version: link:../../components/select
@@ -1539,6 +1688,12 @@ importers:
       '@ideasui/theme':
         specifier: workspace:*
         version: link:../theme
+      '@ideasui/time-clock':
+        specifier: workspace:*
+        version: link:../../components/time-clock
+      '@ideasui/time-clock-picker':
+        specifier: workspace:*
+        version: link:../../components/time-clock-picker
       '@ideasui/time-picker':
         specifier: workspace:*
         version: link:../../components/time-picker

@@ -1,4 +1,9 @@
 /* ### IMPORT RECIPES HERE ### */
+@import './time-clock/time-clock.css';
+@import './time-clock-picker/time-clock-picker.css';
+@import './date-range-picker/date-range-picker.css';
+@import './range-calendar/range-calendar.css';
+@import './calendar/calendar.css';
 @import './time-picker/time-picker.css';
 @import './date-picker/date-picker.css';
 @import './toast/toast.css';

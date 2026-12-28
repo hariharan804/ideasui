@@ -133,6 +133,8 @@ export interface DatePickerProps extends DateConstraints {
    * inside the calendar popover on hover, focus, or tap.
    */
   readonly getDayTooltip?: (cell: CalendarDayCell) => ReactNode;
+  /** Allows typing or pasting date strings (e.g. `2026-12-28`, `12/28/2026`) directly in the field. @default false */
+  readonly allowInput?: boolean;
   /** Marks the field as required. @default false */
   readonly isRequired?: boolean;
   /** Disables interaction. @default false */

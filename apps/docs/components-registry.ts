@@ -366,6 +366,51 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Time Picker',
   },
+  calendar: {
+    category: 'data-display',
+    description:
+      'Standalone interactive Calendar powered by @ideasui/date-core with month/week/year/decade views, ISO week numbers, events, custom day rendering, and RTL support',
+    href: '/react/docs/components/calendar',
+    name: 'calendar',
+    status: 'new',
+    title: 'Calendar',
+  },
+  rangecalendar: {
+    category: 'data-display',
+    description:
+      'Standalone multi-month RangeCalendar powered by @ideasui/date-core with live hover preview, span constraints, custom day rendering, and RTL support',
+    href: '/react/docs/components/range-calendar',
+    name: 'range-calendar',
+    status: 'new',
+    title: 'Range Calendar',
+  },
+  daterangepicker: {
+    category: 'inputs',
+    description:
+      'Accessible dual-month DateRangePicker built on @ideasui/range-calendar with presets, span constraints, deferred Apply/Cancel mode, and RTL support',
+    href: '/react/docs/components/date-range-picker',
+    name: 'date-range-picker',
+    status: 'new',
+    title: 'Date Range Picker',
+  },
+  timeclock: {
+    category: 'data-display',
+    description:
+      'Standalone tactile inline analog radial clock face and digital readout supporting 12h/24h dual rings, pointer drag, minute snapping, min/max bounds, and keyboard accessibility',
+    href: '/react/docs/components/time-clock',
+    name: 'time-clock',
+    status: 'new',
+    title: 'Time Clock',
+  },
+  timeclockpicker: {
+    category: 'inputs',
+    description:
+      'Accessible form-field TimeClockPicker wrapping TimeClock inside a floating popover with variants, sizes, clear button, deferred Apply/OK mode, and RTL support',
+    href: '/react/docs/components/time-clock-picker',
+    name: 'time-clock-picker',
+    status: 'new',
+    title: 'Time Clock Picker',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -376,8 +421,13 @@ const componentRelationships: Record<string, string[]> = {
   badge: ['avatar', 'chip', 'button'],
   box: ['stack', 'grid', 'card'],
   breadcrumb: ['link', 'tabs', 'divider'],
-  datepicker: ['timepicker', 'inputfield', 'select'],
-  timepicker: ['datepicker', 'inputfield', 'select'],
+  datepicker: ['daterangepicker', 'calendar', 'timepicker'],
+  daterangepicker: ['rangecalendar', 'datepicker', 'timepicker'],
+  timepicker: ['timeclockpicker', 'datepicker', 'daterangepicker'],
+  timeclock: ['timeclockpicker', 'timepicker', 'calendar'],
+  timeclockpicker: ['timeclock', 'timepicker', 'datepicker'],
+  calendar: ['datepicker', 'rangecalendar', 'timepicker'],
+  rangecalendar: ['daterangepicker', 'calendar', 'datepicker'],
   button: ['buttongroup', 'inputfield', 'text'],
   buttongroup: ['button', 'inputfield', 'divider'],
   card: ['box', 'stack', 'grid'],

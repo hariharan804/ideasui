@@ -110,6 +110,18 @@ describe('DatePicker', () => {
     expect(screen.getByText('Release day')).toBeInTheDocument();
   });
 
+  it('supports typing and pasting dates when allowInput is true', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    render(<DatePicker allowInput label="Typed date" onChange={onChange} />);
+
+    const input = screen.getByRole('textbox', { name: 'Typed date' });
+
+    await user.type(input, '12/28/2026{Enter}');
+    expect(onChange).toHaveBeenCalledWith(new CalendarDate(2026, 12, 28));
+  });
+
   it('has zero accessibility violations', async () => {
     const { container } = render(
       <div>

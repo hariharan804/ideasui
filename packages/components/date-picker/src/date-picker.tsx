@@ -8,6 +8,7 @@ import {
   coerceToCalendarDate,
   getDefaultPresets,
   getLocalTimeZone,
+  parseFlexibleDateInput,
   toISODate,
   today,
   useCalendarNavigation,
@@ -335,6 +336,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
       icon,
       clearIcon,
       formatOptions,
+      allowInput,
       'aria-label': ariaLabel,
       classNames,
       slotProps,
@@ -373,6 +375,28 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     );
     const canClear =
       opts.isClearable && Boolean(selection.value) && !opts.isDisabled && !opts.isReadOnly;
+    const handleCommitText = useCallback(
+      (raw: string) => {
+        if (opts.isDisabled || opts.isReadOnly) {
+          return;
+        }
+        const trimmed = raw.trim();
+
+        if (!trimmed) {
+          if (opts.isClearable) {
+            selection.clear();
+          }
+
+          return;
+        }
+        const parsed = parseFlexibleDateInput(trimmed);
+
+        if (parsed) {
+          selection.selectDate(parsed);
+        }
+      },
+      [opts.isDisabled, opts.isReadOnly, opts.isClearable, selection],
+    );
 
     return (
       <div
@@ -395,6 +419,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
         {name ? <input name={name} type="hidden" value={toISODate(selection.value) ?? ''} /> : null}
 
         <DatePickerTrigger
+          allowInput={allowInput}
           ariaLabel={ariaLabel}
           canClear={canClear}
           classNames={classNames}
@@ -406,12 +431,14 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
           isDisabled={opts.isDisabled}
           isInvalid={opts.isInvalid}
           isOpen={isOpen}
+          isReadOnly={opts.isReadOnly}
           placeholder={opts.placeholder}
           slotProps={slotProps}
           styles={styles}
           triggerId={triggerId}
           triggerRef={triggerRef}
           onClear={selection.clear}
+          onCommitText={handleCommitText}
           onToggleOpen={handleToggleOpen}
         />
 

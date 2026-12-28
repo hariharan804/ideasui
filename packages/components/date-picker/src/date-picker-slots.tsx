@@ -3,6 +3,7 @@ import type { CalendarDate, DatePreset } from '@ideasui/date-core';
 import type { datePicker as datePickerRecipe } from '@ideasui/theme/recipes';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 
+import { useState } from 'react';
 import { isSameDay } from '@ideasui/date-core';
 import { cn } from '@ideasui/utils';
 
@@ -165,26 +166,7 @@ function DatePickerClearButton({
   );
 }
 
-export function DatePickerTrigger({
-  triggerRef,
-  triggerId,
-  describedBy,
-  ariaLabel,
-  placeholder,
-  displayValue,
-  icon,
-  iconPosition,
-  clearIcon,
-  isOpen,
-  isDisabled,
-  isInvalid,
-  canClear,
-  styles,
-  classNames,
-  slotProps,
-  onToggleOpen,
-  onClear,
-}: Readonly<{
+interface TriggerCommonProps {
   readonly triggerRef: RefObject<HTMLButtonElement | null>;
   readonly triggerId: string;
   readonly describedBy?: string;
@@ -194,8 +176,10 @@ export function DatePickerTrigger({
   readonly icon?: ReactNode;
   readonly iconPosition: DatePickerIconPosition;
   readonly clearIcon?: ReactNode;
+  readonly allowInput?: boolean;
   readonly isOpen: boolean;
   readonly isDisabled: boolean;
+  readonly isReadOnly?: boolean;
   readonly isInvalid: boolean;
   readonly canClear: boolean;
   readonly styles: ReturnType<typeof datePickerRecipe>;
@@ -203,16 +187,136 @@ export function DatePickerTrigger({
   readonly slotProps?: DatePickerProps['slotProps'];
   readonly onToggleOpen: () => void;
   readonly onClear: () => void;
-}>): ReactElement {
-  const iconNode = (
-    <span
-      data-slot="date-picker-icon"
-      {...slotProps?.icon}
-      className={cn(styles.icon(), classNames?.icon, slotProps?.icon?.className)}
+  readonly onCommitText?: (raw: string) => void;
+}
+
+function DatePickerEditableTrigger(
+  props: Readonly<TriggerCommonProps & { readonly iconNode: ReactElement }>,
+): ReactElement {
+  const {
+    triggerRef,
+    triggerId,
+    describedBy,
+    ariaLabel,
+    placeholder,
+    displayValue,
+    iconNode,
+    iconPosition,
+    clearIcon,
+    isOpen,
+    isDisabled,
+    isReadOnly,
+    isInvalid,
+    canClear,
+    styles,
+    classNames,
+    slotProps,
+    onToggleOpen,
+    onClear,
+    onCommitText,
+  } = props;
+  const [draft, setDraft] = useState<string | null>(null);
+  const currentValue = draft ?? displayValue ?? '';
+  const commitDraft = (): void => {
+    if (draft !== null) {
+      onCommitText?.(draft);
+      setDraft(null);
+    }
+  };
+  const openBtn = (
+    <button
+      ref={triggerRef}
+      aria-expanded={isOpen}
+      aria-haspopup="dialog"
+      aria-label="Open calendar"
+      className={cn(
+        'text-content-muted hover:text-content-primary inline-flex shrink-0 cursor-pointer items-center justify-center rounded p-0.5 transition-colors disabled:pointer-events-none',
+        iconPosition === 'start' ? 'ms-2.5' : 'me-2.5',
+      )}
+      disabled={isDisabled}
+      type="button"
+      onClick={onToggleOpen}
     >
-      {icon ?? CALENDAR_ICON}
-    </span>
+      {iconNode}
+    </button>
   );
+
+  return (
+    <div
+      data-disabled={isDisabled || undefined}
+      data-invalid={isInvalid || undefined}
+      data-slot="date-picker-trigger-wrapper"
+      {...slotProps?.triggerWrapper}
+      className={cn(
+        styles.triggerWrapper(),
+        classNames?.triggerWrapper,
+        slotProps?.triggerWrapper?.className,
+      )}
+    >
+      {iconPosition === 'start' ? openBtn : null}
+      <input
+        aria-describedby={describedBy}
+        aria-invalid={isInvalid || undefined}
+        aria-label={ariaLabel}
+        className={cn(
+          styles.trigger(),
+          styles.value(),
+          'placeholder:text-content-muted cursor-text bg-transparent',
+          classNames?.trigger,
+          classNames?.value,
+        )}
+        data-slot="date-picker-input"
+        disabled={isDisabled}
+        id={triggerId}
+        placeholder={placeholder}
+        readOnly={isReadOnly}
+        type="text"
+        value={currentValue}
+        onBlur={commitDraft}
+        onChange={(event) => setDraft(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            commitDraft();
+          }
+        }}
+      />
+      {canClear ? (
+        <DatePickerClearButton
+          className={cn(styles.clearButton(), classNames?.clearButton)}
+          clearIcon={clearIcon}
+          slotProps={slotProps?.clearButton}
+          onClear={onClear}
+        />
+      ) : null}
+      {iconPosition === 'end' ? openBtn : null}
+    </div>
+  );
+}
+
+function DatePickerButtonTrigger(
+  props: Readonly<TriggerCommonProps & { readonly iconNode: ReactElement }>,
+): ReactElement {
+  const {
+    triggerRef,
+    triggerId,
+    describedBy,
+    ariaLabel,
+    placeholder,
+    displayValue,
+    iconNode,
+    iconPosition,
+    clearIcon,
+    isOpen,
+    isDisabled,
+    isInvalid,
+    canClear,
+    styles,
+    classNames,
+    slotProps,
+    onToggleOpen,
+    onClear,
+  } = props;
 
   return (
     <div
@@ -261,5 +365,24 @@ export function DatePickerTrigger({
         />
       ) : null}
     </div>
+  );
+}
+
+export function DatePickerTrigger(props: Readonly<TriggerCommonProps>): ReactElement {
+  const { icon, allowInput = false, styles, classNames, slotProps } = props;
+  const iconNode = (
+    <span
+      data-slot="date-picker-icon"
+      {...slotProps?.icon}
+      className={cn(styles.icon(), classNames?.icon, slotProps?.icon?.className)}
+    >
+      {icon ?? CALENDAR_ICON}
+    </span>
+  );
+
+  return allowInput ? (
+    <DatePickerEditableTrigger {...props} iconNode={iconNode} />
+  ) : (
+    <DatePickerButtonTrigger {...props} iconNode={iconNode} />
   );
 }

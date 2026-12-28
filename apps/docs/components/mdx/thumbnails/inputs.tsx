@@ -50,10 +50,28 @@ export const inputThumbnails: Readonly<Record<string, () => ReactNode>> = {
       <Textarea label="Biography" minRows={2} placeholder="Tell us about yourself..." size="sm" />
     </div>
   ),
+  'date-range-picker': () => (
+    <div className="border-border-base bg-surface flex w-full max-w-[196px] items-center justify-between gap-2 rounded-xl border px-3 py-2 shadow-xs">
+      <div className="flex items-center gap-1.5">
+        <div className="bg-primary/80 h-1.5 w-10 rounded" />
+        <div className="bg-content-muted/50 h-0.5 w-2 rounded" />
+        <div className="bg-primary/80 h-1.5 w-10 rounded" />
+      </div>
+      <div className="border-border-base bg-surface-subtle size-3.5 shrink-0 rounded border" />
+    </div>
+  ),
   'date-picker': () => (
     <div className="border-border-base bg-surface flex w-full max-w-[180px] items-center justify-between rounded-xl border px-3 py-2 shadow-xs">
       <div className="bg-content-primary/65 h-1.5 w-20 rounded" />
       <div className="border-border-base bg-surface-subtle size-3.5 rounded border" />
+    </div>
+  ),
+  'time-clock-picker': () => (
+    <div className="border-border-base bg-surface flex w-full max-w-[180px] items-center justify-between rounded-xl border px-3 py-2 shadow-xs">
+      <div className="bg-content-primary/65 h-1.5 w-16 rounded" />
+      <div className="border-primary/70 bg-primary-subtle relative size-4 rounded-full border">
+        <div className="bg-primary absolute top-1/2 left-1/2 h-1.5 w-px origin-bottom -translate-x-1/2 -translate-y-full rotate-45" />
+      </div>
     </div>
   ),
   'time-picker': () => (

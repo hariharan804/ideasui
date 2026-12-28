@@ -59,6 +59,11 @@
     "react-dom": ">=18"
   },
   "dependencies": {
+    "@ideasui/time-clock": "workspace:*",
+    "@ideasui/time-clock-picker": "workspace:*",
+    "@ideasui/date-range-picker": "workspace:*",
+    "@ideasui/range-calendar": "workspace:*",
+    "@ideasui/calendar": "workspace:*",
     "@ideasui/time-picker": "workspace:*",
     "@ideasui/date-picker": "workspace:*",
     "@ideasui/toast": "workspace:*",

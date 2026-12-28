@@ -1,0 +1,65 @@
+@layer components {
+  .ideasui-date-range-picker {
+    @apply relative flex flex-col gap-1.5;
+  }
+
+  .ideasui-date-range-picker__label {
+    @apply text-content-primary inline-flex items-center gap-1 text-sm font-medium;
+  }
+
+  .ideasui-date-range-picker__trigger-wrapper {
+    @apply border-border-base bg-surface relative flex w-full items-center rounded-xl border transition-all duration-150;
+  }
+
+  .ideasui-date-range-picker__trigger {
+    @apply flex h-10 w-full min-w-0 flex-1 cursor-pointer items-center gap-2 px-3 text-start text-sm outline-none;
+  }
+
+  .ideasui-date-range-picker__value {
+    @apply text-content-primary min-w-0 flex-1 truncate;
+  }
+
+  .ideasui-date-range-picker__value[data-placeholder='true'] {
+    @apply text-content-muted;
+  }
+
+  .ideasui-date-range-picker__clear {
+    @apply text-content-muted me-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors;
+  }
+
+  .ideasui-date-range-picker__popover {
+    @apply border-border-base bg-surface flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border shadow-xl;
+  }
+
+  .ideasui-date-range-picker__popover-body {
+    @apply flex flex-row;
+  }
+
+  .ideasui-date-range-picker__presets {
+    @apply border-border-base bg-surface-subtle/60 flex max-h-[340px] w-44 shrink-0 flex-col gap-1 overflow-y-auto border-e p-2.5;
+  }
+
+  .ideasui-date-range-picker__preset-button {
+    @apply text-content-secondary w-full cursor-pointer rounded-lg px-2.5 py-1.5 text-start text-xs font-medium break-words whitespace-normal transition-colors;
+  }
+
+  .ideasui-date-range-picker__preset-button[data-active='true'] {
+    @apply bg-primary-subtle text-primary font-semibold;
+  }
+
+  .ideasui-date-range-picker__calendar-wrap {
+    @apply min-w-0 flex-1 overflow-x-auto p-3;
+  }
+
+  .ideasui-date-range-picker__footer {
+    @apply border-border-base bg-surface-subtle/40 flex items-center justify-between gap-3 border-t px-4 py-2.5;
+  }
+
+  .ideasui-date-range-picker__apply-button {
+    @apply bg-primary text-on-primary cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors;
+  }
+
+  .ideasui-date-range-picker__cancel-button {
+    @apply border-border-base bg-surface text-content-secondary cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors;
+  }
+}
