@@ -68,6 +68,34 @@ describe('TimePicker', () => {
     expect(onChange).toHaveBeenCalledWith({ hour: 14, minute: 30, second: 0 });
   });
 
+  it('supports hour-only mode, iconPosition, and hides clear icon when isClearable is false', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    render(
+      <TimePicker
+        defaultValue="09:00"
+        fullWidth={false}
+        hourCycle={24}
+        iconPosition="start"
+        isClearable={false}
+        label="Shift hour"
+        pickerMode="hour"
+        onChange={onChange}
+      />,
+    );
+
+    const trigger = screen.getByRole('button', { name: 'Shift hour' });
+
+    expect(trigger).toHaveAttribute('data-icon-position', 'start');
+    expect(screen.queryByRole('button', { name: 'Clear time' })).not.toBeInTheDocument();
+
+    await user.click(trigger);
+    expect(screen.queryByRole('listbox', { name: 'Minutes' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('option', { name: '15' }));
+    expect(onChange).toHaveBeenCalledWith({ hour: 15, minute: 0, second: 0 });
+  });
+
   it('has zero accessibility violations', async () => {
     const { container } = render(
       <div>

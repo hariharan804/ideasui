@@ -1914,6 +1914,26 @@ export const demos: Record<string, DemoItem> = {
     component: DatePickerDemos.Default,
     file: 'date-picker/default.tsx',
   },
+  'date-picker-controlled': {
+    component: DatePickerDemos.Controlled,
+    file: 'date-picker/controlled.tsx',
+  },
+  'date-picker-modes': {
+    component: DatePickerDemos.PickerModes,
+    file: 'date-picker/picker-modes.tsx',
+  },
+  'date-picker-formats': {
+    component: DatePickerDemos.Formats,
+    file: 'date-picker/formats.tsx',
+  },
+  'date-picker-icons': {
+    component: DatePickerDemos.Icons,
+    file: 'date-picker/icons.tsx',
+  },
+  'date-picker-full-width': {
+    component: DatePickerDemos.FullWidth,
+    file: 'date-picker/full-width.tsx',
+  },
   'date-picker-presets': {
     component: DatePickerDemos.Presets,
     file: 'date-picker/presets.tsx',
@@ -1933,6 +1953,14 @@ export const demos: Record<string, DemoItem> = {
   'date-picker-custom-day': {
     component: DatePickerDemos.CustomDay,
     file: 'date-picker/custom-day.tsx',
+  },
+  'date-picker-customization': {
+    component: DatePickerDemos.Customization,
+    file: 'date-picker/customization.tsx',
+  },
+  'date-picker-utilities': {
+    component: DatePickerDemos.Utilities,
+    file: 'date-picker/utilities.tsx',
   },
   'date-picker-form-validation': {
     component: DatePickerDemos.FormValidation,
@@ -1955,6 +1983,18 @@ export const demos: Record<string, DemoItem> = {
   'time-picker-24h': {
     component: TimePickerDemos.TwentyFourHour,
     file: 'time-picker/twenty-four-hour.tsx',
+  },
+  'time-picker-hour-only': {
+    component: TimePickerDemos.HourOnly,
+    file: 'time-picker/hour-only.tsx',
+  },
+  'time-picker-slot-booking': {
+    component: TimePickerDemos.SlotBooking,
+    file: 'time-picker/slot-booking.tsx',
+  },
+  'time-picker-icons': {
+    component: TimePickerDemos.Icons,
+    file: 'time-picker/icons.tsx',
   },
   'time-picker-seconds': {
     component: TimePickerDemos.Seconds,

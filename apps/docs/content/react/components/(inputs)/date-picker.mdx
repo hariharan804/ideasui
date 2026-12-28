@@ -1,6 +1,6 @@
 ---
 title: Date Picker
-description: Enterprise-ready accessible DatePicker powered by @ideasui/date-core with presets, month/year/decade views, custom day rendering, and RTL support.
+description: Enterprise-ready accessible DatePicker powered by @ideasui/date-core with granularity modes, presets, custom icons, touch-friendly event tooltips, and RTL support.
 category: inputs
 links:
   npm: true
@@ -19,25 +19,64 @@ links:
     { title: 'Import', description: 'Named exports and date helpers.', href: '#import' },
     { title: 'Usage', description: 'Simple controlled date selection.', href: '#usage' },
     {
+      title: 'Controlled State',
+      description: 'Drive selection from external state & buttons.',
+      href: '#controlled-state',
+    },
+    {
+      title: 'Picker Modes',
+      description: 'Day, month, year, day-month, month-year, and full date.',
+      href: '#picker-modes',
+    },
+    {
+      title: 'Date Formats & Locales',
+      description: 'Custom Intl.DateTimeFormatOptions and locales.',
+      href: '#date-formats-locales',
+    },
+    {
+      title: 'Icons & Clear Button',
+      description: 'Custom icon, start/end position, and hide clear icon.',
+      href: '#icons-clear-button',
+    },
+    {
+      title: 'Full Width',
+      description: 'Stretch full width or shrink-wrap for toolbars.',
+      href: '#full-width',
+    },
+    {
       title: 'Variants',
       description: 'outline, filled, shadow, and flushed surfaces.',
       href: '#variants',
     },
     {
       title: 'Sizes',
-      description: 'Compact sm, default md, and touch lg densities.',
+      description: 'sm, md, and lg scale both trigger and popover.',
       href: '#sizes',
     },
-    { title: 'Presets', description: 'Built-in and custom shortcut presets.', href: '#presets' },
+    {
+      title: 'Presets',
+      description: 'Built-in and scrollable custom preset shortcuts.',
+      href: '#presets',
+    },
     {
       title: 'Constraints',
       description: 'minValue, maxValue, weekends, and holiday blocks.',
       href: '#constraints',
     },
     {
-      title: 'Custom Day Cells',
-      description: 'Event dots and live agenda via renderDay.',
-      href: '#custom-day-cells',
+      title: 'Custom Day Cells & Event Details',
+      description: 'Event dots with mobile-friendly event preview.',
+      href: '#custom-day-cells-event-details',
+    },
+    {
+      title: 'Customization',
+      description: 'Override slots with classNames, slotProps, and renderDay.',
+      href: '#customization',
+    },
+    {
+      title: 'Date Helper Utilities',
+      description: 'Live examples of fromISODate, toISODate, fromJSDate, and toJSDate.',
+      href: '#date-helper-utilities',
     },
     {
       title: 'Form Validation',
@@ -48,11 +87,6 @@ links:
       title: 'RTL Support',
       description: 'Automatic logical layout mirroring and localized calendars.',
       href: '#rtl-support',
-    },
-    {
-      title: 'Accessibility',
-      description: 'ARIA labels, grid roles, and keyboard dismissal.',
-      href: '#accessibility',
     },
     {
       title: 'Standalone CSS',
@@ -74,12 +108,42 @@ links:
 ## Import
 
 ```tsx
-import { DatePicker, fromISODate, toISODate } from '@ideasui/react';
+import {
+  DatePicker,
+  formatDateValue,
+  parseDateValue,
+  fromISODate,
+  toISODate,
+  fromJSDate,
+  toJSDate,
+  toUTCISOString,
+  getDefaultPresets,
+} from '@ideasui/react';
 ```
 
 ## Usage
 
 <Preview name="date-picker-default" />
+
+## Controlled State
+
+<Preview name="date-picker-controlled" />
+
+## Picker Modes
+
+<Preview name="date-picker-modes" />
+
+## Date Formats & Locales
+
+<Preview name="date-picker-formats" />
+
+## Icons & Clear Button
+
+<Preview name="date-picker-icons" />
+
+## Full Width
+
+<Preview name="date-picker-full-width" />
 
 ## Variants
 
@@ -97,9 +161,17 @@ import { DatePicker, fromISODate, toISODate } from '@ideasui/react';
 
 <Preview name="date-picker-constraints" />
 
-## Custom Day Cells
+## Custom Day Cells & Event Details
 
 <Preview name="date-picker-custom-day" />
+
+## Customization
+
+<Preview name="date-picker-customization" />
+
+## Date Helper Utilities
+
+<Preview name="date-picker-utilities" />
 
 ## Form Validation
 
@@ -108,13 +180,6 @@ import { DatePicker, fromISODate, toISODate } from '@ideasui/react';
 ## RTL Support
 
 <Preview name="date-picker-rtl" />
-
-## Accessibility
-
-- Uses semantic `role="grid"` with `role="row"` and `role="gridcell"`, `aria-current="date"`, `aria-pressed`, and `aria-expanded`.
-- Supports `isRequired`, `isDisabled`, `isReadOnly`, `isInvalid`, `errorMessage`, `description`, and `isKeyboardDismissDisabled`.
-- Automatically mirrors chevrons and logical spacing under `dir="rtl"`.
-- Tested with `vitest-axe` for zero accessibility violations.
 
 ## Standalone CSS
 

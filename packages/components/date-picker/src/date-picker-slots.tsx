@@ -1,7 +1,7 @@
-import type { DatePickerProps } from './date-picker.types';
+import type { DatePickerIconPosition, DatePickerProps } from './date-picker.types';
 import type { CalendarDate, DatePreset } from '@ideasui/date-core';
 import type { datePicker as datePickerRecipe } from '@ideasui/theme/recipes';
-import type { ReactElement, RefObject } from 'react';
+import type { ReactElement, ReactNode, RefObject } from 'react';
 
 import { isSameDay } from '@ideasui/date-core';
 import { cn } from '@ideasui/utils';
@@ -13,12 +13,16 @@ export function DatePickerPresetsList({
   selectedDate,
   styles,
   className,
+  buttonClassName,
+  slotProps,
   onSelect,
 }: Readonly<{
   readonly presets: readonly DatePreset<CalendarDate>[];
   readonly selectedDate: CalendarDate | null;
   readonly styles: ReturnType<typeof datePickerRecipe>;
   readonly className?: string;
+  readonly buttonClassName?: string;
+  readonly slotProps?: NonNullable<DatePickerProps['slotProps']>['presets'];
   readonly onSelect: (date: CalendarDate) => void;
 }>): ReactElement | null {
   if (presets.length === 0) {
@@ -26,14 +30,18 @@ export function DatePickerPresetsList({
   }
 
   return (
-    <div className={cn(styles.presets(), className)} data-slot="date-picker-presets">
+    <div
+      data-slot="date-picker-presets"
+      {...slotProps}
+      className={cn(styles.presets(), className, slotProps?.className)}
+    >
       {presets.map((preset) => {
         const isActive = selectedDate ? isSameDay(selectedDate, preset.value) : false;
 
         return (
           <button
             key={preset.id}
-            className={styles.presetButton()}
+            className={cn(styles.presetButton(), buttonClassName)}
             data-active={isActive || undefined}
             type="button"
             onClick={() => onSelect(preset.value)}
@@ -132,6 +140,31 @@ export function DatePickerLabelSlot({
   );
 }
 
+function DatePickerClearButton({
+  clearIcon,
+  className,
+  slotProps,
+  onClear,
+}: Readonly<{
+  readonly clearIcon?: ReactNode;
+  readonly className: string;
+  readonly slotProps?: NonNullable<DatePickerProps['slotProps']>['clearButton'];
+  readonly onClear: () => void;
+}>): ReactElement {
+  return (
+    <button
+      aria-label="Clear date"
+      data-slot="date-picker-clear"
+      type="button"
+      {...slotProps}
+      className={cn(className, slotProps?.className)}
+      onClick={onClear}
+    >
+      {clearIcon ?? CLEAR_ICON}
+    </button>
+  );
+}
+
 export function DatePickerTrigger({
   triggerRef,
   triggerId,
@@ -139,6 +172,9 @@ export function DatePickerTrigger({
   ariaLabel,
   placeholder,
   displayValue,
+  icon,
+  iconPosition,
+  clearIcon,
   isOpen,
   isDisabled,
   isInvalid,
@@ -155,6 +191,9 @@ export function DatePickerTrigger({
   readonly ariaLabel?: string;
   readonly placeholder: string;
   readonly displayValue: string | null;
+  readonly icon?: ReactNode;
+  readonly iconPosition: DatePickerIconPosition;
+  readonly clearIcon?: ReactNode;
   readonly isOpen: boolean;
   readonly isDisabled: boolean;
   readonly isInvalid: boolean;
@@ -165,6 +204,16 @@ export function DatePickerTrigger({
   readonly onToggleOpen: () => void;
   readonly onClear: () => void;
 }>): ReactElement {
+  const iconNode = (
+    <span
+      data-slot="date-picker-icon"
+      {...slotProps?.icon}
+      className={cn(styles.icon(), classNames?.icon, slotProps?.icon?.className)}
+    >
+      {icon ?? CALENDAR_ICON}
+    </span>
+  );
+
   return (
     <div
       data-disabled={isDisabled || undefined}
@@ -183,6 +232,7 @@ export function DatePickerTrigger({
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-label={ariaLabel}
+        data-icon-position={iconPosition}
         data-invalid={isInvalid || undefined}
         data-slot="date-picker-trigger"
         disabled={isDisabled}
@@ -192,30 +242,23 @@ export function DatePickerTrigger({
         className={cn(styles.trigger(), classNames?.trigger, slotProps?.trigger?.className)}
         onClick={onToggleOpen}
       >
+        {iconPosition === 'start' ? iconNode : null}
         <span
           className={cn(styles.value(), classNames?.value)}
           data-placeholder={!displayValue || undefined}
         >
           {displayValue ?? placeholder}
         </span>
-        <span className={styles.icon()}>{CALENDAR_ICON}</span>
+        {iconPosition === 'end' ? iconNode : null}
       </button>
 
       {canClear ? (
-        <button
-          aria-label="Clear date"
-          data-slot="date-picker-clear"
-          type="button"
-          {...slotProps?.clearButton}
-          className={cn(
-            styles.clearButton(),
-            classNames?.clearButton,
-            slotProps?.clearButton?.className,
-          )}
-          onClick={onClear}
-        >
-          {CLEAR_ICON}
-        </button>
+        <DatePickerClearButton
+          className={cn(styles.clearButton(), classNames?.clearButton)}
+          clearIcon={clearIcon}
+          slotProps={slotProps?.clearButton}
+          onClear={onClear}
+        />
       ) : null}
     </div>
   );

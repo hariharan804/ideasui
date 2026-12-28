@@ -1,6 +1,9 @@
 export { Default } from './default';
 export { Variants } from './variants';
 export { TwentyFourHour } from './twenty-four-hour';
+export { HourOnly } from './hour-only';
+export { SlotBooking } from './slot-booking';
+export { Icons } from './icons';
 export { Seconds } from './seconds';
 export { Presets } from './presets';
 export { Constraints } from './constraints';

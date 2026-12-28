@@ -79,6 +79,52 @@ export function coerceToCalendarDate(input?: DateInput | null): CalendarDate | n
 }
 
 /**
+ * Converts a `DateInput` (and optional local time `{ hour, minute, second }` from `TimePicker`)
+ * into a canonical UTC ISO-8601 timestamp string (`YYYY-MM-DDTHH:mm:ss.sssZ`) ready for DB/API storage.
+ * Returns `null` for empty or invalid inputs instead of throwing.
+ */
+export function toUTCISOString(
+  input: DateInput | null | undefined,
+  time?: Readonly<{
+    readonly hour: number;
+    readonly minute: number;
+    readonly second?: number;
+  }> | null,
+): string | null {
+  if (!input) {
+    return null;
+  }
+
+  if (typeof input === 'string' && !time && input.includes('T')) {
+    const parsed = new Date(input.trim());
+
+    return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
+  }
+
+  if (input instanceof Date && !time) {
+    return Number.isNaN(input.getTime()) ? null : input.toISOString();
+  }
+
+  const calDate = coerceToCalendarDate(input);
+
+  if (!calDate) {
+    return null;
+  }
+
+  const jsDate = new Date(
+    calDate.year,
+    calDate.month - 1,
+    calDate.day,
+    time?.hour ?? 0,
+    time?.minute ?? 0,
+    time?.second ?? 0,
+    0,
+  );
+
+  return Number.isNaN(jsDate.getTime()) ? null : jsDate.toISOString();
+}
+
+/**
  * Type guard verifying whether an unknown value is a valid `@internationalized/date` `DateValue`.
  */
 export function isValidDateValue(value: unknown): value is DateValue {

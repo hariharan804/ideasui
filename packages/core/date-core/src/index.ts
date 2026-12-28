@@ -27,14 +27,18 @@ export {
   isValidDateValue,
   toISODate,
   toJSDate,
+  toUTCISOString,
 } from './date-adapters';
 export {
   formatDate,
+  formatDateValue,
   formatMonthYear,
   formatRange,
   getMonthNames,
   getWeekdayNames,
+  parseDateValue,
 } from './date-format';
+export type { DatePattern } from './date-format';
 export {
   buildDecadeGrid,
   buildMonthMatrix,

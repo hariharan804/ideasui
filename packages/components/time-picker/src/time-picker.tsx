@@ -1,14 +1,13 @@
 import type { TimePickerProps, TimeValue } from './time-picker.types';
-import type { timePicker as timePickerRecipe } from '@ideasui/theme/recipes';
-import type { ReactElement, RefObject } from 'react';
+import type { ReactElement } from 'react';
 
 import { forwardRef, useCallback, useId, useMemo, useRef, useState } from 'react';
 import { OverlayPositioner } from '@ideasui/overlay';
 import { timePicker as timePickerRecipeFn } from '@ideasui/theme/recipes';
 import { cn } from '@ideasui/utils';
 
-import { CLEAR_ICON, CLOCK_ICON } from './time-picker-icons';
 import { TimePickerPanel } from './time-picker-panel';
+import { TimePickerLabelSlot, TimePickerMeta, TimePickerTrigger } from './time-picker-slots';
 import {
   formatTimeDisplay,
   formatTimeISO,
@@ -17,6 +16,7 @@ import {
 } from './time-picker-utils';
 
 const DEFAULT_ACTIVE_TIME: TimeValue = { hour: 9, minute: 0, second: 0 };
+const keepOpen = (): boolean => false;
 
 interface TimePickerController {
   readonly isOpen: boolean;
@@ -36,6 +36,7 @@ function useTimePickerController(props: Readonly<TimePickerProps>): TimePickerCo
     isOpen: controlledOpen,
     defaultOpen = false,
     onOpenChange,
+    pickerMode = 'time',
     showSeconds = false,
     minTime: rawMinTime,
     maxTime: rawMaxTime,
@@ -85,205 +86,21 @@ function useTimePickerController(props: Readonly<TimePickerProps>): TimePickerCo
 
   const handleNow = useCallback(() => {
     const now = new Date();
+    const isHourOnly = pickerMode === 'hour';
     const next: TimeValue = {
       hour: now.getHours(),
-      minute: now.getMinutes(),
-      second: showSeconds ? now.getSeconds() : 0,
+      minute: isHourOnly ? 0 : now.getMinutes(),
+      second: !isHourOnly && showSeconds ? now.getSeconds() : 0,
     };
 
     if (!isTimeDisabled(next, minTime, maxTime)) {
       commitValue(next);
     }
     setOpen(false);
-  }, [showSeconds, minTime, maxTime, commitValue, setOpen]);
+  }, [pickerMode, showSeconds, minTime, maxTime, commitValue, setOpen]);
 
-  return {
-    isOpen,
-    setOpen,
-    selectedTime,
-    minTime,
-    maxTime,
-    commitValue,
-    handleNow,
-  };
+  return { isOpen, setOpen, selectedTime, minTime, maxTime, commitValue, handleNow };
 }
-
-function TimePickerLabelSlot({
-  label,
-  triggerId,
-  isRequired,
-  styles,
-  classNames,
-  labelSlotProps,
-}: Readonly<{
-  readonly label?: TimePickerProps['label'];
-  readonly triggerId: string;
-  readonly isRequired: boolean;
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
-  readonly labelSlotProps?: NonNullable<TimePickerProps['slotProps']>['label'];
-}>): ReactElement | null {
-  if (label === undefined) {
-    return null;
-  }
-
-  return (
-    <label
-      data-slot="time-picker-label"
-      htmlFor={triggerId}
-      {...labelSlotProps}
-      className={cn(styles.label(), classNames?.label, labelSlotProps?.className)}
-    >
-      {label}
-      {isRequired ? (
-        <span aria-hidden="true" className="text-danger">
-          *
-        </span>
-      ) : null}
-    </label>
-  );
-}
-
-function TimePickerTrigger({
-  triggerRef,
-  triggerId,
-  describedBy,
-  ariaLabel,
-  placeholder,
-  displayValue,
-  isOpen,
-  isDisabled,
-  isInvalid,
-  canClear,
-  styles,
-  classNames,
-  slotProps,
-  onToggle,
-  onClear,
-}: Readonly<{
-  readonly triggerRef: RefObject<HTMLButtonElement | null>;
-  readonly triggerId: string;
-  readonly describedBy?: string;
-  readonly ariaLabel?: string;
-  readonly placeholder: string;
-  readonly displayValue: string | null;
-  readonly isOpen: boolean;
-  readonly isDisabled: boolean;
-  readonly isInvalid: boolean;
-  readonly canClear: boolean;
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
-  readonly slotProps?: TimePickerProps['slotProps'];
-  readonly onToggle: () => void;
-  readonly onClear: () => void;
-}>): ReactElement {
-  return (
-    <div
-      data-disabled={isDisabled || undefined}
-      data-invalid={isInvalid || undefined}
-      data-slot="time-picker-trigger-wrapper"
-      {...slotProps?.triggerWrapper}
-      className={cn(
-        styles.triggerWrapper(),
-        classNames?.triggerWrapper,
-        slotProps?.triggerWrapper?.className,
-      )}
-    >
-      <button
-        ref={triggerRef}
-        aria-describedby={describedBy}
-        aria-expanded={isOpen}
-        aria-haspopup="dialog"
-        aria-label={ariaLabel}
-        data-invalid={isInvalid || undefined}
-        data-slot="time-picker-trigger"
-        disabled={isDisabled}
-        id={triggerId}
-        type="button"
-        {...slotProps?.trigger}
-        className={cn(styles.trigger(), classNames?.trigger, slotProps?.trigger?.className)}
-        onClick={onToggle}
-      >
-        <span
-          className={cn(styles.value(), classNames?.value)}
-          data-placeholder={!displayValue || undefined}
-        >
-          {displayValue ?? placeholder}
-        </span>
-        <span className={styles.icon()}>{CLOCK_ICON}</span>
-      </button>
-
-      {canClear ? (
-        <button
-          aria-label="Clear time"
-          data-slot="time-picker-clear"
-          type="button"
-          {...slotProps?.clearButton}
-          className={cn(
-            styles.clearButton(),
-            classNames?.clearButton,
-            slotProps?.clearButton?.className,
-          )}
-          onClick={onClear}
-        >
-          {CLEAR_ICON}
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-function TimePickerMeta({
-  description,
-  descriptionId,
-  errorMessage,
-  errorId,
-  isInvalid,
-  styles,
-  classNames,
-  slotProps,
-}: Readonly<{
-  readonly description?: TimePickerProps['description'];
-  readonly descriptionId: string;
-  readonly errorMessage?: TimePickerProps['errorMessage'];
-  readonly errorId: string;
-  readonly isInvalid: boolean;
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
-  readonly slotProps?: TimePickerProps['slotProps'];
-}>): ReactElement {
-  return (
-    <>
-      {description !== undefined && !isInvalid && (
-        <p
-          data-slot="time-picker-description"
-          id={descriptionId}
-          {...slotProps?.description}
-          className={cn(
-            styles.description(),
-            classNames?.description,
-            slotProps?.description?.className,
-          )}
-        >
-          {description}
-        </p>
-      )}
-      {isInvalid && errorMessage !== undefined ? (
-        <p
-          data-slot="time-picker-error"
-          id={errorId}
-          role="alert"
-          {...slotProps?.error}
-          className={cn(styles.error(), classNames?.error, slotProps?.error?.className)}
-        >
-          {errorMessage}
-        </p>
-      ) : null}
-    </>
-  );
-}
-
-const keepOpen = (): boolean => false;
 
 function buildDescribedBy(
   description: TimePickerProps['description'],
@@ -305,6 +122,7 @@ function buildDescribedBy(
 }
 
 interface TimePickerResolvedOptions {
+  readonly pickerMode: NonNullable<TimePickerProps['pickerMode']>;
   readonly placeholder: string;
   readonly hourCycle: NonNullable<TimePickerProps['hourCycle']>;
   readonly showSeconds: boolean;
@@ -312,6 +130,8 @@ interface TimePickerResolvedOptions {
   readonly isClearable: boolean;
   readonly variant: NonNullable<TimePickerProps['variant']>;
   readonly size: NonNullable<TimePickerProps['size']>;
+  readonly fullWidth: boolean;
+  readonly iconPosition: NonNullable<TimePickerProps['iconPosition']>;
   readonly placement: NonNullable<TimePickerProps['placement']>;
   readonly isDismissable: boolean;
   readonly isKeyboardDismissDisabled: boolean;
@@ -322,14 +142,19 @@ interface TimePickerResolvedOptions {
 }
 
 function resolveTimePickerOptions(props: Readonly<TimePickerProps>): TimePickerResolvedOptions {
+  const pickerMode = props.pickerMode ?? 'time';
+
   return {
-    placeholder: props.placeholder ?? 'Select time',
+    pickerMode,
+    placeholder: props.placeholder ?? (pickerMode === 'hour' ? 'Select hour' : 'Select time'),
     hourCycle: props.hourCycle ?? 12,
-    showSeconds: props.showSeconds ?? false,
+    showSeconds: pickerMode === 'hour' ? false : (props.showSeconds ?? false),
     showNowButton: props.showNowButton ?? true,
     isClearable: props.isClearable ?? true,
     variant: props.variant ?? 'outline',
     size: props.size ?? 'md',
+    fullWidth: props.fullWidth ?? true,
+    iconPosition: props.iconPosition ?? 'end',
     placement: props.placement ?? 'bottom start',
     isDismissable: props.isDismissable ?? true,
     isKeyboardDismissDisabled: props.isKeyboardDismissDisabled ?? false,
@@ -352,6 +177,8 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
       minuteStep = 5,
       presets,
       showPresets = false,
+      icon,
+      clearIcon,
       'aria-label': ariaLabel,
       classNames,
       slotProps,
@@ -367,8 +194,13 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
     const { isOpen, setOpen, selectedTime, minTime, maxTime, commitValue, handleNow } =
       useTimePickerController(props);
     const styles = useMemo(
-      () => timePickerRecipeFn({ variant: opts.variant, size: opts.size }),
-      [opts.variant, opts.size],
+      () =>
+        timePickerRecipeFn({
+          variant: opts.variant,
+          size: opts.size,
+          fullWidth: opts.fullWidth,
+        }),
+      [opts.variant, opts.size, opts.fullWidth],
     );
     const displayValue = useMemo(
       () => formatTimeDisplay(selectedTime, opts.hourCycle, opts.showSeconds),
@@ -414,8 +246,11 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
           ariaLabel={ariaLabel}
           canClear={canClear}
           classNames={classNames}
+          clearIcon={clearIcon}
           describedBy={describedBy}
           displayValue={displayValue}
+          icon={icon}
+          iconPosition={opts.iconPosition}
           isDisabled={opts.isDisabled}
           isInvalid={opts.isInvalid}
           isOpen={isOpen}
@@ -443,11 +278,15 @@ export const TimePicker = forwardRef<HTMLDivElement, TimePickerProps>(
         >
           <TimePickerPanel
             activeTime={activeTime}
+            classNames={classNames}
+            footerSlotProps={slotProps?.footer}
             hourCycle={opts.hourCycle}
             maxTime={maxTime}
             minTime={minTime}
             minuteStep={minuteStep}
+            pickerMode={opts.pickerMode}
             presets={presets}
+            presetsSlotProps={slotProps?.presets}
             selectedTime={selectedTime}
             showNowButton={opts.showNowButton}
             showPresets={showPresets}

@@ -10,6 +10,7 @@ import {
   clampDate,
   coerceToCalendarDate,
   formatDate,
+  formatDateValue,
   formatMonthYear,
   formatRange,
   fromISODate,
@@ -24,8 +25,10 @@ import {
   isRangeStart,
   isValidDateValue,
   normalizeRange,
+  parseDateValue,
   toISODate,
   toJSDate,
+  toUTCISOString,
   useCalendarNavigation,
   useDateSelection,
   useRangeSelection,
@@ -65,6 +68,17 @@ describe('date-adapters', () => {
     expect(isValidDateValue({ year: 2026 })).toBe(false);
     expect(isValidDateValue(null)).toBe(false);
   });
+
+  it('converts dates, times, and timestamps to canonical UTC ISO strings', () => {
+    const cal = new CalendarDate(2026, 12, 28);
+    const expectedLocal = new Date(2026, 11, 28, 15, 48, 0, 0).toISOString();
+
+    expect(toUTCISOString(cal, { hour: 15, minute: 48, second: 0 })).toBe(expectedLocal);
+    expect(toUTCISOString('2026-12-28T15:48:00Z')).toBe('2026-12-28T15:48:00.000Z');
+    expect(toUTCISOString(new Date('2026-12-28T15:48:00Z'))).toBe('2026-12-28T15:48:00.000Z');
+    expect(toUTCISOString('invalid-date')).toBeNull();
+    expect(toUTCISOString(null)).toBeNull();
+  });
 });
 
 describe('date-format', () => {
@@ -90,6 +104,20 @@ describe('date-format', () => {
     expect(monthsA).toHaveLength(12);
     expect(monthsA[0]).toBe('Jan');
     expect(monthsA).toBe(monthsB);
+  });
+
+  it('formats and parses common patterns like DD-MM-YYYY', () => {
+    const cal = parseDateValue('10-11-2026', 'DD-MM-YYYY');
+
+    expect(cal?.toString()).toBe('2026-11-10');
+    expect(formatDateValue(cal, 'DD-MM-YYYY')).toBe('10-11-2026');
+    expect(formatDateValue(cal, 'DD/MM/YYYY')).toBe('10/11/2026');
+    expect(formatDateValue(cal, 'MM/DD/YYYY')).toBe('11/10/2026');
+    expect(formatDateValue(cal, 'DD MMM YYYY')).toBe('10 Nov 2026');
+    expect(formatDateValue(cal, 'MMM DD, YYYY')).toBe('Nov 10, 2026');
+    expect(parseDateValue('31-02-2026', 'DD-MM-YYYY')).toBeNull();
+    expect(parseDateValue('not-a-date', 'DD-MM-YYYY')).toBeNull();
+    expect(formatDateValue(null, 'DD-MM-YYYY')).toBe('');
   });
 });
 

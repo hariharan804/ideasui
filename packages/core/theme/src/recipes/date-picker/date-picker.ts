@@ -4,10 +4,10 @@ import { tv } from 'tailwind-variants';
 
 export const datePicker = tv({
   slots: {
-    base: ['ideasui-date-picker', 'flex w-full flex-col gap-1.5'],
+    base: ['ideasui-date-picker', 'flex flex-col gap-1.5'],
     label: [
       'ideasui-date-picker__label',
-      'text-content-primary inline-flex items-center gap-1 text-sm font-medium leading-none',
+      'text-content-primary inline-flex items-center gap-1 text-sm leading-none font-medium',
     ],
     triggerWrapper: [
       'ideasui-date-picker__trigger-wrapper',
@@ -27,7 +27,10 @@ export const datePicker = tv({
       'min-w-0 flex-1 truncate tabular-nums',
       'data-[placeholder=true]:text-content-muted',
     ],
-    icon: ['ideasui-date-picker__icon', 'text-content-muted shrink-0'],
+    icon: [
+      'ideasui-date-picker__icon',
+      'text-content-muted inline-flex shrink-0 items-center justify-center',
+    ],
     clearButton: [
       'ideasui-date-picker__clear',
       'text-content-muted hover:bg-surface-muted hover:text-content-primary inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors',
@@ -36,19 +39,22 @@ export const datePicker = tv({
     ],
     popover: [
       'ideasui-date-picker__popover',
-      'bg-surface-overlay border-border-base text-content-primary flex max-h-none flex-col overflow-hidden rounded-2xl border p-0 shadow-xl outline-none sm:flex-row',
+      'bg-surface-overlay border-border-base text-content-primary flex max-h-[min(480px,calc(100vh-2rem))] max-w-[calc(100vw-1.5rem)] flex-row overflow-hidden rounded-2xl border p-0 shadow-xl outline-none max-sm:flex-col',
     ],
     presets: [
       'ideasui-date-picker__presets',
-      'border-border-base bg-surface-subtle/50 flex shrink-0 flex-row gap-1 overflow-x-auto border-b p-2.5 sm:w-36 sm:flex-col sm:border-e sm:border-b-0',
+      'border-border-base bg-surface-subtle/50 flex max-h-[340px] w-44 shrink-0 flex-col gap-1 overflow-x-hidden overflow-y-auto overscroll-contain border-e p-2.5 max-sm:max-h-none max-sm:w-full max-sm:flex-row max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:border-e-0 max-sm:border-b',
     ],
     presetButton: [
       'ideasui-date-picker__preset',
-      'text-content-secondary hover:bg-surface-muted hover:text-content-primary shrink-0 cursor-pointer rounded-lg px-2.5 py-1.5 text-start text-xs font-medium whitespace-nowrap transition-colors',
+      'text-content-secondary hover:bg-surface-muted hover:text-content-primary h-auto w-full shrink-0 cursor-pointer rounded-lg px-2.5 py-1.5 text-start text-xs leading-snug font-medium break-words whitespace-normal transition-colors max-sm:w-auto max-sm:whitespace-nowrap',
       'data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
       'focus-visible:outline-border-focus focus-visible:outline-2',
     ],
-    calendar: ['ideasui-date-picker__calendar', 'flex flex-col gap-3 p-3.5'],
+    calendar: [
+      'ideasui-date-picker__calendar',
+      'flex min-w-0 flex-1 flex-col gap-3 overflow-y-auto p-3.5',
+    ],
     calendarHeader: [
       'ideasui-date-picker__calendar-header',
       'flex items-center justify-between gap-2',
@@ -56,6 +62,7 @@ export const datePicker = tv({
     headerTitle: [
       'ideasui-date-picker__header-title',
       'text-content-primary hover:bg-surface-muted cursor-pointer rounded-lg px-2 py-1 text-sm font-semibold transition-colors',
+      'disabled:pointer-events-none disabled:hover:bg-transparent',
       'focus-visible:outline-border-focus focus-visible:outline-2',
     ],
     navButton: [
@@ -72,14 +79,15 @@ export const datePicker = tv({
     ],
     grid: ['ideasui-date-picker__grid', 'grid grid-cols-7 gap-1'],
     monthGrid: ['ideasui-date-picker__month-grid', 'grid w-[252px] grid-cols-3 gap-1.5'],
+    dayGrid: ['ideasui-date-picker__day-grid', 'grid w-[252px] grid-cols-7 gap-1'],
     cell: [
       'ideasui-date-picker__cell',
       'text-content-primary relative inline-flex size-8.5 cursor-pointer items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors duration-150',
       'hover:bg-surface-muted',
-      'data-[outside=true]:text-content-muted/60',
-      'data-[weekend=true]:text-content-secondary',
-      'data-[today=true]:font-semibold data-[today=true]:ring-1 data-[today=true]:ring-primary/50',
-      'data-[selected=true]:bg-primary data-[selected=true]:text-on-primary data-[selected=true]:font-semibold data-[selected=true]:shadow-xs data-[selected=true]:hover:bg-primary/90 data-[selected=true]:ring-0',
+      'data-[outside=true]:not-data-[selected=true]:text-content-muted/60',
+      'data-[weekend=true]:not-data-[selected=true]:text-content-secondary',
+      'data-[today=true]:not-data-[selected=true]:ring-primary/50 data-[today=true]:not-data-[selected=true]:font-semibold data-[today=true]:not-data-[selected=true]:ring-1',
+      'data-[selected=true]:bg-primary data-[selected=true]:text-on-primary data-[selected=true]:hover:bg-primary/90 data-[selected=true]:font-semibold data-[selected=true]:shadow-xs data-[selected=true]:ring-0',
       'data-[disabled=true]:text-content-muted/40 data-[disabled=true]:pointer-events-none data-[disabled=true]:line-through',
       'focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-1',
       '[-webkit-tap-highlight-color:transparent]',
@@ -87,10 +95,14 @@ export const datePicker = tv({
     monthCell: [
       'ideasui-date-picker__month-cell',
       'text-content-primary hover:bg-surface-muted inline-flex h-9 cursor-pointer items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors',
-      'data-[current=true]:ring-1 data-[current=true]:ring-primary/50 data-[current=true]:font-semibold',
+      'data-[current=true]:ring-primary/50 data-[current=true]:font-semibold data-[current=true]:ring-1',
       'data-[selected=true]:bg-primary data-[selected=true]:text-on-primary data-[selected=true]:hover:bg-primary/90',
       'data-[disabled=true]:text-content-muted/40 data-[disabled=true]:pointer-events-none',
       'focus-visible:outline-border-focus focus-visible:outline-2',
+    ],
+    dayTooltip: [
+      'ideasui-date-picker__day-tooltip',
+      'border-border-base bg-surface-subtle text-content-primary flex h-[56px] w-0 min-w-full shrink-0 items-center justify-between gap-2 overflow-y-auto rounded-xl border px-3 py-2 text-xs leading-snug',
     ],
     footer: [
       'ideasui-date-picker__footer',
@@ -102,7 +114,7 @@ export const datePicker = tv({
       'focus-visible:outline-border-focus focus-visible:outline-2',
     ],
     description: ['ideasui-date-picker__description', 'text-content-muted text-xs leading-relaxed'],
-    error: ['ideasui-date-picker__error', 'text-danger text-xs font-medium leading-relaxed'],
+    error: ['ideasui-date-picker__error', 'text-danger text-xs leading-relaxed font-medium'],
   },
   variants: {
     variant: {
@@ -134,6 +146,16 @@ export const datePicker = tv({
         label: 'text-xs',
         clearButton: 'me-1 size-5',
         icon: 'size-3.5',
+        calendar: 'gap-2 p-2.5',
+        headerTitle: 'px-1.5 py-0.5 text-xs',
+        navButton: 'size-6',
+        weekday: 'h-6 text-[10px]',
+        cell: 'size-7 rounded-md text-[11px]',
+        monthGrid: 'w-[212px] gap-1',
+        dayGrid: 'w-[212px] gap-1',
+        monthCell: 'h-7.5 text-[11px]',
+        presetButton: 'px-2 py-1 text-[11px]',
+        todayButton: 'px-1.5 py-0.5 text-[11px]',
       },
       md: {
         base: 'ideasui-date-picker--md',
@@ -141,6 +163,16 @@ export const datePicker = tv({
         label: 'text-sm',
         clearButton: 'me-1.5 size-6',
         icon: 'size-4',
+        calendar: 'gap-3 p-3.5',
+        headerTitle: 'px-2 py-1 text-sm',
+        navButton: 'size-7',
+        weekday: 'h-7 text-[11px]',
+        cell: 'size-8.5 rounded-lg text-xs',
+        monthGrid: 'w-[252px] gap-1.5',
+        dayGrid: 'w-[252px] gap-1',
+        monthCell: 'h-9 text-xs',
+        presetButton: 'px-2.5 py-1.5 text-xs',
+        todayButton: 'px-2 py-1 text-xs',
       },
       lg: {
         base: 'ideasui-date-picker--lg',
@@ -148,12 +180,31 @@ export const datePicker = tv({
         label: 'text-sm',
         clearButton: 'me-2 size-7',
         icon: 'size-4.5',
+        calendar: 'gap-3.5 p-4',
+        headerTitle: 'px-2.5 py-1.5 text-base',
+        navButton: 'size-8.5',
+        weekday: 'h-8 text-xs',
+        cell: 'size-10 rounded-xl text-sm',
+        monthGrid: 'w-[300px] gap-2',
+        dayGrid: 'w-[300px] gap-1.5',
+        monthCell: 'h-11 text-sm',
+        presetButton: 'px-3 py-2 text-sm',
+        todayButton: 'px-2.5 py-1.5 text-sm',
+      },
+    },
+    fullWidth: {
+      true: {
+        base: 'w-full',
+      },
+      false: {
+        base: 'w-fit max-w-full min-w-[200px]',
       },
     },
   },
   defaultVariants: {
     variant: 'outline',
     size: 'md',
+    fullWidth: true,
   },
 });
 
