@@ -90,7 +90,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html suppressHydrationWarning className={inter.className} lang="en">
+    <html
+      suppressHydrationWarning
+      className={inter.className}
+      data-scroll-behavior="smooth"
+      lang="en"
+    >
       <head>
         <ThemeScript defaultTheme="light" />
       </head>

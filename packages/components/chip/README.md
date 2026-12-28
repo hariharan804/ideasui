@@ -1,88 +1,26 @@
 # @ideasui/chip
 
-A fully accessible, theme-aware compact element for IdeasUI applications. Represents tags, filters, selections, statuses, or dismissible items.
+Chip component for IdeasUI
 
-## Features
+[![npm version](https://img.shields.io/npm/v/@ideasui/chip.svg)](https://www.npmjs.com/package/@ideasui/chip)
+[![License](https://img.shields.io/npm/l/@ideasui/chip.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
 
-- 🧩 **Compound component architecture**: `Chip`, `ChipGroup`, `ChipAvatar`, `ChipIcon`, `ChipDismiss`
-- 🎯 **Three interaction modes**: `static`, `selectable`, `dismissible`
-- 🎨 **Visual variants**: `solid`, `soft`, `outline`, `ghost`
-- 🌈 **Color schemes**: `primary`, `neutral`, `success`, `warning`, `danger`
-- 📏 **Sizes**: `sm`, `md`, `lg`
-- 🖼️ **Rich adornments**: Built-in avatar with initials fallback and icon wrappers
-- 👥 **Group management**: `ChipGroup` with single and multiple selection modes
-- ♿ **Accessible**: WCAG 2.1 AA compliant, full keyboard navigation, zero-axe violations
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/chip)**
 
-## Installation
+## Install
 
 ```bash
-pnpm add @ideasui/chip
-# or via the full bundle
-pnpm add @ideasui/react
-```
-
-## Basic Usage
-
-```tsx
-import { Chip } from '@ideasui/chip';
-
-export function Example() {
-  return <Chip>React</Chip>;
-}
-```
-
-## Selectable Mode
-
-```tsx
-import { Chip } from '@ideasui/chip';
-
-export function SelectableExample() {
-  return (
-    <Chip mode="selectable" defaultSelected color="primary">
-      Interactive Tag
-    </Chip>
-  );
-}
-```
-
-## Dismissible Mode
-
-```tsx
-import { Chip } from '@ideasui/chip';
-
-export function DismissibleExample() {
-  return (
-    <Chip mode="dismissible" onDismiss={() => console.log('Dismissed!')}>
-      Removable
-    </Chip>
-  );
-}
-```
-
-## ChipGroup Selection
-
-```tsx
-import { Chip, ChipGroup } from '@ideasui/chip';
-import { useState } from 'react';
-
-export function FilterGroupExample() {
-  const [selected, setSelected] = useState(['react']);
-
-  return (
-    <ChipGroup
-      selectionMode="multiple"
-      value={selected}
-      onChange={setSelected}
-      label="Technologies"
-    >
-      <Chip value="react">React</Chip>
-      <Chip value="vue">Vue</Chip>
-      <Chip value="svelte">Svelte</Chip>
-    </ChipGroup>
-  );
-}
+pnpm add @ideasui/chip @ideasui/theme
 ```
 
 ## Documentation
 
-For full interactive examples and API reference, visit the [IdeasUI Documentation](https://ideasui.com/docs/react/components/chip).
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
+
+- [Docs](https://ideasui.com/react/docs/components/chip)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-chip)
+
+## License
+
+MIT © [IdeasUI](https://ideasui.com)

@@ -20,6 +20,7 @@ const COMPONENT_GROUPS = [
     components: [
       'checkbox',
       'checkbox-group',
+      'date-picker',
       'description',
       'error-message',
       'file-upload',
@@ -35,6 +36,7 @@ const COMPONENT_GROUPS = [
       'switch',
       'textfield',
       'textarea',
+      'time-picker',
     ],
   },
   {

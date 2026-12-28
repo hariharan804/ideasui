@@ -1,39 +1,26 @@
 # @ideasui/image
 
-Image component for IdeasUI.
+Image component for IdeasUI
 
-## Installation
+[![npm version](https://img.shields.io/npm/v/@ideasui/image.svg)](https://www.npmjs.com/package/@ideasui/image)
+[![License](https://img.shields.io/npm/l/@ideasui/image.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/image)**
+
+## Install
 
 ```bash
-pnpm add @ideasui/image
+pnpm add @ideasui/image @ideasui/theme
 ```
-
-## Usage
-
-```tsx
-import { Image } from '@ideasui/image';
-
-function App() {
-  return (
-    <Image variant="solid" color="primary">
-      Click me
-    </Image>
-  );
-}
-```
-
-## API Reference
-
-### ImageProps
-
-| Prop       | Type           | Default   | Description                       |
-| ---------- | -------------- | --------- | --------------------------------- |
-| variant    | `solid         | outline   | ghost`                            | `solid` | Visual style variant |
-| color      | `ColorVariant` | `default` | Color variant for semantic intent |
-| size       | `xs            | sm        | md                                | lg      | xl`                  | `md` | Component size |
-| radius     | `Radius`       | `md`      | Border radius variant             |
-| classNames | `object`       | -         | Custom slot classes               |
 
 ## Documentation
 
-For more information, please visit our [documentation](https://ideasui.com/docs/components/image).
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
+
+- [Docs](https://ideasui.com/react/docs/components/image)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-image)
+
+## License
+
+MIT © [IdeasUI](https://ideasui.com)

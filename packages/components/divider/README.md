@@ -1,39 +1,26 @@
 # @ideasui/divider
 
-Divider component for IdeasUI.
+Divider component for IdeasUI
 
-## Installation
+[![npm version](https://img.shields.io/npm/v/@ideasui/divider.svg)](https://www.npmjs.com/package/@ideasui/divider)
+[![License](https://img.shields.io/npm/l/@ideasui/divider.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/divider)**
+
+## Install
 
 ```bash
-pnpm add @ideasui/divider
+pnpm add @ideasui/divider @ideasui/theme
 ```
-
-## Usage
-
-```tsx
-import { Divider } from '@ideasui/divider';
-
-function App() {
-  return (
-    <Divider variant="solid" color="primary">
-      Click me
-    </Divider>
-  );
-}
-```
-
-## API Reference
-
-### DividerProps
-
-| Prop       | Type           | Default   | Description                       |
-| ---------- | -------------- | --------- | --------------------------------- |
-| variant    | `solid         | outline   | ghost`                            | `solid` | Visual style variant |
-| color      | `ColorVariant` | `default` | Color variant for semantic intent |
-| size       | `xs            | sm        | md                                | lg      | xl`                  | `md` | Component size |
-| radius     | `Radius`       | `md`      | Border radius variant             |
-| classNames | `object`       | -         | Custom slot classes               |
 
 ## Documentation
 
-For more information, please visit our [documentation](https://ideasui.com/docs/components/divider).
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
+
+- [Docs](https://ideasui.com/react/docs/components/divider)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-divider)
+
+## License
+
+MIT © [IdeasUI](https://ideasui.com)

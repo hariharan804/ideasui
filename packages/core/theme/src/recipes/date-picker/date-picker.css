@@ -1,0 +1,43 @@
+@layer components {
+  .ideasui-date-picker {
+    @apply flex w-full flex-col gap-1.5;
+  }
+
+  .ideasui-date-picker__label {
+    @apply text-content-primary inline-flex items-center gap-1 text-sm leading-none font-medium;
+  }
+
+  .ideasui-date-picker__trigger-wrapper {
+    @apply relative flex w-full items-center transition-all duration-150;
+  }
+
+  .ideasui-date-picker__trigger {
+    @apply text-content-primary flex w-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-start outline-none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ideasui-date-picker__value {
+    @apply min-w-0 flex-1 truncate tabular-nums;
+  }
+
+  .ideasui-date-picker__popover {
+    @apply bg-surface-overlay border-border-base text-content-primary flex flex-col overflow-hidden rounded-2xl border shadow-xl outline-none sm:flex-row;
+  }
+
+  .ideasui-date-picker__calendar {
+    @apply flex flex-col gap-3 p-3.5;
+  }
+
+  .ideasui-date-picker__cell {
+    @apply text-content-primary relative inline-flex size-8.5 cursor-pointer items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors duration-150;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-date-picker__trigger-wrapper,
+    .ideasui-date-picker__cell,
+    .ideasui-date-picker__nav-button {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,129 @@
+---
+title: Time Picker
+description: Enterprise-ready accessible TimePicker supporting 12h/24h cycles, minute steps, seconds, presets, min/max bounds, and RTL support.
+category: inputs
+links:
+  npm: true
+  source: time-picker/src/time-picker.tsx
+  recipe: core/theme/src/recipes/time-picker/time-picker.ts
+  storybook: Forms/TimePicker
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/time-picker or @ideasui/react.',
+      href: '#installation',
+    },
+    { title: 'Import', description: 'Named exports and formatting helpers.', href: '#import' },
+    { title: 'Usage', description: 'Controlled 12-hour time selection.', href: '#usage' },
+    {
+      title: 'Variants & Sizes',
+      description: 'Surface variants with interactive density toggle.',
+      href: '#variants-sizes',
+    },
+    {
+      title: '24-Hour Format',
+      description: '24h clock with selectable minute steps.',
+      href: '#24-hour-format',
+    },
+    { title: 'With Seconds', description: 'Precision HH:mm:ss timestamps.', href: '#with-seconds' },
+    {
+      title: 'Presets',
+      description: 'Built-in and custom business-hour shortcuts.',
+      href: '#presets',
+    },
+    {
+      title: 'Constraints',
+      description: 'Disable times outside minTime and maxTime.',
+      href: '#constraints',
+    },
+    {
+      title: 'Meeting Scheduler',
+      description: 'Combined DatePicker and TimePicker booking flow.',
+      href: '#meeting-scheduler',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Automatic logical layout mirroring.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'Listbox columns, ARIA labels, and Escape handling.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for TimePicker.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/time-picker" />
+
+## Import
+
+```tsx
+import { TimePicker, formatTimeDisplay, formatTimeISO, parseTimeInput } from '@ideasui/react';
+```
+
+## Usage
+
+<Preview name="time-picker-default" />
+
+## Variants & Sizes
+
+<Preview name="time-picker-variants" />
+
+## 24-Hour Format
+
+<Preview name="time-picker-24h" />
+
+## With Seconds
+
+<Preview name="time-picker-seconds" />
+
+## Presets
+
+<Preview name="time-picker-presets" />
+
+## Constraints
+
+<Preview name="time-picker-constraints" />
+
+## Meeting Scheduler
+
+<Preview name="time-picker-meeting-scheduler" />
+
+## RTL Support
+
+<Preview name="time-picker-rtl" />
+
+## Accessibility
+
+- Uses semantic `role="listbox"` and `role="option"` columns with `aria-selected` and `aria-label`.
+- Supports `isRequired`, `isDisabled`, `isReadOnly`, `isInvalid`, `errorMessage`, `description`, and `isKeyboardDismissDisabled`.
+- Automatically mirrors logical spacing under `dir="rtl"`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="time-picker" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="timePicker" />
+
+## API Reference
+
+<APIReferenceViewer componentName="timePicker" />

@@ -1443,6 +1443,24 @@ export const extractConfig = {
         'toast()',
       ),
     ]),
+    datePicker: makeComponent('DatePicker', [
+      makeInterface(
+        'DatePicker',
+        'DatePicker Props',
+        'Enterprise-ready accessible DatePicker powered by @ideasui/date-core',
+        '../../packages/components/date-picker/src/date-picker.types.ts',
+        'DatePickerProps',
+      ),
+    ]),
+    timePicker: makeComponent('TimePicker', [
+      makeInterface(
+        'TimePicker',
+        'TimePicker Props',
+        'Enterprise-ready accessible TimePicker supporting 12h/24h cycles, steps, seconds, presets, and bounds',
+        '../../packages/components/time-picker/src/time-picker.types.ts',
+        'TimePickerProps',
+      ),
+    ]),
   },
 };
 export default extractConfig;

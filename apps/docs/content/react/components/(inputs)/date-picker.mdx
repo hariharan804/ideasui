@@ -1,0 +1,129 @@
+---
+title: Date Picker
+description: Enterprise-ready accessible DatePicker powered by @ideasui/date-core with presets, month/year/decade views, custom day rendering, and RTL support.
+category: inputs
+links:
+  npm: true
+  source: date-picker/src/date-picker.tsx
+  recipe: core/theme/src/recipes/date-picker/date-picker.ts
+  storybook: Forms/DatePicker
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/date-picker or @ideasui/react.',
+      href: '#installation',
+    },
+    { title: 'Import', description: 'Named exports and date helpers.', href: '#import' },
+    { title: 'Usage', description: 'Simple controlled date selection.', href: '#usage' },
+    {
+      title: 'Variants',
+      description: 'outline, filled, shadow, and flushed surfaces.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'Compact sm, default md, and touch lg densities.',
+      href: '#sizes',
+    },
+    { title: 'Presets', description: 'Built-in and custom shortcut presets.', href: '#presets' },
+    {
+      title: 'Constraints',
+      description: 'minValue, maxValue, weekends, and holiday blocks.',
+      href: '#constraints',
+    },
+    {
+      title: 'Custom Day Cells',
+      description: 'Event dots and live agenda via renderDay.',
+      href: '#custom-day-cells',
+    },
+    {
+      title: 'Form Validation',
+      description: 'Required leave-request form with validation.',
+      href: '#form-validation',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Automatic logical layout mirroring and localized calendars.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'ARIA labels, grid roles, and keyboard dismissal.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for DatePicker.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/date-picker" />
+
+## Import
+
+```tsx
+import { DatePicker, fromISODate, toISODate } from '@ideasui/react';
+```
+
+## Usage
+
+<Preview name="date-picker-default" />
+
+## Variants
+
+<Preview name="date-picker-variants" />
+
+## Sizes
+
+<Preview name="date-picker-sizes" />
+
+## Presets
+
+<Preview name="date-picker-presets" />
+
+## Constraints
+
+<Preview name="date-picker-constraints" />
+
+## Custom Day Cells
+
+<Preview name="date-picker-custom-day" />
+
+## Form Validation
+
+<Preview name="date-picker-form-validation" />
+
+## RTL Support
+
+<Preview name="date-picker-rtl" />
+
+## Accessibility
+
+- Uses semantic `role="grid"` with `role="row"` and `role="gridcell"`, `aria-current="date"`, `aria-pressed`, and `aria-expanded`.
+- Supports `isRequired`, `isDisabled`, `isReadOnly`, `isInvalid`, `errorMessage`, `description`, and `isKeyboardDismissDisabled`.
+- Automatically mirrors chevrons and logical spacing under `dir="rtl"`.
+- Tested with `vitest-axe` for zero accessibility violations.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="date-picker" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="datePicker" />
+
+## API Reference
+
+<APIReferenceViewer componentName="datePicker" />

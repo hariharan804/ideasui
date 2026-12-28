@@ -1,48 +1,25 @@
 # @ideasui/avatar
 
-Accessible, theme-aware Avatar and AvatarGroup components for IdeasUI.
+Avatar component for IdeasUI
 
-Part of the [IdeasUI](https://ideasui.com) React component library.
+[![npm version](https://img.shields.io/npm/v/@ideasui/avatar.svg)](https://www.npmjs.com/package/@ideasui/avatar)
+[![License](https://img.shields.io/npm/l/@ideasui/avatar.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
 
-## Features
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/avatar)**
 
-- **Compound Architecture:** `Avatar`, `AvatarGroup`, `AvatarImage`, `AvatarFallback`, and `AvatarIcon`.
-- **Image Fallback Cascade:** Image URL / custom `as` renderer / inline SVG → Initials → Fallback children → Default person icon SVG.
-- **Next.js & Custom Image Support:** First-class `as` render prop for Next.js `<Image>`, Gatsby, Cloudinary, etc.
-- **Avatar Grouping & Overflow:** Configurable `max` with automatic `+{n}` overflow counter and negative margin overlap.
-- **Theme-Aware:** Built with Tailwind Variants (`tv()`) mapped to OKLCH design tokens.
-- **Accessibility:** Semantic HTML (`role="img"`, `role="group"`), WCAG 2.1 AA compliant, zero `vitest-axe` violations.
-
-## Installation
+## Install
 
 ```bash
-pnpm add @ideasui/avatar
-# or install via master bundle
-pnpm add @ideasui/react
+pnpm add @ideasui/avatar @ideasui/theme
 ```
 
-## Quick Start
+## Documentation
 
-```tsx
-import { Avatar, AvatarGroup, AvatarImage, AvatarFallback } from '@ideasui/react';
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
 
-// Basic with image and auto initials fallback
-<Avatar src="/user.jpg" name="Jane Doe" />
-
-// Initials only
-<Avatar name="John Smith" color="primary" />
-
-// Bordered and custom size
-<Avatar name="Alex" size="lg" isBordered color="success" />
-
-// Avatar group with overflow count
-<AvatarGroup max={3} label="Active team members">
-  <Avatar name="Alice" color="primary" />
-  <Avatar name="Bob" color="success" />
-  <Avatar name="Carol" color="warning" />
-  <Avatar name="Dave" color="danger" />
-</AvatarGroup>
-```
+- [Docs](https://ideasui.com/react/docs/components/avatar)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-avatar)
 
 ## License
 

@@ -348,6 +348,24 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Toast',
   },
+  datepicker: {
+    category: 'inputs',
+    description:
+      'Enterprise-ready accessible DatePicker powered by @ideasui/date-core with presets, month/year/decade views, custom day rendering, and RTL support',
+    href: '/react/docs/components/date-picker',
+    name: 'date-picker',
+    status: 'new',
+    title: 'Date Picker',
+  },
+  timepicker: {
+    category: 'inputs',
+    description:
+      'Enterprise-ready accessible TimePicker supporting 12h/24h cycles, minute steps, seconds, presets, min/max bounds, and RTL support',
+    href: '/react/docs/components/time-picker',
+    name: 'time-picker',
+    status: 'new',
+    title: 'Time Picker',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -358,6 +376,8 @@ const componentRelationships: Record<string, string[]> = {
   badge: ['avatar', 'chip', 'button'],
   box: ['stack', 'grid', 'card'],
   breadcrumb: ['link', 'tabs', 'divider'],
+  datepicker: ['timepicker', 'inputfield', 'select'],
+  timepicker: ['datepicker', 'inputfield', 'select'],
   button: ['buttongroup', 'inputfield', 'text'],
   buttongroup: ['button', 'inputfield', 'divider'],
   card: ['box', 'stack', 'grid'],

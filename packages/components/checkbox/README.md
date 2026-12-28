@@ -1,39 +1,26 @@
 # @ideasui/checkbox
 
-Checkbox component for IdeasUI.
+Checkbox component for IdeasUI
 
-## Installation
+[![npm version](https://img.shields.io/npm/v/@ideasui/checkbox.svg)](https://www.npmjs.com/package/@ideasui/checkbox)
+[![License](https://img.shields.io/npm/l/@ideasui/checkbox.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/checkbox)**
+
+## Install
 
 ```bash
-pnpm add @ideasui/checkbox
+pnpm add @ideasui/checkbox @ideasui/theme
 ```
-
-## Usage
-
-```tsx
-import { Checkbox } from '@ideasui/checkbox';
-
-function App() {
-  return (
-    <Checkbox variant="solid" color="primary">
-      Click me
-    </Checkbox>
-  );
-}
-```
-
-## API Reference
-
-### CheckboxProps
-
-| Prop       | Type           | Default   | Description                       |
-| ---------- | -------------- | --------- | --------------------------------- |
-| variant    | `solid         | outline   | ghost`                            | `solid` | Visual style variant |
-| color      | `ColorVariant` | `default` | Color variant for semantic intent |
-| size       | `xs            | sm        | md                                | lg      | xl`                  | `md` | Component size |
-| radius     | `Radius`       | `md`      | Border radius variant             |
-| classNames | `object`       | -         | Custom slot classes               |
 
 ## Documentation
 
-For more information, please visit our [documentation](https://ideasui.com/docs/components/checkbox).
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
+
+- [Docs](https://ideasui.com/react/docs/components/checkbox)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-checkbox)
+
+## License
+
+MIT © [IdeasUI](https://ideasui.com)

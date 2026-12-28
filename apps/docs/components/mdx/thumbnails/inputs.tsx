@@ -50,6 +50,18 @@ export const inputThumbnails: Readonly<Record<string, () => ReactNode>> = {
       <Textarea label="Biography" minRows={2} placeholder="Tell us about yourself..." size="sm" />
     </div>
   ),
+  'date-picker': () => (
+    <div className="border-border-base bg-surface flex w-full max-w-[180px] items-center justify-between rounded-xl border px-3 py-2 shadow-xs">
+      <div className="bg-content-primary/65 h-1.5 w-20 rounded" />
+      <div className="border-border-base bg-surface-subtle size-3.5 rounded border" />
+    </div>
+  ),
+  'time-picker': () => (
+    <div className="border-border-base bg-surface flex w-full max-w-[180px] items-center justify-between rounded-xl border px-3 py-2 shadow-xs">
+      <div className="bg-content-primary/65 h-1.5 w-16 rounded" />
+      <div className="border-border-base bg-surface-subtle size-3.5 rounded-full border" />
+    </div>
+  ),
   'file-upload': () => (
     <div className="border-border-base bg-surface-subtle/60 flex w-full max-w-[190px] flex-col items-center gap-1.5 rounded-xl border border-dashed px-3 py-3.5">
       <div className="border-border-base bg-surface size-6 rounded-lg border shadow-xs" />

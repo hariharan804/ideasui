@@ -1,39 +1,26 @@
 # @ideasui/switch
 
-Switch component for IdeasUI.
+Switch component for IdeasUI
 
-## Installation
+[![npm version](https://img.shields.io/npm/v/@ideasui/switch.svg)](https://www.npmjs.com/package/@ideasui/switch)
+[![License](https://img.shields.io/npm/l/@ideasui/switch.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/switch)**
+
+## Install
 
 ```bash
-pnpm add @ideasui/switch
+pnpm add @ideasui/switch @ideasui/theme
 ```
-
-## Usage
-
-```tsx
-import { Switch } from '@ideasui/switch';
-
-function App() {
-  return (
-    <Switch variant="solid" color="primary">
-      Click me
-    </Switch>
-  );
-}
-```
-
-## API Reference
-
-### SwitchProps
-
-| Prop       | Type           | Default   | Description                       |
-| ---------- | -------------- | --------- | --------------------------------- |
-| variant    | `solid         | outline   | ghost`                            | `solid` | Visual style variant |
-| color      | `ColorVariant` | `default` | Color variant for semantic intent |
-| size       | `xs            | sm        | md                                | lg      | xl`                  | `md` | Component size |
-| radius     | `Radius`       | `md`      | Border radius variant             |
-| classNames | `object`       | -         | Custom slot classes               |
 
 ## Documentation
 
-For more information, please visit our [documentation](https://ideasui.com/docs/components/switch).
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
+
+- [Docs](https://ideasui.com/react/docs/components/switch)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-switch)
+
+## License
+
+MIT © [IdeasUI](https://ideasui.com)

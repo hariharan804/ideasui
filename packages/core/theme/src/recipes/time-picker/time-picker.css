@@ -1,0 +1,34 @@
+@layer components {
+  .ideasui-time-picker {
+    @apply flex w-full flex-col gap-1.5;
+  }
+
+  .ideasui-time-picker__label {
+    @apply text-content-primary inline-flex items-center gap-1 text-sm leading-none font-medium;
+  }
+
+  .ideasui-time-picker__trigger-wrapper {
+    @apply relative flex w-full items-center transition-all duration-150;
+  }
+
+  .ideasui-time-picker__trigger {
+    @apply text-content-primary flex w-full min-w-0 flex-1 cursor-pointer items-center justify-between gap-2 text-start outline-none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .ideasui-time-picker__popover {
+    @apply bg-surface-overlay border-border-base text-content-primary flex flex-col overflow-hidden rounded-2xl border shadow-xl outline-none;
+  }
+
+  .ideasui-time-picker__option {
+    @apply text-content-primary flex h-8 w-full shrink-0 cursor-pointer items-center justify-center rounded-lg text-xs font-medium tabular-nums transition-colors;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-time-picker__trigger-wrapper,
+    .ideasui-time-picker__option {
+      transition: none;
+    }
+  }
+}

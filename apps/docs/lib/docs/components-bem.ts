@@ -3354,6 +3354,108 @@ export const bemDocumentation: Record<string, ComponentBEMDocs[]> = {
       ],
     },
   ],
+  datePicker: [
+    {
+      componentName: 'DatePicker',
+      title: 'DatePicker BEM Classes',
+      description: 'Namespaced BEM classes and modifiers for standalone CSS styling.',
+      classes: [
+        {
+          name: '.ideasui-date-picker',
+          target: 'Root',
+          description: 'Root field wrapper.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-date-picker__label',
+          target: 'Label',
+          description: 'Field label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__trigger-wrapper',
+          target: 'Trigger Wrapper',
+          description: 'Outer surface container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__trigger',
+          target: 'Trigger',
+          description: 'Button opening the calendar popover.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__value',
+          target: 'Value',
+          description: 'Formatted date text or placeholder.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__popover',
+          target: 'Popover',
+          description: 'Floating calendar container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__calendar',
+          target: 'Calendar',
+          description: 'Calendar panel wrapper.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-date-picker__cell',
+          target: 'Day Cell',
+          description: 'Selectable day button.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
+  timePicker: [
+    {
+      componentName: 'TimePicker',
+      title: 'TimePicker BEM Classes',
+      description: 'Namespaced BEM classes and modifiers for standalone CSS styling.',
+      classes: [
+        {
+          name: '.ideasui-time-picker',
+          target: 'Root',
+          description: 'Root field wrapper.',
+          type: 'block',
+        },
+        {
+          name: '.ideasui-time-picker__label',
+          target: 'Label',
+          description: 'Field label.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-time-picker__trigger-wrapper',
+          target: 'Trigger Wrapper',
+          description: 'Outer surface container.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-time-picker__trigger',
+          target: 'Trigger',
+          description: 'Button opening the time columns popover.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-time-picker__popover',
+          target: 'Popover',
+          description: 'Floating time picker panel.',
+          type: 'element',
+        },
+        {
+          name: '.ideasui-time-picker__option',
+          target: 'Option',
+          description: 'Hour, minute, second, or AM/PM option.',
+          type: 'element',
+        },
+      ],
+    },
+  ],
 };
 
 export default bemDocumentation;
