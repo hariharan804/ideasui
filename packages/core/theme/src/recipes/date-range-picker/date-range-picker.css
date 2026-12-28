@@ -62,4 +62,18 @@
   .ideasui-date-range-picker__cancel-button {
     @apply border-border-base bg-surface text-content-secondary cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors;
   }
+
+  @media (width < 40rem) {
+    .ideasui-date-range-picker__popover-body {
+      @apply flex-col;
+    }
+
+    .ideasui-date-range-picker__presets {
+      @apply max-h-none w-full flex-row overflow-x-auto overflow-y-hidden border-e-0 border-b;
+    }
+
+    .ideasui-date-range-picker__preset-button {
+      @apply w-auto shrink-0 whitespace-nowrap;
+    }
+  }
 }

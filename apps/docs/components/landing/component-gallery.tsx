@@ -1,448 +1,233 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import type { DateRange } from '@ideasui/react';
+
+import { useState } from 'react';
+import { ArrowRight, Mail } from 'lucide-react';
+import Link from 'next/link';
 import {
-  Layers,
-  Palette,
-  Zap,
-  SlidersHorizontal,
-  Sparkles,
-  ShieldCheck,
-  Send,
-  ArrowRight,
-  Heart,
-} from 'lucide-react';
-import React, { useState } from 'react';
-import { Button, ButtonGroup } from '@ideasui/react';
-import { cn } from '@ideasui/utils';
+  Alert,
+  Button,
+  ButtonGroup,
+  Chip,
+  DateRangePicker,
+  fromISODate,
+  InputField,
+  ProgressBar,
+  Select,
+  Switch,
+} from '@ideasui/react';
+import { ROUTES } from '@/config/routes';
 
-const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
+const ROLE_ITEMS = [
+  { id: 'viewer', label: 'Viewer' },
+  { id: 'editor', label: 'Editor' },
+  { id: 'admin', label: 'Admin' },
+] as const;
 
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-20px' },
-  transition: { duration: 0.45, delay, ease: SMOOTH_EASE },
-});
+const SAMPLE_START = fromISODate('2026-12-01');
+const SAMPLE_END = fromISODate('2026-12-14');
+const SAMPLE_RANGE: DateRange | null =
+  SAMPLE_START && SAMPLE_END ? { start: SAMPLE_START, end: SAMPLE_END } : null;
 
-const cardFadeIn = (index = 0) => ({
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: { once: true },
-  transition: { duration: 0.35, delay: index * 0.05, ease: 'easeOut' as const },
-});
-
-type VariantType = 'solid' | 'outline' | 'soft' | 'ghost';
-type ColorType = 'primary' | 'secondary' | 'success' | 'danger';
-type IconMode = 'start' | 'end' | 'iconOnly';
-type SizeType = 'sm' | 'md' | 'lg';
-type RadiusType = 'none' | 'md' | 'full';
-
-function getIconModeLabel(mode: IconMode): string {
-  if (mode === 'start') return 'startIcon';
-  if (mode === 'end') return 'endIcon';
-
-  return 'isIconOnly';
-}
-
-interface GalleryCardProps {
-  readonly index: number;
-  readonly gradientFromTo?: string;
-  readonly children: React.ReactNode;
-  readonly description: string;
-}
-
-function GalleryCard({
-  index,
-  gradientFromTo = 'from-primary to-secondary',
-  children,
-  description,
-}: Readonly<GalleryCardProps>) {
-  return (
-    <motion.div
-      className="bg-surface-subtle/60 group shadow-surface/5 hover:bg-surface-subtle/90 relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 shadow-md backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-      {...cardFadeIn(index)}
-    >
-      <div
-        className={cn(
-          'absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-r opacity-0 transition-opacity duration-200 group-hover:opacity-100',
-          gradientFromTo,
-        )}
-      />
-      <div>{children}</div>
-      <p className="text-content-tertiary mt-4 text-xs leading-relaxed">{description}</p>
-    </motion.div>
-  );
-}
-
-interface CardHeaderProps {
-  readonly icon: React.ReactNode;
-  readonly iconBgClass: string;
+interface GalleryCellProps {
   readonly title: string;
-  readonly badgeText: string;
-}
-
-function CardHeader({ icon, iconBgClass, title, badgeText }: Readonly<CardHeaderProps>) {
-  return (
-    <div className="mb-4 flex items-center justify-between gap-2">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <div
-          className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', iconBgClass)}
-        >
-          {icon}
-        </div>
-        <h3 className="text-content-primary shrink-0 text-sm font-bold whitespace-nowrap">
-          {title}
-        </h3>
-      </div>
-      <span className="text-content-muted bg-surface-muted shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] whitespace-nowrap">
-        {badgeText}
-      </span>
-    </div>
-  );
-}
-
-interface PreviewBoxProps {
+  readonly description: string;
+  readonly href: string;
+  readonly linkLabel: string;
   readonly children: React.ReactNode;
-  readonly className?: string;
 }
 
-function PreviewBox({ children, className }: Readonly<PreviewBoxProps>) {
+function GalleryCell({
+  title,
+  description,
+  href,
+  linkLabel,
+  children,
+}: Readonly<GalleryCellProps>) {
   return (
-    <div
-      className={cn(
-        'bg-background/80 border-border-subtle/50 mt-3 flex items-center justify-center rounded-xl border p-4 shadow-inner',
-        className,
-      )}
-    >
-      {children}
-    </div>
+    <article className="bg-background ring-border-base/80 hover:ring-border-strong group flex h-full flex-col gap-5 rounded-2xl p-5 shadow-xs ring-1 transition-all duration-200 hover:shadow-md max-sm:p-4">
+      {/* Studio drafting-mat preview canvas */}
+      <div className="bg-surface-subtle/55 bg-grid border-border-subtle/80 flex min-h-52 flex-col justify-center rounded-xl border p-5 max-sm:min-h-40 max-sm:p-3">
+        <div className="bg-background ring-border-base/60 min-w-0 rounded-xl p-4 shadow-2xs ring-1 max-sm:p-3">
+          {children}
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col gap-1.5 px-1 pb-1">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-content-primary text-base font-semibold tracking-tight">{title}</h3>
+          <Link
+            className="text-content-secondary hover:text-primary inline-flex shrink-0 items-center gap-1 text-xs font-semibold whitespace-nowrap transition-colors"
+            href={href}
+          >
+            {linkLabel}
+            <ArrowRight className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        <p className="text-content-secondary text-sm leading-relaxed text-pretty">{description}</p>
+      </div>
+    </article>
   );
 }
 
-/** Component gallery section with live interactive component cards. */
+/** Elevated 2x2 studio gallery showcasing distinct real component families from @ideasui/react. */
 export function ComponentGallery() {
-  /* Interactive Card States */
-  const [activeVariant, setActiveVariant] = useState<VariantType>('solid');
-  const [activeColor, setActiveColor] = useState<ColorType>('primary');
-  const [activeIconMode, setActiveIconMode] = useState<IconMode>('start');
-  const [activeGroupTab, setActiveGroupTab] = useState<'all' | 'unread' | 'archived'>('all');
-  const [loadingState, setLoadingState] = useState(false);
-  const [activeSize, setActiveSize] = useState<SizeType>('md');
-  const [activeRadius, setActiveRadius] = useState<RadiusType>('md');
+  const [range, setRange] = useState<DateRange | null>(SAMPLE_RANGE);
+  const [inviteEmail, setInviteEmail] = useState('hari@ideas2logic.com');
+  const [sendWelcome, setSendWelcome] = useState(true);
+  const [buttonVariant, setButtonVariant] = useState<'solid' | 'outline' | 'soft'>('solid');
+  const [selectedChip, setSelectedChip] = useState<string[]>(['Accessible']);
+  const isEmailInvalid = inviteEmail.length > 0 && !inviteEmail.includes('@');
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-18 lg:pb-28">
-      {/* Background Subtle Accent Glow Halo */}
-      <div className="from-primary/5 via-secondary/5 pointer-events-none absolute top-1/2 left-1/2 h-[350px] w-[500px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr to-transparent blur-3xl sm:h-[500px] sm:w-[800px]" />
-
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-6 text-center sm:mb-8 lg:mb-10">
-          <motion.div {...inView(0)} className="inline-flex">
-            <span className="bg-primary-subtle/80 text-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide shadow-2xs">
-              <Sparkles className="size-3.5" /> Component Architecture
+    <section className="py-24 max-lg:py-16 max-sm:py-12">
+      <div className="mx-auto max-w-6xl px-6 max-sm:px-4">
+        <div className="mb-12 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-sm:mb-8">
+          <div className="flex max-w-xl flex-col gap-2.5">
+            <span className="text-primary font-mono text-xs font-semibold tracking-wide uppercase">
+              Component families
             </span>
-          </motion.div>
+            <h2
+              className="text-content-primary font-bold tracking-[-0.03em] text-balance"
+              style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem)', lineHeight: 1.1 }}
+            >
+              Built as composable primitives.
+            </h2>
+            <p className="text-content-secondary text-sm leading-relaxed text-pretty sm:text-base">
+              Every package ships both a concise shorthand API and compound sub-components with
+              predictable <code className="font-mono text-xs">classNames</code> and{' '}
+              <code className="font-mono text-xs">slotProps</code> hooks.
+            </p>
+          </div>
 
-          <motion.h2
-            className="text-content-primary xs:text-3xl mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
-            {...inView(0.05)}
+          <Link
+            className="bg-background ring-border-base text-content-primary hover:bg-surface-subtle hover:ring-border-strong inline-flex shrink-0 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold shadow-2xs ring-1 transition-all"
+            href={ROUTES.docs.components}
           >
-            Engineered for precision &amp; total control
-          </motion.h2>
-
-          <motion.p
-            className="text-content-secondary mx-auto mt-3.5 max-w-xl px-2 text-sm leading-relaxed sm:mt-4 sm:text-base"
-            {...inView(0.1)}
-          >
-            Click any feature control below to see how IdeasUI components behave in real time.
-          </motion.p>
+            Browse all 45
+            <ArrowRight className="size-3.5 shrink-0" />
+          </Link>
         </div>
 
-        {/* 6-Card Showcase Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* Card 1 — Variant System */}
-          <GalleryCard
-            description="Click buttons to test contrast, soft highlights, and ghost hover states across light & dark themes."
-            gradientFromTo="from-primary to-secondary"
-            index={0}
+        <div className="grid grid-cols-2 gap-6 max-lg:gap-5 max-md:grid-cols-1">
+          <GalleryCell
+            description="Calendar, RangeCalendar, DatePicker, DateRangePicker, TimePicker, TimeClock, and TimeClockPicker sharing @ideasui/date-core."
+            href="/react/docs/components/date-range-picker"
+            linkLabel="Explore"
+            title="Date & Time Suite"
           >
-            <CardHeader
-              badgeText={`variant="${activeVariant}"`}
-              icon={<Layers className="size-4" />}
-              iconBgClass="bg-primary-subtle text-primary"
-              title="Variant System"
+            <DateRangePicker
+              label="Billing window"
+              value={range}
+              visibleMonths={1}
+              onChange={setRange}
             />
+          </GalleryCell>
 
-            {/* Interactive Variant Tabs */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {(['solid', 'outline', 'soft', 'ghost'] as const).map((v) => (
-                <button
-                  key={v}
-                  className={cn(
-                    'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-all duration-150 active:scale-95',
-                    activeVariant === v
-                      ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                      : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                  )}
-                  type="button"
-                  onClick={() => setActiveVariant(v)}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
-
-            <PreviewBox>
-              <Button color="primary" variant={activeVariant}>
-                {activeVariant.charAt(0).toUpperCase() + activeVariant.slice(1)} Variant
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 2 — Intent Semantics */}
-          <GalleryCard
-            description="Perceptually uniform OKLCH intent scales ensuring WCAG AA contrast compliance and predictable color hierarchy."
-            gradientFromTo="from-secondary to-primary"
-            index={1}
+          <GalleryCell
+            description="Email validation, role selects, helper text, and controlled toggles wired for real HTML forms."
+            href="/react/docs/components/input-field"
+            linkLabel="Explore"
+            title="Forms & Inputs"
           >
-            <CardHeader
-              badgeText={`color="${activeColor}"`}
-              icon={<Palette className="size-4" />}
-              iconBgClass="bg-secondary-subtle text-secondary"
-              title="Intent Semantics"
-            />
+            <div className="flex flex-col gap-3.5">
+              <div className="grid grid-cols-12 items-start gap-3 max-lg:grid-cols-1">
+                <div className="col-span-7 max-lg:col-span-1">
+                  <InputField
+                    errorMessage="Enter a valid email"
+                    isInvalid={isEmailInvalid}
+                    label="Work email"
+                    placeholder="name@company.com"
+                    startContent={<Mail className="size-4" />}
+                    type="email"
+                    value={inviteEmail}
+                    onChange={(event) => setInviteEmail(event.target.value)}
+                  />
+                </div>
+                <div className="col-span-5 max-lg:col-span-1">
+                  <Select
+                    defaultSelectedKey="editor"
+                    items={[...ROLE_ITEMS]}
+                    label="Role"
+                    placeholder="Choose role"
+                  />
+                </div>
+              </div>
 
-            {/* Interactive Color Selector */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {(['primary', 'secondary', 'success', 'danger'] as const).map((c) => {
-                const colorClasses = {
-                  primary: 'bg-primary text-on-primary',
-                  secondary: 'bg-secondary text-on-secondary',
-                  success: 'bg-success text-on-success',
-                  danger: 'bg-danger text-on-danger',
-                };
-
-                return (
-                  <button
-                    key={c}
-                    className={cn(
-                      'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-all duration-150 active:scale-95',
-                      activeColor === c
-                        ? cn(colorClasses[c], 'font-semibold shadow-2xs')
-                        : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                    )}
-                    type="button"
-                    onClick={() => setActiveColor(c)}
-                  >
-                    {c}
-                  </button>
-                );
-              })}
+              <Switch isSelected={sendWelcome} size="sm" onChange={setSendWelcome}>
+                Send onboarding guide via email
+              </Switch>
             </div>
+          </GalleryCell>
 
-            <PreviewBox>
-              <Button color={activeColor} variant="solid">
-                {activeColor.charAt(0).toUpperCase() + activeColor.slice(1)} Action
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 3 — Icons & Icon-Only */}
-          <GalleryCard
-            description="First-class icon slot positioning with automatic spacing alignment and aria-label enforced icon-only buttons."
-            gradientFromTo="from-primary to-success"
-            index={2}
+          <GalleryCell
+            description="Live status regions, determinate and indeterminate progress bars, toasts, skeletons, and empty states."
+            href="/react/docs/components/alert"
+            linkLabel="Explore"
+            title="Feedback & Status"
           >
-            <CardHeader
-              badgeText={getIconModeLabel(activeIconMode)}
-              icon={<Zap className="size-4" />}
-              iconBgClass="bg-success-subtle text-success"
-              title="Icon Integration"
-            />
-
-            {/* Mode Switcher */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {[
-                { mode: 'start', label: 'Start Icon' },
-                { mode: 'end', label: 'End Icon' },
-                { mode: 'iconOnly', label: 'Icon Only' },
-              ].map(({ mode, label }) => (
-                <button
-                  key={mode}
-                  className={cn(
-                    'rounded-lg px-2 py-1 text-xs font-medium transition-all duration-150 active:scale-95',
-                    activeIconMode === mode
-                      ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                      : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                  )}
-                  type="button"
-                  onClick={() => setActiveIconMode(mode as IconMode)}
-                >
-                  {label}
-                </button>
-              ))}
+            <div className="flex flex-col gap-4">
+              <Alert
+                description="All 45 components pass automated axe checks in CI."
+                status="success"
+                title="Checks passed"
+                variant="soft"
+              />
+              <ProgressBar showValueLabel color="primary" label="Coverage target" value={88} />
             </div>
+          </GalleryCell>
 
-            <PreviewBox>
-              {activeIconMode === 'start' && (
-                <Button color="primary" size="sm" startIcon={<Send className="size-3.5" />}>
-                  Send Message
+          <GalleryCell
+            description="Buttons, grouped controls, toggleable chips, and tabbed navigation with consistent size and surface tokens."
+            href={ROUTES.docs.button}
+            linkLabel="Explore"
+            title="Actions & Controls"
+          >
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-center py-2">
+                <Button size="md" variant={buttonVariant}>
+                  Deploy changes
                 </Button>
-              )}
-              {activeIconMode === 'end' && (
-                <Button
-                  color="primary"
-                  endIcon={<ArrowRight className="size-3.5" />}
+              </div>
+
+              <div className="border-border-subtle flex flex-wrap items-center justify-between gap-2.5 border-t pt-3.5">
+                <ButtonGroup size="sm" variant="outline">
+                  {(['solid', 'outline', 'soft'] as const).map((variant) => {
+                    const isActive = buttonVariant === variant;
+
+                    return (
+                      <Button
+                        key={variant}
+                        aria-pressed={isActive}
+                        className={isActive ? 'bg-primary-subtle z-10 capitalize' : 'capitalize'}
+                        color={isActive ? 'primary' : 'neutral'}
+                        onPress={() => setButtonVariant(variant)}
+                      >
+                        {variant}
+                      </Button>
+                    );
+                  })}
+                </ButtonGroup>
+
+                <Chip.Group
+                  label="Control attributes"
                   size="sm"
-                  variant="outline"
-                >
-                  Continue
-                </Button>
-              )}
-              {activeIconMode === 'iconOnly' && (
-                <Button
-                  isIconOnly
-                  aria-label="Favorite item"
-                  color="primary"
-                  size="sm"
+                  value={selectedChip}
                   variant="soft"
+                  onChange={setSelectedChip}
                 >
-                  <Heart className="size-4" />
-                </Button>
-              )}
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 4 — Button Groups & Tabs */}
-          <GalleryCard
-            description="Segmented control toolbars with automatic corner radius masking, border merging, and keyboard arrow navigation."
-            gradientFromTo="from-secondary to-warning"
-            index={3}
-          >
-            <CardHeader
-              badgeText="<ButtonGroup />"
-              icon={<SlidersHorizontal className="size-4" />}
-              iconBgClass="bg-warning-subtle text-warning"
-              title="Button Groups"
-            />
-
-            <PreviewBox className="flex-col p-4.5">
-              <ButtonGroup>
-                {(['all', 'unread', 'archived'] as const).map((tab) => (
-                  <Button
-                    key={tab}
-                    color={activeGroupTab === tab ? 'primary' : 'neutral'}
-                    size="sm"
-                    variant={activeGroupTab === tab ? 'solid' : 'outline'}
-                    onClick={() => setActiveGroupTab(tab)}
-                  >
-                    <span className="capitalize">{tab}</span>
-                  </Button>
-                ))}
-              </ButtonGroup>
-              <span className="text-content-tertiary mt-2 font-mono text-[10px]">
-                activeTab: &quot;{activeGroupTab}&quot;
-              </span>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 5 — Interactive Loading & Disabled States */}
-          <GalleryCard
-            description="Built-in spinner indicators with pointer interaction locking and zero layout shift during async loading transitions."
-            gradientFromTo="from-primary to-secondary"
-            index={4}
-          >
-            <CardHeader
-              badgeText={loadingState ? 'isLoading={true}' : 'isLoading={false}'}
-              icon={<Sparkles className="size-4" />}
-              iconBgClass="bg-primary-subtle text-primary"
-              title="Dynamic States"
-            />
-
-            <PreviewBox className="flex-wrap gap-2">
-              <Button
-                color="primary"
-                isLoading={loadingState}
-                size="sm"
-                onClick={() => {
-                  setLoadingState(true);
-                  setTimeout(() => setLoadingState(false), 2000);
-                }}
-              >
-                {loadingState ? 'Saving Changes...' : 'Click to Load'}
-              </Button>
-              <Button isDisabled color="secondary" size="sm" variant="soft">
-                Disabled
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 6 — Density & Radii */}
-          <GalleryCard
-            description="Comprehensive size density steps (`xs` to `xl`) and configurable corner radius system adapting to any design vision."
-            gradientFromTo="from-secondary to-primary"
-            index={5}
-          >
-            <CardHeader
-              badgeText={`${activeSize} / ${activeRadius}`}
-              icon={<ShieldCheck className="size-4" />}
-              iconBgClass="bg-secondary-subtle text-secondary"
-              title="Density & Radii"
-            />
-
-            {/* Size & Radius Controls */}
-            <div className="bg-surface-subtle flex flex-col gap-2 rounded-xl p-2.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-content-tertiary font-medium">Size:</span>
-                <div className="flex items-center gap-1">
-                  {(['sm', 'md', 'lg'] as const).map((s) => (
-                    <button
-                      key={s}
-                      className={cn(
-                        'rounded-md px-2 py-0.5 font-mono text-[10px] uppercase transition-all active:scale-95',
-                        activeSize === s
-                          ? 'bg-primary text-on-primary font-semibold'
-                          : 'text-content-secondary hover:text-content-primary',
-                      )}
-                      type="button"
-                      onClick={() => setActiveSize(s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-content-tertiary font-medium">Radius:</span>
-                <div className="flex items-center gap-1">
-                  {(['none', 'md', 'full'] as const).map((r) => (
-                    <button
-                      key={r}
-                      className={cn(
-                        'rounded-md px-2 py-0.5 font-mono text-[10px] capitalize transition-all active:scale-95',
-                        activeRadius === r
-                          ? 'bg-primary text-on-primary font-semibold'
-                          : 'text-content-secondary hover:text-content-primary',
-                      )}
-                      type="button"
-                      onClick={() => setActiveRadius(r)}
-                    >
-                      {r}
-                    </button>
-                  ))}
-                </div>
+                  <Chip color="primary" mode="selectable" value="Accessible">
+                    Accessible
+                  </Chip>
+                  <Chip color="primary" mode="selectable" value="RTL">
+                    RTL
+                  </Chip>
+                </Chip.Group>
               </div>
             </div>
-
-            <PreviewBox>
-              <Button color="primary" radius={activeRadius} size={activeSize}>
-                Custom Button
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
+          </GalleryCell>
         </div>
       </div>
     </section>

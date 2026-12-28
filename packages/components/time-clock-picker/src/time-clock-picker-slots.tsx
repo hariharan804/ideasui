@@ -119,7 +119,7 @@ function TimeClockPickerClearButton({
 }
 
 interface ClockTriggerProps {
-  readonly triggerRef: RefObject<HTMLButtonElement | null>;
+  readonly triggerRef: RefObject<HTMLDivElement | null>;
   readonly triggerId: string;
   readonly describedBy?: string;
   readonly ariaLabel?: string;
@@ -177,7 +177,6 @@ function TimeClockPickerEditableTrigger(
   };
   const openBtn = (
     <button
-      ref={triggerRef}
       aria-expanded={isOpen}
       aria-haspopup="dialog"
       aria-label="Open clock"
@@ -195,6 +194,7 @@ function TimeClockPickerEditableTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="time-clock-picker-trigger-wrapper"
@@ -272,6 +272,7 @@ function TimeClockPickerButtonTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="time-clock-picker-trigger-wrapper"
@@ -283,7 +284,6 @@ function TimeClockPickerButtonTrigger(
       )}
     >
       <button
-        ref={triggerRef}
         aria-describedby={describedBy}
         aria-expanded={isOpen}
         aria-haspopup="dialog"

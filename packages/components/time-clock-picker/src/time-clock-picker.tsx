@@ -309,7 +309,7 @@ const TimeClockPickerInner = forwardRef<HTMLDivElement, TimeClockPickerProps>(
     const triggerId = id ?? `ideasui-time-clock-picker-${autoId}`;
     const descriptionId = `${triggerId}-description`;
     const errorId = `${triggerId}-error`;
-    const triggerRef = useRef<HTMLButtonElement>(null);
+    const triggerRef = useRef<HTMLDivElement>(null);
     const { isOpen, value, setOpen, commit, handleToggleOpen, handleClose, handleClear } =
       useTimeClockPickerState(props, opts);
     const styles = useMemo(

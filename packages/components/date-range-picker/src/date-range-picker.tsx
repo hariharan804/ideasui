@@ -312,7 +312,7 @@ const DateRangePickerInner = forwardRef<HTMLDivElement, DateRangePickerProps>(
     const triggerId = id ?? `ideasui-date-range-picker-${autoId}`;
     const descriptionId = `${triggerId}-description`;
     const errorId = `${triggerId}-error`;
-    const triggerRef = useRef<HTMLButtonElement>(null);
+    const triggerRef = useRef<HTMLDivElement>(null);
     const { isOpen, value, setOpen, commit, handleToggleOpen, handleClose, handleClear } =
       useDateRangePickerState(props, opts);
 

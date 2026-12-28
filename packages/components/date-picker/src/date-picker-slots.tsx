@@ -167,7 +167,7 @@ function DatePickerClearButton({
 }
 
 interface TriggerCommonProps {
-  readonly triggerRef: RefObject<HTMLButtonElement | null>;
+  readonly triggerRef: RefObject<HTMLDivElement | null>;
   readonly triggerId: string;
   readonly describedBy?: string;
   readonly ariaLabel?: string;
@@ -225,7 +225,6 @@ function DatePickerEditableTrigger(
   };
   const openBtn = (
     <button
-      ref={triggerRef}
       aria-expanded={isOpen}
       aria-haspopup="dialog"
       aria-label="Open calendar"
@@ -243,6 +242,7 @@ function DatePickerEditableTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="date-picker-trigger-wrapper"
@@ -320,6 +320,7 @@ function DatePickerButtonTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="date-picker-trigger-wrapper"
@@ -331,7 +332,6 @@ function DatePickerButtonTrigger(
       )}
     >
       <button
-        ref={triggerRef}
         aria-describedby={describedBy}
         aria-expanded={isOpen}
         aria-haspopup="dialog"

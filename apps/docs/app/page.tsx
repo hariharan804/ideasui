@@ -1,29 +1,29 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Check, Rocket } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { siteConfig } from '@/config/site';
+import { ROUTES } from '@/config/routes';
 
 import {
   InstallSnippet,
   HeroComponentPreview,
   LandingFooter,
   LandingNavbar,
-  DottedHexagon,
 } from '@/components/landing';
 import { FaqJsonLd, WebsiteJsonLd } from '@/components/seo';
 import { HOME_FAQ_ITEMS } from '@/lib/constants';
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${siteConfig.name} — Modern React & Tailwind CSS v4 Component Library`,
+    absolute: `${siteConfig.name} — Accessible React & Tailwind CSS v4 Component Library`,
   },
   description: siteConfig.description,
   alternates: {
     canonical: siteConfig.url,
   },
   openGraph: {
-    title: `${siteConfig.name} — Modern React & Tailwind CSS v4 Component Library`,
+    title: `${siteConfig.name} — Accessible React & Tailwind CSS v4 Component Library`,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — Modern React & Tailwind CSS v4 Component Library`,
+        alt: `${siteConfig.name} — Accessible React & Tailwind CSS v4 Component Library`,
       },
     ],
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     site: siteConfig.twitterHandle,
     creator: siteConfig.twitterHandle,
-    title: `${siteConfig.name} — Modern React & Tailwind CSS v4 Component Library`,
+    title: `${siteConfig.name} — Accessible React & Tailwind CSS v4 Component Library`,
     description: siteConfig.description,
     images: [siteConfig.ogImage],
   },
@@ -62,6 +62,8 @@ const CtaSection = dynamic(() => import('@/components/landing').then((mod) => mo
   ssr: true,
 });
 
+const HERO_FACTS = ['45 components', 'React Aria', 'OKLCH tokens', 'RTL', 'MIT'] as const;
+
 /* ─── Main Landing Page ──────────────────────────────────────────────── */
 export default function HomePage() {
   return (
@@ -69,106 +71,93 @@ export default function HomePage() {
       <WebsiteJsonLd />
       <FaqJsonLd items={HOME_FAQ_ITEMS} />
       <LandingNavbar />
-      {/* ── 1. HERO SECTION ───────────────────────────────────────────── */}
-      <section className="hero-section relative isolate overflow-hidden pt-26 pb-4 sm:pt-30 sm:pb-6 lg:pt-32 lg:pb-8">
-        {/* Dotted Hexagon — Ultra-subtle Technical Texture */}
-        <DottedHexagon patternOpacity={0.025} />
 
-        {/* 1. Background Glow — Concentrated Centered Subtle Glow (Felt, Not Noticed) */}
-        <div className="pointer-events-none absolute inset-0 -z-10 max-w-full overflow-hidden select-none">
-          <div className="from-primary/8 via-secondary/3 absolute top-0 left-1/2 h-[280px] w-[460px] -translate-x-1/2 rounded-full bg-gradient-to-b to-transparent blur-[100px] sm:h-[320px] sm:w-[520px] sm:blur-[120px]" />
-        </div>
+      {/* ── 1. HERO ───────────────────────────────────────────────────── */}
+      <section className="hero-section relative isolate pt-28 pb-16 max-lg:pt-24 max-lg:pb-12 max-sm:pt-22 max-sm:pb-10">
+        {/* Crisp architectural dot-grid backdrop fading seamlessly at edges */}
+        <div
+          aria-hidden="true"
+          className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] [mask-image:radial-gradient(ellipse_78%_70%_at_50%_18%,black_30%,transparent_100%)] opacity-85"
+        />
 
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          {/* 2. Beta Badge — Compact & Subtle */}
-          <div className="animate-badge-pop mb-5 inline-flex max-w-full sm:mb-6">
-            <Link
-              className="group bg-surface-subtle/80 hover:bg-surface-subtle border-border-subtle/60 shadow-surface/5 inline-flex max-w-full items-center gap-1.5 rounded-full border py-1 pr-3 pl-1 text-[11px] font-medium shadow-2xs backdrop-blur-md transition-all duration-200 hover:shadow-xs active:scale-95 sm:gap-2 sm:pr-3.5 sm:text-xs"
-              href="/react/docs/start"
-            >
-              <span className="bg-primary text-on-primary inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-semibold tracking-wider uppercase sm:px-2.5 sm:text-[10px]">
-                <Rocket className="size-2.5 sm:size-3" /> Beta
-              </span>
-              <span className="text-content-primary text-[10px] font-semibold tracking-tight sm:text-xs">
-                React + Tailwind CSS v4 Component Library
-              </span>
-              <ArrowRight className="text-content-tertiary group-hover:text-primary size-3 shrink-0 transition-transform duration-200 group-hover:translate-x-1 sm:size-3.5" />
-            </Link>
-          </div>
-
-          {/* 3. Headline — 2 Deliberate Statements with Refined Typography Hierarchy */}
-          <h1 className="text-content-primary mx-auto text-3xl leading-[1.03] font-bold tracking-tight sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-            <span className="block lg:whitespace-nowrap">
-              Build production-ready React interfaces.
-            </span>
-            <span className="perceptual-gradient-text mt-1 block font-extrabold sm:mt-1.5">
-              Faster with IdeasUI.
-            </span>
-          </h1>
-
-          {/* 4. Subtext — Exact Copy */}
-          <p className="text-content-secondary mx-auto mt-5 max-w-xl px-2 text-sm leading-relaxed sm:mt-6 sm:text-base">
-            IdeasUI is a TypeScript-first component library built for React and Tailwind CSS v4.
-          </p>
-
-          {/* 5. CTA Buttons — Tightened Gap (~4px reduced) */}
-          <div className="mt-7 flex flex-row flex-wrap items-center justify-center gap-2.5 sm:mt-8 sm:gap-3">
-            <Link
-              className="group bg-primary text-on-primary shadow-primary/20 hover:bg-primary/95 hover:shadow-primary/35 inline-flex h-11 items-center justify-center gap-2 rounded-xl px-6 text-sm font-semibold whitespace-nowrap shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 sm:h-12 sm:gap-2.5 sm:px-7 sm:text-base"
-              href="/react/docs/start"
-            >
-              Get Started Free
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 sm:size-4.5" />
-            </Link>
-
-            <Link
-              className="group bg-surface text-content-primary hover:bg-surface-subtle border-border-base/80 shadow-surface/5 hover:border-border-strong inline-flex h-11 items-center justify-center gap-2 rounded-xl border px-6 text-sm font-semibold whitespace-nowrap shadow-2xs backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xs active:scale-95 sm:h-12 sm:gap-2.5 sm:px-7 sm:text-base"
-              href="/react/docs/components"
-            >
-              Browse Components
-              <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 sm:size-4.5" />
-            </Link>
-          </div>
-
-          {/* 6. Feature Pills — Compact & Lighter Pill Treatment */}
-          <div className="text-content-tertiary mt-7 flex flex-wrap items-center justify-center gap-1.5 px-2 text-[10px] font-medium sm:mt-8 sm:gap-2 sm:text-[11px]">
-            {[
-              'React 19',
-              'Next.js 16',
-              'Tailwind CSS v4',
-              'TypeScript',
-              'Accessible',
-              'Tree-shakeable',
-            ].map((label) => (
-              <span
-                key={label}
-                className="bg-surface-subtle/40 border-border-subtle/30 text-content-secondary hover:bg-surface-subtle hover:text-content-primary inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] shadow-2xs transition-all duration-150 sm:px-2.5 sm:py-0.5 sm:text-[11px]"
+        <div className="mx-auto max-w-6xl px-6 max-sm:px-4">
+          {/* Editorial 2-column intro */}
+          <div className="grid grid-cols-12 items-end gap-10 max-lg:grid-cols-1 max-lg:items-start max-lg:gap-8">
+            <div className="col-span-7 text-start max-lg:col-span-1">
+              <Link
+                className="bg-background ring-border-base/90 hover:ring-border-strong text-content-secondary hover:text-content-primary group inline-flex max-w-full items-center gap-2 rounded-full py-1 pr-3.5 pl-1.5 text-xs font-medium shadow-2xs ring-1 transition-all"
+                href={ROUTES.docs.changelog}
               >
-                <Check className="text-success size-3 shrink-0 sm:size-3.5" /> {label}
-              </span>
-            ))}
+                <span className="bg-primary text-on-primary shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold">
+                  v0.0.2
+                </span>
+                <span className="truncate">Calendar, RangeCalendar &amp; TimeClock shipped</span>
+                <ArrowRight className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
+              </Link>
+
+              <h1
+                className="mt-6 max-w-[18ch] font-bold tracking-[-0.04em] text-balance max-lg:max-w-[22ch]"
+                style={{ fontSize: 'clamp(2.25rem, 1.4rem + 2.6vw, 3.65rem)', lineHeight: 1.04 }}
+              >
+                <span className="text-content-primary block">Accessible React UI</span>
+                <span className="text-content-muted block">built for real apps.</span>
+              </h1>
+
+              <p className="text-content-secondary mt-5 max-w-[50ch] text-base leading-relaxed text-pretty max-sm:text-sm">
+                45 composable components built on React Aria and Tailwind CSS v4. Semantic OKLCH
+                tokens, keyboard navigation, and RTL support — install the bundle or a single
+                package.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:mt-6 max-sm:flex-col max-sm:items-stretch">
+                <Link
+                  className="bg-primary text-on-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold shadow-sm transition-all duration-150 hover:-translate-y-px hover:shadow-md"
+                  href={ROUTES.docs.start}
+                >
+                  Get started
+                  <ArrowRight className="size-4 shrink-0" />
+                </Link>
+
+                <Link
+                  className="bg-background ring-border-base text-content-primary hover:bg-surface-subtle hover:ring-border-strong inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold shadow-2xs ring-1 transition-all"
+                  href={ROUTES.docs.components}
+                >
+                  Browse components
+                </Link>
+              </div>
+            </div>
+
+            <div className="col-span-5 flex flex-col gap-3.5 max-lg:col-span-1 max-lg:max-w-xl">
+              <InstallSnippet />
+              <ul
+                aria-label="Key characteristics"
+                className="text-content-tertiary flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-1 text-xs font-medium"
+              >
+                {HERO_FACTS.map((fact) => (
+                  <li key={fact} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span aria-hidden="true" className="bg-primary/60 size-1 rounded-full" />
+                    <span>{fact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* 7. Install Command Snippet — Slightly Increased Gap */}
-          <div className="mt-8 sm:mt-10">
-            <InstallSnippet />
-          </div>
-
-          {/* 8. Live Component Hero Preview */}
+          {/* Elevated product stage workbench */}
           <HeroComponentPreview />
         </div>
       </section>
 
-      {/* ── 2. INFINITE MARQUEE STRIP ─────────────────────────────────── */}
+      {/* ── 2. COMPONENT INDEX STRIP ──────────────────────────────────── */}
       <MarqueeStrip />
 
-      {/* ── 3. COMPONENT GALLERY SHOWCASE ─────────────────────────────── */}
+      {/* ── 3. STUDIO DRAFTING-MAT COMPONENT GALLERY ──────────────────── */}
       <ComponentGallery />
 
-      {/* ── 4. BENTO FEATURE GRID ──────────────────────────────────────── */}
+      {/* ── 4. ENGINEERING, TOKENS & BUNDLE ───────────────────────────── */}
       <FeaturesSection />
 
-      {/* ── 5. CALL TO ACTION ─────────────────────────────────────────── */}
+      {/* ── 5. HIGH-CONTRAST CLOSING CTA ──────────────────────────────── */}
       <CtaSection />
 
       {/* ── 6. FOOTER ─────────────────────────────────────────────────── */}

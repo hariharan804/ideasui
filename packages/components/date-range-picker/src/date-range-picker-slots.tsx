@@ -119,7 +119,7 @@ function DateRangePickerClearButton({
 }
 
 interface RangeTriggerProps {
-  readonly triggerRef: RefObject<HTMLButtonElement | null>;
+  readonly triggerRef: RefObject<HTMLDivElement | null>;
   readonly triggerId: string;
   readonly describedBy?: string;
   readonly ariaLabel?: string;
@@ -177,7 +177,6 @@ function DateRangePickerEditableTrigger(
   };
   const openBtn = (
     <button
-      ref={triggerRef}
       aria-expanded={isOpen}
       aria-haspopup="dialog"
       aria-label="Open calendar"
@@ -195,6 +194,7 @@ function DateRangePickerEditableTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="date-range-picker-trigger-wrapper"
@@ -272,6 +272,7 @@ function DateRangePickerButtonTrigger(
 
   return (
     <div
+      ref={triggerRef}
       data-disabled={isDisabled || undefined}
       data-invalid={isInvalid || undefined}
       data-slot="date-range-picker-trigger-wrapper"
@@ -283,7 +284,6 @@ function DateRangePickerButtonTrigger(
       )}
     >
       <button
-        ref={triggerRef}
         aria-describedby={describedBy}
         aria-expanded={isOpen}
         aria-haspopup="dialog"

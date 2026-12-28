@@ -347,7 +347,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     const triggerId = id ?? `ideasui-date-picker-${autoId}`;
     const descriptionId = `${triggerId}-description`;
     const errorId = `${triggerId}-error`;
-    const triggerRef = useRef<HTMLButtonElement>(null);
+    const triggerRef = useRef<HTMLDivElement>(null);
 
     const { isOpen, setOpen, selection, handleToggleOpen, handleClose } = useDatePickerState(
       props,

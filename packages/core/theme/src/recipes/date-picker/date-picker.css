@@ -21,7 +21,13 @@
   }
 
   .ideasui-date-picker__popover {
-    @apply bg-surface-overlay border-border-base text-content-primary flex flex-col overflow-hidden rounded-2xl border shadow-xl outline-none sm:flex-row;
+    @apply bg-surface-overlay border-border-base text-content-primary flex flex-row overflow-hidden rounded-2xl border shadow-xl outline-none;
+  }
+
+  @media (width < 40rem) {
+    .ideasui-date-picker__popover {
+      @apply flex-col;
+    }
   }
 
   .ideasui-date-picker__calendar {

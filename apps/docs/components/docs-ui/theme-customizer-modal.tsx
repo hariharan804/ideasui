@@ -154,7 +154,7 @@ function ColorTileItem({
   return (
     <button
       className={cn(
-        'group border-border-subtle/50 relative flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border p-2 text-left transition-all duration-200 active:scale-95 sm:p-2.5',
+        'group border-border-subtle/50 relative flex cursor-pointer flex-col items-center gap-1.5 rounded-xl border p-2 text-left transition-colors duration-150 sm:p-2.5',
         isSelected
           ? 'ring-primary border-primary bg-primary-subtle/30 ring-2'
           : 'bg-surface-subtle/40 hover:bg-surface hover:border-border-subtle',
@@ -196,8 +196,9 @@ function SegmentPillButton({
 }: Readonly<SegmentPillButtonProps>) {
   return (
     <button
+      aria-pressed={isSelected}
       className={cn(
-        'flex cursor-pointer items-center justify-center gap-1.5 rounded-xl transition-all duration-200 active:scale-95',
+        'flex cursor-pointer items-center justify-center gap-1.5 rounded-xl transition-colors duration-150',
         isSelected
           ? 'bg-primary text-on-primary shadow-sm'
           : 'bg-surface-subtle/80 text-content-secondary hover:bg-surface hover:text-content-primary',
