@@ -1,42 +1,26 @@
 # @ideasui/text
 
-Text component for IdeasUI.
+Text component for IdeasUI
+
+[![npm version](https://img.shields.io/npm/v/@ideasui/text.svg)](https://www.npmjs.com/package/@ideasui/text)
+[![License](https://img.shields.io/npm/l/@ideasui/text.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+
+**[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/text)**
+
+## Install
+
+```bash
+pnpm add @ideasui/text @ideasui/theme
+```
 
 ## Documentation
 
-For interactive component playgrounds and API reference:
+For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
 
-- 🌐 **[Official Documentation](https://ideasui.com/react/docs/components/text)**
-- 🎨 **[Storybook Explorer](https://storybook.ideasui.com/?path=/docs/components-text)**
+- [Docs](https://ideasui.com/react/docs/components/text)
+- [All Components](https://ideasui.com/react/docs/components)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-text)
 
-## Installation
+## License
 
-```bash
-pnpm add @ideasui/text
-```
-
-## Usage
-
-```tsx
-import { Text } from '@ideasui/text';
-
-function App() {
-  return (
-    <Text variant="solid" color="primary">
-      Click me
-    </Text>
-  );
-}
-```
-
-## API Reference
-
-### TextProps
-
-| Prop       | Type           | Default   | Description                       |
-| ---------- | -------------- | --------- | --------------------------------- |
-| variant    | `solid         | outline   | ghost`                            | `solid` | Visual style variant |
-| color      | `ColorVariant` | `default` | Color variant for semantic intent |
-| size       | `xs            | sm        | md                                | lg      | xl`                  | `md` | Component size |
-| radius     | `Radius`       | `md`      | Border radius variant             |
-| classNames | `object`       | -         | Custom slot classes               |
+MIT © [IdeasUI](https://ideasui.com)

@@ -117,6 +117,13 @@ A comprehensive, step-by-step checklist for creating, developing, testing, docum
   - Import components and types from `@ideasui/react` (never direct `@ideasui/<name>` imports inside `apps/docs`).
   - Dogfood existing IdeasUI components (`Card`, `Chip`, `Button`, `Switch`, `Text`) — use `<Chip>` for inline pills (not floating `<Badge>`).
   - Export demos from `apps/docs/showcase/<name>/index.ts` and register them in `apps/docs/showcase/index.ts`.
+- [ ] **Generate Minimal Package `README.md` (npm → Docs Traffic)**:
+      Keep npm package READMEs concise so visitors navigate to the docs site for full demos, variants, and API references. URLs come from the shared `site.config.json` (`docsBaseUrl`, `componentsDocsPath`, `storybookBaseUrl`).
+  ```bash
+  node scripts/generate-readme.mjs <name>
+  # Or sync all components after updating site.config.json:
+  node scripts/generate-readme.mjs --all
+  ```
 - [ ] **Create Docs MDX Page (`apps/docs/content/react/components/(category)/<name>.mdx`)**:
   - Frontmatter (`title`, `description`, `category`, `links`).
   - `<QuickNav items={...} />` matching every `##` heading.

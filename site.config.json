@@ -1,0 +1,8 @@
+{
+  "name": "IdeasUI",
+  "docsBaseUrl": "https://ideasui.com",
+  "componentsDocsPath": "/react/docs/components",
+  "storybookBaseUrl": "https://storybook.ideasui.com",
+  "npmOrg": "@ideasui",
+  "repositoryUrl": "https://github.com/ideas2logic-lab/ideasui"
+}
