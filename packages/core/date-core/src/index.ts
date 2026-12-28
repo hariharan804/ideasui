@@ -1,0 +1,77 @@
+// Re-export core primitives from @internationalized/date for single-import convenience
+export {
+  CalendarDate,
+  CalendarDateTime,
+  ZonedDateTime,
+  endOfMonth,
+  endOfWeek,
+  getLocalTimeZone,
+  getWeeksInMonth,
+  isSameDay,
+  isSameMonth,
+  isSameYear,
+  isToday,
+  isWeekend,
+  parseDate,
+  startOfMonth,
+  startOfWeek,
+  toCalendarDate,
+  today,
+} from '@internationalized/date';
+export type { DateValue } from '@internationalized/date';
+
+export {
+  coerceToCalendarDate,
+  fromISODate,
+  fromJSDate,
+  isValidDateValue,
+  toISODate,
+  toJSDate,
+} from './date-adapters';
+export {
+  formatDate,
+  formatMonthYear,
+  formatRange,
+  getMonthNames,
+  getWeekdayNames,
+} from './date-format';
+export {
+  buildDecadeGrid,
+  buildMonthMatrix,
+  buildWeekDays,
+  buildYearGrid,
+  clampDate,
+  isDateDisabled,
+} from './date-calendar';
+export {
+  getDefaultPresets,
+  getDefaultRangePresets,
+  isDateInRange,
+  isRangeEnd,
+  isRangeStart,
+  normalizeRange,
+} from './date-range';
+export { useCalendarNavigation } from './use-calendar-navigation';
+export type { UseCalendarNavigationReturn } from './use-calendar-navigation';
+export { useDateSelection } from './use-date-selection';
+export type { UseDateSelectionReturn } from './use-date-selection';
+export { useRangeSelection } from './use-range-selection';
+export type { UseRangeSelectionReturn } from './use-range-selection';
+export type {
+  CalendarDayCell,
+  CalendarMonthItem,
+  CalendarView,
+  CalendarYearItem,
+  DateConstraints,
+  DateInput,
+  DatePreset,
+  DateRange,
+  DateSelectionMode,
+  DisabledDateRule,
+  FirstDayOfWeek,
+  MonthMatrixOptions,
+  PartialDateRange,
+  UseCalendarNavigationOptions,
+  UseDateSelectionOptions,
+  UseRangeSelectionOptions,
+} from './date-core.types';

@@ -38,6 +38,8 @@ import * as DrawerDemos from './drawer';
 import * as FileUploadDemos from './file-upload';
 import * as StepperDemos from './stepper';
 import * as ToastDemos from './toast';
+import * as DatePickerDemos from './date-picker';
+import * as TimePickerDemos from './time-picker';
 
 export type DemoItem = {
   component: ComponentType<any>;
@@ -1905,6 +1907,74 @@ export const demos: Record<string, DemoItem> = {
   'toast-rtl': {
     component: ToastDemos.Rtl,
     file: 'toast/rtl.tsx',
+  },
+
+  // DatePicker demos
+  'date-picker-default': {
+    component: DatePickerDemos.Default,
+    file: 'date-picker/default.tsx',
+  },
+  'date-picker-presets': {
+    component: DatePickerDemos.Presets,
+    file: 'date-picker/presets.tsx',
+  },
+  'date-picker-variants': {
+    component: DatePickerDemos.Variants,
+    file: 'date-picker/variants.tsx',
+  },
+  'date-picker-sizes': {
+    component: DatePickerDemos.Sizes,
+    file: 'date-picker/sizes.tsx',
+  },
+  'date-picker-constraints': {
+    component: DatePickerDemos.Constraints,
+    file: 'date-picker/constraints.tsx',
+  },
+  'date-picker-custom-day': {
+    component: DatePickerDemos.CustomDay,
+    file: 'date-picker/custom-day.tsx',
+  },
+  'date-picker-form-validation': {
+    component: DatePickerDemos.FormValidation,
+    file: 'date-picker/form-validation.tsx',
+  },
+  'date-picker-rtl': {
+    component: DatePickerDemos.Rtl,
+    file: 'date-picker/rtl.tsx',
+  },
+
+  // TimePicker demos
+  'time-picker-default': {
+    component: TimePickerDemos.Default,
+    file: 'time-picker/default.tsx',
+  },
+  'time-picker-variants': {
+    component: TimePickerDemos.Variants,
+    file: 'time-picker/variants.tsx',
+  },
+  'time-picker-24h': {
+    component: TimePickerDemos.TwentyFourHour,
+    file: 'time-picker/twenty-four-hour.tsx',
+  },
+  'time-picker-seconds': {
+    component: TimePickerDemos.Seconds,
+    file: 'time-picker/seconds.tsx',
+  },
+  'time-picker-presets': {
+    component: TimePickerDemos.Presets,
+    file: 'time-picker/presets.tsx',
+  },
+  'time-picker-constraints': {
+    component: TimePickerDemos.Constraints,
+    file: 'time-picker/constraints.tsx',
+  },
+  'time-picker-meeting-scheduler': {
+    component: TimePickerDemos.MeetingScheduler,
+    file: 'time-picker/meeting-scheduler.tsx',
+  },
+  'time-picker-rtl': {
+    component: TimePickerDemos.Rtl,
+    file: 'time-picker/rtl.tsx',
   },
 };
 

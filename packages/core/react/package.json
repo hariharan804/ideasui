@@ -59,6 +59,8 @@
     "react-dom": ">=18"
   },
   "dependencies": {
+    "@ideasui/time-picker": "workspace:*",
+    "@ideasui/date-picker": "workspace:*",
     "@ideasui/toast": "workspace:*",
     "@ideasui/stepper": "workspace:*",
     "@ideasui/file-upload": "workspace:*",

@@ -703,6 +703,37 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/date-picker:
+    dependencies:
+      '@ideasui/date-core':
+        specifier: workspace:*
+        version: link:../../core/date-core
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+      react-aria-components:
+        specifier: ^1.16.0
+        version: 1.19.0(react-dom@19.2.4(react@19.2.4))(react@19.2.4)
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/divider:
     dependencies:
       '@ideasui/theme':
@@ -1279,6 +1310,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  packages/components/time-picker:
+    dependencies:
+      '@ideasui/overlay':
+        specifier: workspace:*
+        version: link:../../core/overlay
+      '@ideasui/theme':
+        specifier: workspace:*
+        version: link:../../core/theme
+      '@ideasui/utils':
+        specifier: workspace:*
+        version: link:../../utils
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
+      react-dom:
+        specifier: 19.2.4
+        version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   packages/components/toast:
     dependencies:
       '@ideasui/theme':
@@ -1325,6 +1381,22 @@ importers:
       react-dom:
         specifier: 19.2.4
         version: 19.2.4(react@19.2.4)
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  packages/core/date-core:
+    dependencies:
+      '@internationalized/date':
+        specifier: ^3.12.2
+        version: 3.12.2
+    devDependencies:
+      clean-package:
+        specifier: ^2.2.0
+        version: 2.2.0
+      react:
+        specifier: 19.2.4
+        version: 19.2.4
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
@@ -1386,6 +1458,9 @@ importers:
       '@ideasui/chip':
         specifier: workspace:*
         version: link:../../components/chip
+      '@ideasui/date-picker':
+        specifier: workspace:*
+        version: link:../../components/date-picker
       '@ideasui/divider':
         specifier: workspace:*
         version: link:../../components/divider
@@ -1464,6 +1539,9 @@ importers:
       '@ideasui/theme':
         specifier: workspace:*
         version: link:../theme
+      '@ideasui/time-picker':
+        specifier: workspace:*
+        version: link:../../components/time-picker
       '@ideasui/toast':
         specifier: workspace:*
         version: link:../../components/toast
