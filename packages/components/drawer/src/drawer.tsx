@@ -29,6 +29,7 @@ function DrawerRoot(props: Readonly<DrawerProps>): ReactElement {
     isKeyboardDismissDisabled = false,
     showCloseButton = true,
     classNames,
+    slotProps,
     children,
   } = props;
 
@@ -67,6 +68,7 @@ function DrawerRoot(props: Readonly<DrawerProps>): ReactElement {
       isKeyboardDismissDisabled,
       showCloseButton,
       classNames,
+      slotProps,
       hasTrigger,
       isOpen,
       defaultOpen,
@@ -80,6 +82,7 @@ function DrawerRoot(props: Readonly<DrawerProps>): ReactElement {
       isKeyboardDismissDisabled,
       showCloseButton,
       classNames,
+      slotProps,
       hasTrigger,
       isOpen,
       defaultOpen,

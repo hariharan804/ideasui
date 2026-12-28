@@ -1,7 +1,15 @@
 import type { ToastItem, ToastPosition, ToasterProps } from './toast.types';
 import type { CSSProperties, ReactElement } from 'react';
 
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { toast as toastRecipe } from '@ideasui/theme/recipes';
 import { cn } from '@ideasui/utils';
@@ -137,7 +145,7 @@ function useDebouncedHover(): {
   return { isHovered, onEnter, onLeave };
 }
 
-export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
+export const Toaster = forwardRef<HTMLElement, ToasterProps>((props, ref): ReactElement | null => {
   const {
     id: toasterId,
     position: defaultPosition = 'bottom-right',
@@ -154,6 +162,7 @@ export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
     toastOptions,
     icons,
     classNames,
+    slotProps,
   } = props;
 
   const isMounted = useSyncExternalStore(noopSubscribe, getClientMounted, getServerMounted);
@@ -239,15 +248,17 @@ export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
 
   return createPortal(
     <section
+      ref={ref}
       aria-atomic="false"
       aria-label={containerAriaLabel}
       aria-live="polite"
       aria-relevant="additions text"
-      className={rootToasterClass}
       data-react-aria-top-layer="true"
       data-slot="toaster"
       dir={dir === 'auto' ? undefined : dir}
       tabIndex={-1}
+      {...slotProps?.toaster}
+      className={cn(rootToasterClass, slotProps?.toaster?.className)}
     >
       {[...groupedByPosition.entries()].map(([position, items]) => {
         const visibleItems = items.slice(0, Math.max(1, visibleToasts));
@@ -256,7 +267,6 @@ export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
         return (
           <ol
             key={position}
-            className={cn(getListClass(position), classNames?.list)}
             data-expanded={isExpanded || undefined}
             data-position={position}
             data-slot="toast-list"
@@ -265,6 +275,8 @@ export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
             onFocus={onEnter}
             onMouseEnter={onEnter}
             onMouseLeave={onLeave}
+            {...slotProps?.list}
+            className={cn(getListClass(position), classNames?.list, slotProps?.list?.className)}
           >
             {visibleItems.map((item, index) => (
               <ToastItemView
@@ -290,6 +302,6 @@ export function Toaster(props: Readonly<ToasterProps>): ReactElement | null {
     </section>,
     document.body,
   );
-}
+});
 
 Toaster.displayName = 'IdeasUI.Toaster';

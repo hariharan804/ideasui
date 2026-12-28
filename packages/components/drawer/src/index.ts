@@ -22,6 +22,7 @@ export type {
   DrawerPlacement,
   DrawerProps,
   DrawerSize,
+  DrawerSlotProps,
   DrawerTitleProps,
   DrawerTriggerProps,
   DrawerVariant,

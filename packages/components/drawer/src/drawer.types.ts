@@ -25,6 +25,21 @@ export interface DrawerClassNames {
   readonly closeButton?: string;
 }
 
+/** Additional props forwarded to internal Drawer slots. */
+export interface DrawerSlotProps {
+  readonly overlay?: HTMLAttributes<HTMLDivElement>;
+  readonly content?: HTMLAttributes<HTMLDivElement>;
+  readonly dialog?: Omit<HTMLAttributes<HTMLDivElement>, 'role'> & {
+    readonly role?: 'dialog' | 'alertdialog';
+  };
+  readonly header?: HTMLAttributes<HTMLDivElement>;
+  readonly title?: HTMLAttributes<HTMLHeadingElement>;
+  readonly description?: HTMLAttributes<HTMLParagraphElement>;
+  readonly body?: HTMLAttributes<HTMLDivElement>;
+  readonly footer?: HTMLAttributes<HTMLDivElement>;
+  readonly closeButton?: ButtonHTMLAttributes<HTMLButtonElement>;
+}
+
 /** Props for the root `Drawer` component. */
 export interface DrawerProps {
   /** Edge placement (logical `start`/`end` mirrors automatically in RTL). @default 'end' */
@@ -49,6 +64,8 @@ export interface DrawerProps {
   readonly showCloseButton?: boolean;
   /** Slot class name overrides. */
   readonly classNames?: DrawerClassNames;
+  /** Additional HTML attributes forwarded to internal Drawer slots. */
+  readonly slotProps?: DrawerSlotProps;
   /** Drawer children (`Drawer.Trigger` + `Drawer.Content`). */
   readonly children: ReactNode;
 }

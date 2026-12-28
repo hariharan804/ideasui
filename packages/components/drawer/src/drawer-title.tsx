@@ -8,15 +8,16 @@ import { useDrawerContext } from './drawer-context';
 
 export const DrawerTitle = forwardRef<HTMLHeadingElement, DrawerTitleProps>(
   ({ className, ...rest }, ref) => {
-    const { styles, classNames } = useDrawerContext('DrawerTitle');
+    const { styles, classNames, slotProps } = useDrawerContext('DrawerTitle');
 
     return (
       <Heading
         ref={ref}
-        className={cn(styles.title(), classNames?.title, className)}
         data-slot="drawer-title"
         slot="title"
+        {...slotProps?.title}
         {...rest}
+        className={cn(styles.title(), classNames?.title, slotProps?.title?.className, className)}
       />
     );
   },

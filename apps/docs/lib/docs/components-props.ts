@@ -4776,6 +4776,15 @@ export const propsDocumentation: PropsDocumentation = {
             'Applies frosted glass `backdrop-filter: blur(12px)` surface effect. @default false',
         },
         {
+          name: 'classNames',
+          type: 'CardClassNames',
+          required: false,
+          defaultValue: null,
+          deprecated: false,
+          description:
+            'Slot class name overrides (`base`, `header`, `title`, `description`, `body`, `footer`).',
+        },
+        {
           name: 'slotProps',
           type: 'CardSlotProps',
           required: false,
@@ -10705,6 +10714,14 @@ export const propsDocumentation: PropsDocumentation = {
           description: 'Slot class name overrides.',
         },
         {
+          name: 'slotProps',
+          type: 'DrawerSlotProps',
+          required: false,
+          defaultValue: null,
+          deprecated: false,
+          description: 'Additional HTML attributes forwarded to internal Drawer slots.',
+        },
+        {
           name: 'children',
           type: 'ReactNode',
           required: true,
@@ -11471,6 +11488,14 @@ export const propsDocumentation: PropsDocumentation = {
           deprecated: false,
           description: 'Slot class name overrides.',
         },
+        {
+          name: 'slotProps',
+          type: 'ToasterSlotProps',
+          required: false,
+          defaultValue: null,
+          deprecated: false,
+          description: 'Additional HTML attributes forwarded to Toaster slots (`toaster`, `list`).',
+        },
       ],
     },
     {
@@ -11616,6 +11641,14 @@ export const propsDocumentation: PropsDocumentation = {
           defaultValue: null,
           deprecated: false,
           description: 'Slot class name overrides.',
+        },
+        {
+          name: 'slotProps',
+          type: 'ToasterSlotProps',
+          required: false,
+          defaultValue: null,
+          deprecated: false,
+          description: 'Additional HTML attributes forwarded to Toaster slots (`toaster`, `list`).',
         },
       ],
     },

@@ -9,6 +9,7 @@ export { CardTitle } from './card-title';
 export { CardDescription } from './card-description';
 
 export type {
+  CardClassNames,
   CardProps,
   CardSlotProps,
   CardHeaderProps,

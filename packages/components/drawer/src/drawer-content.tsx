@@ -15,6 +15,7 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
       isDismissable,
       isKeyboardDismissDisabled,
       classNames,
+      slotProps,
       hasTrigger,
       isOpen,
       defaultOpen,
@@ -25,28 +26,36 @@ export const DrawerContent = forwardRef<HTMLDivElement, DrawerContentProps>(
 
     return (
       <ModalOverlay
-        className={cn(styles.overlay(), classNames?.overlay)}
         data-placement={placement}
         data-slot="drawer-overlay"
         data-variant={variant}
         isDismissable={isDismissable}
         isKeyboardDismissDisabled={isKeyboardDismissDisabled}
         {...controlledOverlayProps}
+        {...slotProps?.overlay}
+        className={cn(styles.overlay(), classNames?.overlay, slotProps?.overlay?.className)}
       >
         <Modal
           ref={ref}
-          className={cn(styles.content(), classNames?.content, className)}
           data-placement={placement}
           data-slot="drawer-content"
           data-variant={variant}
           isDismissable={isDismissable}
           isKeyboardDismissDisabled={isKeyboardDismissDisabled}
+          {...slotProps?.content}
           {...rest}
+          className={cn(
+            styles.content(),
+            classNames?.content,
+            slotProps?.content?.className,
+            className,
+          )}
         >
           <Dialog
             aria-label={ariaLabel}
-            className={cn(styles.dialog(), classNames?.dialog)}
             data-slot="drawer-dialog"
+            {...slotProps?.dialog}
+            className={cn(styles.dialog(), classNames?.dialog, slotProps?.dialog?.className)}
           >
             {children}
           </Dialog>

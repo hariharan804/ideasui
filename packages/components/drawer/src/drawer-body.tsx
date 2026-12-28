@@ -7,14 +7,15 @@ import { useDrawerContext } from './drawer-context';
 
 export const DrawerBody = forwardRef<HTMLDivElement, DrawerBodyProps>(
   ({ className, ...rest }, ref) => {
-    const { styles, classNames } = useDrawerContext('DrawerBody');
+    const { styles, classNames, slotProps } = useDrawerContext('DrawerBody');
 
     return (
       <div
         ref={ref}
-        className={cn(styles.body(), classNames?.body, className)}
         data-slot="drawer-body"
+        {...slotProps?.body}
         {...rest}
+        className={cn(styles.body(), classNames?.body, slotProps?.body?.className, className)}
       />
     );
   },

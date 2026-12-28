@@ -7,14 +7,15 @@ import { useDrawerContext } from './drawer-context';
 
 export const DrawerFooter = forwardRef<HTMLDivElement, DrawerFooterProps>(
   ({ className, ...rest }, ref) => {
-    const { styles, classNames } = useDrawerContext('DrawerFooter');
+    const { styles, classNames, slotProps } = useDrawerContext('DrawerFooter');
 
     return (
       <div
         ref={ref}
-        className={cn(styles.footer(), classNames?.footer, className)}
         data-slot="drawer-footer"
+        {...slotProps?.footer}
         {...rest}
+        className={cn(styles.footer(), classNames?.footer, slotProps?.footer?.className, className)}
       />
     );
   },

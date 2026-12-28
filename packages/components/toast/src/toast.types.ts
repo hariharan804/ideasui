@@ -1,4 +1,4 @@
-import type { CSSProperties, MouseEvent, ReactNode } from 'react';
+import type { CSSProperties, HTMLAttributes, MouseEvent, ReactNode } from 'react';
 
 /** Semantic toast notification variant. */
 export type ToastType = 'default' | 'success' | 'info' | 'warning' | 'error' | 'loading';
@@ -88,6 +88,8 @@ export interface ToastOptions {
   readonly onAutoClose?: (toast: ToastItem) => void;
   /** Slot class name overrides. */
   readonly classNames?: ToastClassNames;
+  /** Additional HTML attributes forwarded to Toaster slots (`toaster`, `list`). */
+  readonly slotProps?: ToasterSlotProps;
 }
 
 /** Options accepted by `toast.promise(promise, data)`. */
@@ -97,6 +99,12 @@ export interface ToastPromiseOptions<T> {
   readonly error: ReactNode | ((error: unknown) => ReactNode);
   readonly description?: ReactNode | ((data: T) => ReactNode);
   readonly finally?: () => void;
+}
+
+/** Additional HTML attributes forwarded to root Toaster slots. */
+export interface ToasterSlotProps {
+  readonly toaster?: HTMLAttributes<HTMLElement>;
+  readonly list?: HTMLAttributes<HTMLOListElement>;
 }
 
 /** Props for the root `<Toaster />` container component. */
@@ -131,6 +139,8 @@ export interface ToasterProps {
   readonly icons?: ToastIcons;
   /** Slot class name overrides. */
   readonly classNames?: ToastClassNames;
+  /** Additional HTML attributes forwarded to Toaster slots (`toaster`, `list`). */
+  readonly slotProps?: ToasterSlotProps;
 }
 
 /** Callable imperative `toast` controller with typed helpers. */
