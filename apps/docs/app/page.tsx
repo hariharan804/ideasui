@@ -6,12 +6,13 @@ import { siteConfig } from '@/config/site';
 import { ROUTES } from '@/config/routes';
 
 import {
-  InstallSnippet,
   HeroComponentPreview,
+  InstallSnippet,
   LandingFooter,
   LandingNavbar,
 } from '@/components/landing';
 import { FaqJsonLd, WebsiteJsonLd } from '@/components/seo';
+import { COMPONENT_COUNT } from '@/components-registry';
 import { HOME_FAQ_ITEMS } from '@/lib/constants';
 
 export const metadata: Metadata = {
@@ -54,64 +55,51 @@ const ComponentGallery = dynamic(
   () => import('@/components/landing').then((mod) => mod.ComponentGallery),
   { ssr: true },
 );
-const FeaturesSection = dynamic(
-  () => import('@/components/landing').then((mod) => mod.FeaturesSection),
+const AudienceSection = dynamic(
+  () => import('@/components/landing').then((mod) => mod.AudienceSection),
   { ssr: true },
 );
+const AccessibilitySection = dynamic(
+  () => import('@/components/landing').then((mod) => mod.AccessibilitySection),
+  { ssr: true },
+);
+const AboutSection = dynamic(() => import('@/components/landing').then((mod) => mod.AboutSection), {
+  ssr: true,
+});
 const CtaSection = dynamic(() => import('@/components/landing').then((mod) => mod.CtaSection), {
   ssr: true,
 });
 
-const HERO_FACTS = ['45 components', 'React Aria', 'OKLCH tokens', 'RTL', 'MIT'] as const;
-
 /* ─── Main Landing Page ──────────────────────────────────────────────── */
 export default function HomePage() {
   return (
-    <main className="bg-background text-content-primary flex min-h-screen flex-col overflow-x-hidden antialiased">
+    <main className="landing-scope bg-background text-content-primary flex min-h-screen flex-col overflow-x-hidden antialiased">
       <WebsiteJsonLd />
       <FaqJsonLd items={HOME_FAQ_ITEMS} />
       <LandingNavbar />
 
-      {/* ── 1. HERO ───────────────────────────────────────────────────── */}
-      <section className="hero-section relative isolate pt-28 pb-16 max-lg:pt-24 max-lg:pb-12 max-sm:pt-22 max-sm:pb-10">
-        {/* Crisp architectural dot-grid backdrop fading seamlessly at edges */}
-        <div
-          aria-hidden="true"
-          className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] [mask-image:radial-gradient(ellipse_78%_70%_at_50%_18%,black_30%,transparent_100%)] opacity-85"
-        />
-
-        <div className="mx-auto max-w-6xl px-6 max-sm:px-4">
-          {/* Editorial 2-column intro */}
-          <div className="grid grid-cols-12 items-end gap-10 max-lg:grid-cols-1 max-lg:items-start max-lg:gap-8">
-            <div className="col-span-7 text-start max-lg:col-span-1">
-              <Link
-                className="bg-background ring-border-base/90 hover:ring-border-strong text-content-secondary hover:text-content-primary group inline-flex max-w-full items-center gap-2 rounded-full py-1 pr-3.5 pl-1.5 text-xs font-medium shadow-2xs ring-1 transition-all"
-                href={ROUTES.docs.changelog}
-              >
-                <span className="bg-primary text-on-primary shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold">
-                  v0.0.2
-                </span>
-                <span className="truncate">Calendar, RangeCalendar &amp; TimeClock shipped</span>
-                <ArrowRight className="size-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
-              </Link>
-
+      {/* ── 1 & 2. TWO-COLUMN HERO & LIVE TEAM SETTINGS THEME DEMO ────── */}
+      <section className="hero-section pt-28 pb-16 max-lg:pt-24 max-lg:pb-12 max-sm:pt-22 max-sm:pb-10">
+        <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
+          <div className="grid grid-cols-12 items-start gap-12 max-xl:gap-8 max-lg:grid-cols-1 max-lg:gap-10">
+            {/* Left column: copy, CTAs, install command */}
+            <div className="col-span-5 flex flex-col items-start pt-4 text-start max-lg:col-span-1 max-lg:pt-0">
               <h1
-                className="mt-6 max-w-[18ch] font-bold tracking-[-0.04em] text-balance max-lg:max-w-[22ch]"
-                style={{ fontSize: 'clamp(2.25rem, 1.4rem + 2.6vw, 3.65rem)', lineHeight: 1.04 }}
+                className="font-bold tracking-[-0.03em] text-balance"
+                style={{ fontSize: 'clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem)', lineHeight: 1.06 }}
               >
-                <span className="text-content-primary block">Accessible React UI</span>
-                <span className="text-content-muted block">built for real apps.</span>
+                <span className="text-content-primary block">React components</span>
+                <span className="text-content-muted block">everyone can use.</span>
               </h1>
 
-              <p className="text-content-secondary mt-5 max-w-[50ch] text-base leading-relaxed text-pretty max-sm:text-sm">
-                45 composable components built on React Aria and Tailwind CSS v4. Semantic OKLCH
-                tokens, keyboard navigation, and RTL support — install the bundle or a single
-                package.
+              <p className="text-content-secondary mt-5 max-w-[44ch] text-base leading-relaxed text-pretty">
+                {COMPONENT_COUNT}+ open-source components built with React Aria, TypeScript, and
+                Tailwind CSS v4. Install the full set or just what your screen needs.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3 max-sm:mt-6 max-sm:flex-col max-sm:items-stretch">
+              <div className="mt-7 flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
                 <Link
-                  className="bg-primary text-on-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold shadow-sm transition-all duration-150 hover:-translate-y-px hover:shadow-md"
+                  className="bg-primary text-on-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors"
                   href={ROUTES.docs.start}
                 >
                   Get started
@@ -119,48 +107,43 @@ export default function HomePage() {
                 </Link>
 
                 <Link
-                  className="bg-background ring-border-base text-content-primary hover:bg-surface-subtle hover:ring-border-strong inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold shadow-2xs ring-1 transition-all"
+                  className="border-border-base bg-surface text-content-primary hover:bg-surface-subtle inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-5 py-2.5 text-sm font-semibold transition-colors"
                   href={ROUTES.docs.components}
                 >
                   Browse components
                 </Link>
               </div>
+
+              <div className="mt-8 w-full max-w-[440px] max-lg:max-w-lg">
+                <InstallSnippet />
+              </div>
             </div>
 
-            <div className="col-span-5 flex flex-col gap-3.5 max-lg:col-span-1 max-lg:max-w-xl">
-              <InstallSnippet />
-              <ul
-                aria-label="Key characteristics"
-                className="text-content-tertiary flex flex-wrap items-center gap-x-3.5 gap-y-1.5 px-1 text-xs font-medium"
-              >
-                {HERO_FACTS.map((fact) => (
-                  <li key={fact} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                    <span aria-hidden="true" className="bg-primary/60 size-1 rounded-full" />
-                    <span>{fact}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* Right column: realistic Team Settings screen + live theme controls underneath */}
+            <div className="col-span-7 min-w-0 max-lg:col-span-1">
+              <HeroComponentPreview />
             </div>
           </div>
-
-          {/* Elevated product stage workbench */}
-          <HeroComponentPreview />
         </div>
       </section>
 
-      {/* ── 2. COMPONENT INDEX STRIP ──────────────────────────────────── */}
+      {/* ── CAPABILITY STRIP ──────────────────────────────────────────── */}
       <MarqueeStrip />
 
-      {/* ── 3. STUDIO DRAFTING-MAT COMPONENT GALLERY ──────────────────── */}
+      {/* ── 3. SEARCHABLE LIVE GALLERY ────────────────────────────────── */}
       <ComponentGallery />
 
-      {/* ── 4. ENGINEERING, TOKENS & BUNDLE ───────────────────────────── */}
-      <FeaturesSection />
+      {/* ── 4. AUDIENCE TABS ──────────────────────────────────────────── */}
+      <AudienceSection />
 
-      {/* ── 5. HIGH-CONTRAST CLOSING CTA ──────────────────────────────── */}
+      {/* ── 5. ACCESSIBILITY DEMO & TEST STATUS ───────────────────────── */}
+      <AccessibilitySection />
+
+      {/* ── 6. ABOUT IDEAS2LOGIC & BETA STATUS ────────────────────────── */}
+      <AboutSection />
+
+      {/* ── 7. FINAL CALL TO ACTION & FOOTER ──────────────────────────── */}
       <CtaSection />
-
-      {/* ── 6. FOOTER ─────────────────────────────────────────────────── */}
       <LandingFooter />
     </main>
   );

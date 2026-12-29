@@ -462,6 +462,12 @@ const componentRelationships: Record<string, string[]> = {
   textarea: ['inputfield', 'button', 'text'],
 };
 
+/** All documented components derived from the single registry map. */
+export const COMPONENTS_LIST: readonly ComponentInfo[] = Object.values(componentsMap);
+
+/** Single source of truth for the documented component count across the docs site. */
+export const COMPONENT_COUNT = COMPONENTS_LIST.length;
+
 /**
  * Get information about a specific component
  */

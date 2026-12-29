@@ -12,7 +12,7 @@ interface LogoProperties extends HTMLAttributes<HTMLDivElement> {
 export function Logo({
   className = '',
   size = 'md',
-  showVersion = true,
+  showVersion = false,
 }: Readonly<LogoProperties>) {
   const iconSizes = {
     sm: { width: 20, height: 20, className: 'h-5 w-5 shrink-0 object-contain' },

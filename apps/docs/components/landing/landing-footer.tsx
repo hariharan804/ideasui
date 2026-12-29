@@ -21,26 +21,26 @@ const NAV_LINKS: readonly NavLink[] = [
     isExternal: true,
   },
   {
-    label: 'License',
+    label: 'MIT License',
     href: 'https://github.com/ideas2logic-lab/ideasui/blob/main/LICENSE',
     isExternal: true,
   },
 ];
 
-/** Clean, soft minimal landing footer using semantic tokens. */
+/** Clean minimal landing footer using >= 13px text. */
 export function LandingFooter() {
   return (
-    <footer className="bg-background py-10 text-xs max-sm:py-8">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 max-md:flex-col max-sm:px-4">
+    <footer className="border-border-base bg-background border-t py-10 text-[13px] max-sm:py-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 max-md:flex-col max-sm:px-4">
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           <Logo showVersion={false} size="md" />
           <span aria-hidden="true" className="text-content-muted">
             ·
           </span>
-          <span className="text-content-tertiary">
+          <span className="text-content-secondary">
             Built by{' '}
             <a
-              className="text-content-primary font-medium transition-colors hover:underline"
+              className="text-primary font-semibold transition-colors hover:underline"
               href="https://ideas2logic.com"
               rel="noopener noreferrer"
               target="_blank"
@@ -52,7 +52,7 @@ export function LandingFooter() {
 
         <nav
           aria-label="Footer navigation"
-          className="text-content-secondary flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5"
+          className="text-content-secondary flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
         >
           {NAV_LINKS.map(({ label, href, isExternal }) =>
             isExternal ? (
@@ -75,7 +75,7 @@ export function LandingFooter() {
               </Link>
             ),
           )}
-          <span suppressHydrationWarning className="text-content-muted font-mono text-xs">
+          <span suppressHydrationWarning className="text-content-muted font-mono text-[13px]">
             © {new Date().getFullYear()}
           </span>
         </nav>

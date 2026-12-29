@@ -41,7 +41,7 @@ export function WebsiteJsonLd({
           '@type': 'ImageObject',
           url: siteConfig.logo,
         },
-        sameAs: [siteConfig.links.github, siteConfig.links.storybook].filter(Boolean),
+        sameAs: [siteConfig.links.github].filter(Boolean),
       },
       {
         '@type': 'SoftwareApplication',

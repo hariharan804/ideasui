@@ -38,6 +38,48 @@ body[style*='overflow: hidden'] {
 html.dark,
 [data-theme='dark'] {
   color-scheme: dark;
+  --landing-ink: 0.96 0.008 283;
+  --landing-indigo: 0.66 0.2 275.9;
+  --landing-panel: 0.165 0.015 283;
+  --landing-border: 0.27 0.018 283;
+  --landing-muted-ink: 0.74 0.014 283;
+}
+
+/* Landing-page scoped palette & Bricolage Grotesque display headings */
+.landing-scope {
+  --ideasui-color-content-primary: var(--landing-ink);
+  --ideasui-color-on-background: var(--landing-ink);
+  --ideasui-color-on-surface: var(--landing-ink);
+  --ideasui-color-primary: var(--landing-indigo);
+  --ideasui-color-border-focus: var(--landing-indigo);
+  --ideasui-color-surface-subtle: var(--landing-panel);
+  --ideasui-color-border: var(--landing-border);
+  --ideasui-color-border-base: var(--landing-border);
+  --ideasui-color-content-tertiary: var(--landing-muted-ink);
+  --ideasui-color-content-muted: var(--landing-muted-ink);
+}
+
+.landing-scope h1,
+.landing-scope h2,
+.landing-scope h3 {
+  font-family: var(--font-bricolage), var(--font-sans);
+}
+
+/* Smooth user-triggered transitions for the live Team Settings theme preview */
+@media (prefers-reduced-motion: no-preference) {
+  .team-preview-surface,
+  .team-preview-surface :where(div, table, thead, tbody, tr, th, td, button, input, span, label) {
+    transition-property:
+      background-color, color, border-color, border-radius, box-shadow, fill, stroke;
+    transition-duration: 240ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .team-preview-surface :where([data-slot='switch-thumb'], .ideasui-switch__thumb) {
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 html:not(.dark):not([data-theme='dark']) {
@@ -70,9 +112,14 @@ html:not(.dark):not([data-theme='dark']) {
      You can override any IdeasUI design token by redefining its CSS variable here.
   */
 
-  /* ─────────────────────────────────────────────────────────────────────
-     FUMADOCS CONFIGURATION
-     ───────────────────────────────────────────────────────────────────── */
+  /* ── Landing Page Semantic OKLCH Palette ─────────────────────────── */
+  --landing-ink: 0.233 0.038 283; /* #1B1B2F */
+  --landing-indigo: 0.506 0.232 275.9; /* #4B45E5 */
+  --landing-panel: 0.969 0.009 286.2; /* #F4F4FB */
+  --landing-border: 0.905 0.014 285;
+  --landing-muted-ink: 0.44 0.025 283;
+
+  /* ── FUMADOCS CONFIGURATION ──────────────────────────────────────── */
   --font-inter: 'Inter', sans-serif;
   --header-height: 56px;
   --sidebar-width: 280px;

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
-import { Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Inter } from 'next/font/google';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 
 import './globals.css';
@@ -9,6 +9,12 @@ import { ThemeProvider, ThemeScript } from '@ideasui/theme';
 import { siteConfig } from '@/config/site';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const bricolageGrotesque = Bricolage_Grotesque({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
 
 import { CustomSearchDialogClient } from '@/components/docs-ui/search-dialog-wrapper';
 import { GoogleAnalytics } from '@/components/docs-ui/google-analytics';
@@ -92,7 +98,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       suppressHydrationWarning
-      className={inter.className}
+      className={`${inter.className} ${bricolageGrotesque.variable}`}
       data-scroll-behavior="smooth"
       lang="en"
     >
