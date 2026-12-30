@@ -4,7 +4,7 @@ export { HeroComponentPreview } from './hero-component-preview';
 export { MarqueeStrip } from './marquee-strip';
 export { ComponentGallery } from './component-gallery';
 export { AudienceSection } from './audience-section';
-export { AccessibilitySection } from './accessibility-section';
+export { QuickstartSection } from './quickstart-section';
 export { AboutSection } from './about-section';
 export { DottedHexagon } from './dotted-hexagon';
 export { CtaSection } from './cta-section';

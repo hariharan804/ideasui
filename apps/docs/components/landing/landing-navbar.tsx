@@ -18,7 +18,7 @@ export function LandingNavbar() {
       isLanding
       links={LANDING_NAV_LINKS}
       nav={{
-        title: <Logo size="lg" />,
+        title: <Logo priority size="lg" />,
         url: '/',
       }}
       sidebar={{ collapsible: false }}

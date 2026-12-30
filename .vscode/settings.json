@@ -37,7 +37,7 @@
     "**/.turbo": true,
     "**/node_modules": false
   },
-  "cSpell.words": ["Hari", "ideasui", "labelledby", "Lavanya", "NOSONAR", "oklch"],
+  "cSpell.words": ["Hari", "Hariharan", "ideasui", "labelledby", "Lavanya", "NOSONAR", "oklch"],
   "css.validate": false,
   "scss.validate": false
 }

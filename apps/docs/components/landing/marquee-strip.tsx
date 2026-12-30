@@ -16,7 +16,7 @@ export function MarqueeStrip() {
       aria-label="Key capabilities"
       className="border-border-base bg-surface-subtle/60 border-y py-4"
     >
-      <ul className="mx-auto flex max-w-7xl scrollbar-none flex-wrap items-center justify-center gap-x-7 gap-y-2 px-6 max-sm:flex-nowrap max-sm:justify-start max-sm:overflow-x-auto max-sm:px-4">
+      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-7 gap-y-2.5 px-6 max-sm:gap-x-4 max-sm:px-4">
         {CLAIM_ITEMS.map(({ label, icon: Icon }) => (
           <li
             key={label}

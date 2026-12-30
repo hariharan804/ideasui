@@ -35,7 +35,7 @@ export function WebsiteJsonLd({
       {
         '@type': 'Organization',
         '@id': `${canonicalUrl}/#organization`,
-        name: siteConfig.publisher,
+        name: 'Ideas2Logic',
         url: canonicalUrl,
         logo: {
           '@type': 'ImageObject',

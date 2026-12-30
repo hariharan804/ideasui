@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { COMPONENT_COUNT } from '@/components-registry';

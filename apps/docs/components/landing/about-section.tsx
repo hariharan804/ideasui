@@ -3,7 +3,7 @@ import { ArrowRight, ExternalLink } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 import { siteConfig } from '@/config/site';
 
-/** Short, honest About note from Ideas2Logic covering beta status and contributing. */
+/** Short note from Ideas2Logic covering release updates and contributing. */
 export function AboutSection() {
   return (
     <section
@@ -26,10 +26,10 @@ export function AboutSection() {
 
         <div className="col-span-7 grid grid-cols-2 gap-5 max-lg:col-span-1 max-sm:grid-cols-1">
           <div className="bg-surface border-border-base rounded-2xl border p-5">
-            <h3 className="text-content-primary text-base font-semibold">Beta status</h3>
+            <h3 className="text-content-primary text-base font-semibold">Release updates</h3>
             <p className="text-content-secondary mt-2 text-[13px] leading-relaxed">
-              Packages are currently published in early beta. If you use IdeasUI in an active app,
-              pin exact versions and check the changelog before upgrading.
+              Track API updates, new components, and accessibility improvements. Check the changelog
+              before upgrading.
             </p>
             <Link
               className="text-primary hover:text-primary/80 mt-3 inline-flex items-center gap-1 text-[13px] font-semibold"

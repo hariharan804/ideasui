@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import { Logo } from '@/components/ui/logo';
 import { ROUTES } from '@/config/routes';

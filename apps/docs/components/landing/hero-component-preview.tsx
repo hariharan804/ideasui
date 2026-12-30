@@ -1,15 +1,17 @@
 'use client';
 
-import type { CSSProperties, SyntheticEvent } from 'react';
-import type { TableColumnDef, TableRowData, TableVariant } from '@ideasui/react';
+import type { CSSProperties, ReactNode, SyntheticEvent } from 'react';
+import type { TableColumnDef, TableRowData } from '@ideasui/react';
 
-import { useMemo, useState } from 'react';
-import { motion, MotionConfig } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { domMax, LazyMotion, m, MotionConfig } from 'framer-motion';
 import { Avatar, Button, Chip, InputField, Select, Switch, Table, toast } from '@ideasui/react';
+import { useTheme } from '@ideasui/theme';
 import { Mail, Moon, RotateCcw, Sun } from 'lucide-react';
 import { cn } from '@ideasui/utils';
 
 const PILL_SPRING = { type: 'spring' as const, stiffness: 480, damping: 36, mass: 0.7 };
+const HEIGHT_EASE = [0.22, 1, 0.36, 1] as const;
 
 type DemoVariant = 'solid' | 'soft' | 'outline';
 type DemoColorId = 'indigo' | 'teal' | 'forest' | 'rose' | 'amber';
@@ -156,16 +158,102 @@ interface TeamMemberRow extends TableRowData {
 }
 
 const INITIAL_MEMBERS: readonly TeamMemberRow[] = [
-  { id: 'm1', name: 'Asha Nair', email: 'asha@example.com', role: 'Admin', status: 'Active' },
-  { id: 'm2', name: 'Devon Patel', email: 'devon@example.com', role: 'Editor', status: 'Active' },
-  { id: 'm3', name: 'Mei Lin', email: 'mei@example.com', role: 'Viewer', status: 'Invited' },
+  {
+    id: 'm1',
+    name: 'Hariharan',
+    email: 'hariharan@ideas2logic.com',
+    role: 'Admin',
+    status: 'Active',
+  },
+  { id: 'm2', name: 'Lavanya', email: 'lavanya@ideas2logic.com', role: 'Editor', status: 'Active' },
+  {
+    id: 'm3',
+    name: 'Yuvaraj',
+    email: 'yuvaraj@ideas2logic.com',
+    role: 'Viewer',
+    status: 'Invited',
+  },
 ];
 
-const TABLE_VARIANT_MAP: Record<DemoVariant, TableVariant> = {
-  solid: 'default',
-  soft: 'soft',
-  outline: 'bordered',
-};
+function getTableClassNames(variant: DemoVariant) {
+  const isSoft = variant === 'soft';
+  const isOutline = variant === 'outline';
+
+  let headerBg = 'bg-surface-subtle';
+  let headTone = 'border-b-border-base border-e-transparent text-content-secondary';
+  let cellTone = 'border-b-border-base border-e-transparent';
+
+  if (isSoft) {
+    headerBg = 'bg-primary-subtle';
+    headTone = 'border-b-primary/15 border-e-primary/20 text-on-primary-subtle';
+    cellTone = 'border-b-primary/15 border-e-transparent';
+  } else if (isOutline) {
+    headerBg = 'bg-surface';
+    headTone = 'border-b-border-base border-e-border-base text-content-primary';
+    cellTone = 'border-b-border-base border-e-border-base';
+  }
+
+  return {
+    wrapper: cn('border', isSoft ? 'border-primary/25 bg-primary-subtle/40' : 'border-border-base'),
+    table: 'border-separate border-spacing-0',
+    header: headerBg,
+    body: 'bg-surface divide-y-0',
+    row: 'group',
+    head: cn('border-e border-b text-[13px] font-semibold last:border-e-0 max-sm:px-2', headTone),
+    cell: cn(
+      'border-e border-b text-[13px] last:border-e-0 group-last:border-b-0 max-sm:px-2',
+      cellTone,
+    ),
+  };
+}
+
+function getRoleChipLabelClass(role: MemberRole, variant: DemoVariant): string {
+  if (variant !== 'soft') {
+    return 'text-[13px]';
+  }
+
+  return role === 'Admin'
+    ? 'text-[13px] text-on-primary-subtle'
+    : 'text-[13px] text-on-neutral-subtle';
+}
+
+function AnimatedTableHeight({ children }: Readonly<{ children: ReactNode }>) {
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | 'auto'>('auto');
+
+  useEffect(() => {
+    const node = measureRef.current;
+
+    if (!node || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      const nextHeight = entries[0]?.borderBoxSize[0]?.blockSize ?? entries[0]?.contentRect.height;
+
+      if (typeof nextHeight === 'number' && nextHeight > 0) {
+        setHeight(Math.ceil(nextHeight));
+      }
+    });
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <m.div
+      animate={{ height }}
+      className="-m-1 overflow-hidden"
+      initial={false}
+      transition={{ duration: 0.28, ease: HEIGHT_EASE }}
+    >
+      <div ref={measureRef} className="p-1">
+        {children}
+      </div>
+    </m.div>
+  );
+}
 
 function deriveNameFromEmail(email: string): string {
   const local = email.split('@')[0] ?? 'Member';
@@ -178,10 +266,14 @@ function deriveNameFromEmail(email: string): string {
 }
 
 function buildPreviewStyle(
-  colorOption: ColorOption,
+  colorOption: ColorOption | null,
   mode: DemoMode,
   radiusValue: string,
 ): CSSProperties {
+  if (!colorOption) {
+    return { '--ideasui-radius': radiusValue } as CSSProperties;
+  }
+
   const palette = mode === 'dark' ? colorOption.dark : colorOption.light;
 
   return {
@@ -194,6 +286,88 @@ function buildPreviewStyle(
     '--ideasui-color-border-focus': palette.primary,
     '--ideasui-radius': radiusValue,
   } as CSSProperties;
+}
+
+function InviteForm({
+  variant,
+  onInvite,
+}: Readonly<{
+  variant: DemoVariant;
+  onInvite: (email: string, role: MemberRole) => void;
+}>) {
+  const [inviteEmail, setInviteEmail] = useState('');
+  const [inviteRole, setInviteRole] = useState<MemberRole>('Editor');
+  const [emailError, setEmailError] = useState<string | null>(null);
+
+  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmed = inviteEmail.trim();
+
+    if (!trimmed || !trimmed.includes('@') || !trimmed.includes('.')) {
+      setEmailError('Enter a valid email address.');
+
+      return;
+    }
+    setEmailError(null);
+    onInvite(trimmed, inviteRole);
+    setInviteEmail('');
+  }
+
+  return (
+    <form
+      className="mb-5 grid grid-cols-12 items-start gap-2.5 max-sm:grid-cols-1"
+      onSubmit={handleSubmit}
+    >
+      <div className="col-span-6 max-sm:col-span-1">
+        <InputField
+          classNames={{ errorMessage: 'text-[13px]' }}
+          errorMessage={emailError ?? undefined}
+          isInvalid={emailError !== null}
+          placeholder="hari@example.com"
+          size="sm"
+          slotProps={{ input: { 'aria-label': 'Invite email address' } }}
+          startContent={<Mail className="size-4" />}
+          type="email"
+          value={inviteEmail}
+          onChange={(event) => {
+            setInviteEmail(event.target.value);
+            if (emailError) {
+              setEmailError(null);
+            }
+          }}
+        />
+      </div>
+
+      <div className="col-span-3 max-sm:col-span-1">
+        <Select
+          aria-label="Member role"
+          classNames={{ value: 'text-[13px]' }}
+          items={[...ROLE_ITEMS]}
+          placeholder="Role"
+          selectedKey={inviteRole}
+          size="sm"
+          onSelectionChange={(key) => {
+            if (key === 'Viewer' || key === 'Editor' || key === 'Admin') {
+              setInviteRole(key);
+            }
+          }}
+        />
+      </div>
+
+      <div className="col-span-3 max-sm:col-span-1">
+        <Button
+          fullWidth
+          className={cn('border', variant !== 'outline' && 'border-transparent')}
+          color="primary"
+          size="sm"
+          type="submit"
+          variant={variant}
+        >
+          Invite
+        </Button>
+      </div>
+    </form>
+  );
 }
 
 interface TeamSettingsCardProps {
@@ -213,9 +387,6 @@ function TeamSettingsCard({
   previewStyle,
   onInvite,
 }: Readonly<TeamSettingsCardProps>) {
-  const [inviteEmail, setInviteEmail] = useState('');
-  const [inviteRole, setInviteRole] = useState<MemberRole>('Editor');
-  const [emailError, setEmailError] = useState<string | null>(null);
   const [requireTwoStep, setRequireTwoStep] = useState(true);
 
   const columns: readonly TableColumnDef<TeamMemberRow>[] = useMemo(
@@ -226,12 +397,12 @@ function TeamSettingsCard({
         render: (row) => (
           <div
             className={cn(
-              'flex min-w-0 items-center gap-2.5 rounded-lg',
-              row.id === highlightedId && 'bg-primary-subtle/70 -mx-1.5 px-1.5 py-0.5',
+              '-mx-1.5 flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-0.5 max-sm:gap-2',
+              row.id === highlightedId ? 'bg-primary-subtle/70' : 'bg-transparent',
             )}
           >
             <Avatar
-              className="shrink-0 text-[13px]"
+              className="shrink-0 text-[13px] max-sm:hidden"
               color="primary"
               name={row.name}
               size="sm"
@@ -241,7 +412,9 @@ function TeamSettingsCard({
               <div className="text-content-primary truncate text-[13px] font-medium">
                 {row.name}
               </div>
-              <div className="text-content-tertiary truncate text-[13px]">{row.email}</div>
+              <div className="text-content-tertiary truncate text-[13px] max-sm:max-w-[130px]">
+                {row.email}
+              </div>
             </div>
           </div>
         ),
@@ -251,7 +424,7 @@ function TeamSettingsCard({
         label: 'Role',
         render: (row) => (
           <Chip
-            classNames={{ label: 'text-[13px]' }}
+            classNames={{ label: getRoleChipLabelClass(row.role, variant) }}
             color={row.role === 'Admin' ? 'primary' : 'neutral'}
             size="sm"
             variant={variant}
@@ -265,7 +438,9 @@ function TeamSettingsCard({
         label: 'Status',
         render: (row) => (
           <Chip
-            classNames={{ label: 'text-[13px]' }}
+            classNames={{
+              label: row.status === 'Active' ? 'text-[13px]' : 'text-[13px] text-on-warning-subtle',
+            }}
             color={row.status === 'Active' ? 'success' : 'warning'}
             size="sm"
             variant="soft"
@@ -277,20 +452,6 @@ function TeamSettingsCard({
     ],
     [highlightedId, variant],
   );
-
-  function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const trimmed = inviteEmail.trim();
-
-    if (!trimmed || !trimmed.includes('@') || !trimmed.includes('.')) {
-      setEmailError('Enter a valid email address.');
-
-      return;
-    }
-    setEmailError(null);
-    onInvite(trimmed, inviteRole);
-    setInviteEmail('');
-  }
 
   return (
     <div
@@ -311,72 +472,35 @@ function TeamSettingsCard({
             Invite people and manage workspace access.
           </p>
         </div>
-        <Chip classNames={{ label: 'text-[13px]' }} color="neutral" size="sm" variant="soft">
+        <Chip
+          classNames={{ label: 'text-[13px] text-on-neutral-subtle' }}
+          color="neutral"
+          size="sm"
+          variant="soft"
+        >
           {members.length} members
         </Chip>
       </div>
 
-      {/* Invite form */}
-      <form
-        className="mb-5 grid grid-cols-12 items-start gap-2.5 max-sm:grid-cols-1"
-        onSubmit={handleSubmit}
-      >
-        <div className="col-span-6 max-sm:col-span-1">
-          <InputField
-            aria-label="Invite email address"
-            classNames={{ errorMessage: 'text-[13px]' }}
-            errorMessage={emailError ?? undefined}
-            isInvalid={emailError !== null}
-            placeholder="asha@example.com"
-            size="sm"
-            startContent={<Mail className="size-4" />}
-            type="email"
-            value={inviteEmail}
-            onChange={(event) => {
-              setInviteEmail(event.target.value);
-              if (emailError) {
-                setEmailError(null);
-              }
-            }}
-          />
-        </div>
-
-        <div className="col-span-3 max-sm:col-span-1">
-          <Select
-            aria-label="Member role"
-            classNames={{ value: 'text-[13px]' }}
-            items={[...ROLE_ITEMS]}
-            placeholder="Role"
-            selectedKey={inviteRole}
-            size="sm"
-            onSelectionChange={(key) => {
-              if (key === 'Viewer' || key === 'Editor' || key === 'Admin') {
-                setInviteRole(key);
-              }
-            }}
-          />
-        </div>
-
-        <div className="col-span-3 max-sm:col-span-1">
-          <Button fullWidth color="primary" size="sm" type="submit" variant={variant}>
-            Invite
-          </Button>
-        </div>
-      </form>
+      {/* Invite form (isolated so typing never re-renders the table) */}
+      <InviteForm variant={variant} onInvite={onInvite} />
 
       {/* Live member table */}
-      <Table
-        aria-label="Workspace team members"
-        classNames={{
-          head: 'text-[13px] font-semibold',
-          cell: 'text-[13px]',
-        }}
-        columns={columns}
-        radius="md"
-        rows={[...members]}
-        size="sm"
-        variant={TABLE_VARIANT_MAP[variant]}
-      />
+      <AnimatedTableHeight>
+        <Table
+          aria-label="Workspace team members"
+          classNames={getTableClassNames(variant)}
+          columns={columns}
+          radius="md"
+          rows={[...members]}
+          size="sm"
+          variant="default"
+        />
+      </AnimatedTableHeight>
+
+      <p className="text-content-secondary mt-2 hidden text-[13px] max-[359px]:block">
+        Swipe horizontally to view all columns.
+      </p>
 
       {/* Footer policy row + toast trigger */}
       <div className="border-border-base mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
@@ -395,6 +519,7 @@ function TeamSettingsCard({
         </Switch>
 
         <Button
+          className={cn('border', variant !== 'outline' && 'border-transparent')}
           color="primary"
           size="sm"
           variant={variant === 'solid' ? 'soft' : variant}
@@ -453,7 +578,7 @@ function ThemeControlsBar({
         ) : null}
       </div>
 
-      <div className="grid grid-cols-2 items-center gap-x-6 gap-y-3 max-md:grid-cols-1">
+      <div className="grid grid-cols-2 items-center gap-x-6 gap-y-3 max-xl:grid-cols-1">
         {/* Variant */}
         <div className="flex items-center gap-2.5">
           <span className="text-content-secondary w-14 shrink-0 text-[13px] font-medium">
@@ -472,7 +597,7 @@ function ThemeControlsBar({
                   key={option}
                   aria-checked={selected}
                   className={cn(
-                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium capitalize transition-colors',
+                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium capitalize transition-colors max-sm:min-h-8 max-sm:px-2.5 max-sm:py-1.5',
                     selected
                       ? 'text-on-primary'
                       : 'text-content-secondary hover:text-content-primary',
@@ -482,7 +607,7 @@ function ThemeControlsBar({
                   onClick={() => onVariantChange(option)}
                 >
                   {selected ? (
-                    <motion.span
+                    <m.span
                       aria-hidden="true"
                       className="bg-primary absolute inset-0 rounded-md"
                       layoutId="preview-variant-pill"
@@ -520,7 +645,7 @@ function ThemeControlsBar({
                   onClick={() => onColorChange(option.id)}
                 >
                   {selected ? (
-                    <motion.span
+                    <m.span
                       aria-hidden="true"
                       className="border-content-primary absolute -inset-1 rounded-full border-2"
                       layoutId="preview-color-ring"
@@ -558,7 +683,7 @@ function ThemeControlsBar({
                   key={option.id}
                   aria-checked={selected}
                   className={cn(
-                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors',
+                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors max-sm:min-h-8 max-sm:px-2 max-sm:py-1.5',
                     selected
                       ? 'text-on-primary'
                       : 'text-content-secondary hover:text-content-primary',
@@ -568,7 +693,7 @@ function ThemeControlsBar({
                   onClick={() => onRadiusChange(option.id)}
                 >
                   {selected ? (
-                    <motion.span
+                    <m.span
                       aria-hidden="true"
                       className="bg-primary absolute inset-0 rounded-md"
                       layoutId="preview-radius-pill"
@@ -603,7 +728,7 @@ function ThemeControlsBar({
                   key={id}
                   aria-checked={selected}
                   className={cn(
-                    'relative inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors',
+                    'relative inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors max-sm:min-h-8 max-sm:py-1.5',
                     selected
                       ? 'text-on-primary'
                       : 'text-content-secondary hover:text-content-primary',
@@ -613,7 +738,7 @@ function ThemeControlsBar({
                   onClick={() => onModeChange(id)}
                 >
                   {selected ? (
-                    <motion.span
+                    <m.span
                       aria-hidden="true"
                       className="bg-primary absolute inset-0 rounded-md"
                       layoutId="preview-mode-pill"
@@ -636,21 +761,27 @@ function ThemeControlsBar({
 
 /** Realistic Team Settings screen built with real IdeasUI components and live scoped theme controls. */
 export function HeroComponentPreview() {
+  const { resolved: pageTheme } = useTheme();
   const [members, setMembers] = useState<readonly TeamMemberRow[]>(INITIAL_MEMBERS);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const [variant, setVariant] = useState<DemoVariant>('solid');
-  const [colorId, setColorId] = useState<DemoColorId>('indigo');
+  const [colorOverride, setColorOverride] = useState<DemoColorId | null>(null);
   const [radiusId, setRadiusId] = useState<DemoRadiusId>('soft');
-  const [mode, setMode] = useState<DemoMode>('light');
+  const [modeOverride, setModeOverride] = useState<DemoMode | null>(null);
 
-  const activeColor = COLOR_OPTIONS.find((item) => item.id === colorId) ?? COLOR_OPTIONS[0];
+  const pageMode: DemoMode = pageTheme === 'dark' ? 'dark' : 'light';
+  const mode: DemoMode = modeOverride ?? pageMode;
+
+  const activeColorOption = colorOverride
+    ? (COLOR_OPTIONS.find((item) => item.id === colorOverride) ?? null)
+    : null;
   const activeRadius = RADIUS_OPTIONS.find((item) => item.id === radiusId) ?? RADIUS_OPTIONS[1];
   const previewStyle = useMemo(
-    () => buildPreviewStyle(activeColor, mode, activeRadius.value),
-    [activeColor, mode, activeRadius.value],
+    () => buildPreviewStyle(activeColorOption, mode, activeRadius.value),
+    [activeColorOption, mode, activeRadius.value],
   );
   const isModified =
-    variant !== 'solid' || colorId !== 'indigo' || radiusId !== 'soft' || mode !== 'light';
+    variant !== 'solid' || colorOverride !== null || radiusId !== 'soft' || modeOverride !== null;
 
   function handleInvite(email: string, role: MemberRole) {
     const id = `m-${Date.now()}`;
@@ -674,36 +805,38 @@ export function HeroComponentPreview() {
 
   function handleReset() {
     setVariant('solid');
-    setColorId('indigo');
+    setColorOverride(null);
     setRadiusId('soft');
-    setMode('light');
+    setModeOverride(null);
   }
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="w-full min-w-0 text-start">
-        <TeamSettingsCard
-          highlightedId={highlightedId}
-          members={members}
-          mode={mode}
-          previewStyle={previewStyle}
-          variant={variant}
-          onInvite={handleInvite}
-        />
+    <LazyMotion features={domMax}>
+      <MotionConfig reducedMotion="user">
+        <div className="w-full min-w-0 text-start">
+          <TeamSettingsCard
+            highlightedId={highlightedId}
+            members={members}
+            mode={mode}
+            previewStyle={previewStyle}
+            variant={variant}
+            onInvite={handleInvite}
+          />
 
-        <ThemeControlsBar
-          colorId={colorId}
-          isModified={isModified}
-          mode={mode}
-          radiusId={radiusId}
-          variant={variant}
-          onColorChange={setColorId}
-          onModeChange={setMode}
-          onRadiusChange={setRadiusId}
-          onReset={handleReset}
-          onVariantChange={setVariant}
-        />
-      </div>
-    </MotionConfig>
+          <ThemeControlsBar
+            colorId={colorOverride ?? 'indigo'}
+            isModified={isModified}
+            mode={mode}
+            radiusId={radiusId}
+            variant={variant}
+            onColorChange={setColorOverride}
+            onModeChange={setModeOverride}
+            onRadiusChange={setRadiusId}
+            onReset={handleReset}
+            onVariantChange={setVariant}
+          />
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

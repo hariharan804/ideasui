@@ -3,6 +3,7 @@
 import { Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@ideasui/utils';
+import { HighlightedCode } from './highlighted-code';
 
 const PACKAGE_MANAGERS = ['pnpm', 'npm', 'yarn', 'bun'] as const;
 
@@ -42,7 +43,7 @@ export function InstallSnippet() {
                 key={manager}
                 aria-selected={active}
                 className={cn(
-                  'cursor-pointer rounded-md px-2.5 py-1 font-mono text-[13px] transition-colors',
+                  'cursor-pointer rounded-md px-2.5 py-1 font-mono text-[13px] transition-colors max-sm:min-h-8 max-sm:py-1.5',
                   active
                     ? 'bg-surface text-content-primary font-semibold'
                     : 'text-content-tertiary hover:text-content-primary',
@@ -77,11 +78,13 @@ export function InstallSnippet() {
         </button>
       </div>
 
-      <div className="flex scrollbar-none items-center gap-2 overflow-x-auto px-4 py-3 font-mono text-[13px] whitespace-nowrap max-sm:gap-1.5 max-sm:px-3">
+      <div className="flex scrollbar-none items-center gap-2 overflow-x-auto px-4 py-3 font-mono text-[13px] whitespace-nowrap max-sm:items-start max-sm:gap-1.5 max-sm:overflow-x-visible max-sm:px-3 max-sm:whitespace-normal">
         <span aria-hidden="true" className="text-primary font-semibold select-none">
           $
         </span>
-        <code className="text-content-primary">{INSTALL_COMMANDS[pkg]}</code>
+        <span className="text-content-primary max-sm:break-words">
+          <HighlightedCode code={INSTALL_COMMANDS[pkg]} lang="bash" />
+        </span>
       </div>
     </div>
   );

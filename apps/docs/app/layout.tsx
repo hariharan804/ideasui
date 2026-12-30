@@ -11,7 +11,7 @@ import { siteConfig } from '@/config/site';
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700'],
   variable: '--font-bricolage',
   display: 'swap',
 });
@@ -54,10 +54,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'IdeasUI Team', url: siteConfig.url }],
   creator: 'IdeasUI',
-  publisher: 'IdeasUI',
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  publisher: 'Ideas2Logic',
   icons: {
     icon: [
       { url: '/IdeasUI-favicon-16.svg', sizes: '16x16', type: 'image/svg+xml' },

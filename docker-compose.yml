@@ -1,0 +1,34 @@
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    image: ideasui-docs:latest
+    container_name: ideasui-docs
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      # Enable only when deployed behind a reverse proxy (Nginx/Caddy/ALB) that overwrites X-Forwarded-For
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/apps/docs/.next/cache
+    mem_limit: 1g
+    cpus: 1.0
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:3000/']
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

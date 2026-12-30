@@ -27,41 +27,24 @@ import {
 import { COMPONENT_COUNT, COMPONENTS_LIST } from '@/components-registry';
 import { ROUTES } from '@/config/routes';
 
-interface ReleaseRow extends TableRowData {
+interface CatalogRow extends TableRowData {
   readonly id: string;
   readonly component: string;
   readonly pkg: string;
-  readonly axe: 'Tested' | 'Pending';
   readonly category: string;
 }
 
-const SAMPLE_ROWS: readonly ReleaseRow[] = [
-  { id: 'r1', component: 'Table', pkg: '@ideasui/table', axe: 'Tested', category: 'Data display' },
-  { id: 'r2', component: 'Switch', pkg: '@ideasui/switch', axe: 'Tested', category: 'Inputs' },
-  { id: 'r3', component: 'Popover', pkg: '@ideasui/popover', axe: 'Tested', category: 'Overlays' },
-  {
-    id: 'r4',
-    component: 'Pagination',
-    pkg: '@ideasui/pagination',
-    axe: 'Tested',
-    category: 'Navigation',
-  },
-  {
-    id: 'r5',
-    component: 'Calendar',
-    pkg: '@ideasui/calendar',
-    axe: 'Pending',
-    category: 'Data display',
-  },
-  { id: 'r6', component: 'Modal', pkg: '@ideasui/modal', axe: 'Pending', category: 'Overlays' },
-  {
-    id: 'r7',
-    component: 'File upload',
-    pkg: '@ideasui/file-upload',
-    axe: 'Pending',
-    category: 'Inputs',
-  },
-  { id: 'r8', component: 'Toast', pkg: '@ideasui/toast', axe: 'Pending', category: 'Feedback' },
+const SAMPLE_ROWS: readonly CatalogRow[] = [
+  { id: 'r1', component: 'Table', pkg: '@ideasui/table', category: 'Data display' },
+  { id: 'r2', component: 'Switch', pkg: '@ideasui/switch', category: 'Inputs' },
+  { id: 'r3', component: 'Popover', pkg: '@ideasui/popover', category: 'Overlays' },
+  { id: 'r4', component: 'Pagination', pkg: '@ideasui/pagination', category: 'Navigation' },
+  { id: 'r5', component: 'Calendar', pkg: '@ideasui/calendar', category: 'Data display' },
+  { id: 'r6', component: 'Modal', pkg: '@ideasui/modal', category: 'Overlays' },
+  { id: 'r7', component: 'Tooltip', pkg: '@ideasui/tooltip', category: 'Overlays' },
+  { id: 'r8', component: 'Spinner', pkg: '@ideasui/spinner', category: 'Feedback' },
+  { id: 'r9', component: 'File upload', pkg: '@ideasui/file-upload', category: 'Inputs' },
+  { id: 'r10', component: 'Toast', pkg: '@ideasui/toast', category: 'Feedback' },
 ];
 
 const CALENDAR_EVENTS: readonly CalendarEvent[] = [
@@ -84,7 +67,7 @@ const LIVE_DEMOS: readonly ShowcaseMeta[] = [
   {
     id: 'table',
     title: 'Table',
-    keywords: 'table data rows columns sort grid release axe',
+    keywords: 'table data rows columns sort grid category package',
     href: '/react/docs/components/table',
   },
   {
@@ -119,7 +102,7 @@ function CardHeader({
   href,
 }: Readonly<{ title: string; description: string; href: string }>) {
   return (
-    <div className="mb-4 flex items-start justify-between gap-3">
+    <div className="mb-4 flex min-h-0 items-start justify-between gap-3 lg:min-h-[4.25rem]">
       <div className="min-w-0">
         <h3 className="text-content-primary text-lg font-semibold tracking-tight">{title}</h3>
         <p className="text-content-secondary mt-1 text-[13px] leading-relaxed text-pretty">
@@ -127,7 +110,7 @@ function CardHeader({
         </p>
       </div>
       <Link
-        className="text-primary hover:text-primary/80 inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold whitespace-nowrap transition-colors"
+        className="text-primary hover:text-primary/80 mt-0.5 inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold whitespace-nowrap transition-colors"
         href={href}
       >
         Docs
@@ -147,7 +130,7 @@ function LiveTableCard() {
     const copy = [...SAMPLE_ROWS];
 
     copy.sort((a, b) => {
-      const col = sort.column as 'component' | 'axe';
+      const col = sort.column as 'component' | 'category';
       const cmp = a[col].localeCompare(b[col]);
 
       return sort.direction === 'ascending' ? cmp : -cmp;
@@ -156,7 +139,7 @@ function LiveTableCard() {
     return copy;
   }, [sort]);
 
-  const columns: readonly TableColumnDef<ReleaseRow>[] = useMemo(
+  const columns: readonly TableColumnDef<CatalogRow>[] = useMemo(
     () => [
       { key: 'component', label: 'Component', allowsSorting: true },
       {
@@ -167,17 +150,17 @@ function LiveTableCard() {
         ),
       },
       {
-        key: 'axe',
-        label: 'Axe check',
+        key: 'category',
+        label: 'Category',
         allowsSorting: true,
         render: (row) => (
           <Chip
-            classNames={{ label: 'text-[13px]' }}
-            color={row.axe === 'Tested' ? 'success' : 'warning'}
+            classNames={{ label: 'text-[13px] text-on-neutral-subtle' }}
+            color="neutral"
             size="sm"
             variant="soft"
           >
-            {row.axe}
+            {row.category}
           </Chip>
         ),
       },
@@ -188,14 +171,17 @@ function LiveTableCard() {
   return (
     <article className="bg-surface border-border-base col-span-7 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
       <CardHeader
-        description="Sortable columns showing real package names and current axe test status."
+        description="Sortable columns browsing package names and component categories."
         href="/react/docs/components/table"
         title="Table"
       />
-      <div className="min-w-0 flex-1">
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
         <Table
-          aria-label="Sample component test status table"
-          classNames={{ head: 'text-[13px] font-semibold', cell: 'text-[13px]' }}
+          aria-label="Sample IdeasUI components table"
+          classNames={{
+            head: 'text-[13px] font-semibold max-sm:px-2',
+            cell: 'text-[13px] max-sm:px-2',
+          }}
           columns={columns}
           radius="md"
           rows={sortedRows}
@@ -204,6 +190,19 @@ function LiveTableCard() {
           variant="default"
           onSortChange={setSort}
         />
+
+        <p className="text-content-secondary hidden text-[13px] max-[419px]:block">
+          Swipe horizontally to view all columns.
+        </p>
+
+        <div className="border-border-base flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
+          <span className="text-content-secondary">
+            Showing {sortedRows.length} of {COMPONENT_COUNT} documented components
+          </span>
+          <span className="text-content-tertiary font-mono">
+            sort: {sort.column} ({sort.direction === 'ascending' ? 'asc' : 'desc'})
+          </span>
+        </div>
       </div>
     </article>
   );
@@ -216,24 +215,31 @@ function LiveCalendarCard() {
   return (
     <article className="bg-surface border-border-base col-span-5 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
       <CardHeader
-        description="Inline month grid with keyboard navigation and clickable event markers."
+        description="Month grid with keyboard navigation and clickable event markers."
         href="/react/docs/components/calendar"
         title="Calendar"
       />
-      <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col items-center justify-between gap-3 rounded-xl border p-3 max-sm:overflow-x-auto">
-        <Calendar
-          aria-label="Project schedule calendar"
-          defaultFocusedDate="2026-12-16"
-          events={CALENDAR_EVENTS}
-          size="sm"
-          value={date}
-          variant="flat"
-          onChange={setDate}
-          onEventClick={(event) => {
-            setEventNote(event.meta ? `${event.title} · ${event.meta}` : event.title);
-          }}
-        />
-        <div className="border-border-base flex w-full flex-wrap items-center justify-between gap-2 border-t pt-2.5 text-[13px]">
+      <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col items-center justify-between gap-4 rounded-xl border p-4 max-sm:overflow-x-auto max-sm:p-3">
+        <div className="flex flex-1 items-center justify-center">
+          <Calendar
+            aria-label="Project schedule calendar"
+            classNames={{
+              weekday: 'text-content-secondary',
+              cell: 'data-[outside=true]:not-data-[selected=true]:text-content-secondary',
+              eventBar: '[&_.text-content-muted]:text-content-secondary',
+            }}
+            defaultFocusedDate="2026-12-16"
+            events={CALENDAR_EVENTS}
+            size="sm"
+            value={date}
+            variant="flat"
+            onChange={setDate}
+            onEventClick={(event) => {
+              setEventNote(event.meta ? `${event.title} · ${event.meta}` : event.title);
+            }}
+          />
+        </div>
+        <div className="border-border-base flex w-full flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
           <span className="text-content-primary font-mono font-medium tabular-nums">
             {date ? toISODate(date) : 'Pick a date'}
           </span>
@@ -263,25 +269,28 @@ function LiveFileUploadCard() {
   }
 
   return (
-    <article className="bg-surface border-border-base col-span-5 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
       <CardHeader
-        description="Client-side type and size validation with instant feedback."
+        description="Type and size validation with instant feedback."
         href="/react/docs/components/file-upload"
         title="File upload"
       />
-      <div className="flex flex-1 flex-col justify-between gap-3">
+      <div className="flex flex-1 flex-col justify-between gap-4">
         <FileUpload
           multiple
           accept="image/*,.pdf"
           classNames={{ description: 'text-[13px]', label: 'text-[13px]' }}
           description="PNG, JPG, or PDF up to 5 MB."
+          label="Attach design files"
           maxFiles={3}
           maxSize={MAX_FILE_BYTES}
           size="sm"
           onFileReject={handleFileReject}
           onFilesChange={(files) => setFileCount(files.length)}
         />
-        <p className="text-content-secondary text-[13px]">{fileStatusLabel}</p>
+        <div className="border-border-base border-t pt-3 text-[13px]">
+          <p className="text-content-secondary">{fileStatusLabel}</p>
+        </div>
       </div>
     </article>
   );
@@ -291,25 +300,24 @@ function LiveModalCard() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col justify-between rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <div>
-        <CardHeader
-          description="Accessible dialog with Escape key close, backdrop dismiss, and focus return."
-          href="/react/docs/components/modal"
-          title="Modal"
-        />
-        <div className="bg-surface-subtle/60 border-border-base rounded-xl border p-4 text-[13px]">
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Accessible dialog with Escape close and focus return."
+        href="/react/docs/components/modal"
+        title="Modal"
+      />
+      <div className="flex flex-1 flex-col justify-between gap-4">
+        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-2 rounded-xl border p-4 text-[13px]">
+          <p className="text-content-primary font-medium">Keyboard behavior</p>
           <p className="text-content-secondary leading-relaxed">
-            Try opening the dialog, then press{' '}
+            Open the dialog, then press{' '}
             <kbd className="bg-background border-border-base text-content-primary rounded border px-1.5 py-0.5 font-mono text-[13px]">
               Esc
             </kbd>{' '}
-            to close it and return focus to the button.
+            to close it and return focus to this button.
           </p>
         </div>
-      </div>
 
-      <div className="mt-5">
         <Button fullWidth color="primary" size="md" variant="solid" onPress={() => setIsOpen(true)}>
           Open modal
         </Button>
@@ -354,52 +362,55 @@ function LiveModalCard() {
 
 function LiveToastCard() {
   return (
-    <article className="bg-surface border-border-base col-span-3 flex min-w-0 flex-col justify-between rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <div>
-        <CardHeader
-          description="Stackable notifications rendered from a single Toaster."
-          href="/react/docs/components/toast"
-          title="Toast"
-        />
-        <p className="text-content-secondary text-[13px] leading-relaxed">
-          Trigger a live notification in the bottom-right corner.
-        </p>
-      </div>
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Stackable notifications from a single root Toaster."
+        href="/react/docs/components/toast"
+        title="Toast"
+      />
+      <div className="flex flex-1 flex-col justify-between gap-4">
+        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-1.5 rounded-xl border p-4 text-[13px]">
+          <p className="text-content-primary font-medium">Live status feedback</p>
+          <p className="text-content-secondary leading-relaxed">
+            Click a trigger below to stack notifications in the bottom-right corner.
+          </p>
+        </div>
 
-      <div className="mt-5 flex flex-col gap-2">
-        <Button
-          fullWidth
-          color="primary"
-          size="sm"
-          variant="soft"
-          onPress={() =>
-            toast.success('Settings saved', { description: 'Changes are active for your team.' })
-          }
-        >
-          Show success
-        </Button>
-        <Button
-          fullWidth
-          color="neutral"
-          size="sm"
-          variant="outline"
-          onPress={() =>
-            toast.info('New update ready', { description: 'Review the changelog when free.' })
-          }
-        >
-          Show info
-        </Button>
-        <Button
-          fullWidth
-          color="danger"
-          size="sm"
-          variant="outline"
-          onPress={() =>
-            toast.error('Upload failed', { description: 'Check your connection and retry.' })
-          }
-        >
-          Show error
-        </Button>
+        <div className="flex flex-col gap-2">
+          <Button
+            fullWidth
+            color="primary"
+            size="sm"
+            variant="soft"
+            onPress={() =>
+              toast.success('Settings saved', { description: 'Changes are active for your team.' })
+            }
+          >
+            Show success
+          </Button>
+          <Button
+            fullWidth
+            color="neutral"
+            size="sm"
+            variant="outline"
+            onPress={() =>
+              toast.info('New update ready', { description: 'Review the changelog when free.' })
+            }
+          >
+            Show info
+          </Button>
+          <Button
+            fullWidth
+            color="danger"
+            size="sm"
+            variant="outline"
+            onPress={() =>
+              toast.error('Upload failed', { description: 'Check your connection and retry.' })
+            }
+          >
+            Show error
+          </Button>
+        </div>
       </div>
     </article>
   );
@@ -501,8 +512,8 @@ export function ComponentGallery() {
 
           <div className="flex w-full max-w-sm flex-col gap-2 max-md:max-w-none">
             <InputField
-              aria-label="Search components"
               placeholder="Search Table, Calendar, Drawer..."
+              slotProps={{ input: { 'aria-label': 'Search components' } }}
               startContent={<Search className="size-4" />}
               type="search"
               value={query}

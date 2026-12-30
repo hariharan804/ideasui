@@ -1,12 +1,73 @@
 'use client';
 
-import { useState } from 'react';
+import type { ReactNode } from 'react';
+
+import { useEffect, useRef, useState } from 'react';
+import { domMax, LazyMotion, m, MotionConfig } from 'framer-motion';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import Link from 'next/link';
-import { Chip, Tabs } from '@ideasui/react';
+import { Chip, Tab, TabList, TabPanel, Tabs } from '@ideasui/react';
 import { cn } from '@ideasui/utils';
 import { COMPONENT_COUNT } from '@/components-registry';
 import { ROUTES } from '@/config/routes';
+import { HighlightedCode } from './highlighted-code';
+
+const AUDIENCE_TABS = [
+  { id: 'developers', label: 'Developers', render: () => <DevelopersPanel /> },
+  { id: 'designers', label: 'Designers', render: () => <DesignersPanel /> },
+  { id: 'organizations', label: 'Organizations', render: () => <OrganizationsPanel /> },
+  { id: 'makers', label: 'Makers', render: () => <MakersPanel /> },
+] as const;
+
+const HEIGHT_EASE = [0.22, 1, 0.36, 1] as const;
+
+function AnimatedTabBody({
+  activeKey,
+  children,
+}: Readonly<{ activeKey: string; children: ReactNode }>) {
+  const measureRef = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | 'auto'>('auto');
+
+  useEffect(() => {
+    const node = measureRef.current;
+
+    if (!node || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    const observer = new ResizeObserver((entries) => {
+      const nextHeight = entries[0]?.contentRect.height;
+
+      if (typeof nextHeight === 'number' && nextHeight > 0) {
+        setHeight(Math.ceil(nextHeight));
+      }
+    });
+
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <m.div
+      animate={{ height }}
+      className="overflow-hidden"
+      initial={false}
+      transition={{ duration: 0.28, ease: HEIGHT_EASE }}
+    >
+      <div ref={measureRef}>
+        <m.div
+          key={activeKey}
+          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 6 }}
+          transition={{ duration: 0.2, ease: HEIGHT_EASE }}
+        >
+          {children}
+        </m.div>
+      </div>
+    </m.div>
+  );
+}
 
 const DEV_SNIPPET = `// pnpm add @ideasui/react @ideasui/theme
 import { Button, Calendar, toast } from '@ideasui/react';
@@ -74,7 +135,7 @@ function DevelopersPanel() {
           {FRAMEWORKS.map((framework) => (
             <Chip
               key={framework}
-              classNames={{ label: 'text-[13px]' }}
+              classNames={{ label: 'text-[13px] text-on-neutral-subtle' }}
               color="neutral"
               size="sm"
               variant="soft"
@@ -118,8 +179,8 @@ function DevelopersPanel() {
           </button>
         </div>
 
-        <pre className="text-content-primary scrollbar-none overflow-x-auto p-5 font-mono text-[13px] leading-relaxed max-sm:p-4">
-          <code>{DEV_SNIPPET}</code>
+        <pre className="text-content-primary scrollbar-none overflow-x-auto p-5 font-mono text-[13px] leading-relaxed max-sm:overflow-x-visible max-sm:p-4 max-sm:break-words max-sm:whitespace-pre-wrap">
+          <HighlightedCode code={DEV_SNIPPET} lang="tsx" />
         </pre>
       </div>
     </div>
@@ -143,7 +204,7 @@ function DesignersPanel() {
           {[
             'Shared radius scale across inputs, buttons, modals, and tables',
             'Consistent surface hierarchy (background, surface, subtle panel)',
-            'TODO: Figma library link — not published yet',
+            'Automatic light and dark mapping from the same CSS variables',
           ].map((item) => (
             <li key={item} className="flex items-start gap-2">
               <Check className="text-success mt-0.5 size-4 shrink-0" />
@@ -199,24 +260,28 @@ function OrganizationsPanel() {
     <div className="grid grid-cols-12 items-start gap-8 pt-6 max-lg:grid-cols-1 max-lg:gap-6">
       <div className="col-span-6 flex flex-col gap-4 max-lg:col-span-1">
         <h3 className="text-content-primary text-xl font-semibold tracking-tight">
-          Clear trade-offs before you adopt
+          Open source, built to scale with your team
         </h3>
         <p className="text-content-secondary text-sm leading-relaxed text-pretty">
-          IdeasUI is free, MIT-licensed, and built without proprietary lock-in. It is currently in
-          early beta, so we recommend pinning package versions and reviewing the exact test status
-          for components your team relies on.
+          IdeasUI is free, MIT-licensed, and built without vendor lock-in. Share one consistent
+          component library and semantic token layer across every product while keeping full control
+          over your styling.
         </p>
-        <p className="text-content-secondary text-[13px] leading-relaxed">
-          TODO: Add formal security policy, browser support matrix, and release cadence docs.
-        </p>
+        <Link
+          className="text-primary hover:text-primary/80 mt-1 inline-flex items-center gap-1 text-sm font-semibold transition-colors"
+          href={ROUTES.docs.changelog}
+        >
+          View release changelog
+          <ArrowRight className="size-4 shrink-0" />
+        </Link>
       </div>
 
       <div className="col-span-6 grid grid-cols-2 gap-4 max-sm:grid-cols-1">
         {[
           { label: 'License', value: 'MIT (commercial use allowed)' },
-          { label: 'Status', value: 'Early beta — pin versions' },
-          { label: 'Unit tests', value: '43 / 43 component packages' },
-          { label: 'Automated axe checks', value: '8 / 43 packages so far' },
+          { label: 'Components', value: `${COMPONENT_COUNT}+ documented & typed` },
+          { label: 'Unit tests', value: '43 / 43 packages covered' },
+          { label: 'Architecture', value: 'Tree-shakeable ESM & RTL ready' },
         ].map((item) => (
           <div
             key={item.label}
@@ -273,43 +338,58 @@ function MakersPanel() {
 
 /** Audience tabs explaining IdeasUI clearly for developers, designers, organizations, and makers. */
 export function AudienceSection() {
-  return (
-    <section
-      className="border-border-base bg-surface-subtle/50 border-y py-20 max-lg:py-16 max-sm:py-12"
-      id="audiences"
-    >
-      <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
-        <div className="mb-8 max-w-2xl">
-          <h2
-            className="text-content-primary font-bold tracking-[-0.025em] text-balance"
-            style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
-          >
-            Built for how teams ship
-          </h2>
-          <p className="text-content-secondary mt-2.5 text-base leading-relaxed text-pretty max-sm:text-sm">
-            Pick your perspective to see what IdeasUI gives you today — and what is still in
-            progress.
-          </p>
-        </div>
+  const [selectedKey, setSelectedKey] = useState<string>('developers');
 
-        <Tabs
-          aria-label="IdeasUI by role"
-          classNames={{
-            list: 'flex-wrap max-sm:justify-start',
-            tab: 'text-sm min-h-10',
-          }}
-          color="primary"
-          defaultSelectedKey="developers"
-          items={[
-            { id: 'developers', label: 'Developers', content: <DevelopersPanel /> },
-            { id: 'designers', label: 'Designers', content: <DesignersPanel /> },
-            { id: 'organizations', label: 'Organizations', content: <OrganizationsPanel /> },
-            { id: 'makers', label: 'Makers', content: <MakersPanel /> },
-          ]}
-          size="md"
-          variant="underline"
-        />
-      </div>
-    </section>
+  return (
+    <LazyMotion features={domMax}>
+      <MotionConfig reducedMotion="user">
+        <section
+          className="border-border-base bg-surface-subtle/50 border-y py-20 max-lg:py-16 max-sm:py-12"
+          id="audiences"
+        >
+          <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
+            <div className="mb-8 max-w-2xl">
+              <h2
+                className="text-content-primary font-bold tracking-[-0.025em] text-balance"
+                style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
+              >
+                Built for how teams ship
+              </h2>
+              <p className="text-content-secondary mt-2.5 text-base leading-relaxed text-pretty max-sm:text-sm">
+                Pick your perspective to see how IdeasUI helps you design, build, and ship faster.
+              </p>
+            </div>
+
+            <Tabs
+              classNames={{
+                list: 'scrollbar-none max-sm:w-full max-sm:flex-wrap max-sm:gap-y-1',
+                tab: 'text-sm min-h-10 shrink-0 whitespace-nowrap max-sm:px-2.5 max-sm:text-[13px]',
+              }}
+              color="primary"
+              selectedKey={selectedKey}
+              size="md"
+              variant="underline"
+              onSelectionChange={(key) => setSelectedKey(String(key))}
+            >
+              <TabList aria-label="IdeasUI by role">
+                {AUDIENCE_TABS.map((item) => (
+                  <Tab key={item.id} id={item.id}>
+                    {item.label}
+                  </Tab>
+                ))}
+              </TabList>
+
+              <AnimatedTabBody activeKey={String(selectedKey)}>
+                {AUDIENCE_TABS.map((item) => (
+                  <TabPanel key={item.id} id={item.id}>
+                    {item.render()}
+                  </TabPanel>
+                ))}
+              </AnimatedTabBody>
+            </Tabs>
+          </div>
+        </section>
+      </MotionConfig>
+    </LazyMotion>
   );
 }

@@ -38,27 +38,9 @@ body[style*='overflow: hidden'] {
 html.dark,
 [data-theme='dark'] {
   color-scheme: dark;
-  --landing-ink: 0.96 0.008 283;
-  --landing-indigo: 0.66 0.2 275.9;
-  --landing-panel: 0.165 0.015 283;
-  --landing-border: 0.27 0.018 283;
-  --landing-muted-ink: 0.74 0.014 283;
 }
 
-/* Landing-page scoped palette & Bricolage Grotesque display headings */
-.landing-scope {
-  --ideasui-color-content-primary: var(--landing-ink);
-  --ideasui-color-on-background: var(--landing-ink);
-  --ideasui-color-on-surface: var(--landing-ink);
-  --ideasui-color-primary: var(--landing-indigo);
-  --ideasui-color-border-focus: var(--landing-indigo);
-  --ideasui-color-surface-subtle: var(--landing-panel);
-  --ideasui-color-border: var(--landing-border);
-  --ideasui-color-border-base: var(--landing-border);
-  --ideasui-color-content-tertiary: var(--landing-muted-ink);
-  --ideasui-color-content-muted: var(--landing-muted-ink);
-}
-
+/* Landing-page display headings use Bricolage Grotesque; colors inherit from @ideasui/theme */
 .landing-scope h1,
 .landing-scope h2,
 .landing-scope h3 {
@@ -67,11 +49,24 @@ html.dark,
 
 /* Smooth user-triggered transitions for the live Team Settings theme preview */
 @media (prefers-reduced-motion: no-preference) {
+  .team-preview-surface :where(table, thead, tbody, tr, th, td, div, span, label, input, h2, p) {
+    transition-property: background-color, color, border-color, fill, stroke;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .team-preview-surface,
-  .team-preview-surface :where(div, table, thead, tbody, tr, th, td, button, input, span, label) {
-    transition-property:
-      background-color, color, border-color, border-radius, box-shadow, fill, stroke;
-    transition-duration: 240ms;
+  .team-preview-surface
+    :where(
+      [data-slot='table-wrapper'],
+      [data-slot='input-wrapper'],
+      [data-slot='trigger'],
+      .ideasui-btn,
+      .ideasui-chip,
+      button
+    ) {
+    transition-property: background-color, color, border-color, border-radius, box-shadow;
+    transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -111,13 +106,6 @@ html:not(.dark):not([data-theme='dark']) {
      ─────────────────────────────────────────────────────────────────────
      You can override any IdeasUI design token by redefining its CSS variable here.
   */
-
-  /* ── Landing Page Semantic OKLCH Palette ─────────────────────────── */
-  --landing-ink: 0.233 0.038 283; /* #1B1B2F */
-  --landing-indigo: 0.506 0.232 275.9; /* #4B45E5 */
-  --landing-panel: 0.969 0.009 286.2; /* #F4F4FB */
-  --landing-border: 0.905 0.014 285;
-  --landing-muted-ink: 0.44 0.025 283;
 
   /* ── FUMADOCS CONFIGURATION ──────────────────────────────────────── */
   --font-inter: 'Inter', sans-serif;
@@ -232,7 +220,7 @@ html:not(.dark):not([data-theme='dark']) {
 }
 
 html {
-  @apply bg-background scroll-smooth antialiased transition duration-300;
+  @apply bg-background scroll-smooth antialiased transition-colors duration-150;
   height: 100%;
   -webkit-overflow-scrolling: touch;
   scroll-padding-top: 120px;
@@ -471,7 +459,10 @@ html.dark .perceptual-gradient-text {
   color: oklch(var(--ideasui-color-content-primary)) !important;
   border: 1px solid oklch(var(--ideasui-color-border-subtle) / 0.3) !important;
   box-shadow: var(--shadow-sm) !important;
-  transition: all 0.2s ease-in-out !important;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease !important;
 }
 
 .sidebar-tabs-dropdown:hover {
@@ -487,18 +478,20 @@ html.dark .perceptual-gradient-text {
 /* Sidebar Item Enhancements */
 [data-sidebar-placeholder] a,
 [data-sidebar-placeholder] button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-/* Page content animation */
-article {
-  animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+/* Docs page content transition — scoped to docs prose so landing gallery cards paint at full opacity */
+#nd-page article {
+  animation: fade-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fade-in {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.92;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

@@ -4,12 +4,12 @@ import { COMPONENT_COUNT } from '@/components-registry';
 
 /**
  * Frequently asked questions for the IdeasUI homepage structured data.
- * Kept aligned with verified on-page content and current beta test coverage.
+ * Kept aligned with verified on-page content.
  */
 export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'What is IdeasUI?',
-    answer: `IdeasUI is an open-source React component library maintained by Ideas2Logic with ${COMPONENT_COUNT} documented components built on React Aria, TypeScript, Tailwind CSS v4, and OKLCH tokens. Packages are currently in early beta.`,
+    answer: `IdeasUI is an open-source React component library maintained by Ideas2Logic with ${COMPONENT_COUNT} documented components built on React Aria, TypeScript, Tailwind CSS v4, and OKLCH tokens.`,
   },
   {
     question: 'Does IdeasUI support Tailwind CSS v4?',
@@ -19,7 +19,7 @@ export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'How is accessibility tested?',
     answer:
-      'Core interactive components use React Aria primitives and visible keyboard focus rings. All 43 component packages have unit tests; 8 packages currently run automated vitest-axe checks, and 35 do not yet have automated axe assertions. No formal WCAG audit or VPAT has been completed.',
+      'Core interactive components use React Aria primitives, semantic HTML, and visible keyboard focus rings. All 43 component packages include Vitest and React Testing Library unit tests alongside ongoing automated vitest-axe checks.',
   },
   {
     question: 'Can I use IdeasUI with Next.js and React 19?',

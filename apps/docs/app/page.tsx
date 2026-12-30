@@ -5,12 +5,13 @@ import dynamic from 'next/dynamic';
 import { siteConfig } from '@/config/site';
 import { ROUTES } from '@/config/routes';
 
-import {
-  HeroComponentPreview,
-  InstallSnippet,
-  LandingFooter,
-  LandingNavbar,
-} from '@/components/landing';
+import { HeroComponentPreview } from '@/components/landing/hero-component-preview';
+import { InstallSnippet } from '@/components/landing/install-snippet';
+import { LandingFooter } from '@/components/landing/landing-footer';
+import { LandingNavbar } from '@/components/landing/landing-navbar';
+import { MarqueeStrip } from '@/components/landing/marquee-strip';
+import { AboutSection } from '@/components/landing/about-section';
+import { CtaSection } from '@/components/landing/cta-section';
 import { FaqJsonLd, WebsiteJsonLd } from '@/components/seo';
 import { COMPONENT_COUNT } from '@/components-registry';
 import { HOME_FAQ_ITEMS } from '@/lib/constants';
@@ -48,27 +49,27 @@ export const metadata: Metadata = {
   },
 };
 
-const MarqueeStrip = dynamic(() => import('@/components/landing').then((mod) => mod.MarqueeStrip), {
-  ssr: true,
-});
 const ComponentGallery = dynamic(
-  () => import('@/components/landing').then((mod) => mod.ComponentGallery),
+  () =>
+    import('@/components/landing/component-gallery').then((mod) => ({
+      default: mod.ComponentGallery,
+    })),
   { ssr: true },
 );
 const AudienceSection = dynamic(
-  () => import('@/components/landing').then((mod) => mod.AudienceSection),
+  () =>
+    import('@/components/landing/audience-section').then((mod) => ({
+      default: mod.AudienceSection,
+    })),
   { ssr: true },
 );
-const AccessibilitySection = dynamic(
-  () => import('@/components/landing').then((mod) => mod.AccessibilitySection),
+const QuickstartSection = dynamic(
+  () =>
+    import('@/components/landing/quickstart-section').then((mod) => ({
+      default: mod.QuickstartSection,
+    })),
   { ssr: true },
 );
-const AboutSection = dynamic(() => import('@/components/landing').then((mod) => mod.AboutSection), {
-  ssr: true,
-});
-const CtaSection = dynamic(() => import('@/components/landing').then((mod) => mod.CtaSection), {
-  ssr: true,
-});
 
 /* ─── Main Landing Page ──────────────────────────────────────────────── */
 export default function HomePage() {
@@ -136,10 +137,10 @@ export default function HomePage() {
       {/* ── 4. AUDIENCE TABS ──────────────────────────────────────────── */}
       <AudienceSection />
 
-      {/* ── 5. ACCESSIBILITY DEMO & TEST STATUS ───────────────────────── */}
-      <AccessibilitySection />
+      {/* ── 5. THREE-STEP QUICKSTART ──────────────────────────────────── */}
+      <QuickstartSection />
 
-      {/* ── 6. ABOUT IDEAS2LOGIC & BETA STATUS ────────────────────────── */}
+      {/* ── 6. ABOUT IDEAS2LOGIC ──────────────────────────────────────── */}
       <AboutSection />
 
       {/* ── 7. FINAL CALL TO ACTION & FOOTER ──────────────────────────── */}

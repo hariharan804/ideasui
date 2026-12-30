@@ -27,13 +27,15 @@ export function trackEvent(eventName: string, eventParams?: Record<string, unkno
   globalThis.window.gtag('event', eventName, eventParams);
 }
 
+const GA_ID_PATTERN = /^(?:g|gt|aw|dc)-[\da-z]+$/i;
+
 /**
  * Google Analytics 4 component for tracking page views and engagement.
  */
 export function GoogleAnalytics({ gaId }: Readonly<GoogleAnalyticsProps>) {
   const id = gaId ?? process.env.NEXT_PUBLIC_GA_ID;
 
-  if (!id) {
+  if (!id || !GA_ID_PATTERN.test(id)) {
     return null;
   }
 
@@ -45,7 +47,7 @@ export function GoogleAnalytics({ gaId }: Readonly<GoogleAnalyticsProps>) {
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
           gtag('js', new Date());
-          gtag('config', '${id}', {
+          gtag('config', ${JSON.stringify(id)}, {
             page_path: window.location.pathname,
           });
         `}
