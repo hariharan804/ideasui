@@ -4,6 +4,8 @@ export { TimePicker } from './time-picker';
 export type {
   TimeInput,
   TimePickerClassNames,
+  TimePickerIconPosition,
+  TimePickerMode,
   TimePickerProps,
   TimePickerSize,
   TimePickerSlotProps,

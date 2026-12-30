@@ -22,7 +22,7 @@ const componentsMap: Record<string, ComponentInfo> = {
     description: 'Group multiple buttons together in a horizontal or vertical layout',
     href: '/react/docs/components/button-group',
     name: 'button-group',
-    status: 'new',
+    status: '',
     title: 'Button Group',
   },
   checkbox: {
@@ -75,7 +75,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Polymorphic typography component supporting font sizes, weights, and color tokens',
     href: '/react/docs/components/text',
     name: 'text',
-    status: 'new',
+    status: '',
     title: 'Text',
   },
   image: {
@@ -84,7 +84,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Framework-agnostic image primitive supporting custom renderers, LQIP blur, skeleton loading, and fallbacks',
     href: '/react/docs/components/image',
     name: 'image',
-    status: 'new',
+    status: '',
     title: 'Image',
   },
   avatar: {
@@ -111,7 +111,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Compact interactive element for tags, filters, and selections with avatar, icon, and dismiss support',
     href: '/react/docs/components/chip',
     name: 'chip',
-    status: 'new',
+    status: '',
     title: 'Chip',
   },
   badge: {
@@ -120,7 +120,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Compact indicator for counts, status labels, dot indicators, and anchored overlays',
     href: '/react/docs/components/badge',
     name: 'badge',
-    status: 'new',
+    status: '',
     title: 'Badge',
   },
   box: {
@@ -129,7 +129,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Polymorphic, theme-aware layout primitive mapping spacing, sizing, surface, border, radius, and shadow tokens',
     href: '/react/docs/components/box',
     name: 'box',
-    status: 'new',
+    status: '',
     title: 'Box',
   },
   stack: {
@@ -138,7 +138,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'One-dimensional flex layout primitive (Stack, HStack, VStack) with gap, alignment, wrapping, and divider injection',
     href: '/react/docs/components/stack',
     name: 'stack',
-    status: 'new',
+    status: '',
     title: 'Stack',
   },
   grid: {
@@ -147,7 +147,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Two-dimensional CSS Grid layout primitive (Grid and GridItem) with numeric shorthand, templates, areas, and spanning',
     href: '/react/docs/components/grid',
     name: 'grid',
-    status: 'new',
+    status: '',
     title: 'Grid',
   },
   card: {
@@ -156,7 +156,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Compound, theme-aware surface container supporting elevated, outlined, filled, ghost, hoverable, pressable, and linkable modes',
     href: '/react/docs/components/card',
     name: 'card',
-    status: 'new',
+    status: '',
     title: 'Card',
   },
   link: {
@@ -165,7 +165,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible, SEO-ready anchor component with router render prop integration and automatic external link security',
     href: '/react/docs/components/link',
     name: 'link',
-    status: 'new',
+    status: '',
     title: 'Link',
   },
   skeleton: {
@@ -174,7 +174,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Animated shimmer and pulse loading placeholders (Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton)',
     href: '/react/docs/components/skeleton',
     name: 'skeleton',
-    status: 'new',
+    status: '',
     title: 'Skeleton',
   },
   spinner: {
@@ -192,7 +192,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible tabbed navigation (Tabs, TabList, Tab, TabPanel) built on React Aria with solid, underline, bordered, and light variants',
     href: '/react/docs/components/tabs',
     name: 'tabs',
-    status: 'new',
+    status: '',
     title: 'Tabs',
   },
   breadcrumb: {
@@ -201,7 +201,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Hierarchical navigation trail (Breadcrumb, BreadcrumbItem, BreadcrumbSeparator, BreadcrumbEllipsis) with router integration and collapse',
     href: '/react/docs/components/breadcrumb',
     name: 'breadcrumb',
-    status: 'new',
+    status: '',
     title: 'Breadcrumb',
   },
   accordion: {
@@ -210,7 +210,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible disclosure accordion (Accordion, AccordionItem, AccordionTrigger, AccordionContent) built on React Aria with single/multiple expansion',
     href: '/react/docs/components/accordion',
     name: 'accordion',
-    status: 'new',
+    status: '',
     title: 'Accordion',
   },
   pagination: {
@@ -219,7 +219,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible page navigation bar with smart range truncation, variants, compact mode, loop controls, and link routing',
     href: '/react/docs/components/pagination',
     name: 'pagination',
-    status: 'new',
+    status: '',
     title: 'Pagination',
   },
   sidebar: {
@@ -228,7 +228,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Collapsible, responsive navigation sidebar shell supporting icon rail and offcanvas collapse, floating/inset variants, and submenus',
     href: '/react/docs/components/sidebar',
     name: 'sidebar',
-    status: 'new',
+    status: '',
     title: 'Sidebar',
   },
   select: {
@@ -237,7 +237,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible single and multiple select component with InputField prop parity, labelScope/valueScope, defaultOpen, and auto-flip overlay positioning',
     href: '/react/docs/components/select',
     name: 'select',
-    status: 'new',
+    status: '',
     title: 'Select',
   },
   modal: {
@@ -246,7 +246,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible dialog modal built on @ideasui/overlay and React Aria with sizes, backdrops, scroll modes, alertdialog, and shorthand props',
     href: '/react/docs/components/modal',
     name: 'modal',
-    status: 'new',
+    status: '',
     title: 'Modal',
   },
   dropdownmenu: {
@@ -255,7 +255,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible contextual dropdown menu built on @ideasui/overlay and React Aria with sections, shortcuts, selection modes, and submenus',
     href: '/react/docs/components/dropdown-menu',
     name: 'dropdown-menu',
-    status: 'new',
+    status: '',
     title: 'Dropdown Menu',
   },
   tooltip: {
@@ -264,7 +264,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible contextual tooltip built on @ideasui/overlay and React Aria with smart flipping, arrows, colors, delays, and compound slots',
     href: '/react/docs/components/tooltip',
     name: 'tooltip',
-    status: 'new',
+    status: '',
     title: 'Tooltip',
   },
   popover: {
@@ -273,7 +273,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible floating popover built on @ideasui/overlay and React Aria with smart flipping, arrows, forms, and compound slots',
     href: '/react/docs/components/popover',
     name: 'popover',
-    status: 'new',
+    status: '',
     title: 'Popover',
   },
   table: {
@@ -282,7 +282,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible, customizable enterprise table with compound and shorthand APIs, framing variants, sticky headers, and empty/loading states',
     href: '/react/docs/components/table',
     name: 'table',
-    status: 'new',
+    status: '',
     title: 'Table',
   },
   alert: {
@@ -291,7 +291,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible inline alert banner with compound and shorthand APIs, semantic statuses, visual variants, actions, and dismiss support',
     href: '/react/docs/components/alert',
     name: 'alert',
-    status: 'new',
+    status: '',
     title: 'Alert',
   },
   progressbar: {
@@ -300,7 +300,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible GPU-accelerated progress bar built on React Aria with determinate/indeterminate modes, striped/animated/gradient variants, and RTL support',
     href: '/react/docs/components/progress-bar',
     name: 'progress-bar',
-    status: 'new',
+    status: '',
     title: 'Progress Bar',
   },
   emptystate: {
@@ -318,7 +318,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Accessible slide-over drawer overlay built on React Aria with logical start/end/top/bottom placement, sizes, backdrops, and RTL support',
     href: '/react/docs/components/drawer',
     name: 'drawer',
-    status: 'new',
+    status: '',
     title: 'Drawer',
   },
   fileupload: {
@@ -327,7 +327,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Enterprise-grade accessible drag-and-drop file upload with client-side validation, image thumbnail previews, and full form state support',
     href: '/react/docs/components/file-upload',
     name: 'file-upload',
-    status: 'new',
+    status: '',
     title: 'File Upload',
   },
   stepper: {
@@ -345,7 +345,7 @@ const componentsMap: Record<string, ComponentInfo> = {
       'Enterprise Sonner-style toast notification system with imperative API, stacking, swipe-to-dismiss, richColors, promises, and multi-toaster support',
     href: '/react/docs/components/toast',
     name: 'toast',
-    status: 'new',
+    status: '',
     title: 'Toast',
   },
   datepicker: {
@@ -366,6 +366,51 @@ const componentsMap: Record<string, ComponentInfo> = {
     status: 'new',
     title: 'Time Picker',
   },
+  calendar: {
+    category: 'data-display',
+    description:
+      'Standalone interactive Calendar powered by @ideasui/date-core with month/week/year/decade views, ISO week numbers, events, custom day rendering, and RTL support',
+    href: '/react/docs/components/calendar',
+    name: 'calendar',
+    status: 'new',
+    title: 'Calendar',
+  },
+  rangecalendar: {
+    category: 'data-display',
+    description:
+      'Standalone multi-month RangeCalendar powered by @ideasui/date-core with live hover preview, span constraints, custom day rendering, and RTL support',
+    href: '/react/docs/components/range-calendar',
+    name: 'range-calendar',
+    status: 'new',
+    title: 'Range Calendar',
+  },
+  daterangepicker: {
+    category: 'inputs',
+    description:
+      'Accessible dual-month DateRangePicker built on @ideasui/range-calendar with presets, span constraints, deferred Apply/Cancel mode, and RTL support',
+    href: '/react/docs/components/date-range-picker',
+    name: 'date-range-picker',
+    status: 'new',
+    title: 'Date Range Picker',
+  },
+  timeclock: {
+    category: 'data-display',
+    description:
+      'Standalone tactile inline analog radial clock face and digital readout supporting 12h/24h dual rings, pointer drag, minute snapping, min/max bounds, and keyboard accessibility',
+    href: '/react/docs/components/time-clock',
+    name: 'time-clock',
+    status: 'new',
+    title: 'Time Clock',
+  },
+  timeclockpicker: {
+    category: 'inputs',
+    description:
+      'Accessible form-field TimeClockPicker wrapping TimeClock inside a floating popover with variants, sizes, clear button, deferred Apply/OK mode, and RTL support',
+    href: '/react/docs/components/time-clock-picker',
+    name: 'time-clock-picker',
+    status: 'new',
+    title: 'Time Clock Picker',
+  },
 };
 
 // Define relationships between components (minimum 3 related components per component)
@@ -376,8 +421,13 @@ const componentRelationships: Record<string, string[]> = {
   badge: ['avatar', 'chip', 'button'],
   box: ['stack', 'grid', 'card'],
   breadcrumb: ['link', 'tabs', 'divider'],
-  datepicker: ['timepicker', 'inputfield', 'select'],
-  timepicker: ['datepicker', 'inputfield', 'select'],
+  datepicker: ['daterangepicker', 'calendar', 'timepicker'],
+  daterangepicker: ['rangecalendar', 'datepicker', 'timepicker'],
+  timepicker: ['timeclockpicker', 'datepicker', 'daterangepicker'],
+  timeclock: ['timeclockpicker', 'timepicker', 'calendar'],
+  timeclockpicker: ['timeclock', 'timepicker', 'datepicker'],
+  calendar: ['datepicker', 'rangecalendar', 'timepicker'],
+  rangecalendar: ['daterangepicker', 'calendar', 'datepicker'],
   button: ['buttongroup', 'inputfield', 'text'],
   buttongroup: ['button', 'inputfield', 'divider'],
   card: ['box', 'stack', 'grid'],
@@ -411,6 +461,12 @@ const componentRelationships: Record<string, string[]> = {
   tooltip: ['modal', 'dropdownmenu', 'button'],
   textarea: ['inputfield', 'button', 'text'],
 };
+
+/** All documented components derived from the single registry map. */
+export const COMPONENTS_LIST: readonly ComponentInfo[] = Object.values(componentsMap);
+
+/** Single source of truth for the documented component count across the docs site. */
+export const COMPONENT_COUNT = COMPONENTS_LIST.length;
 
 /**
  * Get information about a specific component

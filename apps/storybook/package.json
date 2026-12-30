@@ -13,8 +13,8 @@
     "@ideasui/theme": "workspace:*",
     "@ideasui/utils": "workspace:*",
     "framer-motion": "^12.23.26",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.1.2",
@@ -26,8 +26,8 @@
     "@storybook/react-vite": "^10.3.5",
     "@tailwindcss/postcss": "4.1.17",
     "@tailwindcss/vite": "4.1.17",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.1.2",
     "@vitest/browser": "4.1.2",
     "@vitest/browser-playwright": "4.1.2",

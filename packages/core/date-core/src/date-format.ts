@@ -180,3 +180,133 @@ export function getMonthNames(
 
   return frozen;
 }
+
+const pad2 = (n: number): string => String(n).padStart(2, '0');
+
+/** Common date string patterns for formatting & parsing. */
+export type DatePattern =
+  | 'YYYY-MM-DD'
+  | 'DD-MM-YYYY'
+  | 'DD/MM/YYYY'
+  | 'MM-DD-YYYY'
+  | 'MM/DD/YYYY'
+  | 'DD MMM YYYY'
+  | 'MMM DD, YYYY';
+
+/**
+ * Formats a `DateValue` into an easy-to-read string pattern (e.g., `"10-11-2026"` or `"10 Nov 2026"`).
+ */
+export function formatDateValue(
+  value: DateValue | null | undefined,
+  pattern: DatePattern = 'DD-MM-YYYY',
+  locale = 'en-US',
+): string {
+  if (!value) {
+    return '';
+  }
+
+  const day = pad2(value.day);
+  const month = pad2(value.month);
+  const year = String(value.year);
+  const shortMonths = getMonthNames(locale, 'short');
+  const monthShort = shortMonths[value.month - 1] ?? month;
+
+  switch (pattern) {
+    case 'YYYY-MM-DD': {
+      return `${year}-${month}-${day}`;
+    }
+    case 'DD-MM-YYYY': {
+      return `${day}-${month}-${year}`;
+    }
+    case 'DD/MM/YYYY': {
+      return `${day}/${month}/${year}`;
+    }
+    case 'MM-DD-YYYY': {
+      return `${month}-${day}-${year}`;
+    }
+    case 'MM/DD/YYYY': {
+      return `${month}/${day}/${year}`;
+    }
+    case 'DD MMM YYYY': {
+      return `${day} ${monthShort} ${year}`;
+    }
+    case 'MMM DD, YYYY': {
+      return `${monthShort} ${day}, ${year}`;
+    }
+    default: {
+      return `${day}-${month}-${year}`;
+    }
+  }
+}
+
+function parsePositiveInt(part: string | undefined): number | null {
+  if (!part) {
+    return null;
+  }
+
+  let value = 0;
+
+  for (let i = 0; i < part.length; i += 1) {
+    const code = part.codePointAt(i);
+
+    if (code === undefined || code < 48 || code > 57) {
+      return null;
+    }
+    value = value * 10 + (code - 48);
+  }
+
+  return value;
+}
+
+/**
+ * Parses a common date string (e.g., `"10-11-2026"` with `'DD-MM-YYYY'`) into an immutable `CalendarDate`.
+ * Returns `null` for invalid inputs instead of throwing.
+ */
+export function parseDateValue(
+  input: string | null | undefined,
+  pattern: 'YYYY-MM-DD' | 'DD-MM-YYYY' | 'DD/MM/YYYY' | 'MM-DD-YYYY' | 'MM/DD/YYYY' = 'DD-MM-YYYY',
+): CalendarDate | null {
+  if (!input || typeof input !== 'string') {
+    return null;
+  }
+
+  const separator = pattern.includes('/') ? '/' : '-';
+  const parts = input.trim().split(separator);
+
+  if (parts.length !== 3) {
+    return null;
+  }
+
+  const n0 = parsePositiveInt(parts[0]);
+  const n1 = parsePositiveInt(parts[1]);
+  const n2 = parsePositiveInt(parts[2]);
+
+  if (n0 === null || n1 === null || n2 === null) {
+    return null;
+  }
+
+  let year = n2;
+  let month = n1;
+  let day = n0;
+
+  if (pattern === 'YYYY-MM-DD') {
+    year = n0;
+    month = n1;
+    day = n2;
+  } else if (pattern === 'MM-DD-YYYY' || pattern === 'MM/DD/YYYY') {
+    month = n0;
+    day = n1;
+    year = n2;
+  }
+
+  try {
+    const candidate = new CalendarDate(year, month, day);
+
+    // Guard against CalendarDate overflow differences.
+    return candidate.year === year && candidate.month === month && candidate.day === day
+      ? candidate
+      : null;
+  } catch {
+    return null;
+  }
+}

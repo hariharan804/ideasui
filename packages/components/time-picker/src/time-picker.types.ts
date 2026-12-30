@@ -24,8 +24,14 @@ export interface TimePreset {
 /** Visual surface variant for TimePicker trigger. */
 export type TimePickerVariant = 'outline' | 'filled' | 'flushed' | 'shadow';
 
-/** Height and typography density preset. */
+/** Height and typography density preset (scales trigger and popover). */
 export type TimePickerSize = 'sm' | 'md' | 'lg';
+
+/** Selection granularity (`'time'` shows hour+minute, `'hour'` shows hour only). */
+export type TimePickerMode = 'time' | 'hour';
+
+/** Position of the clock trigger icon relative to the displayed value. */
+export type TimePickerIconPosition = 'start' | 'end';
 
 /** Slot class name overrides for TimePicker. */
 export interface TimePickerClassNames {
@@ -34,9 +40,13 @@ export interface TimePickerClassNames {
   readonly triggerWrapper?: string;
   readonly trigger?: string;
   readonly value?: string;
+  readonly icon?: string;
   readonly clearButton?: string;
   readonly popover?: string;
   readonly panel?: string;
+  readonly presets?: string;
+  readonly presetButton?: string;
+  readonly footer?: string;
   readonly description?: string;
   readonly error?: string;
 }
@@ -46,8 +56,11 @@ export interface TimePickerSlotProps {
   readonly label?: HTMLAttributes<HTMLLabelElement>;
   readonly triggerWrapper?: HTMLAttributes<HTMLDivElement>;
   readonly trigger?: ButtonHTMLAttributes<HTMLButtonElement>;
+  readonly icon?: HTMLAttributes<HTMLSpanElement>;
   readonly clearButton?: ButtonHTMLAttributes<HTMLButtonElement>;
   readonly popover?: HTMLAttributes<HTMLElement>;
+  readonly presets?: HTMLAttributes<HTMLDivElement>;
+  readonly footer?: HTMLAttributes<HTMLDivElement>;
   readonly description?: HTMLAttributes<HTMLParagraphElement>;
   readonly error?: HTMLAttributes<HTMLParagraphElement>;
 }
@@ -78,6 +91,8 @@ export interface TimePickerProps {
   readonly defaultOpen?: boolean;
   /** Fired when popover open state changes. */
   readonly onOpenChange?: (isOpen: boolean) => void;
+  /** Selection mode (`'time'` for full time, `'hour'` for hour-only picking). @default 'time' */
+  readonly pickerMode?: TimePickerMode;
   /** 12-hour (AM/PM) or 24-hour clock format. @default 12 */
   readonly hourCycle?: 12 | 24;
   /** Step increment for the minute column. @default 5 */
@@ -98,8 +113,16 @@ export interface TimePickerProps {
   readonly isClearable?: boolean;
   /** Visual surface variant. @default 'outline' */
   readonly variant?: TimePickerVariant;
-  /** Density size preset. @default 'md' */
+  /** Density size preset (scales trigger and popover columns). @default 'md' */
   readonly size?: TimePickerSize;
+  /** Stretches the field to fill its container width. @default true */
+  readonly fullWidth?: boolean;
+  /** Custom icon rendered inside the trigger button. */
+  readonly icon?: ReactNode;
+  /** Placement of the trigger icon relative to the value. @default 'end' */
+  readonly iconPosition?: TimePickerIconPosition;
+  /** Custom icon rendered inside the clear button. */
+  readonly clearIcon?: ReactNode;
   /** Preferred popover placement relative to trigger. @default 'bottom start' */
   readonly placement?: OverlayPlacement;
   /** Allows closing by clicking outside the popover. @default true */

@@ -8,14 +8,15 @@ import { useDrawerContext } from './drawer-context';
 
 export const DrawerHeader = forwardRef<HTMLDivElement, DrawerHeaderProps>(
   ({ className, children, ...rest }, ref) => {
-    const { styles, classNames, showCloseButton } = useDrawerContext('DrawerHeader');
+    const { styles, classNames, slotProps, showCloseButton } = useDrawerContext('DrawerHeader');
 
     return (
       <div
         ref={ref}
-        className={cn(styles.header(), classNames?.header, className)}
         data-slot="drawer-header"
+        {...slotProps?.header}
         {...rest}
+        className={cn(styles.header(), classNames?.header, slotProps?.header?.className, className)}
       >
         <div className="min-w-0 flex-1">{children}</div>
         {showCloseButton ? <DrawerCloseButton /> : null}

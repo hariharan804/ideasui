@@ -35,13 +35,13 @@ export function WebsiteJsonLd({
       {
         '@type': 'Organization',
         '@id': `${canonicalUrl}/#organization`,
-        name: siteConfig.publisher,
+        name: 'Ideas2Logic',
         url: canonicalUrl,
         logo: {
           '@type': 'ImageObject',
           url: siteConfig.logo,
         },
-        sameAs: [siteConfig.links.github, siteConfig.links.storybook].filter(Boolean),
+        sameAs: [siteConfig.links.github].filter(Boolean),
       },
       {
         '@type': 'SoftwareApplication',

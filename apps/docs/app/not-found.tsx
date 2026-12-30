@@ -4,6 +4,7 @@ import { Rocket, Blocks, Palette, Code2, ArrowRight } from 'lucide-react';
 
 import { DottedHexagon, LandingFooter, LandingNavbar } from '@/components/landing';
 import { NotFoundActions } from '@/components/docs-ui/not-found-actions';
+import { COMPONENT_COUNT } from '@/components-registry';
 import { ROUTES } from '@/config/routes';
 import { siteConfig } from '@/config/site';
 
@@ -26,7 +27,7 @@ const POPULAR_DESTINATIONS = [
   },
   {
     title: 'Component Catalog',
-    description: 'Explore over 20+ accessible, production-ready React components.',
+    description: `Explore ${COMPONENT_COUNT} accessible React components for web apps.`,
     href: ROUTES.docs.components,
     icon: Blocks,
   },

@@ -1,14 +1,14 @@
 import type { DatePickerProps } from './date-picker.types';
-import type { CalendarDate, CalendarView } from '@ideasui/date-core';
+import type { CalendarDate } from '@ideasui/date-core';
 import type { datePicker as datePickerRecipe } from '@ideasui/theme/recipes';
 import type { ReactElement } from 'react';
 
 import { forwardRef, useCallback, useId, useMemo, useRef, useState } from 'react';
 import {
   coerceToCalendarDate,
-  formatDate,
   getDefaultPresets,
   getLocalTimeZone,
+  parseFlexibleDateInput,
   toISODate,
   today,
   useCalendarNavigation,
@@ -25,17 +25,12 @@ import {
   DatePickerPresetsList,
   DatePickerTrigger,
 } from './date-picker-slots';
-
-function getNextView(view: CalendarView): CalendarView {
-  if (view === 'day') {
-    return 'month';
-  }
-  if (view === 'month') {
-    return 'year';
-  }
-
-  return 'day';
-}
+import {
+  formatDatePickerValue,
+  getDefaultPlaceholder,
+  getInitialViewForMode,
+  getNextViewForMode,
+} from './date-picker-utils';
 
 function buildDescribedBy(
   description: DatePickerProps['description'],
@@ -59,9 +54,12 @@ function buildDescribedBy(
 const keepOpen = (): boolean => false;
 
 interface DatePickerResolvedOptions {
+  readonly pickerMode: NonNullable<DatePickerProps['pickerMode']>;
   readonly placeholder: string;
   readonly variant: NonNullable<DatePickerProps['variant']>;
   readonly size: NonNullable<DatePickerProps['size']>;
+  readonly fullWidth: boolean;
+  readonly iconPosition: NonNullable<DatePickerProps['iconPosition']>;
   readonly locale: string;
   readonly firstDayOfWeek: DatePickerProps['firstDayOfWeek'];
   readonly fixedWeeks: boolean;
@@ -79,10 +77,15 @@ interface DatePickerResolvedOptions {
 }
 
 function resolveDatePickerOptions(props: Readonly<DatePickerProps>): DatePickerResolvedOptions {
+  const pickerMode = props.pickerMode ?? 'date';
+
   return {
-    placeholder: props.placeholder ?? 'Select date',
+    pickerMode,
+    placeholder: props.placeholder ?? getDefaultPlaceholder(pickerMode),
     variant: props.variant ?? 'outline',
     size: props.size ?? 'md',
+    fullWidth: props.fullWidth ?? true,
+    iconPosition: props.iconPosition ?? 'end',
     locale: props.locale ?? 'en-US',
     firstDayOfWeek: props.firstDayOfWeek,
     fixedWeeks: props.fixedWeeks ?? true,
@@ -121,6 +124,7 @@ function DatePickerPopoverContent({
 }>): ReactElement {
   const nav = useCalendarNavigation({
     defaultFocusedDate: selectedDate ?? undefined,
+    defaultView: getInitialViewForMode(opts.pickerMode),
     locale: opts.locale,
     firstDayOfWeek: opts.firstDayOfWeek,
     fixedWeeks: opts.fixedWeeks,
@@ -131,8 +135,9 @@ function DatePickerPopoverContent({
   });
 
   const resolvedPresets = useMemo(
-    () => props.presets ?? (opts.showPresets ? getDefaultPresets() : []),
-    [props.presets, opts.showPresets],
+    () =>
+      props.presets ?? (opts.showPresets && opts.pickerMode === 'date' ? getDefaultPresets() : []),
+    [props.presets, opts.showPresets, opts.pickerMode],
   );
 
   const handleSelect = useCallback(
@@ -174,29 +179,54 @@ function DatePickerPopoverContent({
     handleSelect(today(getLocalTimeZone()));
   }, [nav, handleSelect]);
   const handleToggleView = useCallback(() => {
-    nav.setView(getNextView(nav.view));
-  }, [nav]);
+    nav.setView(getNextViewForMode(nav.view, opts.pickerMode));
+  }, [nav, opts.pickerMode]);
+  const handleSelectDayNumber = useCallback(
+    (day: number) => {
+      const base = selectedDate ?? nav.focusedDate;
+
+      // Use a 31-day anchor month when picking day-only so 29/30/31 never clamp to Feb 28.
+      handleSelect(base.set({ month: 1, day }));
+    },
+    [selectedDate, nav.focusedDate, handleSelect],
+  );
   const handleSelectMonth = useCallback(
     (month: number) => {
-      nav.setFocusedDate(nav.focusedDate.set({ month }));
+      const next = nav.focusedDate.set({ month, day: 1 });
+
+      if (opts.pickerMode === 'month' || opts.pickerMode === 'month-year') {
+        handleSelect(next);
+
+        return;
+      }
+      nav.setFocusedDate(next);
       nav.setView('day');
     },
-    [nav],
+    [nav, opts.pickerMode, handleSelect],
   );
   const handleSelectYear = useCallback(
     (year: number) => {
-      nav.setFocusedDate(nav.focusedDate.set({ year }));
+      const next = nav.focusedDate.set({ year });
+
+      if (opts.pickerMode === 'year') {
+        handleSelect(next.set({ month: selectedDate?.month ?? 1, day: selectedDate?.day ?? 1 }));
+
+        return;
+      }
+      nav.setFocusedDate(next);
       nav.setView('month');
     },
-    [nav],
+    [nav, opts.pickerMode, selectedDate, handleSelect],
   );
 
   return (
     <>
       <DatePickerPresetsList
+        buttonClassName={props.classNames?.presetButton}
         className={props.classNames?.presets}
         presets={resolvedPresets}
         selectedDate={selectedDate}
+        slotProps={props.slotProps?.presets}
         styles={styles}
         onSelect={handleSelect}
       />
@@ -204,8 +234,11 @@ function DatePickerPopoverContent({
         calendarSlotProps={props.slotProps?.calendar}
         classNames={props.classNames}
         focusedDate={nav.focusedDate}
+        footerSlotProps={props.slotProps?.footer}
+        getDayTooltip={props.getDayTooltip}
         monthLabel={nav.monthLabel}
         months={nav.months}
+        pickerMode={opts.pickerMode}
         renderDay={props.renderDay}
         selectedDate={selectedDate}
         showTodayButton={opts.showTodayButton}
@@ -217,6 +250,7 @@ function DatePickerPopoverContent({
         onNext={handleNext}
         onPrev={handlePrev}
         onSelectDay={handleSelect}
+        onSelectDayNumber={handleSelectDayNumber}
         onSelectMonth={handleSelectMonth}
         onSelectYear={handleSelectYear}
         onToday={handleToday}
@@ -224,6 +258,70 @@ function DatePickerPopoverContent({
       />
     </>
   );
+}
+
+interface DatePickerState {
+  readonly isOpen: boolean;
+  readonly setOpen: (next: boolean) => void;
+  readonly selection: ReturnType<typeof useDateSelection>;
+  readonly handleToggleOpen: () => void;
+  readonly handleClose: () => void;
+}
+
+function useDatePickerState(
+  props: Readonly<DatePickerProps>,
+  opts: DatePickerResolvedOptions,
+): DatePickerState {
+  const {
+    value: controlledValue,
+    defaultValue,
+    onChange,
+    isOpen: controlledOpen,
+    defaultOpen = false,
+    onOpenChange,
+    minValue,
+    maxValue,
+    isDateUnavailable,
+    unavailableRanges,
+  } = props;
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const isOpen = controlledOpen ?? internalOpen;
+
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (opts.isDisabled || opts.isReadOnly) {
+        return;
+      }
+      if (controlledOpen === undefined) {
+        setInternalOpen(next);
+      }
+      onOpenChange?.(next);
+    },
+    [controlledOpen, opts.isDisabled, opts.isReadOnly, onOpenChange],
+  );
+
+  const coercedValue = useMemo(
+    () => (controlledValue === undefined ? undefined : coerceToCalendarDate(controlledValue)),
+    [controlledValue],
+  );
+  const coercedDefault = useMemo(() => coerceToCalendarDate(defaultValue), [defaultValue]);
+
+  const selection = useDateSelection({
+    value: coercedValue,
+    defaultValue: coercedDefault,
+    onChange,
+    minValue,
+    maxValue,
+    isDateUnavailable,
+    unavailableRanges,
+    isDisabled: opts.isDisabled,
+    isReadOnly: opts.isReadOnly,
+  });
+
+  const handleToggleOpen = useCallback(() => setOpen(!isOpen), [isOpen, setOpen]);
+  const handleClose = useCallback(() => setOpen(false), [setOpen]);
+
+  return { isOpen, setOpen, selection, handleToggleOpen, handleClose };
 }
 
 export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
@@ -235,17 +333,10 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
       label,
       description,
       errorMessage,
-      value: controlledValue,
-      defaultValue,
-      onChange,
-      isOpen: controlledOpen,
-      defaultOpen = false,
-      onOpenChange,
+      icon,
+      clearIcon,
       formatOptions,
-      minValue,
-      maxValue,
-      isDateUnavailable,
-      unavailableRanges,
+      allowInput,
       'aria-label': ariaLabel,
       classNames,
       slotProps,
@@ -256,51 +347,24 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     const triggerId = id ?? `ideasui-date-picker-${autoId}`;
     const descriptionId = `${triggerId}-description`;
     const errorId = `${triggerId}-error`;
-    const triggerRef = useRef<HTMLButtonElement>(null);
+    const triggerRef = useRef<HTMLDivElement>(null);
 
-    const [internalOpen, setInternalOpen] = useState(defaultOpen);
-    const isOpen = controlledOpen ?? internalOpen;
-
-    const setOpen = useCallback(
-      (next: boolean) => {
-        if (opts.isDisabled || opts.isReadOnly) {
-          return;
-        }
-        if (controlledOpen === undefined) {
-          setInternalOpen(next);
-        }
-        onOpenChange?.(next);
-      },
-      [controlledOpen, opts.isDisabled, opts.isReadOnly, onOpenChange],
+    const { isOpen, setOpen, selection, handleToggleOpen, handleClose } = useDatePickerState(
+      props,
+      opts,
     );
-
-    const coercedValue = useMemo(
-      () => (controlledValue === undefined ? undefined : coerceToCalendarDate(controlledValue)),
-      [controlledValue],
-    );
-    const coercedDefault = useMemo(() => coerceToCalendarDate(defaultValue), [defaultValue]);
-
-    const selection = useDateSelection({
-      value: coercedValue,
-      defaultValue: coercedDefault,
-      onChange,
-      minValue,
-      maxValue,
-      isDateUnavailable,
-      unavailableRanges,
-      isDisabled: opts.isDisabled,
-      isReadOnly: opts.isReadOnly,
-    });
-
-    const handleToggleOpen = useCallback(() => setOpen(!isOpen), [isOpen, setOpen]);
-    const handleClose = useCallback(() => setOpen(false), [setOpen]);
     const styles = useMemo(
-      () => datePickerRecipeFn({ variant: opts.variant, size: opts.size }),
-      [opts.variant, opts.size],
+      () =>
+        datePickerRecipeFn({
+          variant: opts.variant,
+          size: opts.size,
+          fullWidth: opts.fullWidth,
+        }),
+      [opts.variant, opts.size, opts.fullWidth],
     );
     const displayValue = useMemo(
-      () => (selection.value ? formatDate(selection.value, opts.locale, formatOptions) : null),
-      [selection.value, opts.locale, formatOptions],
+      () => formatDatePickerValue(selection.value, opts.locale, opts.pickerMode, formatOptions),
+      [selection.value, opts.locale, opts.pickerMode, formatOptions],
     );
     const describedBy = buildDescribedBy(
       description,
@@ -311,6 +375,28 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     );
     const canClear =
       opts.isClearable && Boolean(selection.value) && !opts.isDisabled && !opts.isReadOnly;
+    const handleCommitText = useCallback(
+      (raw: string) => {
+        if (opts.isDisabled || opts.isReadOnly) {
+          return;
+        }
+        const trimmed = raw.trim();
+
+        if (!trimmed) {
+          if (opts.isClearable) {
+            selection.clear();
+          }
+
+          return;
+        }
+        const parsed = parseFlexibleDateInput(trimmed);
+
+        if (parsed) {
+          selection.selectDate(parsed);
+        }
+      },
+      [opts.isDisabled, opts.isReadOnly, opts.isClearable, selection],
+    );
 
     return (
       <div
@@ -333,20 +419,26 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
         {name ? <input name={name} type="hidden" value={toISODate(selection.value) ?? ''} /> : null}
 
         <DatePickerTrigger
+          allowInput={allowInput}
           ariaLabel={ariaLabel}
           canClear={canClear}
           classNames={classNames}
+          clearIcon={clearIcon}
           describedBy={describedBy}
           displayValue={displayValue}
+          icon={icon}
+          iconPosition={opts.iconPosition}
           isDisabled={opts.isDisabled}
           isInvalid={opts.isInvalid}
           isOpen={isOpen}
+          isReadOnly={opts.isReadOnly}
           placeholder={opts.placeholder}
           slotProps={slotProps}
           styles={styles}
           triggerId={triggerId}
           triggerRef={triggerRef}
           onClear={selection.clear}
+          onCommitText={handleCommitText}
           onToggleOpen={handleToggleOpen}
         />
 
@@ -354,7 +446,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
           isKeyboardDismissDisabled={opts.isKeyboardDismissDisabled}
           isOpen={isOpen}
           layer="popover"
-          maxHeight={480}
+          maxHeight={520}
           padding="none"
           placement={opts.placement}
           shouldCloseOnInteractOutside={opts.isDismissable ? undefined : keepOpen}

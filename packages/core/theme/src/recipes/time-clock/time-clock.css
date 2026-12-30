@@ -1,0 +1,73 @@
+@layer components {
+  .ideasui-time-clock {
+    @apply text-content-primary inline-flex flex-col items-center gap-4 rounded-2xl;
+  }
+
+  .ideasui-time-clock--bordered {
+    @apply border-border-base bg-surface border p-4 shadow-xs;
+  }
+
+  .ideasui-time-clock--surface {
+    @apply bg-surface-subtle/60 p-4;
+  }
+
+  .ideasui-time-clock--shadow {
+    @apply border-border-base/60 bg-surface border p-4 shadow-lg;
+  }
+
+  .ideasui-time-clock--flat {
+    @apply bg-transparent p-0;
+  }
+
+  .ideasui-time-clock__header {
+    @apply flex w-full items-center justify-center gap-2;
+  }
+
+  .ideasui-time-clock__segment {
+    @apply bg-surface-subtle text-content-secondary inline-flex h-12 min-w-[54px] cursor-pointer items-center justify-center rounded-xl px-2.5 text-2xl font-semibold tabular-nums transition-colors select-none;
+  }
+
+  .ideasui-time-clock__segment[data-active='true'] {
+    @apply bg-primary-subtle text-primary;
+  }
+
+  .ideasui-time-clock__period {
+    @apply border-border-base/70 bg-surface-subtle grid h-12 shrink-0 grid-rows-2 gap-0.5 rounded-xl border p-0.5;
+  }
+
+  .ideasui-time-clock__period-button {
+    @apply text-content-muted inline-flex cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[11px] leading-none font-semibold tracking-wide transition-colors select-none;
+  }
+
+  .ideasui-time-clock__period-button[data-active='true'] {
+    @apply bg-primary-subtle text-primary;
+  }
+
+  .ideasui-time-clock__dial {
+    @apply border-border-base/60 bg-surface-subtle relative size-[240px] shrink-0 cursor-pointer touch-none rounded-full border select-none;
+  }
+
+  .ideasui-time-clock__hand {
+    @apply stroke-primary transition-all duration-150 ease-out;
+  }
+
+  .ideasui-time-clock__hand[data-dragging='true'] {
+    @apply transition-none;
+  }
+
+  .ideasui-time-clock__number {
+    @apply text-content-primary pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 text-xs font-medium tabular-nums select-none;
+  }
+
+  .ideasui-time-clock__number[data-selected='true'] {
+    @apply text-on-primary font-semibold;
+  }
+
+  .ideasui-time-clock__footer {
+    @apply border-border-base flex w-full items-center justify-between gap-2 border-t pt-2.5 text-xs;
+  }
+
+  .ideasui-time-clock__now-button {
+    @apply text-primary cursor-pointer font-semibold transition-colors;
+  }
+}

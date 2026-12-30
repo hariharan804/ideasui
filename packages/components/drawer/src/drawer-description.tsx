@@ -7,14 +7,20 @@ import { useDrawerContext } from './drawer-context';
 
 export const DrawerDescription = forwardRef<HTMLParagraphElement, DrawerDescriptionProps>(
   ({ className, ...rest }, ref) => {
-    const { styles, classNames } = useDrawerContext('DrawerDescription');
+    const { styles, classNames, slotProps } = useDrawerContext('DrawerDescription');
 
     return (
       <p
         ref={ref}
-        className={cn(styles.description(), classNames?.description, className)}
         data-slot="drawer-description"
+        {...slotProps?.description}
         {...rest}
+        className={cn(
+          styles.description(),
+          classNames?.description,
+          slotProps?.description?.className,
+          className,
+        )}
       />
     );
   },

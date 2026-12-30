@@ -26,7 +26,7 @@ const CLOSE_ICON = (
 
 export const DrawerCloseButton = forwardRef<HTMLButtonElement, DrawerCloseButtonProps>(
   ({ className, children, onClick, 'aria-label': ariaLabel = 'Close drawer', ...rest }, ref) => {
-    const { styles, classNames, onOpenChange } = useDrawerContext('DrawerCloseButton');
+    const { styles, classNames, slotProps, onOpenChange } = useDrawerContext('DrawerCloseButton');
     const overlayState = useContext(OverlayTriggerStateContext);
 
     const handleClick = useCallback(
@@ -47,10 +47,16 @@ export const DrawerCloseButton = forwardRef<HTMLButtonElement, DrawerCloseButton
       <button
         ref={ref}
         aria-label={ariaLabel}
-        className={cn(styles.closeButton(), classNames?.closeButton, className)}
         data-slot="drawer-close-button"
         type="button"
+        {...slotProps?.closeButton}
         {...rest}
+        className={cn(
+          styles.closeButton(),
+          classNames?.closeButton,
+          slotProps?.closeButton?.className,
+          className,
+        )}
         onClick={handleClick}
       >
         {children ?? CLOSE_ICON}

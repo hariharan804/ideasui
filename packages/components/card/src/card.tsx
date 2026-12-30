@@ -33,6 +33,57 @@ function resolveRel(rel: string | undefined, target: string | undefined): string
   return parts.size > 0 ? [...parts].join(' ') : undefined;
 }
 
+function renderCardHeaderSlot(
+  props: Readonly<
+    Pick<
+      CardProps,
+      'header' | 'title' | 'description' | 'hasHeaderDivider' | 'classNames' | 'slotProps'
+    >
+  >,
+): JSX.Element | null {
+  const { header, title, description, hasHeaderDivider = false, classNames, slotProps } = props;
+
+  if (header !== undefined) {
+    return (
+      <CardHeader
+        hasDivider={hasHeaderDivider}
+        {...slotProps?.header}
+        className={cn(classNames?.header, slotProps?.header?.className)}
+      >
+        {header}
+      </CardHeader>
+    );
+  }
+  if (title === undefined && description === undefined) {
+    return null;
+  }
+
+  return (
+    <CardHeader
+      hasDivider={hasHeaderDivider}
+      {...slotProps?.header}
+      className={cn(classNames?.header, slotProps?.header?.className)}
+    >
+      {title === undefined ? null : (
+        <CardTitle
+          {...slotProps?.title}
+          className={cn(classNames?.title, slotProps?.title?.className)}
+        >
+          {title}
+        </CardTitle>
+      )}
+      {description === undefined ? null : (
+        <CardDescription
+          {...slotProps?.description}
+          className={cn(classNames?.description, slotProps?.description?.className)}
+        >
+          {description}
+        </CardDescription>
+      )}
+    </CardHeader>
+  );
+}
+
 function renderCardShorthand(props: CardProps): {
   readonly content: CardProps['children'];
   readonly domProps: Omit<
@@ -44,6 +95,7 @@ function renderCardShorthand(props: CardProps): {
     | 'hasHeaderDivider'
     | 'hasFooterDivider'
     | 'footerJustify'
+    | 'classNames'
     | 'slotProps'
     | 'children'
   >;
@@ -56,6 +108,7 @@ function renderCardShorthand(props: CardProps): {
     hasHeaderDivider = false,
     hasFooterDivider = false,
     footerJustify = 'start',
+    classNames,
     slotProps,
     children,
     ...domProps
@@ -71,33 +124,35 @@ function renderCardShorthand(props: CardProps): {
     return { content: children, domProps };
   }
 
-  let renderedHeader: JSX.Element | null = null;
-
-  if (header !== undefined) {
-    renderedHeader = (
-      <CardHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
-        {header}
-      </CardHeader>
-    );
-  } else if (title !== undefined || description !== undefined) {
-    renderedHeader = (
-      <CardHeader hasDivider={hasHeaderDivider} {...slotProps?.header}>
-        {title === undefined ? null : <CardTitle {...slotProps?.title}>{title}</CardTitle>}
-        {description === undefined ? null : (
-          <CardDescription {...slotProps?.description}>{description}</CardDescription>
-        )}
-      </CardHeader>
-    );
-  }
+  const renderedHeader = renderCardHeaderSlot({
+    header,
+    title,
+    description,
+    hasHeaderDivider,
+    classNames,
+    slotProps,
+  });
 
   return {
     domProps,
     content: (
       <>
         {renderedHeader}
-        {children ? <CardBody {...slotProps?.body}>{children}</CardBody> : null}
+        {children ? (
+          <CardBody
+            {...slotProps?.body}
+            className={cn(classNames?.body, slotProps?.body?.className)}
+          >
+            {children}
+          </CardBody>
+        ) : null}
         {footer === undefined ? null : (
-          <CardFooter hasDivider={hasFooterDivider} justify={footerJustify} {...slotProps?.footer}>
+          <CardFooter
+            hasDivider={hasFooterDivider}
+            justify={footerJustify}
+            {...slotProps?.footer}
+            className={cn(classNames?.footer, slotProps?.footer?.className)}
+          >
             {footer}
           </CardFooter>
         )}
@@ -155,7 +210,7 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
     [variant, color, size, isDisabled, isPressable, isHoverable],
   );
 
-  const rootClassName = cn(styles.base(), 'group/card', className);
+  const rootClassName = cn(styles.base(), 'group/card', props.classNames?.base, className);
   const ariaDisabled = isDisabled ? 'true' : rest['aria-disabled'];
 
   const handleClick = useCallback(

@@ -1,5 +1,6 @@
-@import 'tailwindcss';
+/* Keep pre-built Fumadocs CSS before Tailwind so app responsive utilities (max-sm:*, sm:*, max-md:*) always win */
 @import 'fumadocs-ui/style.css';
+@import 'tailwindcss';
 @import 'fumadocs-ui/css/black.css';
 @import 'fumadocs-ui/css/preset.css';
 @import '@ideasui/theme';
@@ -39,6 +40,43 @@ html.dark,
   color-scheme: dark;
 }
 
+/* Landing-page display headings use Bricolage Grotesque; colors inherit from @ideasui/theme */
+.landing-scope h1,
+.landing-scope h2,
+.landing-scope h3 {
+  font-family: var(--font-bricolage), var(--font-sans);
+}
+
+/* Smooth user-triggered transitions for the live Team Settings theme preview */
+@media (prefers-reduced-motion: no-preference) {
+  .team-preview-surface :where(table, thead, tbody, tr, th, td, div, span, label, input, h2, p) {
+    transition-property: background-color, color, border-color, fill, stroke;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .team-preview-surface,
+  .team-preview-surface
+    :where(
+      [data-slot='table-wrapper'],
+      [data-slot='input-wrapper'],
+      [data-slot='trigger'],
+      .ideasui-btn,
+      .ideasui-chip,
+      button
+    ) {
+    transition-property: background-color, color, border-color, border-radius, box-shadow;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .team-preview-surface :where([data-slot='switch-thumb'], .ideasui-switch__thumb) {
+    transition-property: transform, background-color, box-shadow;
+    transition-duration: 180ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 html:not(.dark):not([data-theme='dark']) {
   color-scheme: light;
 }
@@ -69,9 +107,7 @@ html:not(.dark):not([data-theme='dark']) {
      You can override any IdeasUI design token by redefining its CSS variable here.
   */
 
-  /* ─────────────────────────────────────────────────────────────────────
-     FUMADOCS CONFIGURATION
-     ───────────────────────────────────────────────────────────────────── */
+  /* ── FUMADOCS CONFIGURATION ──────────────────────────────────────── */
   --font-inter: 'Inter', sans-serif;
   --header-height: 56px;
   --sidebar-width: 280px;
@@ -184,7 +220,7 @@ html:not(.dark):not([data-theme='dark']) {
 }
 
 html {
-  @apply bg-background scroll-smooth antialiased transition duration-300;
+  @apply bg-background scroll-smooth antialiased transition-colors duration-150;
   height: 100%;
   -webkit-overflow-scrolling: touch;
   scroll-padding-top: 120px;
@@ -423,7 +459,10 @@ html.dark .perceptual-gradient-text {
   color: oklch(var(--ideasui-color-content-primary)) !important;
   border: 1px solid oklch(var(--ideasui-color-border-subtle) / 0.3) !important;
   box-shadow: var(--shadow-sm) !important;
-  transition: all 0.2s ease-in-out !important;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease !important;
 }
 
 .sidebar-tabs-dropdown:hover {
@@ -439,18 +478,20 @@ html.dark .perceptual-gradient-text {
 /* Sidebar Item Enhancements */
 [data-sidebar-placeholder] a,
 [data-sidebar-placeholder] button {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
-/* Page content animation */
-article {
-  animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+/* Docs page content transition — scoped to docs prose so landing gallery cards paint at full opacity */
+#nd-page article {
+  animation: fade-in 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes fade-in {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.92;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

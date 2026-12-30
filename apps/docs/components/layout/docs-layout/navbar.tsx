@@ -237,21 +237,31 @@ function NavbarDesktopActions({
   themeSwitchMode: 'light-dark' | 'light-dark-system';
 }>) {
   return (
-    <div className="ml-2 flex items-center gap-1.5 max-md:hidden sm:gap-2">
+    <div
+      className={cn(
+        'ml-2 flex shrink-0 items-center gap-1.5 sm:gap-2',
+        isLanding ? 'max-lg:hidden' : 'max-md:hidden',
+      )}
+    >
       <NavbarPillButton
         aria-label="Customize Theme"
-        className="bg-primary-subtle hover:bg-primary-muted text-primary hover:text-primary cursor-pointer gap-1.5 px-2.5 text-xs font-medium transition-colors sm:px-3.5"
+        className="bg-primary-subtle hover:bg-primary-muted text-primary hover:text-primary shrink-0 cursor-pointer gap-1.5 px-2.5 text-[13px] font-medium transition-colors xl:px-3.5"
         onClick={onOpenThemeModal}
       >
-        <Palette className="size-4" />
+        <Palette className="size-4 shrink-0" />
         <span
-          className="size-4 rounded-full shadow-xs transition-colors"
+          className="size-3.5 shrink-0 rounded-full shadow-xs transition-colors"
           style={{ backgroundColor: 'oklch(var(--ideasui-color-primary))' }}
         />
         <span className="hidden xl:inline">Theme</span>
       </NavbarPillButton>
 
-      <GitHubButton repo="ideas2logic-lab/ideasui" />
+      <GitHubButton
+        className="text-[13px]"
+        repo="ideas2logic-lab/ideasui"
+        showStarCount={false}
+        showText={false}
+      />
 
       {!!i18n && (
         <LanguageToggle>
@@ -262,18 +272,18 @@ function NavbarDesktopActions({
       )}
 
       {themeSwitchEnabled ? (
-        <NavbarPill className="px-1">
+        <NavbarPill className="shrink-0 px-1">
           {themeSwitch?.component ?? <ThemeToggle mode={themeSwitchMode} />}
         </NavbarPill>
       ) : null}
 
       {isLanding && (
         <Link
-          className="bg-primary text-on-primary hover:bg-primary/95 shadow-primary/20 ml-1 inline-flex h-8.5 items-center gap-1.5 rounded-full px-4 text-xs font-semibold shadow-sm transition-all duration-200 hover:shadow-md active:scale-95 max-md:hidden"
+          className="bg-primary text-on-primary hover:bg-primary/90 ml-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap shadow-xs transition-colors"
           href={ROUTES.docs.start}
         >
           <span>Get Started</span>
-          <ArrowRight className="size-3.5" />
+          <ArrowRight className="size-3.5 shrink-0" />
         </Link>
       )}
     </div>
@@ -296,6 +306,16 @@ function getHeaderBodyClassName(isLanding: boolean, isTop: boolean): string {
       ? 'rounded-none border-transparent bg-transparent shadow-none'
       : 'border-surface-muted bg-surface/85 rounded-full shadow-sm',
   );
+}
+
+function getResponsiveLayoutClasses(isLanding: boolean) {
+  return {
+    centerRow: isLanding
+      ? 'justify-between gap-4 pl-6 max-lg:justify-end max-lg:pl-0'
+      : 'justify-end',
+    navLinks: isLanding ? 'mx-auto gap-5 xl:gap-7' : 'gap-2 sm:gap-3 lg:gap-4',
+    mobileOnly: isLanding ? 'lg:hidden' : 'md:hidden',
+  };
 }
 
 export function DocsNavbar({
@@ -362,6 +382,7 @@ export function DocsNavbar({
   useInitThemeCustomizer();
 
   const HeaderComponent = isLanding ? 'header' : LayoutHeader;
+  const layoutClasses = getResponsiveLayoutClasses(isLanding);
 
   return (
     <HeaderComponent
@@ -433,8 +454,8 @@ export function DocsNavbar({
           </div>
         )}
 
-        {/* Center / Right Section: Search & Icons */}
-        <div className="flex flex-1 items-center justify-end">
+        {/* Center / Right Section: Search, Links & Actions (normal flex flow — zero overlap) */}
+        <div className={cn('flex min-w-0 flex-1 items-center', layoutClasses.centerRow)}>
           {!isLanding && searchToggle.enabled !== false && (
             <div className="mr-2 flex items-center justify-end sm:mr-4">
               {searchToggle.components?.lg ? (
@@ -449,9 +470,10 @@ export function DocsNavbar({
           )}
 
           <nav
+            aria-label="Main navigation"
             className={cn(
-              'flex items-center gap-2 empty:hidden max-lg:hidden sm:gap-3 lg:gap-4',
-              isLanding && 'absolute left-1/2 -translate-x-1/2 gap-6 max-md:hidden',
+              'flex shrink-0 items-center empty:hidden max-lg:hidden',
+              layoutClasses.navLinks,
             )}
           >
             {links
@@ -462,7 +484,9 @@ export function DocsNavbar({
               .map((item, index) => {
                 const navKey = `navbar-${index}`;
 
-                return <NavbarLinkItem key={navKey} item={item} />;
+                return (
+                  <NavbarLinkItem key={navKey} className="shrink-0 whitespace-nowrap" item={item} />
+                );
               })}
           </nav>
 
@@ -475,12 +499,12 @@ export function DocsNavbar({
             onOpenThemeModal={() => setIsThemeModalOpen(true)}
           />
 
-          {/* Mobile Controls */}
-          <div className="flex items-center gap-1 sm:gap-1.5 md:hidden">
-            {/* Theme Customizer Pill (Mobile) */}
+          {/* Mobile & Tablet Controls */}
+          <div className={cn('flex shrink-0 items-center gap-1.5', layoutClasses.mobileOnly)}>
+            {/* Theme Customizer Pill (Mobile / Tablet) */}
             <NavbarPillButton
               aria-label="Customize Theme"
-              className="relative cursor-pointer px-2 text-xs font-medium"
+              className="relative cursor-pointer px-2 text-[13px] font-medium"
               onClick={() => setIsThemeModalOpen(true)}
             >
               <Palette className="size-4" />
@@ -494,8 +518,8 @@ export function DocsNavbar({
               searchToggle.enabled !== false &&
               (searchToggle.components?.sm ?? <SearchToggle hideIfDisabled className="p-2" />)}
 
-            <div className="xs:inline-flex hidden">
-              <GitHubButton repo="ideas2logic-lab/ideasui" />
+            <div className="max-sm:hidden">
+              <GitHubButton repo="ideas2logic-lab/ideasui" showStarCount={false} showText={false} />
             </div>
 
             {sidebarCollapsible ? (
@@ -504,7 +528,7 @@ export function DocsNavbar({
                   className={cn(
                     buttonVariants({
                       className:
-                        'text-content-secondary hover:bg-surface-subtle hover:text-content-primary p-2 transition-all',
+                        'text-content-secondary hover:bg-surface-subtle hover:text-content-primary p-2 transition-colors',
                       color: 'ghost',
                       size: 'icon-sm',
                     }),
@@ -519,7 +543,7 @@ export function DocsNavbar({
                         color: 'secondary',
                         size: 'icon-sm',
                       }),
-                      'text-content-secondary hover:bg-surface-subtle hover:text-content-primary -me-1.5 rounded-3xl transition-all duration-300 hover:rotate-180',
+                      'text-content-secondary hover:bg-surface-subtle hover:text-content-primary -me-1.5 rounded-3xl transition-transform duration-200 hover:rotate-180',
                     )}
                   >
                     <SidebarIcon />
@@ -529,8 +553,9 @@ export function DocsNavbar({
             ) : (
               <button
                 ref={mobileButtonRef}
-                aria-label="Toggle mobile menu"
-                className="text-content-primary bg-surface-subtle hover:bg-surface-muted flex size-9 items-center justify-center rounded-full border transition-all active:scale-95"
+                aria-expanded={mobileMenuOpen}
+                aria-label="Toggle navigation menu"
+                className="text-content-primary bg-surface-subtle hover:bg-surface-muted border-border-base flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
@@ -541,14 +566,17 @@ export function DocsNavbar({
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer for Non-Sidebar pages */}
+      {/* Mobile & Tablet Navigation Drawer for Non-Sidebar pages */}
       {!sidebarCollapsible && (
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
               ref={mobileMenuRef}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              className="border-surface-muted bg-surface-overlay/95 mx-auto mt-2.5 w-[92%] max-w-lg overflow-hidden rounded-2xl border p-5 shadow-2xl backdrop-blur-2xl md:hidden"
+              className={cn(
+                'border-surface-muted bg-surface-overlay/95 mx-auto mt-2.5 w-[92%] max-w-lg overflow-hidden rounded-2xl border p-5 shadow-2xl backdrop-blur-2xl',
+                layoutClasses.mobileOnly,
+              )}
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
               initial={{ opacity: 0, y: -10, scale: 0.97 }}
               transition={{ duration: 0.2, ease: 'easeOut' }}

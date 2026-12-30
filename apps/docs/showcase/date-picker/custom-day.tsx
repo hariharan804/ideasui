@@ -19,6 +19,45 @@ const EVENTS_BY_DAY: Readonly<Record<number, readonly DayEvent[]>> = {
   24: [{ title: 'Holiday freeze begins', time: 'All day', tone: 'warning' }],
 };
 
+function renderEventTooltip(cell: {
+  readonly key: string;
+  readonly date: { readonly month: number; readonly day: number };
+}) {
+  const events = cell.date.month === 12 ? EVENTS_BY_DAY[cell.date.day] : undefined;
+
+  if (!events || events.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-content-primary font-semibold">{cell.key}</span>
+      <span className="text-content-secondary">
+        {events.map((ev) => `${ev.title} (${ev.time})`).join(' · ')}
+      </span>
+    </div>
+  );
+}
+
+function renderEventDay(
+  cell: { readonly isCurrentMonth: boolean; readonly day: number },
+  state: { readonly isSelected: boolean },
+) {
+  const hasEvent = cell.isCurrentMonth && Boolean(EVENTS_BY_DAY[cell.day]);
+
+  return (
+    <>
+      <span>{cell.day}</span>
+      {hasEvent ? (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute bottom-1 size-1 rounded-full ${state.isSelected ? 'bg-on-primary' : 'bg-primary'}`}
+        />
+      ) : null}
+    </>
+  );
+}
+
 export function CustomDay() {
   const [selected, setSelected] = useState<CalendarDate | null>(() => fromISODate('2026-12-12'));
   const dayEvents = selected?.month === 12 ? (EVENTS_BY_DAY[selected.day] ?? []) : [];
@@ -26,23 +65,11 @@ export function CustomDay() {
   return (
     <div className="border-border-base bg-surface flex w-full max-w-md flex-col gap-4 rounded-2xl border p-5 shadow-xs">
       <DatePicker
-        description="Event dots rendered inside calendar cells via renderDay."
+        description="Hover on desktop or tap on mobile to view event titles inside the calendar."
+        getDayTooltip={renderEventTooltip}
         label="Team calendar"
-        renderDay={(cell, { isSelected }) => {
-          const hasEvent = cell.isCurrentMonth && Boolean(EVENTS_BY_DAY[cell.day]);
-
-          return (
-            <span className="flex flex-col items-center leading-none">
-              <span>{cell.day}</span>
-              {hasEvent ? (
-                <span
-                  aria-hidden="true"
-                  className={`mt-0.5 size-1 rounded-full ${isSelected ? 'bg-on-primary' : 'bg-primary'}`}
-                />
-              ) : null}
-            </span>
-          );
-        }}
+        renderDay={renderEventDay}
+        shouldCloseOnSelect={false}
         value={selected}
         onChange={setSelected}
       />

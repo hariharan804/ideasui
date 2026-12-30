@@ -1,32 +1,34 @@
 import type { FaqItem } from '@/components/seo';
 
+import { COMPONENT_COUNT } from '@/components-registry';
+
 /**
  * Frequently asked questions for the IdeasUI homepage structured data.
+ * Kept aligned with verified on-page content.
  */
 export const HOME_FAQ_ITEMS: readonly FaqItem[] = [
   {
     question: 'What is IdeasUI?',
-    answer:
-      'IdeasUI is a modern, accessible React component library built with TypeScript, Tailwind CSS v4, and React Aria Components with an OKLCH color system.',
+    answer: `IdeasUI is an open-source React component library maintained by Ideas2Logic with ${COMPONENT_COUNT} documented components built on React Aria, TypeScript, Tailwind CSS v4, and OKLCH tokens.`,
   },
   {
     question: 'Does IdeasUI support Tailwind CSS v4?',
     answer:
-      'Yes. IdeasUI is built natively for Tailwind CSS v4 using modern CSS theme variables and Tailwind Variants (tv) without legacy configurations.',
+      'Yes. IdeasUI uses Tailwind CSS v4 theme variables and Tailwind Variants (tv), with standalone CSS recipes available for projects that do not use Tailwind.',
   },
   {
-    question: 'Are IdeasUI components accessible?',
+    question: 'How is accessibility tested?',
     answer:
-      'Yes. All components are built on React Aria primitives and target WCAG 2.1 AA accessibility compliance with full keyboard navigation and screen reader support.',
+      'Core interactive components use React Aria primitives, semantic HTML, and visible keyboard focus rings. All 43 component packages include Vitest and React Testing Library unit tests alongside ongoing automated vitest-axe checks.',
   },
   {
     question: 'Can I use IdeasUI with Next.js and React 19?',
     answer:
-      'Yes. IdeasUI fully supports Next.js (App Router and Pages Router), React 19, Vite, and other modern React frameworks with complete Server Components compatibility.',
+      'Yes. IdeasUI works with Next.js 16, React 19, Vite, and React Router, and supports installing either @ideasui/react or individual component packages.',
   },
   {
     question: 'Is IdeasUI free and open-source?',
     answer:
-      'Yes, IdeasUI is 100% free, open-source, and licensed under the MIT license for personal and commercial projects.',
+      'Yes. IdeasUI is open source under the MIT license for personal and commercial projects.',
   },
 ] as const;

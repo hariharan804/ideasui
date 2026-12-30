@@ -1,6 +1,6 @@
 ---
 title: Time Picker
-description: Enterprise-ready accessible TimePicker supporting 12h/24h cycles, minute steps, seconds, presets, min/max bounds, and RTL support.
+description: Enterprise-ready accessible TimePicker supporting 12h/24h cycles, hour-only mode, auto-scroll to selected time, slot booking, presets, custom icons, and RTL support.
 category: inputs
 links:
   npm: true
@@ -20,13 +20,28 @@ links:
     { title: 'Usage', description: 'Controlled 12-hour time selection.', href: '#usage' },
     {
       title: 'Variants & Sizes',
-      description: 'Surface variants with interactive density toggle.',
+      description: 'Surface variants with scaled popover density.',
       href: '#variants-sizes',
     },
     {
       title: '24-Hour Format',
       description: '24h clock with selectable minute steps.',
       href: '#24-hour-format',
+    },
+    {
+      title: 'Hour Only',
+      description: 'Whole-hour picking in 12h or 24h mode.',
+      href: '#hour-only',
+    },
+    {
+      title: 'Slot Booking (Start & End)',
+      description: 'Start/end time range booking with dynamic minTime.',
+      href: '#slot-booking-start-end',
+    },
+    {
+      title: 'Icons, Clear & Width',
+      description: 'Custom icon, start/end position, non-clearable, and auto width.',
+      href: '#icons-clear-width',
     },
     { title: 'With Seconds', description: 'Precision HH:mm:ss timestamps.', href: '#with-seconds' },
     {
@@ -48,11 +63,6 @@ links:
       title: 'RTL Support',
       description: 'Automatic logical layout mirroring.',
       href: '#rtl-support',
-    },
-    {
-      title: 'Accessibility',
-      description: 'Listbox columns, ARIA labels, and Escape handling.',
-      href: '#accessibility',
     },
     {
       title: 'Standalone CSS',
@@ -89,6 +99,18 @@ import { TimePicker, formatTimeDisplay, formatTimeISO, parseTimeInput } from '@i
 
 <Preview name="time-picker-24h" />
 
+## Hour Only
+
+<Preview name="time-picker-hour-only" />
+
+## Slot Booking (Start & End)
+
+<Preview name="time-picker-slot-booking" />
+
+## Icons, Clear & Width
+
+<Preview name="time-picker-icons" />
+
 ## With Seconds
 
 <Preview name="time-picker-seconds" />
@@ -108,13 +130,6 @@ import { TimePicker, formatTimeDisplay, formatTimeISO, parseTimeInput } from '@i
 ## RTL Support
 
 <Preview name="time-picker-rtl" />
-
-## Accessibility
-
-- Uses semantic `role="listbox"` and `role="option"` columns with `aria-selected` and `aria-label`.
-- Supports `isRequired`, `isDisabled`, `isReadOnly`, `isInvalid`, `errorMessage`, `description`, and `isKeyboardDismissDisabled`.
-- Automatically mirrors logical spacing under `dir="rtl"`.
-- Tested with `vitest-axe` for zero accessibility violations.
 
 ## Standalone CSS
 

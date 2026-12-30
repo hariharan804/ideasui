@@ -1,448 +1,574 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import type {
+  CalendarDate,
+  CalendarEvent,
+  FileRejection,
+  TableColumnDef,
+  TableRowData,
+  TableSortDescriptor,
+} from '@ideasui/react';
+
+import { useMemo, useState } from 'react';
+import { ArrowRight, Search } from 'lucide-react';
+import Link from 'next/link';
 import {
-  Layers,
-  Palette,
-  Zap,
-  SlidersHorizontal,
-  Sparkles,
-  ShieldCheck,
-  Send,
-  ArrowRight,
-  Heart,
-} from 'lucide-react';
-import React, { useState } from 'react';
-import { Button, ButtonGroup } from '@ideasui/react';
-import { cn } from '@ideasui/utils';
+  Button,
+  Calendar,
+  Chip,
+  FileUpload,
+  fromISODate,
+  InputField,
+  Modal,
+  Table,
+  toast,
+  toISODate,
+} from '@ideasui/react';
+import { COMPONENT_COUNT, COMPONENTS_LIST } from '@/components-registry';
+import { ROUTES } from '@/config/routes';
 
-const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
-
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-20px' },
-  transition: { duration: 0.45, delay, ease: SMOOTH_EASE },
-});
-
-const cardFadeIn = (index = 0) => ({
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
-  viewport: { once: true },
-  transition: { duration: 0.35, delay: index * 0.05, ease: 'easeOut' as const },
-});
-
-type VariantType = 'solid' | 'outline' | 'soft' | 'ghost';
-type ColorType = 'primary' | 'secondary' | 'success' | 'danger';
-type IconMode = 'start' | 'end' | 'iconOnly';
-type SizeType = 'sm' | 'md' | 'lg';
-type RadiusType = 'none' | 'md' | 'full';
-
-function getIconModeLabel(mode: IconMode): string {
-  if (mode === 'start') return 'startIcon';
-  if (mode === 'end') return 'endIcon';
-
-  return 'isIconOnly';
+interface CatalogRow extends TableRowData {
+  readonly id: string;
+  readonly component: string;
+  readonly pkg: string;
+  readonly category: string;
 }
 
-interface GalleryCardProps {
-  readonly index: number;
-  readonly gradientFromTo?: string;
-  readonly children: React.ReactNode;
-  readonly description: string;
-}
+const SAMPLE_ROWS: readonly CatalogRow[] = [
+  { id: 'r1', component: 'Table', pkg: '@ideasui/table', category: 'Data display' },
+  { id: 'r2', component: 'Switch', pkg: '@ideasui/switch', category: 'Inputs' },
+  { id: 'r3', component: 'Popover', pkg: '@ideasui/popover', category: 'Overlays' },
+  { id: 'r4', component: 'Pagination', pkg: '@ideasui/pagination', category: 'Navigation' },
+  { id: 'r5', component: 'Calendar', pkg: '@ideasui/calendar', category: 'Data display' },
+  { id: 'r6', component: 'Modal', pkg: '@ideasui/modal', category: 'Overlays' },
+  { id: 'r7', component: 'Tooltip', pkg: '@ideasui/tooltip', category: 'Overlays' },
+  { id: 'r8', component: 'Spinner', pkg: '@ideasui/spinner', category: 'Feedback' },
+  { id: 'r9', component: 'File upload', pkg: '@ideasui/file-upload', category: 'Inputs' },
+  { id: 'r10', component: 'Toast', pkg: '@ideasui/toast', category: 'Feedback' },
+];
 
-function GalleryCard({
-  index,
-  gradientFromTo = 'from-primary to-secondary',
-  children,
-  description,
-}: Readonly<GalleryCardProps>) {
-  return (
-    <motion.div
-      className="bg-surface-subtle/60 group shadow-surface/5 hover:bg-surface-subtle/90 relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 shadow-md backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
-      {...cardFadeIn(index)}
-    >
-      <div
-        className={cn(
-          'absolute top-0 right-0 left-0 h-0.5 bg-gradient-to-r opacity-0 transition-opacity duration-200 group-hover:opacity-100',
-          gradientFromTo,
-        )}
-      />
-      <div>{children}</div>
-      <p className="text-content-tertiary mt-4 text-xs leading-relaxed">{description}</p>
-    </motion.div>
-  );
-}
+const CALENDAR_EVENTS: readonly CalendarEvent[] = [
+  { id: 'e1', date: '2026-12-09', title: 'Design review', color: 'primary', meta: '10:30 AM' },
+  { id: 'e2', date: '2026-12-16', title: 'Docs update', color: 'success', meta: '2:00 PM' },
+  { id: 'e3', date: '2026-12-23', title: 'Release check', color: 'warning', meta: '4:00 PM' },
+];
 
-interface CardHeaderProps {
-  readonly icon: React.ReactNode;
-  readonly iconBgClass: string;
+const DEFAULT_CALENDAR_DATE = fromISODate('2026-12-16');
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+
+interface ShowcaseMeta {
+  readonly id: string;
   readonly title: string;
-  readonly badgeText: string;
+  readonly keywords: string;
+  readonly href: string;
 }
 
-function CardHeader({ icon, iconBgClass, title, badgeText }: Readonly<CardHeaderProps>) {
+const LIVE_DEMOS: readonly ShowcaseMeta[] = [
+  {
+    id: 'table',
+    title: 'Table',
+    keywords: 'table data rows columns sort grid category package',
+    href: '/react/docs/components/table',
+  },
+  {
+    id: 'calendar',
+    title: 'Calendar',
+    keywords: 'calendar date month schedule events keyboard',
+    href: '/react/docs/components/calendar',
+  },
+  {
+    id: 'file-upload',
+    title: 'File upload',
+    keywords: 'file upload dropzone drag pdf image validation size',
+    href: '/react/docs/components/file-upload',
+  },
+  {
+    id: 'modal',
+    title: 'Modal',
+    keywords: 'modal dialog overlay confirm escape focus',
+    href: '/react/docs/components/modal',
+  },
+  {
+    id: 'toast',
+    title: 'Toast',
+    keywords: 'toast notification alert status snackbar message',
+    href: '/react/docs/components/toast',
+  },
+];
+
+function CardHeader({
+  title,
+  description,
+  href,
+}: Readonly<{ title: string; description: string; href: string }>) {
   return (
-    <div className="mb-4 flex items-center justify-between gap-2">
-      <div className="flex min-w-0 items-center gap-2.5">
-        <div
-          className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg', iconBgClass)}
-        >
-          {icon}
-        </div>
-        <h3 className="text-content-primary shrink-0 text-sm font-bold whitespace-nowrap">
-          {title}
-        </h3>
+    <div className="mb-4 flex min-h-0 items-start justify-between gap-3 lg:min-h-[4.25rem]">
+      <div className="min-w-0">
+        <h3 className="text-content-primary text-lg font-semibold tracking-tight">{title}</h3>
+        <p className="text-content-secondary mt-1 text-[13px] leading-relaxed text-pretty">
+          {description}
+        </p>
       </div>
-      <span className="text-content-muted bg-surface-muted shrink-0 rounded-md px-2 py-0.5 font-mono text-[10px] whitespace-nowrap">
-        {badgeText}
-      </span>
+      <Link
+        className="text-primary hover:text-primary/80 mt-0.5 inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold whitespace-nowrap transition-colors"
+        href={href}
+      >
+        Docs
+        <ArrowRight className="size-3.5 shrink-0" />
+      </Link>
     </div>
   );
 }
 
-interface PreviewBoxProps {
-  readonly children: React.ReactNode;
-  readonly className?: string;
-}
+function LiveTableCard() {
+  const [sort, setSort] = useState<TableSortDescriptor>({
+    column: 'component',
+    direction: 'ascending',
+  });
 
-function PreviewBox({ children, className }: Readonly<PreviewBoxProps>) {
+  const sortedRows = useMemo(() => {
+    const copy = [...SAMPLE_ROWS];
+
+    copy.sort((a, b) => {
+      const col = sort.column as 'component' | 'category';
+      const cmp = a[col].localeCompare(b[col]);
+
+      return sort.direction === 'ascending' ? cmp : -cmp;
+    });
+
+    return copy;
+  }, [sort]);
+
+  const columns: readonly TableColumnDef<CatalogRow>[] = useMemo(
+    () => [
+      { key: 'component', label: 'Component', allowsSorting: true },
+      {
+        key: 'pkg',
+        label: 'Package',
+        render: (row) => (
+          <code className="text-content-secondary font-mono text-[13px]">{row.pkg}</code>
+        ),
+      },
+      {
+        key: 'category',
+        label: 'Category',
+        allowsSorting: true,
+        render: (row) => (
+          <Chip
+            classNames={{ label: 'text-[13px] text-on-neutral-subtle' }}
+            color="neutral"
+            size="sm"
+            variant="soft"
+          >
+            {row.category}
+          </Chip>
+        ),
+      },
+    ],
+    [],
+  );
+
   return (
-    <div
-      className={cn(
-        'bg-background/80 border-border-subtle/50 mt-3 flex items-center justify-center rounded-xl border p-4 shadow-inner',
-        className,
-      )}
-    >
-      {children}
-    </div>
+    <article className="bg-surface border-border-base col-span-7 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Sortable columns browsing package names and component categories."
+        href="/react/docs/components/table"
+        title="Table"
+      />
+      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+        <Table
+          aria-label="Sample IdeasUI components table"
+          classNames={{
+            head: 'text-[13px] font-semibold max-sm:px-2',
+            cell: 'text-[13px] max-sm:px-2',
+          }}
+          columns={columns}
+          radius="md"
+          rows={sortedRows}
+          size="sm"
+          sortDescriptor={sort}
+          variant="default"
+          onSortChange={setSort}
+        />
+
+        <p className="text-content-secondary hidden text-[13px] max-[419px]:block">
+          Swipe horizontally to view all columns.
+        </p>
+
+        <div className="border-border-base flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
+          <span className="text-content-secondary">
+            Showing {sortedRows.length} of {COMPONENT_COUNT} documented components
+          </span>
+          <span className="text-content-tertiary font-mono">
+            sort: {sort.column} ({sort.direction === 'ascending' ? 'asc' : 'desc'})
+          </span>
+        </div>
+      </div>
+    </article>
   );
 }
 
-/** Component gallery section with live interactive component cards. */
-export function ComponentGallery() {
-  /* Interactive Card States */
-  const [activeVariant, setActiveVariant] = useState<VariantType>('solid');
-  const [activeColor, setActiveColor] = useState<ColorType>('primary');
-  const [activeIconMode, setActiveIconMode] = useState<IconMode>('start');
-  const [activeGroupTab, setActiveGroupTab] = useState<'all' | 'unread' | 'archived'>('all');
-  const [loadingState, setLoadingState] = useState(false);
-  const [activeSize, setActiveSize] = useState<SizeType>('md');
-  const [activeRadius, setActiveRadius] = useState<RadiusType>('md');
+function LiveCalendarCard() {
+  const [date, setDate] = useState<CalendarDate | null>(DEFAULT_CALENDAR_DATE);
+  const [eventNote, setEventNote] = useState<string>('Docs update · 2:00 PM');
 
   return (
-    <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-18 lg:pb-28">
-      {/* Background Subtle Accent Glow Halo */}
-      <div className="from-primary/5 via-secondary/5 pointer-events-none absolute top-1/2 left-1/2 h-[350px] w-[500px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr to-transparent blur-3xl sm:h-[500px] sm:w-[800px]" />
+    <article className="bg-surface border-border-base col-span-5 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Month grid with keyboard navigation and clickable event markers."
+        href="/react/docs/components/calendar"
+        title="Calendar"
+      />
+      <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col items-center justify-between gap-4 rounded-xl border p-4 max-sm:overflow-x-auto max-sm:p-3">
+        <div className="flex flex-1 items-center justify-center">
+          <Calendar
+            aria-label="Project schedule calendar"
+            classNames={{
+              weekday: 'text-content-secondary',
+              cell: 'data-[outside=true]:not-data-[selected=true]:text-content-secondary',
+              eventBar: '[&_.text-content-muted]:text-content-secondary',
+            }}
+            defaultFocusedDate="2026-12-16"
+            events={CALENDAR_EVENTS}
+            size="sm"
+            value={date}
+            variant="flat"
+            onChange={setDate}
+            onEventClick={(event) => {
+              setEventNote(event.meta ? `${event.title} · ${event.meta}` : event.title);
+            }}
+          />
+        </div>
+        <div className="border-border-base flex w-full flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
+          <span className="text-content-primary font-mono font-medium tabular-nums">
+            {date ? toISODate(date) : 'Pick a date'}
+          </span>
+          <span className="text-content-secondary truncate">{eventNote}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-6 text-center sm:mb-8 lg:mb-10">
-          <motion.div {...inView(0)} className="inline-flex">
-            <span className="bg-primary-subtle/80 text-primary inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide shadow-2xs">
-              <Sparkles className="size-3.5" /> Component Architecture
-            </span>
-          </motion.div>
+function handleFileReject(rejections: FileRejection[]) {
+  const first = rejections[0];
 
-          <motion.h2
-            className="text-content-primary xs:text-3xl mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
-            {...inView(0.05)}
-          >
-            Engineered for precision &amp; total control
-          </motion.h2>
+  if (first) {
+    toast.error('File could not be added', { description: first.message });
+  }
+}
 
-          <motion.p
-            className="text-content-secondary mx-auto mt-3.5 max-w-xl px-2 text-sm leading-relaxed sm:mt-4 sm:text-base"
-            {...inView(0.1)}
-          >
-            Click any feature control below to see how IdeasUI components behave in real time.
-          </motion.p>
+function LiveFileUploadCard() {
+  const [fileCount, setFileCount] = useState(0);
+  let fileStatusLabel = `${fileCount} files ready to attach.`;
+
+  if (fileCount === 0) {
+    fileStatusLabel = 'No files added yet.';
+  } else if (fileCount === 1) {
+    fileStatusLabel = '1 file ready to attach.';
+  }
+
+  return (
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Type and size validation with instant feedback."
+        href="/react/docs/components/file-upload"
+        title="File upload"
+      />
+      <div className="flex flex-1 flex-col justify-between gap-4">
+        <FileUpload
+          multiple
+          accept="image/*,.pdf"
+          classNames={{ description: 'text-[13px]', label: 'text-[13px]' }}
+          description="PNG, JPG, or PDF up to 5 MB."
+          label="Attach design files"
+          maxFiles={3}
+          maxSize={MAX_FILE_BYTES}
+          size="sm"
+          onFileReject={handleFileReject}
+          onFilesChange={(files) => setFileCount(files.length)}
+        />
+        <div className="border-border-base border-t pt-3 text-[13px]">
+          <p className="text-content-secondary">{fileStatusLabel}</p>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function LiveModalCard() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Accessible dialog with Escape close and focus return."
+        href="/react/docs/components/modal"
+        title="Modal"
+      />
+      <div className="flex flex-1 flex-col justify-between gap-4">
+        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-2 rounded-xl border p-4 text-[13px]">
+          <p className="text-content-primary font-medium">Keyboard behavior</p>
+          <p className="text-content-secondary leading-relaxed">
+            Open the dialog, then press{' '}
+            <kbd className="bg-background border-border-base text-content-primary rounded border px-1.5 py-0.5 font-mono text-[13px]">
+              Esc
+            </kbd>{' '}
+            to close it and return focus to this button.
+          </p>
         </div>
 
-        {/* 6-Card Showcase Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {/* Card 1 — Variant System */}
-          <GalleryCard
-            description="Click buttons to test contrast, soft highlights, and ghost hover states across light & dark themes."
-            gradientFromTo="from-primary to-secondary"
-            index={0}
+        <Button fullWidth color="primary" size="md" variant="solid" onPress={() => setIsOpen(true)}>
+          Open modal
+        </Button>
+      </div>
+
+      <Modal
+        hasFooterDivider
+        hasHeaderDivider
+        isDismissable
+        description="This publishes the draft changes to your workspace."
+        footer={
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <Button size="sm" variant="outline" onPress={() => setIsOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              color="primary"
+              size="sm"
+              variant="solid"
+              onPress={() => {
+                setIsOpen(false);
+                toast.success('Draft published in preview.');
+              }}
+            >
+              Publish
+            </Button>
+          </div>
+        }
+        isOpen={isOpen}
+        size="sm"
+        title="Publish draft changes?"
+        onOpenChange={setIsOpen}
+      >
+        <p className="text-content-secondary text-sm leading-relaxed">
+          No real data is changed here — this dialog demonstrates IdeasUI&apos;s modal focus trap,
+          backdrop, and keyboard close behavior.
+        </p>
+      </Modal>
+    </article>
+  );
+}
+
+function LiveToastCard() {
+  return (
+    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
+      <CardHeader
+        description="Stackable notifications from a single root Toaster."
+        href="/react/docs/components/toast"
+        title="Toast"
+      />
+      <div className="flex flex-1 flex-col justify-between gap-4">
+        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-1.5 rounded-xl border p-4 text-[13px]">
+          <p className="text-content-primary font-medium">Live status feedback</p>
+          <p className="text-content-secondary leading-relaxed">
+            Click a trigger below to stack notifications in the bottom-right corner.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <Button
+            fullWidth
+            color="primary"
+            size="sm"
+            variant="soft"
+            onPress={() =>
+              toast.success('Settings saved', { description: 'Changes are active for your team.' })
+            }
           >
-            <CardHeader
-              badgeText={`variant="${activeVariant}"`}
-              icon={<Layers className="size-4" />}
-              iconBgClass="bg-primary-subtle text-primary"
-              title="Variant System"
+            Show success
+          </Button>
+          <Button
+            fullWidth
+            color="neutral"
+            size="sm"
+            variant="outline"
+            onPress={() =>
+              toast.info('New update ready', { description: 'Review the changelog when free.' })
+            }
+          >
+            Show info
+          </Button>
+          <Button
+            fullWidth
+            color="danger"
+            size="sm"
+            variant="outline"
+            onPress={() =>
+              toast.error('Upload failed', { description: 'Check your connection and retry.' })
+            }
+          >
+            Show error
+          </Button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function SearchResultsPanel({
+  query,
+  matches,
+  onClear,
+}: Readonly<{
+  query: string;
+  matches: typeof COMPONENTS_LIST;
+  onClear: () => void;
+}>) {
+  const summary = matches.length > 0 ? `Docs matching "${query}"` : `No docs found for "${query}"`;
+
+  return (
+    <div className="border-border-base bg-surface-subtle/60 mb-8 rounded-2xl border p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span className="text-content-secondary text-[13px] font-medium">{summary}</span>
+        <button
+          className="text-primary hover:text-primary/80 cursor-pointer text-[13px] font-semibold"
+          type="button"
+          onClick={onClear}
+        >
+          Clear search
+        </button>
+      </div>
+
+      {matches.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {matches.map((comp) => (
+            <Link
+              key={comp.name}
+              className="bg-background border-border-base hover:border-primary hover:text-primary text-content-primary inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors"
+              href={comp.href}
+            >
+              <span>{comp.title}</span>
+              <ArrowRight className="size-3.5 shrink-0" />
+            </Link>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/** Searchable gallery featuring live Table, Calendar, FileUpload, Modal, and Toast demos. */
+export function ComponentGallery() {
+  const [query, setQuery] = useState('');
+  const normalized = query.trim().toLowerCase();
+
+  const visibleDemoIds = useMemo(() => {
+    if (!normalized) {
+      return new Set(LIVE_DEMOS.map((item) => item.id));
+    }
+
+    return new Set(
+      LIVE_DEMOS.filter(
+        (item) =>
+          item.title.toLowerCase().includes(normalized) || item.keywords.includes(normalized),
+      ).map((item) => item.id),
+    );
+  }, [normalized]);
+
+  const matchingCatalogLinks = useMemo(() => {
+    if (!normalized) {
+      return [];
+    }
+
+    return COMPONENTS_LIST.filter(
+      (item) =>
+        item.title.toLowerCase().includes(normalized) ||
+        item.name.toLowerCase().includes(normalized) ||
+        item.description.toLowerCase().includes(normalized) ||
+        (item.category ?? '').toLowerCase().includes(normalized),
+    ).slice(0, 8);
+  }, [normalized]);
+
+  const hasAnyLiveMatch = visibleDemoIds.size > 0;
+
+  return (
+    <section className="py-20 max-lg:py-16 max-sm:py-12" id="gallery">
+      <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
+        {/* Header + live search */}
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 max-md:flex-col max-md:items-stretch max-sm:mb-8">
+          <div className="max-w-xl">
+            <h2
+              className="text-content-primary font-bold tracking-[-0.025em] text-balance"
+              style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
+            >
+              Try real components
+            </h2>
+            <p className="text-content-secondary mt-2.5 text-base leading-relaxed text-pretty max-sm:text-sm">
+              Interact with five core components below, or search across all {COMPONENT_COUNT}+
+              documented components.
+            </p>
+          </div>
+
+          <div className="flex w-full max-w-sm flex-col gap-2 max-md:max-w-none">
+            <InputField
+              placeholder="Search Table, Calendar, Drawer..."
+              slotProps={{ input: { 'aria-label': 'Search components' } }}
+              startContent={<Search className="size-4" />}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
             />
+          </div>
+        </div>
 
-            {/* Interactive Variant Tabs */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {(['solid', 'outline', 'soft', 'ghost'] as const).map((v) => (
-                <button
-                  key={v}
-                  className={cn(
-                    'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-all duration-150 active:scale-95',
-                    activeVariant === v
-                      ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                      : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                  )}
-                  type="button"
-                  onClick={() => setActiveVariant(v)}
-                >
-                  {v}
-                </button>
-              ))}
-            </div>
+        {/* Catalog search results across all documented components */}
+        {normalized ? (
+          <SearchResultsPanel
+            matches={matchingCatalogLinks}
+            query={query.trim()}
+            onClear={() => setQuery('')}
+          />
+        ) : null}
 
-            <PreviewBox>
-              <Button color="primary" variant={activeVariant}>
-                {activeVariant.charAt(0).toUpperCase() + activeVariant.slice(1)} Variant
+        {/* Varied bento grid of 5 live interactive demos */}
+        {hasAnyLiveMatch ? (
+          <div className="grid grid-cols-12 gap-5 max-lg:grid-cols-1">
+            {visibleDemoIds.has('table') ? <LiveTableCard /> : null}
+            {visibleDemoIds.has('calendar') ? <LiveCalendarCard /> : null}
+            {visibleDemoIds.has('file-upload') ? <LiveFileUploadCard /> : null}
+            {visibleDemoIds.has('modal') ? <LiveModalCard /> : null}
+            {visibleDemoIds.has('toast') ? <LiveToastCard /> : null}
+          </div>
+        ) : (
+          <div className="border-border-base bg-surface-subtle/50 rounded-2xl border p-8 text-start">
+            <p className="text-content-secondary text-sm">
+              None of the five live previews match &quot;{query.trim()}&quot;. Use the doc links
+              above or browse the full catalog.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <Button size="sm" variant="outline" onPress={() => setQuery('')}>
+                Reset search
               </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 2 — Intent Semantics */}
-          <GalleryCard
-            description="Perceptually uniform OKLCH intent scales ensuring WCAG AA contrast compliance and predictable color hierarchy."
-            gradientFromTo="from-secondary to-primary"
-            index={1}
-          >
-            <CardHeader
-              badgeText={`color="${activeColor}"`}
-              icon={<Palette className="size-4" />}
-              iconBgClass="bg-secondary-subtle text-secondary"
-              title="Intent Semantics"
-            />
-
-            {/* Interactive Color Selector */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {(['primary', 'secondary', 'success', 'danger'] as const).map((c) => {
-                const colorClasses = {
-                  primary: 'bg-primary text-on-primary',
-                  secondary: 'bg-secondary text-on-secondary',
-                  success: 'bg-success text-on-success',
-                  danger: 'bg-danger text-on-danger',
-                };
-
-                return (
-                  <button
-                    key={c}
-                    className={cn(
-                      'rounded-lg px-2.5 py-1 text-xs font-medium capitalize transition-all duration-150 active:scale-95',
-                      activeColor === c
-                        ? cn(colorClasses[c], 'font-semibold shadow-2xs')
-                        : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                    )}
-                    type="button"
-                    onClick={() => setActiveColor(c)}
-                  >
-                    {c}
-                  </button>
-                );
-              })}
-            </div>
-
-            <PreviewBox>
-              <Button color={activeColor} variant="solid">
-                {activeColor.charAt(0).toUpperCase() + activeColor.slice(1)} Action
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 3 — Icons & Icon-Only */}
-          <GalleryCard
-            description="First-class icon slot positioning with automatic spacing alignment and aria-label enforced icon-only buttons."
-            gradientFromTo="from-primary to-success"
-            index={2}
-          >
-            <CardHeader
-              badgeText={getIconModeLabel(activeIconMode)}
-              icon={<Zap className="size-4" />}
-              iconBgClass="bg-success-subtle text-success"
-              title="Icon Integration"
-            />
-
-            {/* Mode Switcher */}
-            <div className="bg-surface-subtle flex flex-wrap items-center gap-1.5 rounded-xl p-2.5">
-              {[
-                { mode: 'start', label: 'Start Icon' },
-                { mode: 'end', label: 'End Icon' },
-                { mode: 'iconOnly', label: 'Icon Only' },
-              ].map(({ mode, label }) => (
-                <button
-                  key={mode}
-                  className={cn(
-                    'rounded-lg px-2 py-1 text-xs font-medium transition-all duration-150 active:scale-95',
-                    activeIconMode === mode
-                      ? 'bg-primary text-on-primary font-semibold shadow-2xs'
-                      : 'text-content-secondary hover:bg-surface-muted hover:text-content-primary',
-                  )}
-                  type="button"
-                  onClick={() => setActiveIconMode(mode as IconMode)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <PreviewBox>
-              {activeIconMode === 'start' && (
-                <Button color="primary" size="sm" startIcon={<Send className="size-3.5" />}>
-                  Send Message
-                </Button>
-              )}
-              {activeIconMode === 'end' && (
-                <Button
-                  color="primary"
-                  endIcon={<ArrowRight className="size-3.5" />}
-                  size="sm"
-                  variant="outline"
-                >
-                  Continue
-                </Button>
-              )}
-              {activeIconMode === 'iconOnly' && (
-                <Button
-                  isIconOnly
-                  aria-label="Favorite item"
-                  color="primary"
-                  size="sm"
-                  variant="soft"
-                >
-                  <Heart className="size-4" />
-                </Button>
-              )}
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 4 — Button Groups & Tabs */}
-          <GalleryCard
-            description="Segmented control toolbars with automatic corner radius masking, border merging, and keyboard arrow navigation."
-            gradientFromTo="from-secondary to-warning"
-            index={3}
-          >
-            <CardHeader
-              badgeText="<ButtonGroup />"
-              icon={<SlidersHorizontal className="size-4" />}
-              iconBgClass="bg-warning-subtle text-warning"
-              title="Button Groups"
-            />
-
-            <PreviewBox className="flex-col p-4.5">
-              <ButtonGroup>
-                {(['all', 'unread', 'archived'] as const).map((tab) => (
-                  <Button
-                    key={tab}
-                    color={activeGroupTab === tab ? 'primary' : 'neutral'}
-                    size="sm"
-                    variant={activeGroupTab === tab ? 'solid' : 'outline'}
-                    onClick={() => setActiveGroupTab(tab)}
-                  >
-                    <span className="capitalize">{tab}</span>
-                  </Button>
-                ))}
-              </ButtonGroup>
-              <span className="text-content-tertiary mt-2 font-mono text-[10px]">
-                activeTab: &quot;{activeGroupTab}&quot;
-              </span>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 5 — Interactive Loading & Disabled States */}
-          <GalleryCard
-            description="Built-in spinner indicators with pointer interaction locking and zero layout shift during async loading transitions."
-            gradientFromTo="from-primary to-secondary"
-            index={4}
-          >
-            <CardHeader
-              badgeText={loadingState ? 'isLoading={true}' : 'isLoading={false}'}
-              icon={<Sparkles className="size-4" />}
-              iconBgClass="bg-primary-subtle text-primary"
-              title="Dynamic States"
-            />
-
-            <PreviewBox className="flex-wrap gap-2">
-              <Button
-                color="primary"
-                isLoading={loadingState}
-                size="sm"
-                onClick={() => {
-                  setLoadingState(true);
-                  setTimeout(() => setLoadingState(false), 2000);
-                }}
+              <Link
+                className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-[13px] font-semibold"
+                href={ROUTES.docs.components}
               >
-                {loadingState ? 'Saving Changes...' : 'Click to Load'}
-              </Button>
-              <Button isDisabled color="secondary" size="sm" variant="soft">
-                Disabled
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
-
-          {/* Card 6 — Density & Radii */}
-          <GalleryCard
-            description="Comprehensive size density steps (`xs` to `xl`) and configurable corner radius system adapting to any design vision."
-            gradientFromTo="from-secondary to-primary"
-            index={5}
-          >
-            <CardHeader
-              badgeText={`${activeSize} / ${activeRadius}`}
-              icon={<ShieldCheck className="size-4" />}
-              iconBgClass="bg-secondary-subtle text-secondary"
-              title="Density & Radii"
-            />
-
-            {/* Size & Radius Controls */}
-            <div className="bg-surface-subtle flex flex-col gap-2 rounded-xl p-2.5">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-content-tertiary font-medium">Size:</span>
-                <div className="flex items-center gap-1">
-                  {(['sm', 'md', 'lg'] as const).map((s) => (
-                    <button
-                      key={s}
-                      className={cn(
-                        'rounded-md px-2 py-0.5 font-mono text-[10px] uppercase transition-all active:scale-95',
-                        activeSize === s
-                          ? 'bg-primary text-on-primary font-semibold'
-                          : 'text-content-secondary hover:text-content-primary',
-                      )}
-                      type="button"
-                      onClick={() => setActiveSize(s)}
-                    >
-                      {s}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="text-content-tertiary font-medium">Radius:</span>
-                <div className="flex items-center gap-1">
-                  {(['none', 'md', 'full'] as const).map((r) => (
-                    <button
-                      key={r}
-                      className={cn(
-                        'rounded-md px-2 py-0.5 font-mono text-[10px] capitalize transition-all active:scale-95',
-                        activeRadius === r
-                          ? 'bg-primary text-on-primary font-semibold'
-                          : 'text-content-secondary hover:text-content-primary',
-                      )}
-                      type="button"
-                      onClick={() => setActiveRadius(r)}
-                    >
-                      {r}
-                    </button>
-                  ))}
-                </div>
-              </div>
+                Browse all {COMPONENT_COUNT} components
+                <ArrowRight className="size-3.5 shrink-0" />
+              </Link>
             </div>
+          </div>
+        )}
 
-            <PreviewBox>
-              <Button color="primary" radius={activeRadius} size={activeSize}>
-                Custom Button
-              </Button>
-            </PreviewBox>
-          </GalleryCard>
+        <div className="mt-8 flex justify-end max-sm:justify-start">
+          <Link
+            className="text-content-primary hover:text-primary inline-flex items-center gap-1.5 text-sm font-semibold transition-colors"
+            href={ROUTES.docs.components}
+          >
+            Browse all {COMPONENT_COUNT} components
+            <ArrowRight className="size-4 shrink-0" />
+          </Link>
         </div>
       </div>
     </section>

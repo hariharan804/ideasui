@@ -14,4 +14,5 @@ export type {
   ToastPromiseOptions,
   ToastType,
   ToasterProps,
+  ToasterSlotProps,
 } from './toast.types';

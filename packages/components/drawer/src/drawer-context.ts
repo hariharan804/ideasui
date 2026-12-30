@@ -1,4 +1,9 @@
-import type { DrawerClassNames, DrawerPlacement, DrawerVariant } from './drawer.types';
+import type {
+  DrawerClassNames,
+  DrawerPlacement,
+  DrawerSlotProps,
+  DrawerVariant,
+} from './drawer.types';
 import type { drawer } from '@ideasui/theme/recipes';
 
 import { createContext, useContext } from 'react';
@@ -11,6 +16,7 @@ export interface DrawerContextValue {
   readonly isKeyboardDismissDisabled: boolean;
   readonly showCloseButton: boolean;
   readonly classNames?: DrawerClassNames;
+  readonly slotProps?: DrawerSlotProps;
   readonly hasTrigger: boolean;
   readonly isOpen?: boolean;
   readonly defaultOpen?: boolean;

@@ -44,8 +44,17 @@ export async function Source({
     const source = item?.file;
 
     if (source) {
+      const showcaseRoot = path.resolve(process.cwd(), 'showcase');
+      const targetPath = path.resolve(showcaseRoot, source);
+
+      if (!targetPath.startsWith(`${showcaseRoot}${path.sep}`)) {
+        console.error(`[Source] Rejected out-of-root showcase path for "${name}".`);
+
+        return null;
+      }
+
       try {
-        code = await fs.readFile(path.join(process.cwd(), 'showcase', source), 'utf8');
+        code = await fs.readFile(targetPath, 'utf8');
       } catch (error) {
         console.error(`[Source] Failed to read file for showcase "${name}":`, error);
 

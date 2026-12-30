@@ -7,12 +7,14 @@ interface LogoProperties extends HTMLAttributes<HTMLDivElement> {
   readonly className?: string;
   readonly size?: 'sm' | 'md' | 'lg';
   readonly showVersion?: boolean;
+  readonly priority?: boolean;
 }
 
 export function Logo({
   className = '',
   size = 'md',
-  showVersion = true,
+  showVersion = false,
+  priority = false,
 }: Readonly<LogoProperties>) {
   const iconSizes = {
     sm: { width: 20, height: 20, className: 'h-5 w-5 shrink-0 object-contain' },
@@ -25,10 +27,10 @@ export function Logo({
   return (
     <div className={cn('inline-flex items-center gap-2', className)}>
       <Image
-        priority
         alt="IdeasUI Icon"
         className={currentIcon.className}
         height={currentIcon.height}
+        preload={priority}
         src="/IdeasUI.svg"
         width={currentIcon.width}
       />

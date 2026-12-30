@@ -1,9 +1,18 @@
-import type { TimePreset, TimeValue } from './time-picker.types';
+import type {
+  TimePickerClassNames,
+  TimePickerMode,
+  TimePickerProps,
+  TimePreset,
+  TimeValue,
+} from './time-picker.types';
 import type { timePicker as timePickerRecipe } from '@ideasui/theme/recipes';
 import type { ReactElement } from 'react';
+import type { TimeOptionItem } from './time-picker-column';
 
-import { memo, useCallback, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
+import { cn } from '@ideasui/utils';
 
+import { TimeColumn } from './time-picker-column';
 import {
   buildMinuteOptions,
   getDefaultTimePresets,
@@ -17,69 +26,6 @@ const HOURS_24 = Array.from({ length: 24 }, (_, i) => i);
 const HOURS_12 = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 const SECONDS = Array.from({ length: 60 }, (_, i) => i);
 const PERIODS = ['AM', 'PM'] as const;
-
-interface TimeOptionItem {
-  readonly key: string | number;
-  readonly label: string;
-  readonly selected: boolean;
-  readonly disabled: boolean;
-}
-
-const TimeColumn = memo(function TimeColumn({
-  header,
-  ariaLabel,
-  items,
-  styles,
-  onPick,
-}: Readonly<{
-  readonly header: string;
-  readonly ariaLabel: string;
-  readonly items: readonly TimeOptionItem[];
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly onPick: (key: string | number) => void;
-}>): ReactElement {
-  return (
-    <div>
-      <div className={styles.columnHeader()}>{header}</div>
-      <div aria-label={ariaLabel} className={styles.column()} role="listbox">
-        {items.map((item) => (
-          <button
-            key={item.key}
-            aria-selected={item.selected}
-            className={styles.option()}
-            data-disabled={item.disabled || undefined}
-            data-selected={item.selected || undefined}
-            disabled={item.disabled}
-            role="option"
-            type="button"
-            onClick={() => onPick(item.key)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-});
-
-TimeColumn.displayName = 'IdeasUI.TimeColumn';
-
-export interface TimePickerPanelProps {
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly hourCycle: 12 | 24;
-  readonly minuteStep: number;
-  readonly showSeconds: boolean;
-  readonly activeTime: TimeValue;
-  readonly selectedTime: TimeValue | null;
-  readonly minTime: TimeValue | null;
-  readonly maxTime: TimeValue | null;
-  readonly presets?: readonly TimePreset[];
-  readonly showPresets: boolean;
-  readonly showNowButton: boolean;
-  readonly onSelect: (next: TimeValue) => void;
-  readonly onNow: () => void;
-  readonly onDone: () => void;
-}
 
 interface BuildHourItemsArgs {
   readonly hourCycle: 12 | 24;
@@ -121,45 +67,6 @@ function buildHourItems(args: Readonly<BuildHourItemsArgs>): TimeOptionItem[] {
   });
 }
 
-function TimePickerPresetsList({
-  presets,
-  selectedTime,
-  showSeconds,
-  styles,
-  onSelect,
-  onDone,
-}: Readonly<{
-  readonly presets: readonly TimePreset[];
-  readonly selectedTime: TimeValue | null;
-  readonly showSeconds: boolean;
-  readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly onSelect: (next: TimeValue) => void;
-  readonly onDone: () => void;
-}>): ReactElement | null {
-  if (presets.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={styles.presets()}>
-      {presets.map((preset) => (
-        <button
-          key={preset.id}
-          className={styles.presetButton()}
-          data-active={isTimeEqual(selectedTime, preset.value, showSeconds) || undefined}
-          type="button"
-          onClick={() => {
-            onSelect(preset.value);
-            onDone();
-          }}
-        >
-          {preset.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function buildNumberItems(
   values: readonly number[],
   activeValue: number,
@@ -175,19 +82,76 @@ function buildNumberItems(
   }));
 }
 
+function TimePickerPresetsList({
+  presets,
+  selectedTime,
+  showSeconds,
+  styles,
+  className,
+  buttonClassName,
+  slotProps,
+  onSelect,
+  onDone,
+}: Readonly<{
+  readonly presets: readonly TimePreset[];
+  readonly selectedTime: TimeValue | null;
+  readonly showSeconds: boolean;
+  readonly styles: ReturnType<typeof timePickerRecipe>;
+  readonly className?: string;
+  readonly buttonClassName?: string;
+  readonly slotProps?: NonNullable<TimePickerProps['slotProps']>['presets'];
+  readonly onSelect: (next: TimeValue) => void;
+  readonly onDone: () => void;
+}>): ReactElement | null {
+  if (presets.length === 0) {
+    return null;
+  }
+
+  return (
+    <div
+      data-slot="time-picker-presets"
+      {...slotProps}
+      className={cn(styles.presets(), className, slotProps?.className)}
+    >
+      {presets.map((preset) => (
+        <button
+          key={preset.id}
+          className={cn(styles.presetButton(), buttonClassName)}
+          data-active={isTimeEqual(selectedTime, preset.value, showSeconds) || undefined}
+          type="button"
+          onClick={() => {
+            onSelect(preset.value);
+            onDone();
+          }}
+        >
+          {preset.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function TimePickerFooter({
   showNowButton,
   styles,
+  className,
+  slotProps,
   onNow,
   onDone,
 }: Readonly<{
   readonly showNowButton: boolean;
   readonly styles: ReturnType<typeof timePickerRecipe>;
+  readonly className?: string;
+  readonly slotProps?: NonNullable<TimePickerProps['slotProps']>['footer'];
   readonly onNow: () => void;
   readonly onDone: () => void;
 }>): ReactElement {
   return (
-    <div className={styles.footer()}>
+    <div
+      data-slot="time-picker-footer"
+      {...slotProps}
+      className={cn(styles.footer(), className, slotProps?.className)}
+    >
       {showNowButton ? (
         <button className={styles.nowButton()} type="button" onClick={onNow}>
           Now
@@ -203,6 +167,7 @@ function TimePickerFooter({
 }
 
 function useTimePickerColumnHandlers({
+  pickerMode,
   hourCycle,
   period,
   activeHour,
@@ -211,6 +176,7 @@ function useTimePickerColumnHandlers({
   activeSecond,
   onSelect,
 }: Readonly<{
+  readonly pickerMode: TimePickerMode;
   readonly hourCycle: 12 | 24;
   readonly period: 'AM' | 'PM';
   readonly activeHour: number;
@@ -224,14 +190,19 @@ function useTimePickerColumnHandlers({
   readonly handlePickSecond: (key: string | number) => void;
   readonly handlePickPeriod: (key: string | number) => void;
 } {
+  const isHourOnly = pickerMode === 'hour';
   const handlePickHour = useCallback(
     (key: string | number) => {
       const hr = Number(key);
       const targetHour = hourCycle === 24 ? hr : to24Hour(hr, period);
 
-      onSelect({ hour: targetHour, minute: activeMinute, second: activeSecond });
+      onSelect({
+        hour: targetHour,
+        minute: isHourOnly ? 0 : activeMinute,
+        second: isHourOnly ? 0 : activeSecond,
+      });
     },
-    [hourCycle, period, activeMinute, activeSecond, onSelect],
+    [hourCycle, period, isHourOnly, activeMinute, activeSecond, onSelect],
   );
   const handlePickMinute = useCallback(
     (key: string | number) => {
@@ -251,45 +222,74 @@ function useTimePickerColumnHandlers({
 
       onSelect({
         hour: to24Hour(activeHour12, nextPeriod),
-        minute: activeMinute,
-        second: activeSecond,
+        minute: isHourOnly ? 0 : activeMinute,
+        second: isHourOnly ? 0 : activeSecond,
       });
     },
-    [activeHour12, activeMinute, activeSecond, onSelect],
+    [activeHour12, isHourOnly, activeMinute, activeSecond, onSelect],
   );
 
   return { handlePickHour, handlePickMinute, handlePickSecond, handlePickPeriod };
 }
 
-export function TimePickerPanel({
-  styles,
-  hourCycle,
-  minuteStep,
-  showSeconds,
-  activeTime,
-  selectedTime,
-  minTime,
-  maxTime,
-  presets,
-  showPresets,
-  showNowButton,
-  onSelect,
-  onNow,
-  onDone,
-}: Readonly<TimePickerPanelProps>): ReactElement {
-  // Key memos on primitive fields so unrelated updates avoid rebuilding all 96+ items.
-  const activeHour = activeTime.hour;
-  const activeMinute = activeTime.minute;
-  const activeSecond = activeTime.second ?? 0;
-  const period: 'AM' | 'PM' = activeHour >= 12 ? 'PM' : 'AM';
-  const activeHour12 = activeHour % 12 === 0 ? 12 : activeHour % 12;
+export interface TimePickerPanelProps {
+  readonly styles: ReturnType<typeof timePickerRecipe>;
+  readonly classNames?: TimePickerClassNames;
+  readonly presetsSlotProps?: NonNullable<TimePickerProps['slotProps']>['presets'];
+  readonly footerSlotProps?: NonNullable<TimePickerProps['slotProps']>['footer'];
+  readonly pickerMode: TimePickerMode;
+  readonly hourCycle: 12 | 24;
+  readonly minuteStep: number;
+  readonly showSeconds: boolean;
+  readonly activeTime: TimeValue;
+  readonly selectedTime: TimeValue | null;
+  readonly minTime: TimeValue | null;
+  readonly maxTime: TimeValue | null;
+  readonly presets?: readonly TimePreset[];
+  readonly showPresets: boolean;
+  readonly showNowButton: boolean;
+  readonly onSelect: (next: TimeValue) => void;
+  readonly onNow: () => void;
+  readonly onDone: () => void;
+}
 
-  const minuteOptions = useMemo(() => buildMinuteOptions(minuteStep), [minuteStep]);
-  const resolvedPresets = useMemo(
-    () => presets ?? (showPresets ? getDefaultTimePresets(hourCycle) : []),
-    [presets, showPresets, hourCycle],
+interface TimePickerItemsArgs {
+  readonly isHourOnly: boolean;
+  readonly hourCycle: 12 | 24;
+  readonly minuteStep: number;
+  readonly showSeconds: boolean;
+  readonly activeHour: number;
+  readonly activeHour12: number;
+  readonly activeMinute: number;
+  readonly activeSecond: number;
+  readonly period: 'AM' | 'PM';
+  readonly minTime: TimeValue | null;
+  readonly maxTime: TimeValue | null;
+}
+
+function useTimePickerItems(args: Readonly<TimePickerItemsArgs>): {
+  readonly hourItems: readonly TimeOptionItem[];
+  readonly minuteItems: readonly TimeOptionItem[];
+  readonly secondItems: readonly TimeOptionItem[];
+  readonly periodItems: readonly TimeOptionItem[];
+} {
+  const {
+    isHourOnly,
+    hourCycle,
+    minuteStep,
+    showSeconds,
+    activeHour,
+    activeHour12,
+    activeMinute,
+    activeSecond,
+    period,
+    minTime,
+    maxTime,
+  } = args;
+  const minuteOptions = useMemo(
+    () => (isHourOnly ? [] : buildMinuteOptions(minuteStep)),
+    [isHourOnly, minuteStep],
   );
-
   const hourItems = useMemo(
     () =>
       buildHourItems({
@@ -306,18 +306,20 @@ export function TimePickerPanel({
   );
   const minuteItems = useMemo(
     () =>
-      buildNumberItems(
-        minuteOptions,
-        activeMinute,
-        (minute) => ({ hour: activeHour, minute, second: activeSecond }),
-        minTime,
-        maxTime,
-      ),
-    [minuteOptions, activeHour, activeMinute, activeSecond, minTime, maxTime],
+      isHourOnly
+        ? []
+        : buildNumberItems(
+            minuteOptions,
+            activeMinute,
+            (minute) => ({ hour: activeHour, minute, second: activeSecond }),
+            minTime,
+            maxTime,
+          ),
+    [isHourOnly, minuteOptions, activeHour, activeMinute, activeSecond, minTime, maxTime],
   );
   const secondItems = useMemo(
     () =>
-      showSeconds
+      !isHourOnly && showSeconds
         ? buildNumberItems(
             SECONDS,
             activeSecond,
@@ -326,7 +328,7 @@ export function TimePickerPanel({
             maxTime,
           )
         : [],
-    [showSeconds, activeHour, activeMinute, activeSecond, minTime, maxTime],
+    [isHourOnly, showSeconds, activeHour, activeMinute, activeSecond, minTime, maxTime],
   );
   const periodItems = useMemo<TimeOptionItem[]>(
     () =>
@@ -343,8 +345,57 @@ export function TimePickerPanel({
     [activeHour12, period, activeMinute, activeSecond, minTime, maxTime],
   );
 
+  return { hourItems, minuteItems, secondItems, periodItems };
+}
+
+export function TimePickerPanel({
+  styles,
+  classNames,
+  presetsSlotProps,
+  footerSlotProps,
+  pickerMode,
+  hourCycle,
+  minuteStep,
+  showSeconds,
+  activeTime,
+  selectedTime,
+  minTime,
+  maxTime,
+  presets,
+  showPresets,
+  showNowButton,
+  onSelect,
+  onNow,
+  onDone,
+}: Readonly<TimePickerPanelProps>): ReactElement {
+  const isHourOnly = pickerMode === 'hour';
+  const activeHour = activeTime.hour;
+  const activeMinute = isHourOnly ? 0 : activeTime.minute;
+  const activeSecond = isHourOnly ? 0 : (activeTime.second ?? 0);
+  const period: 'AM' | 'PM' = activeHour >= 12 ? 'PM' : 'AM';
+  const activeHour12 = activeHour % 12 === 0 ? 12 : activeHour % 12;
+
+  const resolvedPresets = useMemo(
+    () => presets ?? (showPresets ? getDefaultTimePresets(hourCycle) : []),
+    [presets, showPresets, hourCycle],
+  );
+  const { hourItems, minuteItems, secondItems, periodItems } = useTimePickerItems({
+    isHourOnly,
+    hourCycle,
+    minuteStep,
+    showSeconds,
+    activeHour,
+    activeHour12,
+    activeMinute,
+    activeSecond,
+    period,
+    minTime,
+    maxTime,
+  });
+
   const { handlePickHour, handlePickMinute, handlePickSecond, handlePickPeriod } =
     useTimePickerColumnHandlers({
+      pickerMode,
       hourCycle,
       period,
       activeHour,
@@ -355,7 +406,7 @@ export function TimePickerPanel({
     });
 
   return (
-    <div className={styles.panel()}>
+    <div className={cn(styles.panel(), classNames?.panel)}>
       <div className={styles.columns()}>
         <TimeColumn
           ariaLabel="Hours"
@@ -364,14 +415,16 @@ export function TimePickerPanel({
           styles={styles}
           onPick={handlePickHour}
         />
-        <TimeColumn
-          ariaLabel="Minutes"
-          header="Min"
-          items={minuteItems}
-          styles={styles}
-          onPick={handlePickMinute}
-        />
-        {showSeconds ? (
+        {!isHourOnly && (
+          <TimeColumn
+            ariaLabel="Minutes"
+            header="Min"
+            items={minuteItems}
+            styles={styles}
+            onPick={handlePickMinute}
+          />
+        )}
+        {!isHourOnly && showSeconds ? (
           <TimeColumn
             ariaLabel="Seconds"
             header="Sec"
@@ -392,16 +445,21 @@ export function TimePickerPanel({
       </div>
 
       <TimePickerPresetsList
+        buttonClassName={classNames?.presetButton}
+        className={classNames?.presets}
         presets={resolvedPresets}
         selectedTime={selectedTime}
         showSeconds={showSeconds}
+        slotProps={presetsSlotProps}
         styles={styles}
         onDone={onDone}
         onSelect={onSelect}
       />
 
       <TimePickerFooter
+        className={classNames?.footer}
         showNowButton={showNowButton}
+        slotProps={footerSlotProps}
         styles={styles}
         onDone={onDone}
         onNow={onNow}

@@ -1,111 +1,49 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, ExternalLink, ShieldCheck, Zap, Layers } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
+import { COMPONENT_COUNT } from '@/components-registry';
+import { ROUTES } from '@/config/routes';
 
-const SMOOTH_EASE = [0.22, 1, 0.36, 1] as const;
-
-const inView = (delay = 0) => ({
-  initial: { opacity: 0, y: 20 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-20px' },
-  transition: { duration: 0.5, delay, ease: SMOOTH_EASE },
-});
-
-/** Full-width call-to-action section using semantic design tokens. */
+/** Clean, grounded final call to action without gradient bars or sparkle pills. */
 export function CtaSection() {
   return (
-    <section className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <motion.div
-          className="bg-surface-subtle/70 shadow-surface/10 xs:p-8 relative overflow-hidden rounded-2xl p-6 shadow-2xl backdrop-blur-2xl sm:rounded-3xl sm:p-12 lg:p-16"
-          {...inView(0)}
-        >
-          {/* Top Gradient Accent Line */}
-          <div className="from-primary via-secondary to-primary absolute top-0 right-0 left-0 h-1 bg-linear-to-r" />
-
-          {/* Background Ambient Glow Halos */}
-          <div className="from-primary/15 via-secondary/10 pointer-events-none absolute -top-32 left-1/2 h-80 w-[500px] max-w-full -translate-x-1/2 rounded-full bg-linear-to-b to-transparent blur-3xl" />
-
-          {/* Subtle Decorative Grid Pattern */}
-          <div className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,white,transparent_75%)] opacity-15">
-            <svg
-              aria-hidden="true"
-              className="size-full"
-              height="100%"
-              width="100%"
-              xmlns="http://www.w3.org/2000/svg"
+    <section className="py-20 max-lg:py-16 max-sm:py-12">
+      <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
+        <div className="bg-surface-subtle border-border-base flex items-center justify-between gap-8 rounded-3xl border p-12 max-lg:flex-col max-lg:items-start max-lg:p-8 max-sm:rounded-2xl max-sm:p-6">
+          <div className="max-w-xl">
+            <h2
+              className="text-content-primary font-bold tracking-[-0.025em] text-balance"
+              style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
             >
-              <defs>
-                <pattern height="24" id="cta-grid" patternUnits="userSpaceOnUse" width="24">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="currentColor" strokeWidth="1" />
-                </pattern>
-              </defs>
-              <rect fill="url(#cta-grid)" height="100%" width="100%" />
-            </svg>
+              Start building with IdeasUI
+            </h2>
+            <p className="text-content-secondary mt-3 text-base leading-relaxed text-pretty max-sm:text-sm">
+              Install <code className="font-mono text-[13px]">@ideasui/react</code> and{' '}
+              <code className="font-mono text-[13px]">@ideasui/theme</code>, or explore any of the{' '}
+              {COMPONENT_COUNT} documented components individually.
+            </p>
           </div>
 
-          <div className="relative z-10">
-            {/* Top Pill */}
-            <div className="mb-5 inline-flex sm:mb-6">
-              <span className="bg-primary-subtle/80 text-on-primary-subtle inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide shadow-2xs">
-                <Sparkles className="size-3.5" /> Start Building Today
-              </span>
-            </div>
-
-            <h2 className="text-content-primary xs:text-3xl text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-              Start building with IdeasUI.
-            </h2>
-
-            <p className="text-content-secondary mx-auto mt-3.5 max-w-lg text-sm leading-relaxed sm:mt-4 sm:text-base">
-              Production-ready React components, TypeScript types, and Tailwind CSS v4 — ready when
-              you are.
-            </p>
-
-            {/* Micro Feature Badges */}
-            <div className="text-content-tertiary mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-medium sm:mt-8 sm:gap-x-6">
-              <span className="inline-flex items-center gap-1.5">
-                <Zap className="text-primary size-3.5" /> Zero Config SSR
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="text-success size-3.5" /> WCAG 2.1 AA
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Layers className="text-secondary size-3.5" /> Tree-shakeable ESM
-              </span>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="mt-8 flex w-full flex-col items-center justify-center gap-3.5 sm:mt-10 sm:w-auto sm:flex-row">
-              <Link
-                className="group bg-primary text-on-primary hover:bg-primary/95 shadow-primary/25 inline-flex w-auto items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:scale-98 sm:w-auto"
-                href="/react/docs/start"
-              >
-                Get Started Free
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-
-              <Link
-                className="group bg-background text-content-primary inline-flex w-auto items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-98 sm:w-auto"
-                href="/react/docs/components"
-              >
-                Browse Components
-              </Link>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
+            <Link
+              className="bg-primary text-on-primary hover:bg-primary/90 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold transition-colors"
+              href={ROUTES.docs.start}
+            >
+              Get started
+              <ArrowRight className="size-4 shrink-0" />
+            </Link>
 
             <a
               aria-label="Explore IdeasUI packages on npm"
-              className="group bg-surface-subtle/90 text-content-secondary hover:bg-surface-muted hover:text-content-primary shadow-surface/5 mt-6 inline-flex items-center gap-2.5 rounded-xl px-4 py-2 text-xs font-semibold shadow-2xs transition-all duration-200 hover:shadow-sm active:scale-98 sm:mt-8"
+              className="bg-background border-border-base text-content-primary hover:bg-surface inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border px-6 py-2.5 text-sm font-semibold transition-colors"
               href="https://www.npmjs.com/search?q=ideasui"
               rel="noopener noreferrer"
               target="_blank"
             >
-              <span className="text-xs font-medium">Explore NPM packages</span>
-              <ExternalLink className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Packages on npm
+              <ExternalLink className="size-4 shrink-0" />
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

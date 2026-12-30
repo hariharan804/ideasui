@@ -10,6 +10,7 @@ export type GitHubButtonVariant = 'badge' | 'button' | 'outline' | 'ghost';
 interface GitHubButtonProperties {
   readonly repo?: string;
   readonly starCount?: number;
+  readonly showStarCount?: boolean;
   readonly variant?: GitHubButtonVariant;
   readonly showText?: boolean;
   readonly className?: string;
@@ -37,6 +38,7 @@ const VARIANT_STYLES: Record<GitHubButtonVariant, string> = {
 export function GitHubButton({
   repo = 'ideas2logic-lab/ideasui',
   starCount,
+  showStarCount = false,
   variant = 'badge',
   showText = true,
   className,
@@ -44,7 +46,7 @@ export function GitHubButton({
   const [stars, setStars] = useState<number | null>(starCount ?? null);
 
   useEffect(() => {
-    if (starCount !== undefined) return;
+    if (!showStarCount || starCount !== undefined) return;
 
     let isMounted = true;
 
@@ -75,15 +77,15 @@ export function GitHubButton({
     return () => {
       isMounted = false;
     };
-  }, [repo, starCount]);
+  }, [repo, showStarCount, starCount]);
 
   const isButton = variant === 'button';
 
   return (
     <a
-      aria-label="GitHub Repository"
+      aria-label="GitHub repository"
       className={cn(
-        'group inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap backdrop-blur-md transition-all active:scale-95',
+        'group inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap backdrop-blur-md transition-colors',
         VARIANT_STYLES[variant],
         className,
       )}
@@ -97,28 +99,25 @@ export function GitHubButton({
         });
       }}
     >
-      <Github
-        className={cn(
-          'shrink-0 transition-transform duration-200 group-hover:scale-110',
-          isButton ? 'size-4.5' : 'size-4',
-        )}
-      />
+      <Github className={cn('shrink-0', isButton ? 'size-4.5' : 'size-4')} />
       <span
         className={cn(
           'font-semibold tracking-tight whitespace-nowrap',
           showText ? 'inline' : 'hidden sm:inline',
         )}
       >
-        Star on GitHub
+        GitHub
       </span>
-      <span
-        className={cn(
-          'text-content-secondary bg-surface-muted min-size-1 shrink-0 rounded-full font-bold whitespace-nowrap',
-          isButton ? 'ml-1.5 px-2.5 py-0.5 text-xs' : 'ml-0.5 px-2 py-0.5 text-[11px] sm:ml-1',
-        )}
-      >
-        {stars && stars > 0 ? formatStars(stars) : '0'}
-      </span>
+      {showStarCount && stars !== null && stars > 0 ? (
+        <span
+          className={cn(
+            'text-content-secondary bg-surface-muted min-size-1 shrink-0 rounded-full font-bold whitespace-nowrap',
+            isButton ? 'ml-1.5 px-2.5 py-0.5 text-xs' : 'ml-0.5 px-2 py-0.5 text-[11px] sm:ml-1',
+          )}
+        >
+          {formatStars(stars)}
+        </span>
+      ) : null}
     </a>
   );
 }

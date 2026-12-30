@@ -1,0 +1,150 @@
+---
+title: Calendar
+description: Standalone interactive Calendar powered by @ideasui/date-core with month, week, year, and decade views, ISO week numbers, event indicators, custom day rendering, and RTL support.
+category: data-display
+links:
+  npm: true
+  source: calendar/src/calendar.tsx
+  recipe: core/theme/src/recipes/calendar/calendar.ts
+  storybook: Data Display/Calendar
+---
+
+<QuickNav
+  items={[
+    {
+      title: 'Installation',
+      description: 'Install @ideasui/calendar or @ideasui/react.',
+      href: '#installation',
+    },
+    { title: 'Import', description: 'Named exports and date helpers.', href: '#import' },
+    {
+      title: 'Usage',
+      description: 'Controlled single-date selection with deselect.',
+      href: '#usage',
+    },
+    {
+      title: 'Variants',
+      description: 'bordered, surface, shadow, and flat containers.',
+      href: '#variants',
+    },
+    {
+      title: 'Sizes',
+      description: 'Compact sm, default md, and spacious lg presets.',
+      href: '#sizes',
+    },
+    {
+      title: 'Views & Drill-Down',
+      description: 'Switch between month, week, year, and decade views.',
+      href: '#views-drill-down',
+    },
+    {
+      title: 'Constraints',
+      description: 'minValue, maxValue, unavailable dates, and holidays.',
+      href: '#constraints',
+    },
+    {
+      title: 'Events',
+      description: 'Inline event dots and fixed-height event details bar.',
+      href: '#events',
+    },
+    {
+      title: 'Custom Day Cells',
+      description: 'Render nightly prices or custom badges per day.',
+      href: '#custom-day-cells',
+    },
+    {
+      title: 'Week Numbers',
+      description: 'ISO week numbers with Monday-first alignment.',
+      href: '#week-numbers',
+    },
+    {
+      title: 'RTL Support',
+      description: 'Logical layout mirroring and localized Arabic calendar.',
+      href: '#rtl-support',
+    },
+    {
+      title: 'Accessibility',
+      description: 'ARIA grid roles, focus management, and keyboard support.',
+      href: '#accessibility',
+    },
+    {
+      title: 'Standalone CSS',
+      description: 'Framework-agnostic BEM CSS bundle.',
+      href: '#standalone-css',
+    },
+    {
+      title: 'API Reference',
+      description: 'Complete TypeScript props for Calendar.',
+      href: '#api-reference',
+    },
+  ]}
+/>
+
+## Installation
+
+<InstallTabs pkg="@ideasui/calendar" />
+
+## Import
+
+```tsx
+import { Calendar, fromISODate, toISODate, formatDateValue } from '@ideasui/react';
+```
+
+## Usage
+
+<Preview name="calendar-default" />
+
+## Variants
+
+<Preview name="calendar-variants" />
+
+## Sizes
+
+<Preview name="calendar-sizes" />
+
+## Views & Drill-Down
+
+Click the header title (e.g. **December 2026**) to drill up to **year** and **decade** views, or toggle **Month / Week** using the built-in switcher.
+
+<Preview name="calendar-views" />
+
+## Constraints
+
+<Preview name="calendar-constraints" />
+
+## Events
+
+Event previews render inside a fixed-height bar (`eventBar`) so hovering or tapping highlighted dates never causes layout shift or flicker.
+
+<Preview name="calendar-events" />
+
+## Custom Day Cells
+
+<Preview name="calendar-custom-day" />
+
+## Week Numbers
+
+<Preview name="calendar-week-numbers" />
+
+## RTL Support
+
+<Preview name="calendar-rtl" />
+
+## Accessibility
+
+- Uses semantic `role="grid"`, `role="row"`, `role="gridcell"`, and `role="rowheader"` (for ISO week numbers).
+- Exposes `aria-current="date"` on today, `aria-pressed` on selectable day/period cells, and `aria-live="polite"` on the event details bar.
+- Supports `classNames` and `slotProps` overrides on every structural slot.
+- Zero `vitest-axe` violations in automated tests.
+
+## Standalone CSS
+
+<StandaloneCSS componentName="calendar" />
+
+### BEM CSS Classes
+
+<BEMReferenceViewer componentName="calendar" />
+
+## API Reference
+
+<APIReferenceViewer componentName="calendar" />

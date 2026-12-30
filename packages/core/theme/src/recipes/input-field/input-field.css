@@ -273,19 +273,19 @@
 
 /* Wrapper Variants */
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--outline {
-  @apply border-border-strong bg-background hover:border-border-strong focus-within:ring-border-focus rounded-md border focus-within:ring-1;
+  @apply border-border-base bg-surface hover:border-border-focus/60 focus-within:border-border-focus focus-within:ring-border-focus/20 rounded-xl border shadow-xs focus-within:ring-2;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--filled {
-  @apply bg-surface-subtle hover:bg-surface focus-within:ring-border-focus rounded-md border border-transparent focus-within:ring-1;
+  @apply bg-surface-subtle hover:bg-surface-muted/80 focus-within:border-border-focus focus-within:bg-surface focus-within:ring-border-focus/20 rounded-xl border border-transparent focus-within:ring-2;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--flushed {
-  @apply border-border-strong hover:border-border-strong focus-within:border-b-border-focus rounded-none border-b bg-transparent focus-within:ring-0;
+  @apply border-border-base hover:border-border-focus/60 focus-within:border-b-border-focus rounded-none border-0 border-b bg-transparent focus-within:ring-0;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--unstyled {
   @apply border-none bg-transparent focus-within:ring-0;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--shadow {
-  @apply border-border-subtle/60 bg-background hover:border-border-strong focus-within:border-border-focus focus-within:ring-border-focus rounded-md border shadow-xs transition-all duration-200 focus-within:shadow-md focus-within:ring-1 hover:shadow-sm;
+  @apply border-border-base bg-surface hover:border-border-focus/60 focus-within:border-border-focus focus-within:ring-border-focus/20 rounded-xl border shadow-sm transition-all duration-200 focus-within:ring-2 hover:shadow-md;
 }
 
 /* Shadow Scale Classes */
@@ -311,7 +311,7 @@
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--focused.ideasui-input-field__wrapper--outline,
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--focused.ideasui-input-field__wrapper--filled,
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--focused.ideasui-input-field__wrapper--shadow {
-  @apply ring-border-focus ring-1;
+  @apply border-border-focus ring-border-focus/20 ring-2;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--focused.ideasui-input-field__wrapper--flushed {
   @apply border-b-border-focus ring-0;
@@ -334,11 +334,12 @@
 /* Wrapper Invalid States */
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--invalid,
 .ideasui-input-field--invalid .ideasui-input-field__wrapper--outline,
-.ideasui-input-field--invalid .ideasui-input-field__wrapper--filled {
-  @apply border-danger focus-within:ring-danger;
+.ideasui-input-field--invalid .ideasui-input-field__wrapper--filled,
+.ideasui-input-field--invalid .ideasui-input-field__wrapper--shadow {
+  @apply border-border-danger focus-within:border-border-danger focus-within:ring-danger/20;
 }
 .ideasui-input-field--invalid .ideasui-input-field__wrapper--flushed {
-  @apply border-b-danger focus-within:border-b-danger focus-within:ring-0;
+  @apply border-b-border-danger focus-within:border-b-border-danger focus-within:ring-0;
 }
 
 /* Wrapper Disabled State */

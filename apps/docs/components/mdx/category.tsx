@@ -21,6 +21,7 @@ const COMPONENT_GROUPS = [
       'checkbox',
       'checkbox-group',
       'date-picker',
+      'date-range-picker',
       'description',
       'error-message',
       'file-upload',
@@ -37,6 +38,7 @@ const COMPONENT_GROUPS = [
       'textfield',
       'textarea',
       'time-picker',
+      'time-clock-picker',
     ],
   },
   {
@@ -47,7 +49,7 @@ const COMPONENT_GROUPS = [
   {
     category: 'DataDisplay',
     title: 'Data Display',
-    components: ['table', 'empty-state'],
+    components: ['table', 'calendar', 'range-calendar', 'time-clock', 'empty-state'],
   },
   {
     category: 'Typography',

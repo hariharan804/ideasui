@@ -1,0 +1,93 @@
+@layer components {
+  .ideasui-range-calendar {
+    @apply text-content-primary inline-flex max-w-full flex-col gap-3 rounded-2xl;
+  }
+
+  .ideasui-range-calendar--bordered {
+    @apply border-border-base bg-surface border p-4 shadow-xs;
+  }
+
+  .ideasui-range-calendar--surface {
+    @apply bg-surface-subtle p-4;
+  }
+
+  .ideasui-range-calendar--shadow {
+    @apply border-border-base/60 bg-surface border p-4 shadow-lg;
+  }
+
+  .ideasui-range-calendar--flat {
+    @apply bg-transparent p-0;
+  }
+
+  .ideasui-range-calendar__header {
+    @apply relative flex items-center justify-between gap-2;
+  }
+
+  .ideasui-range-calendar__titles {
+    @apply grid flex-1 gap-6 text-center;
+  }
+
+  .ideasui-range-calendar__title {
+    @apply text-content-primary text-sm font-semibold tracking-tight select-none;
+  }
+
+  .ideasui-range-calendar__nav-button {
+    @apply border-border-base bg-surface text-content-secondary inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors;
+  }
+
+  .ideasui-range-calendar__months {
+    @apply grid gap-6;
+  }
+
+  .ideasui-range-calendar__month {
+    @apply flex min-w-[252px] flex-col gap-1.5;
+  }
+
+  .ideasui-range-calendar__weekdays {
+    @apply grid grid-cols-7 items-center;
+  }
+
+  .ideasui-range-calendar__weekday {
+    @apply text-content-muted h-7 text-center text-[11px] font-semibold tracking-wide uppercase select-none;
+  }
+
+  .ideasui-range-calendar__grid {
+    @apply grid grid-cols-7 gap-y-1;
+  }
+
+  .ideasui-range-calendar__cell {
+    @apply relative flex h-9 w-full cursor-pointer items-center justify-center rounded-lg text-sm font-medium transition-colors select-none;
+  }
+
+  .ideasui-range-calendar__cell[data-in-range='true'] {
+    @apply bg-primary-subtle text-primary rounded-none;
+  }
+
+  .ideasui-range-calendar__cell[data-preview='true'] {
+    @apply bg-primary-subtle/70 text-primary rounded-none;
+  }
+
+  .ideasui-range-calendar__cell[data-range-start='true'] {
+    @apply bg-primary text-on-primary rounded-s-lg rounded-e-none font-semibold;
+  }
+
+  .ideasui-range-calendar__cell[data-range-end='true'] {
+    @apply bg-primary text-on-primary rounded-s-none rounded-e-lg font-semibold;
+  }
+
+  .ideasui-range-calendar__cell[data-range-single='true'] {
+    @apply bg-primary text-on-primary rounded-lg font-semibold;
+  }
+
+  .ideasui-range-calendar__footer {
+    @apply border-border-base flex items-center justify-between gap-2 border-t pt-2.5 text-xs;
+  }
+
+  .ideasui-range-calendar__status {
+    @apply text-content-secondary font-medium;
+  }
+
+  .ideasui-range-calendar__clear-button {
+    @apply text-primary cursor-pointer font-semibold transition-colors;
+  }
+}

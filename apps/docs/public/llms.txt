@@ -13,5 +13,5 @@
 - [Dark Mode Integration](https://ideasui.com/react/docs/start/dark-mode): Configuring dynamic light and dark themes.
 
 ## Components
-- [Button Component](https://ideasui.com/react/docs/components/button): Interactive button with tv() recipes, variants, sizes, and accessibility specs.
-- [Button Group](https://ideasui.com/react/docs/components/button-group): Connected button layouts and split-button menus.
+- [All Components](https://ideasui.com/react/docs/components): Browse all 45 documented React components with live previews, API tables, and standalone CSS guides.
+- [Full Documentation Index](https://ideasui.com/llms-full.txt): Complete LLM-friendly reference of IdeasUI docs.

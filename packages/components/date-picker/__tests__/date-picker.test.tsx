@@ -65,6 +65,63 @@ describe('DatePicker', () => {
     expect(screen.getByRole('button', { name: '2025' })).toBeInTheDocument();
   });
 
+  it('supports pickerMode variants, iconPosition, fullWidth, and day tooltip', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    render(
+      <div>
+        <DatePicker
+          defaultValue="2026-04-01"
+          fullWidth={false}
+          iconPosition="start"
+          label="Billing month"
+          pickerMode="month-year"
+        />
+        <DatePicker
+          defaultValue="2026-01-15"
+          isClearable={false}
+          label="Billing day"
+          pickerMode="day"
+          onChange={onChange}
+        />
+        <DatePicker
+          defaultValue="2026-12-12"
+          getDayTooltip={(cell) => (cell.key === '2026-12-12' ? 'Release day' : null)}
+          label="Events"
+          shouldCloseOnSelect={false}
+        />
+      </div>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Billing month' })).toHaveAttribute(
+      'data-icon-position',
+      'start',
+    );
+    // Only the two clearable pickers ("Billing month" & "Events") render a clear button.
+    expect(screen.getAllByRole('button', { name: 'Clear date' })).toHaveLength(2);
+
+    await user.click(screen.getByRole('button', { name: 'Billing day' }));
+    await user.click(screen.getByRole('button', { name: '31' }));
+    expect(onChange).toHaveBeenCalledWith(new CalendarDate(2026, 1, 31));
+
+    await user.click(screen.getByRole('button', { name: 'Events' }));
+    await user.click(screen.getByRole('button', { name: '2026-12-12' }));
+    expect(screen.getByText('Release day')).toBeInTheDocument();
+  });
+
+  it('supports typing and pasting dates when allowInput is true', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+
+    render(<DatePicker allowInput label="Typed date" onChange={onChange} />);
+
+    const input = screen.getByRole('textbox', { name: 'Typed date' });
+
+    await user.type(input, '12/28/2026{Enter}');
+    expect(onChange).toHaveBeenCalledWith(new CalendarDate(2026, 12, 28));
+  });
+
   it('has zero accessibility violations', async () => {
     const { container } = render(
       <div>

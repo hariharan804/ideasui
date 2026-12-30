@@ -1,0 +1,34 @@
+# Dependencies & build artifacts
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+apps/storybook/storybook-static
+out
+coverage
+
+# Git & editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Local environment & logs (never bake secrets into Docker images)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Test outputs
+playwright-report
+test-results
+blob-report
+
+# OS files
+.DS_Store
+Thumbs.db
