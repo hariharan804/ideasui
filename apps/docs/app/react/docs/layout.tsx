@@ -4,6 +4,7 @@ import { Rocket, Blocks, History } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 
 import { DocsLayout } from '@/components/layout/docs-layout';
+import { SidebarQuickLinks } from '@/components/layout/docs-layout/sidebar-quick-links';
 import { reactPageTree } from '@/lib/source';
 import { baseOptions } from '@/components/layout/layout.config';
 
@@ -31,6 +32,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
         links: [],
       }}
       sidebar={{
+        beforeTree: <SidebarQuickLinks />,
         collapsible: false,
         defaultOpenLevel: 0,
         tabs: [

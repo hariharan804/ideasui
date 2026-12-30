@@ -28,7 +28,7 @@ const NAV_LINKS: readonly NavLink[] = [
 /** Clean minimal landing footer using >= 13px text. */
 export function LandingFooter() {
   return (
-    <footer className="border-border-base bg-background border-t py-10 text-[13px] max-sm:py-8">
+    <footer className="border-border-base/60 bg-background border-t py-10 text-[13px] max-sm:py-8">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-6 max-md:flex-col max-sm:px-4">
         <div className="flex flex-wrap items-center justify-center gap-2.5">
           <Logo showVersion={false} size="md" />

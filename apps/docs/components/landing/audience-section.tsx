@@ -154,7 +154,7 @@ function DevelopersPanel() {
         </Link>
       </div>
 
-      <div className="bg-surface border-border-base col-span-7 overflow-hidden rounded-2xl border max-lg:col-span-1">
+      <div className="bg-surface-subtle/70 border-border-base/60 col-span-7 overflow-hidden rounded-3xl border max-lg:col-span-1 max-sm:rounded-2xl">
         <div className="bg-surface-subtle border-border-base flex items-center justify-between border-b px-4 py-2.5">
           <span className="text-content-secondary font-mono text-[13px] font-medium">
             release-schedule.tsx
@@ -222,7 +222,7 @@ function DesignersPanel() {
         </Link>
       </div>
 
-      <div className="bg-surface border-border-base col-span-7 overflow-hidden rounded-2xl border max-lg:col-span-1">
+      <div className="bg-surface-subtle/70 border-border-base/60 col-span-7 overflow-hidden rounded-3xl border max-lg:col-span-1 max-sm:rounded-2xl">
         <div className="bg-surface-subtle border-border-base border-b px-5 py-3">
           <span className="text-content-primary text-[13px] font-semibold">
             Semantic token mapping
@@ -285,7 +285,7 @@ function OrganizationsPanel() {
         ].map((item) => (
           <div
             key={item.label}
-            className="bg-surface border-border-base rounded-2xl border p-4 text-start"
+            className="bg-surface-subtle/70 border-border-base/60 rounded-3xl border p-5 text-start max-sm:rounded-2xl"
           >
             <div className="text-content-secondary text-[13px]">{item.label}</div>
             <div className="text-content-primary mt-1 text-sm font-semibold">{item.value}</div>
@@ -317,7 +317,7 @@ function MakersPanel() {
         </Link>
       </div>
 
-      <div className="bg-surface border-border-base col-span-6 rounded-2xl border p-5 max-lg:col-span-1">
+      <div className="bg-surface-subtle/70 border-border-base/60 col-span-6 rounded-3xl border p-6 max-lg:col-span-1 max-sm:rounded-2xl">
         <ul className="text-content-secondary flex flex-col gap-3 text-sm">
           {[
             'Install one command and start importing components right away',
@@ -343,19 +343,17 @@ export function AudienceSection() {
   return (
     <LazyMotion features={domMax}>
       <MotionConfig reducedMotion="user">
-        <section
-          className="border-border-base bg-surface-subtle/50 border-y py-20 max-lg:py-16 max-sm:py-12"
-          id="audiences"
-        >
+        <section className="bg-background py-24 max-lg:py-18 max-sm:py-14" id="audiences">
           <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
-            <div className="mb-8 max-w-2xl">
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-8 max-md:flex-col max-md:items-start">
               <h2
-                className="text-content-primary font-bold tracking-[-0.025em] text-balance"
-                style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
+                className="font-bold tracking-[-0.035em] text-balance"
+                style={{ fontSize: 'clamp(2rem, 1.35rem + 2.2vw, 3.25rem)', lineHeight: 1.06 }}
               >
-                Built for how teams ship
+                <span className="hero-ink block">Built for</span>
+                <span className="text-content-tertiary block">how teams ship.</span>
               </h2>
-              <p className="text-content-secondary mt-2.5 text-base leading-relaxed text-pretty max-sm:text-sm">
+              <p className="text-content-secondary max-w-[38ch] text-[15px] leading-relaxed text-pretty max-sm:text-sm">
                 Pick your perspective to see how IdeasUI helps you design, build, and ship faster.
               </p>
             </div>

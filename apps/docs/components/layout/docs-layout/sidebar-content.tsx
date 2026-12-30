@@ -29,6 +29,7 @@ import { LinkItem } from '@/components/docs-ui/link-item';
 export interface SidebarContentProperties {
   sidebarProps: {
     banner?: ReactNode | FC<ComponentProps<'div'>>;
+    beforeTree?: ReactNode;
     footer?: ReactNode | FC<ComponentProps<'div'>>;
     collapsible?: boolean;
     components?: Record<string, FC>;
@@ -136,7 +137,7 @@ export function SidebarContent({
   i18n,
   themeSwitch,
 }: Readonly<SidebarContentProperties>) {
-  const { banner, collapsible = true, components, footer, ...rest } = sidebarProps;
+  const { banner, beforeTree, collapsible = true, components, footer, ...rest } = sidebarProps;
   const navMode = nav.mode ?? 'auto';
   const iconLinks = useMemo(
     () =>
@@ -167,6 +168,8 @@ export function SidebarContent({
           item={item}
         />
       ))}
+
+      {beforeTree}
 
       <SidebarPageTree {...components} />
     </SidebarViewport>

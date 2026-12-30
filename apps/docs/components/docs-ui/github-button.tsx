@@ -13,6 +13,7 @@ interface GitHubButtonProperties {
   readonly showStarCount?: boolean;
   readonly variant?: GitHubButtonVariant;
   readonly showText?: boolean;
+  readonly iconOnly?: boolean;
   readonly className?: string;
 }
 
@@ -32,7 +33,7 @@ const VARIANT_STYLES: Record<GitHubButtonVariant, string> = {
   outline:
     'h-8 rounded-full px-2.5 sm:px-3.5 text-xs font-medium border border-border bg-transparent hover:bg-surface-muted text-content-secondary hover:text-content-primary',
   ghost:
-    'h-8 rounded-full px-2.5 sm:px-3.5 text-xs font-medium bg-background text-content-tertiary hover:text-content-primary',
+    'h-8 rounded-full px-2.5 text-xs font-medium bg-transparent hover:bg-surface-muted text-content-secondary hover:text-content-primary',
 };
 
 export function GitHubButton({
@@ -41,6 +42,7 @@ export function GitHubButton({
   showStarCount = false,
   variant = 'badge',
   showText = true,
+  iconOnly = false,
   className,
 }: GitHubButtonProperties) {
   const [stars, setStars] = useState<number | null>(starCount ?? null);
@@ -100,14 +102,16 @@ export function GitHubButton({
       }}
     >
       <Github className={cn('shrink-0', isButton ? 'size-4.5' : 'size-4')} />
-      <span
-        className={cn(
-          'font-semibold tracking-tight whitespace-nowrap',
-          showText ? 'inline' : 'hidden sm:inline',
-        )}
-      >
-        GitHub
-      </span>
+      {iconOnly ? null : (
+        <span
+          className={cn(
+            'font-semibold tracking-tight whitespace-nowrap',
+            showText ? 'inline' : 'hidden sm:inline',
+          )}
+        >
+          GitHub
+        </span>
+      )}
       {showStarCount && stars !== null && stars > 0 ? (
         <span
           className={cn(
