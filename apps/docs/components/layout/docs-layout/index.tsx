@@ -42,6 +42,7 @@ interface SidebarOptions
     ComponentProps<'aside'>,
     Pick<ComponentProps<typeof Sidebar>, 'defaultOpenLevel' | 'prefetch'> {
   components?: Record<string, FC>;
+  beforeTree?: ReactNode;
   tabs?: SidebarTabWithProps[] | GetSidebarTabsOptions | false;
   headerTabsProps?: LayoutHeaderTabsProperties;
   banner?: ReactNode | FC<ComponentProps<'div'>>;

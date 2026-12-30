@@ -125,7 +125,7 @@ export function DynamicSearchToggle({
       type="button"
       {...properties}
       className={cn(
-        'group bg-surface-muted text-content-secondary hover:text-content-primary inline-flex h-8 w-full max-w-[320px] items-center gap-2 rounded-full px-3 text-xs font-medium backdrop-blur-md transition-all duration-200 select-none hover:scale-105 sm:text-sm',
+        'group bg-surface-muted text-content-secondary hover:text-content-primary inline-flex h-8 w-full max-w-[320px] cursor-pointer items-center gap-2 rounded-full px-3 text-xs font-medium backdrop-blur-md transition-colors duration-150 select-none sm:text-[13px]',
         properties.className,
       )}
       onClick={() => {

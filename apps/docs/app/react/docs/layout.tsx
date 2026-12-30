@@ -4,6 +4,7 @@ import { Rocket, Blocks, History } from 'lucide-react';
 import { ROUTES } from '@/config/routes';
 
 import { DocsLayout } from '@/components/layout/docs-layout';
+import { SidebarQuickLinks } from '@/components/layout/docs-layout/sidebar-quick-links';
 import { reactPageTree } from '@/lib/source';
 import { baseOptions } from '@/components/layout/layout.config';
 
@@ -14,13 +15,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
       tree={reactPageTree}
       {...baseOptions}
       containerProps={{
-        className: 'relative selection:bg-primary/20 selection:text-primary',
-        children: (
-          <div className="pointer-events-none absolute inset-0 z-[-1] overflow-hidden">
-            <div className="bg-primary/5 absolute -top-[10%] -left-[10%] h-[40%] w-[40%] rounded-3xl blur-[120px]" />
-            <div className="bg-secondary/5 absolute top-[20%] -right-[10%] h-[35%] w-[35%] rounded-3xl blur-[100px]" />
-          </div>
-        ),
+        className: 'docs-scope relative selection:bg-primary/20 selection:text-primary',
       }}
       links={[]}
       nav={{
@@ -31,6 +26,7 @@ export default function Layout({ children }: Readonly<{ children: ReactNode }>) 
         links: [],
       }}
       sidebar={{
+        beforeTree: <SidebarQuickLinks />,
         collapsible: false,
         defaultOpenLevel: 0,
         tabs: [

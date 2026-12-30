@@ -8,7 +8,7 @@ export const ROUTES = {
   docs: {
     root: '/react/docs',
     start: '/react/docs/start',
-    installation: '/react/docs/start/installation',
+    installation: '/react/docs/start/quick-start',
     tokens: '/react/docs/start/tokens',
     darkMode: '/react/docs/start/dark-mode',
     components: '/react/docs/components',

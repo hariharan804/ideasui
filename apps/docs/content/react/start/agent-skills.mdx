@@ -1,0 +1,56 @@
+---
+title: Agent Skills
+description: Install the official IdeasUI consumer skill so AI coding agents use real APIs, semantic tokens, and accessible patterns automatically.
+---
+
+IdeasUI ships a ready-to-use consumer **Agent Skill** (`skills/ideasui/`) following the standard `SKILL.md` format with progressive-disclosure reference files.
+
+## What Is Included
+
+- **`SKILL.md`** — Package installation, Tailwind CSS v4 & standalone CSS setup, `ThemeScript` + `ThemeProvider` + `useTheme()`, semantic token rules, React Aria prop conventions, `classNames` / `slotProps` customization, and a runnable example.
+- **`references/components.md`** — Full catalog of all 45 documented components with exact slugs and standalone `@ideasui/<name>` package names.
+- **`references/theming.md`** — Allowed semantic OKLCH utility classes, custom brand triplet overrides, `useTheme()` API, and standalone CSS setup.
+
+## Installation
+
+### Using the `skills` CLI
+
+```bash
+npx skills add ideas2logic-lab/ideasui
+```
+
+### Manual Copy
+
+Download or copy `skills/ideasui/` from the [IdeasUI repository](https://github.com/ideas2logic-lab/ideasui/tree/main/skills/ideasui) into your agent's skill directory:
+
+| Tool                      | Destination                        |
+| ------------------------- | ---------------------------------- |
+| **Antigravity** (project) | `.agents/skills/ideasui/`          |
+| **Antigravity** (global)  | `~/.gemini/config/skills/ideasui/` |
+| **Claude Code**           | `.claude/skills/ideasui/`          |
+
+### Direct Raw URL
+
+For tools without local skill discovery, point your agent straight to:
+
+```text
+https://raw.githubusercontent.com/ideas2logic-lab/ideasui/main/skills/ideasui/SKILL.md
+```
+
+## Example Prompts
+
+Once installed, ask naturally:
+
+```text
+Build a team invite card using IdeasUI with InputField, Select, Button, and toast feedback.
+```
+
+```text
+Add light/dark theme switching with IdeasUI ThemeScript and ThemeProvider without hydration flicker.
+```
+
+## Related
+
+- [LLMs.txt](/react/docs/start/llms-txt) — Full docs index and per-component raw Markdown endpoints.
+- [AGENTS.md](/react/docs/start/agents-md) — Always-on repository guidelines for AI coding tools.
+- [DESIGN.md](/react/docs/start/design-md) — Token, typography, and layout spec for design-consistent output.

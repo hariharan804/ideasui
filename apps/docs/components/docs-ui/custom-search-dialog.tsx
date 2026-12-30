@@ -83,7 +83,7 @@ export function CustomSearchDialog({
         : [
             ['Button Component', '/react/docs/components/button'],
             ['Button Group', '/react/docs/components/button-group'],
-            ['Installation Guide', '/react/docs/start/installation'],
+            ['Quick Start Guide', '/react/docs/start/quick-start'],
             ['Design Tokens', '/react/docs/start/tokens'],
             ['Dark Mode Integration', '/react/docs/start/dark-mode'],
           ];

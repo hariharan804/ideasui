@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import type {
   CalendarDate,
   CalendarEvent,
@@ -12,6 +13,7 @@ import type {
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@ideasui/utils';
 import {
   Button,
   Calendar,
@@ -96,27 +98,34 @@ const LIVE_DEMOS: readonly ShowcaseMeta[] = [
   },
 ];
 
-function CardHeader({
+function ShowcaseCard({
   title,
-  description,
   href,
-}: Readonly<{ title: string; description: string; href: string }>) {
+  className,
+  children,
+}: Readonly<{ title: string; href: string; className?: string; children: ReactNode }>) {
   return (
-    <div className="mb-4 flex min-h-0 items-start justify-between gap-3 lg:min-h-[4.25rem]">
-      <div className="min-w-0">
-        <h3 className="text-content-primary text-lg font-semibold tracking-tight">{title}</h3>
-        <p className="text-content-secondary mt-1 text-[13px] leading-relaxed text-pretty">
-          {description}
-        </p>
+    <article
+      className={cn(
+        'bg-background border-border-base/60 flex min-w-0 flex-col rounded-3xl border p-2.5 shadow-[0_1px_2px_oklch(var(--ideasui-color-content-primary)/0.03)] max-sm:rounded-2xl max-sm:p-2',
+        className,
+      )}
+    >
+      <div className="bg-surface-subtle/80 flex min-w-0 flex-1 flex-col justify-between gap-3 rounded-2xl p-5 max-sm:rounded-xl max-sm:p-3.5">
+        {children}
       </div>
-      <Link
-        className="text-primary hover:text-primary/80 mt-0.5 inline-flex shrink-0 items-center gap-1 text-[13px] font-semibold whitespace-nowrap transition-colors"
-        href={href}
-      >
-        Docs
-        <ArrowRight className="size-3.5 shrink-0" />
-      </Link>
-    </div>
+
+      <div className="flex items-center justify-between gap-3 px-3 pt-3 pb-1.5">
+        <h3 className="text-content-primary text-[15px] font-semibold tracking-tight">{title}</h3>
+        <Link
+          className="text-content-secondary hover:text-primary inline-flex shrink-0 items-center gap-1 text-[13px] font-medium whitespace-nowrap transition-colors"
+          href={href}
+        >
+          Docs
+          <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+        </Link>
+      </div>
+    </article>
   );
 }
 
@@ -169,42 +178,42 @@ function LiveTableCard() {
   );
 
   return (
-    <article className="bg-surface border-border-base col-span-7 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <CardHeader
-        description="Sortable columns browsing package names and component categories."
-        href="/react/docs/components/table"
-        title="Table"
-      />
-      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
+    <ShowcaseCard
+      className="col-span-7 max-lg:col-span-1"
+      href="/react/docs/components/table"
+      title="Table"
+    >
+      <div className="bg-background min-w-0 flex-1 overflow-hidden rounded-2xl shadow-[0_6px_20px_-10px_oklch(var(--ideasui-color-content-primary)/0.08)]">
         <Table
           aria-label="Sample IdeasUI components table"
           classNames={{
+            wrapper: 'border-0 rounded-none',
             head: 'text-[13px] font-semibold max-sm:px-2',
             cell: 'text-[13px] max-sm:px-2',
           }}
           columns={columns}
-          radius="md"
+          radius="none"
           rows={sortedRows}
           size="sm"
           sortDescriptor={sort}
           variant="default"
           onSortChange={setSort}
         />
-
-        <p className="text-content-secondary hidden text-[13px] max-[419px]:block">
-          Swipe horizontally to view all columns.
-        </p>
-
-        <div className="border-border-base flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
-          <span className="text-content-secondary">
-            Showing {sortedRows.length} of {COMPONENT_COUNT} documented components
-          </span>
-          <span className="text-content-tertiary font-mono">
-            sort: {sort.column} ({sort.direction === 'ascending' ? 'asc' : 'desc'})
-          </span>
-        </div>
       </div>
-    </article>
+
+      <p className="text-content-secondary hidden text-[13px] max-[419px]:block">
+        Swipe horizontally to view all columns.
+      </p>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 pt-0.5 text-[13px]">
+        <span className="text-content-secondary">
+          {sortedRows.length} of {COMPONENT_COUNT} components
+        </span>
+        <span className="text-content-tertiary font-mono">
+          sort: {sort.column} ({sort.direction === 'ascending' ? 'asc' : 'desc'})
+        </span>
+      </div>
+    </ShowcaseCard>
   );
 }
 
@@ -213,40 +222,38 @@ function LiveCalendarCard() {
   const [eventNote, setEventNote] = useState<string>('Docs update · 2:00 PM');
 
   return (
-    <article className="bg-surface border-border-base col-span-5 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <CardHeader
-        description="Month grid with keyboard navigation and clickable event markers."
-        href="/react/docs/components/calendar"
-        title="Calendar"
-      />
-      <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col items-center justify-between gap-4 rounded-xl border p-4 max-sm:overflow-x-auto max-sm:p-3">
-        <div className="flex flex-1 items-center justify-center">
-          <Calendar
-            aria-label="Project schedule calendar"
-            classNames={{
-              weekday: 'text-content-secondary',
-              cell: 'data-[outside=true]:not-data-[selected=true]:text-content-secondary',
-              eventBar: '[&_.text-content-muted]:text-content-secondary',
-            }}
-            defaultFocusedDate="2026-12-16"
-            events={CALENDAR_EVENTS}
-            size="sm"
-            value={date}
-            variant="flat"
-            onChange={setDate}
-            onEventClick={(event) => {
-              setEventNote(event.meta ? `${event.title} · ${event.meta}` : event.title);
-            }}
-          />
-        </div>
-        <div className="border-border-base flex w-full flex-wrap items-center justify-between gap-2 border-t pt-3 text-[13px]">
-          <span className="text-content-primary font-mono font-medium tabular-nums">
-            {date ? toISODate(date) : 'Pick a date'}
-          </span>
-          <span className="text-content-secondary truncate">{eventNote}</span>
-        </div>
+    <ShowcaseCard
+      className="col-span-5 max-lg:col-span-1"
+      href="/react/docs/components/calendar"
+      title="Calendar"
+    >
+      <div className="bg-background flex flex-1 items-center justify-center rounded-2xl p-3 shadow-[0_6px_20px_-10px_oklch(var(--ideasui-color-content-primary)/0.08)] max-sm:overflow-x-auto max-sm:p-2">
+        <Calendar
+          aria-label="Project schedule calendar"
+          classNames={{
+            weekday: 'text-content-secondary',
+            cell: 'data-[outside=true]:not-data-[selected=true]:text-content-secondary',
+            eventBar: '[&_.text-content-muted]:text-content-secondary',
+          }}
+          defaultFocusedDate="2026-12-16"
+          events={CALENDAR_EVENTS}
+          size="sm"
+          value={date}
+          variant="flat"
+          onChange={setDate}
+          onEventClick={(event) => {
+            setEventNote(event.meta ? `${event.title} · ${event.meta}` : event.title);
+          }}
+        />
       </div>
-    </article>
+
+      <div className="flex w-full flex-wrap items-center justify-between gap-2 px-1 pt-0.5 text-[13px]">
+        <span className="text-content-primary font-mono font-medium tabular-nums">
+          {date ? toISODate(date) : 'Pick a date'}
+        </span>
+        <span className="text-content-secondary truncate">{eventNote}</span>
+      </div>
+    </ShowcaseCard>
   );
 }
 
@@ -269,17 +276,19 @@ function LiveFileUploadCard() {
   }
 
   return (
-    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <CardHeader
-        description="Type and size validation with instant feedback."
-        href="/react/docs/components/file-upload"
-        title="File upload"
-      />
-      <div className="flex flex-1 flex-col justify-between gap-4">
+    <ShowcaseCard
+      className="col-span-4 max-lg:col-span-1"
+      href="/react/docs/components/file-upload"
+      title="File upload"
+    >
+      <div className="bg-background flex flex-1 flex-col justify-center rounded-2xl p-4 shadow-[0_6px_20px_-10px_oklch(var(--ideasui-color-content-primary)/0.08)]">
         <FileUpload
           multiple
           accept="image/*,.pdf"
-          classNames={{ description: 'text-[13px]', label: 'text-[13px]' }}
+          classNames={{
+            description: 'text-content-secondary text-[13px]',
+            label: 'text-[13px]',
+          }}
           description="PNG, JPG, or PDF up to 5 MB."
           label="Attach design files"
           maxFiles={3}
@@ -288,11 +297,10 @@ function LiveFileUploadCard() {
           onFileReject={handleFileReject}
           onFilesChange={(files) => setFileCount(files.length)}
         />
-        <div className="border-border-base border-t pt-3 text-[13px]">
-          <p className="text-content-secondary">{fileStatusLabel}</p>
-        </div>
       </div>
-    </article>
+
+      <p className="text-content-secondary px-1 pt-0.5 text-[13px]">{fileStatusLabel}</p>
+    </ShowcaseCard>
   );
 }
 
@@ -300,21 +308,20 @@ function LiveModalCard() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <CardHeader
-        description="Accessible dialog with Escape close and focus return."
-        href="/react/docs/components/modal"
-        title="Modal"
-      />
-      <div className="flex flex-1 flex-col justify-between gap-4">
-        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-2 rounded-xl border p-4 text-[13px]">
-          <p className="text-content-primary font-medium">Keyboard behavior</p>
+    <ShowcaseCard
+      className="col-span-4 max-lg:col-span-1"
+      href="/react/docs/components/modal"
+      title="Modal"
+    >
+      <div className="bg-background flex flex-1 flex-col justify-between gap-5 rounded-2xl p-5 shadow-[0_6px_20px_-10px_oklch(var(--ideasui-color-content-primary)/0.08)]">
+        <div className="flex flex-col gap-1.5 text-[13px]">
+          <p className="text-content-primary text-sm font-semibold">Publish draft changes?</p>
           <p className="text-content-secondary leading-relaxed">
             Open the dialog, then press{' '}
-            <kbd className="bg-background border-border-base text-content-primary rounded border px-1.5 py-0.5 font-mono text-[13px]">
+            <kbd className="bg-surface-subtle border-border-base text-content-primary rounded border px-1.5 py-0.5 font-mono text-[13px]">
               Esc
             </kbd>{' '}
-            to close it and return focus to this button.
+            to close and return focus.
           </p>
         </div>
 
@@ -356,23 +363,22 @@ function LiveModalCard() {
           backdrop, and keyboard close behavior.
         </p>
       </Modal>
-    </article>
+    </ShowcaseCard>
   );
 }
 
 function LiveToastCard() {
   return (
-    <article className="bg-surface border-border-base col-span-4 flex min-w-0 flex-col rounded-2xl border p-6 transition-colors max-lg:col-span-1 max-sm:p-4">
-      <CardHeader
-        description="Stackable notifications from a single root Toaster."
-        href="/react/docs/components/toast"
-        title="Toast"
-      />
-      <div className="flex flex-1 flex-col justify-between gap-4">
-        <div className="bg-surface-subtle/60 border-border-base flex flex-1 flex-col justify-center gap-1.5 rounded-xl border p-4 text-[13px]">
-          <p className="text-content-primary font-medium">Live status feedback</p>
+    <ShowcaseCard
+      className="col-span-4 max-lg:col-span-1"
+      href="/react/docs/components/toast"
+      title="Toast"
+    >
+      <div className="bg-background flex flex-1 flex-col justify-between gap-4 rounded-2xl p-5 shadow-[0_6px_20px_-10px_oklch(var(--ideasui-color-content-primary)/0.08)]">
+        <div className="flex flex-col gap-1 text-[13px]">
+          <p className="text-content-primary text-sm font-semibold">Live status feedback</p>
           <p className="text-content-secondary leading-relaxed">
-            Click a trigger below to stack notifications in the bottom-right corner.
+            Trigger stackable notifications in the corner.
           </p>
         </div>
 
@@ -412,7 +418,7 @@ function LiveToastCard() {
           </Button>
         </div>
       </div>
-    </article>
+    </ShowcaseCard>
   );
 }
 
@@ -493,25 +499,27 @@ export function ComponentGallery() {
   const hasAnyLiveMatch = visibleDemoIds.size > 0;
 
   return (
-    <section className="py-20 max-lg:py-16 max-sm:py-12" id="gallery">
+    <section className="bg-surface-subtle py-24 max-lg:py-18 max-sm:py-14" id="gallery">
       <div className="mx-auto max-w-7xl px-6 max-sm:px-4">
-        {/* Header + live search */}
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 max-md:flex-col max-md:items-stretch max-sm:mb-8">
+        {/* Split editorial header + search */}
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-8 max-md:flex-col max-md:items-stretch max-sm:mb-8">
           <div className="max-w-xl">
             <h2
-              className="text-content-primary font-bold tracking-[-0.025em] text-balance"
-              style={{ fontSize: 'clamp(1.75rem, 1.35rem + 1.4vw, 2.4rem)', lineHeight: 1.12 }}
+              className="font-bold tracking-[-0.035em] text-balance"
+              style={{ fontSize: 'clamp(2rem, 1.35rem + 2.2vw, 3.25rem)', lineHeight: 1.06 }}
             >
-              Try real components
+              <span className="hero-ink block">Try real</span>
+              <span className="text-content-tertiary block">components.</span>
             </h2>
-            <p className="text-content-secondary mt-2.5 text-base leading-relaxed text-pretty max-sm:text-sm">
+          </div>
+
+          <div className="flex w-full max-w-sm flex-col gap-3 max-md:max-w-none">
+            <p className="text-content-secondary text-[15px] leading-relaxed text-pretty max-sm:text-sm">
               Interact with five core components below, or search across all {COMPONENT_COUNT}+
               documented components.
             </p>
-          </div>
-
-          <div className="flex w-full max-w-sm flex-col gap-2 max-md:max-w-none">
             <InputField
+              classNames={{ wrapper: 'bg-background rounded-full border-border-base/80' }}
               placeholder="Search Table, Calendar, Drawer..."
               slotProps={{ input: { 'aria-label': 'Search components' } }}
               startContent={<Search className="size-4" />}

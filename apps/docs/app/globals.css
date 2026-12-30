@@ -40,40 +40,229 @@ html.dark,
   color-scheme: dark;
 }
 
-/* Landing-page display headings use Bricolage Grotesque; colors inherit from @ideasui/theme */
-.landing-scope h1,
-.landing-scope h2,
-.landing-scope h3 {
+/* Landing & docs display headings use Bricolage Grotesque; colors inherit from @ideasui/theme */
+:is(.landing-scope, .docs-scope) {
+  /* Primary editorial ink (#1B1B2F in light mode; resolves to theme content-primary in dark mode) */
+  --hero-ink: 0.233 0.038 283;
+}
+
+/* Gently mix the active theme primary into gray backgrounds (updates live on theme switch) */
+:is(.landing-scope, .docs-scope),
+.landing-scope .team-preview-surface {
+  --landing-surface-subtle: color-mix(
+    in oklch,
+    oklch(var(--ideasui-color-surface-subtle)) 98%,
+    oklch(var(--ideasui-color-primary))
+  );
+  --landing-surface-muted: color-mix(
+    in oklch,
+    oklch(var(--ideasui-color-surface-muted)) 96%,
+    oklch(var(--ideasui-color-primary))
+  );
+}
+
+:is(.landing-scope, .docs-scope) :is(.bg-surface-subtle, .hover\:bg-surface-subtle:hover) {
+  background-color: var(--landing-surface-subtle);
+}
+
+:is(.landing-scope, .docs-scope) .bg-surface-subtle\/50 {
+  background-color: color-mix(in oklch, var(--landing-surface-subtle) 50%, transparent);
+}
+
+:is(.landing-scope, .docs-scope) .bg-surface-subtle\/60 {
+  background-color: color-mix(in oklch, var(--landing-surface-subtle) 60%, transparent);
+}
+
+:is(.landing-scope, .docs-scope) .bg-surface-subtle\/70 {
+  background-color: color-mix(in oklch, var(--landing-surface-subtle) 70%, transparent);
+}
+
+:is(.landing-scope, .docs-scope) .bg-surface-subtle\/80 {
+  background-color: color-mix(in oklch, var(--landing-surface-subtle) 80%, transparent);
+}
+
+:is(.landing-scope, .docs-scope) .bg-surface-subtle\/85 {
+  background-color: color-mix(in oklch, var(--landing-surface-subtle) 85%, transparent);
+}
+
+:is(.landing-scope, .docs-scope) :is(.bg-surface-muted, .hover\:bg-surface-muted:hover) {
+  background-color: var(--landing-surface-muted);
+}
+
+.dark :is(.landing-scope, .docs-scope),
+[data-theme='dark'] :is(.landing-scope, .docs-scope) {
+  --hero-ink: var(--ideasui-color-content-primary);
+}
+
+:is(.landing-scope, .docs-scope) .hero-ink {
+  color: oklch(var(--hero-ink));
+}
+
+:is(.landing-scope, .docs-scope) :is(h1, h2, h3) {
   font-family: var(--font-bricolage), var(--font-sans);
 }
 
-/* Smooth user-triggered transitions for the live Team Settings theme preview */
+/* Inline hero theme switch scaled proportionally to the headline */
+.landing-scope .hero-theme-switch .ideasui-switch__track {
+  height: 0.7em;
+  width: 1.3em;
+  border: 0;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1.5px oklch(var(--ideasui-color-border-strong) / 0.55);
+  background-color: var(--landing-surface-muted);
+}
+
+.landing-scope .hero-theme-switch[data-selected='true'] .ideasui-switch__track {
+  box-shadow: none;
+  background-color: oklch(var(--ideasui-color-primary));
+}
+
+.landing-scope .hero-theme-switch:hover:not([data-disabled='true']) .ideasui-switch__track {
+  transform: none;
+  scale: 1;
+}
+
+.landing-scope .hero-theme-switch .ideasui-switch__thumb {
+  height: 0.54em;
+  width: 0.54em;
+  inset-block-start: 50%;
+  inset-inline-start: 0.08em;
+  translate: 0 -50%;
+  transform: none;
+}
+
+.landing-scope .hero-theme-switch[data-selected='true'] .ideasui-switch__thumb {
+  translate: 0.6em -50%;
+  transform: none;
+  background-color: oklch(var(--ideasui-color-common-white));
+}
+
+.landing-scope .hero-theme-switch .ideasui-switch__thumb-icon {
+  padding: 0;
+}
+
+@keyframes hero-switch-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0.75);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .team-preview-surface :where(table, thead, tbody, tr, th, td, div, span, label, input, h2, p) {
-    transition-property: background-color, color, border-color, fill, stroke;
-    transition-duration: 220ms;
+  html.theme-switching,
+  html.theme-switching :where(body, header, main, section, h1, h2, h3, p, a, button, span, div) {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+    transition-duration: 360ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .team-preview-surface,
-  .team-preview-surface
-    :where(
-      [data-slot='table-wrapper'],
-      [data-slot='input-wrapper'],
-      [data-slot='trigger'],
-      .ideasui-btn,
-      .ideasui-chip,
-      button
-    ) {
-    transition-property: background-color, color, border-color, border-radius, box-shadow;
-    transition-duration: 220ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  .landing-scope .hero-theme-switch .ideasui-switch__track {
+    transition:
+      background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .team-preview-surface :where([data-slot='switch-thumb'], .ideasui-switch__thumb) {
-    transition-property: transform, background-color, box-shadow;
-    transition-duration: 180ms;
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  .landing-scope .hero-theme-switch .ideasui-switch__thumb {
+    transition:
+      translate 360ms cubic-bezier(0.34, 1.35, 0.64, 1),
+      background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .landing-scope .hero-theme-switch .ideasui-switch__thumb-icon svg {
+    animation: hero-switch-icon-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-scope .hero-theme-switch .ideasui-switch__track,
+  .landing-scope .hero-theme-switch .ideasui-switch__thumb,
+  .landing-scope .hero-theme-switch .ideasui-switch__thumb-icon svg {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Decorative illustrated faces — gentle fan-out on hover, respecting reduced motion */
+.landing-scope .hero-face--left {
+  transform: rotate(-8deg);
+}
+
+.landing-scope .hero-face--center {
+  transform: rotate(2deg);
+}
+
+.landing-scope .hero-face--right {
+  transform: rotate(8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-scope .hero-face {
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .landing-scope .hero-faces:hover .hero-face--left {
+    transform: translate(-0.16em, -0.04em) rotate(-13deg);
+  }
+
+  .landing-scope .hero-faces:hover .hero-face--center {
+    transform: translateY(-0.08em) rotate(0deg) scale(1.04);
+  }
+
+  .landing-scope .hero-faces:hover .hero-face--right {
+    transform: translate(0.16em, -0.04em) rotate(13deg);
+  }
+}
+
+/* Subtle hero entrance motion (respects reduced motion) */
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-scope .hero-enter {
+    animation: hero-enter-up 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .landing-scope .hero-enter-delay-1 {
+    animation-delay: 50ms;
+  }
+
+  .landing-scope .hero-enter-delay-2 {
+    animation-delay: 100ms;
+  }
+
+  .landing-scope .hero-enter-delay-3 {
+    animation-delay: 150ms;
+  }
+}
+
+/* New-row entry animation for the team demo (respects reduced motion) */
+@keyframes team-row-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-preview-surface [data-new-row='true'] {
+    animation: team-row-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 

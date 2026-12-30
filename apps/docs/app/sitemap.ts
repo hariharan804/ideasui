@@ -6,12 +6,16 @@ import { siteConfig } from '@/config/site';
 
 const DEFAULT_LAST_MODIFIED = new Date('2026-12-30T00:00:00Z');
 
-function getFileLastModified(relativePath: string): Date {
+function getAbsoluteLastModified(filePath: string): Date {
   try {
-    return statSync(path.join(process.cwd(), relativePath)).mtime;
+    return statSync(filePath).mtime;
   } catch {
     return DEFAULT_LAST_MODIFIED;
   }
+}
+
+function getFileLastModified(relativePath: string): Date {
+  return getAbsoluteLastModified(path.join(process.cwd(), relativePath));
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -41,10 +45,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const docPages: MetadataRoute.Sitemap = source.getPages().map((page) => {
     const slugPath = page.slugs.join('/');
+    const filePath = page.absolutePath || path.join(process.cwd(), 'content/react', page.path);
 
     return {
       url: `${baseUrl}/react/docs/${slugPath}`,
-      lastModified: getFileLastModified(`content/react/${slugPath}.mdx`),
+      lastModified: getAbsoluteLastModified(filePath),
       changeFrequency: 'weekly',
       priority: page.slugs.includes('components') ? 0.9 : 0.8,
     };

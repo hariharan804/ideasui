@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
-import { Bricolage_Grotesque, Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Geist_Mono, Inter } from 'next/font/google';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 
 import './globals.css';
@@ -8,7 +8,12 @@ import { Toaster } from '@ideasui/react';
 import { ThemeProvider, ThemeScript } from '@ideasui/theme';
 import { siteConfig } from '@/config/site';
 
-const inter = Inter({ subsets: ['latin'], display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
   weight: ['600', '700'],
@@ -95,7 +100,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       suppressHydrationWarning
-      className={`${inter.className} ${bricolageGrotesque.variable}`}
+      className={`${inter.className} ${inter.variable} ${geistMono.variable} ${bricolageGrotesque.variable}`}
       data-scroll-behavior="smooth"
       lang="en"
     >

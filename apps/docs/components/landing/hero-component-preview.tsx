@@ -1,22 +1,18 @@
 'use client';
 
-import type { CSSProperties, ReactNode, SyntheticEvent } from 'react';
-import type { TableColumnDef, TableRowData } from '@ideasui/react';
+import type { CSSProperties, SyntheticEvent } from 'react';
+import type { AvatarColor, TableColumnDef, TableRowData } from '@ideasui/react';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { domMax, LazyMotion, m, MotionConfig } from 'framer-motion';
-import { Avatar, Button, Chip, InputField, Select, Switch, Table, toast } from '@ideasui/react';
+import { useMemo, useRef, useState } from 'react';
+import { Avatar, Button, Chip, InputField, Select, Table, toast } from '@ideasui/react';
 import { useTheme } from '@ideasui/theme';
-import { Mail, Moon, RotateCcw, Sun } from 'lucide-react';
+import { Mail, Moon, RotateCcw, Sun, X } from 'lucide-react';
 import { cn } from '@ideasui/utils';
 
-const PILL_SPRING = { type: 'spring' as const, stiffness: 480, damping: 36, mass: 0.7 };
-const HEIGHT_EASE = [0.22, 1, 0.36, 1] as const;
-
-type DemoVariant = 'solid' | 'soft' | 'outline';
-type DemoColorId = 'indigo' | 'teal' | 'forest' | 'rose' | 'amber';
+type DemoColorId = 'indigo' | 'ocean' | 'emerald' | 'rose' | 'graphite';
 type DemoRadiusId = 'sharp' | 'soft' | 'rounded' | 'pill';
 type DemoMode = 'light' | 'dark';
+type MemberRole = 'Admin' | 'Editor' | 'Viewer';
 
 interface ColorOption {
   readonly id: DemoColorId;
@@ -26,15 +22,22 @@ interface ColorOption {
     readonly onPrimary: string;
     readonly subtle: string;
     readonly onSubtle: string;
-    readonly muted: string;
   };
   readonly dark: {
     readonly primary: string;
     readonly onPrimary: string;
     readonly subtle: string;
     readonly onSubtle: string;
-    readonly muted: string;
   };
+}
+
+interface TeamMemberRow extends TableRowData {
+  readonly id: string;
+  readonly name: string;
+  readonly email: string;
+  readonly role: MemberRole;
+  readonly status: 'Active' | 'Invited';
+  readonly avatarColor: AvatarColor;
 }
 
 const COLOR_OPTIONS: readonly ColorOption[] = [
@@ -46,86 +49,76 @@ const COLOR_OPTIONS: readonly ColorOption[] = [
       onPrimary: '1 0 0',
       subtle: '0.962 0.02 275.9',
       onSubtle: '0.36 0.19 275.9',
-      muted: '0.91 0.045 275.9',
     },
     dark: {
-      primary: '0.66 0.2 275.9',
+      primary: '0.68 0.19 275.9',
       onPrimary: '0.13 0.03 275.9',
       subtle: '0.21 0.055 275.9',
       onSubtle: '0.9 0.055 275.9',
-      muted: '0.29 0.075 275.9',
     },
   },
   {
-    id: 'teal',
-    label: 'Teal',
+    id: 'ocean',
+    label: 'Ocean',
     light: {
-      primary: '0.48 0.13 192',
+      primary: '0.5 0.175 245',
       onPrimary: '1 0 0',
-      subtle: '0.96 0.025 192',
-      onSubtle: '0.3 0.1 192',
-      muted: '0.91 0.045 192',
+      subtle: '0.96 0.024 245',
+      onSubtle: '0.32 0.12 245',
     },
     dark: {
-      primary: '0.68 0.13 192',
-      onPrimary: '0.13 0.03 192',
-      subtle: '0.21 0.045 192',
-      onSubtle: '0.9 0.05 192',
-      muted: '0.29 0.065 192',
+      primary: '0.7 0.16 242',
+      onPrimary: '0.13 0.03 245',
+      subtle: '0.21 0.05 245',
+      onSubtle: '0.9 0.05 245',
     },
   },
   {
-    id: 'forest',
-    label: 'Forest',
+    id: 'emerald',
+    label: 'Emerald',
     light: {
-      primary: '0.46 0.15 155',
+      primary: '0.49 0.145 166',
       onPrimary: '1 0 0',
-      subtle: '0.96 0.025 155',
-      onSubtle: '0.28 0.09 155',
-      muted: '0.91 0.045 155',
+      subtle: '0.96 0.024 166',
+      onSubtle: '0.3 0.095 166',
     },
     dark: {
-      primary: '0.66 0.15 155',
-      onPrimary: '0.13 0.03 155',
-      subtle: '0.21 0.045 155',
-      onSubtle: '0.89 0.055 155',
-      muted: '0.29 0.065 155',
+      primary: '0.72 0.145 166',
+      onPrimary: '0.13 0.03 166',
+      subtle: '0.21 0.045 166',
+      onSubtle: '0.9 0.05 166',
     },
   },
   {
     id: 'rose',
     label: 'Rose',
     light: {
-      primary: '0.52 0.2 15',
+      primary: '0.51 0.195 4',
       onPrimary: '1 0 0',
-      subtle: '0.965 0.025 15',
-      onSubtle: '0.34 0.15 15',
-      muted: '0.915 0.05 15',
+      subtle: '0.962 0.022 4',
+      onSubtle: '0.34 0.14 4',
     },
     dark: {
-      primary: '0.67 0.19 15',
-      onPrimary: '0.14 0.035 15',
-      subtle: '0.22 0.055 15',
-      onSubtle: '0.91 0.05 15',
-      muted: '0.3 0.075 15',
+      primary: '0.7 0.18 6',
+      onPrimary: '0.14 0.035 6',
+      subtle: '0.22 0.05 6',
+      onSubtle: '0.91 0.05 6',
     },
   },
   {
-    id: 'amber',
-    label: 'Amber',
+    id: 'graphite',
+    label: 'Graphite',
     light: {
-      primary: '0.7 0.165 68',
-      onPrimary: '0.16 0.04 68',
-      subtle: '0.968 0.032 68',
-      onSubtle: '0.33 0.12 68',
-      muted: '0.92 0.06 68',
+      primary: '0.24 0.018 265',
+      onPrimary: '1 0 0',
+      subtle: '0.955 0.008 265',
+      onSubtle: '0.2 0.015 265',
     },
     dark: {
-      primary: '0.77 0.16 72',
-      onPrimary: '0.15 0.04 72',
-      subtle: '0.23 0.05 72',
-      onSubtle: '0.92 0.065 72',
-      muted: '0.3 0.07 72',
+      primary: '0.9 0.01 265',
+      onPrimary: '0.14 0.018 265',
+      subtle: '0.24 0.015 265',
+      onSubtle: '0.92 0.01 265',
     },
   },
 ];
@@ -147,15 +140,15 @@ const ROLE_ITEMS = [
   { id: 'Admin', label: 'Admin' },
 ] as const;
 
-type MemberRole = 'Viewer' | 'Editor' | 'Admin';
+const AVATAR_CYCLE: readonly AvatarColor[] = ['danger', 'primary', 'success', 'warning'];
 
-interface TeamMemberRow extends TableRowData {
-  readonly id: string;
-  readonly name: string;
-  readonly email: string;
-  readonly role: MemberRole;
-  readonly status: 'Active' | 'Invited';
-}
+const AVATAR_TEXT_CLASS: Record<AvatarColor, string> = {
+  primary: 'text-[13px] text-on-primary-subtle',
+  neutral: 'text-[13px] text-on-neutral-subtle',
+  success: 'text-[13px] text-on-success-subtle',
+  warning: 'text-[13px] text-on-warning-subtle',
+  danger: 'text-[13px] text-on-danger-subtle',
+};
 
 const INITIAL_MEMBERS: readonly TeamMemberRow[] = [
   {
@@ -164,102 +157,55 @@ const INITIAL_MEMBERS: readonly TeamMemberRow[] = [
     email: 'hariharan@ideas2logic.com',
     role: 'Admin',
     status: 'Active',
+    avatarColor: 'primary',
   },
-  { id: 'm2', name: 'Lavanya', email: 'lavanya@ideas2logic.com', role: 'Editor', status: 'Active' },
+  {
+    id: 'm2',
+    name: 'Lavanya',
+    email: 'lavanya@ideas2logic.com',
+    role: 'Editor',
+    status: 'Active',
+    avatarColor: 'success',
+  },
   {
     id: 'm3',
     name: 'Yuvaraj',
     email: 'yuvaraj@ideas2logic.com',
     role: 'Viewer',
     status: 'Invited',
+    avatarColor: 'warning',
   },
 ];
 
-function getTableClassNames(variant: DemoVariant) {
-  const isSoft = variant === 'soft';
-  const isOutline = variant === 'outline';
-
-  let headerBg = 'bg-surface-subtle';
-  let headTone = 'border-b-border-base border-e-transparent text-content-secondary';
-  let cellTone = 'border-b-border-base border-e-transparent';
-
-  if (isSoft) {
-    headerBg = 'bg-primary-subtle';
-    headTone = 'border-b-primary/15 border-e-primary/20 text-on-primary-subtle';
-    cellTone = 'border-b-primary/15 border-e-transparent';
-  } else if (isOutline) {
-    headerBg = 'bg-surface';
-    headTone = 'border-b-border-base border-e-border-base text-content-primary';
-    cellTone = 'border-b-border-base border-e-border-base';
+function isValidEmail(email: string): boolean {
+  if (email.length > 254 || /\s/.test(email)) {
+    return false;
   }
 
-  return {
-    wrapper: cn('border', isSoft ? 'border-primary/25 bg-primary-subtle/40' : 'border-border-base'),
-    table: 'border-separate border-spacing-0',
-    header: headerBg,
-    body: 'bg-surface divide-y-0',
-    row: 'group',
-    head: cn('border-e border-b text-[13px] font-semibold last:border-e-0 max-sm:px-2', headTone),
-    cell: cn(
-      'border-e border-b text-[13px] last:border-e-0 group-last:border-b-0 max-sm:px-2',
-      cellTone,
-    ),
-  };
-}
+  const parts = email.split('@');
 
-function getRoleChipLabelClass(role: MemberRole, variant: DemoVariant): string {
-  if (variant !== 'soft') {
-    return 'text-[13px]';
+  if (parts.length !== 2) {
+    return false;
   }
 
-  return role === 'Admin'
-    ? 'text-[13px] text-on-primary-subtle'
-    : 'text-[13px] text-on-neutral-subtle';
-}
+  const [local, domain] = parts;
 
-function AnimatedTableHeight({ children }: Readonly<{ children: ReactNode }>) {
-  const measureRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState<number | 'auto'>('auto');
+  if (!local || !domain || domain.startsWith('.') || domain.endsWith('.')) {
+    return false;
+  }
 
-  useEffect(() => {
-    const node = measureRef.current;
-
-    if (!node || typeof ResizeObserver === 'undefined') {
-      return;
-    }
-
-    const observer = new ResizeObserver((entries) => {
-      const nextHeight = entries[0]?.borderBoxSize[0]?.blockSize ?? entries[0]?.contentRect.height;
-
-      if (typeof nextHeight === 'number' && nextHeight > 0) {
-        setHeight(Math.ceil(nextHeight));
-      }
-    });
-
-    observer.observe(node);
-
-    return () => observer.disconnect();
-  }, []);
+  const labels = domain.split('.');
 
   return (
-    <m.div
-      animate={{ height }}
-      className="-m-1 overflow-hidden"
-      initial={false}
-      transition={{ duration: 0.28, ease: HEIGHT_EASE }}
-    >
-      <div ref={measureRef} className="p-1">
-        {children}
-      </div>
-    </m.div>
+    labels.length >= 2 && labels.every((label) => label.length > 0) && labels.at(-1)!.length >= 2
   );
 }
 
 function deriveNameFromEmail(email: string): string {
-  const local = email.split('@')[0] ?? 'Member';
+  const local = email.split('@')[0] ?? 'Teammate';
 
   return local
-    .split(/[._-]+/)
+    .split(/[+._-]+/)
     .filter(Boolean)
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(' ');
@@ -281,33 +227,55 @@ function buildPreviewStyle(
     '--ideasui-color-on-primary': palette.onPrimary,
     '--ideasui-color-primary-subtle': palette.subtle,
     '--ideasui-color-on-primary-subtle': palette.onSubtle,
-    '--ideasui-color-primary-muted': palette.muted,
-    '--ideasui-color-on-primary-muted': palette.onSubtle,
     '--ideasui-color-border-focus': palette.primary,
     '--ideasui-radius': radiusValue,
   } as CSSProperties;
 }
 
+function StatusBadge({ status }: Readonly<{ status: TeamMemberRow['status'] }>) {
+  return (
+    <Chip
+      classNames={{
+        label:
+          status === 'Active'
+            ? 'text-[13px] text-on-success-subtle'
+            : 'text-[13px] text-on-warning-subtle',
+      }}
+      color={status === 'Active' ? 'success' : 'warning'}
+      size="sm"
+      variant="soft"
+    >
+      {status}
+    </Chip>
+  );
+}
+
 function InviteForm({
-  variant,
   onInvite,
-}: Readonly<{
-  variant: DemoVariant;
-  onInvite: (email: string, role: MemberRole) => void;
-}>) {
+}: Readonly<{ onInvite: (email: string, role: MemberRole) => void }>) {
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState<MemberRole>('Editor');
   const [emailError, setEmailError] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = inviteEmail.trim();
 
-    if (!trimmed || !trimmed.includes('@') || !trimmed.includes('.')) {
-      setEmailError('Enter a valid email address.');
+    if (!trimmed) {
+      setEmailError('Enter an email address, like teammate@example.com.');
+      inputRef.current?.focus();
 
       return;
     }
+
+    if (!isValidEmail(trimmed)) {
+      setEmailError('That does not look like a valid email. Try name@example.com.');
+      inputRef.current?.focus();
+
+      return;
+    }
+
     setEmailError(null);
     onInvite(trimmed, inviteRole);
     setInviteEmail('');
@@ -315,17 +283,19 @@ function InviteForm({
 
   return (
     <form
-      className="mb-5 grid grid-cols-12 items-start gap-2.5 max-sm:grid-cols-1"
+      noValidate
+      className="mb-4 grid grid-cols-12 items-start gap-2.5 max-sm:grid-cols-1"
       onSubmit={handleSubmit}
     >
       <div className="col-span-6 max-sm:col-span-1">
         <InputField
-          classNames={{ errorMessage: 'text-[13px]' }}
+          classNames={{ errorMessage: 'text-[13px] mt-1' }}
           errorMessage={emailError ?? undefined}
+          inputRef={inputRef}
           isInvalid={emailError !== null}
-          placeholder="hari@example.com"
+          placeholder="teammate@example.com"
           size="sm"
-          slotProps={{ input: { 'aria-label': 'Invite email address' } }}
+          slotProps={{ input: { 'aria-label': 'Invite email address', autoComplete: 'off' } }}
           startContent={<Mail className="size-4" />}
           type="email"
           value={inviteEmail}
@@ -355,14 +325,7 @@ function InviteForm({
       </div>
 
       <div className="col-span-3 max-sm:col-span-1">
-        <Button
-          fullWidth
-          className={cn('border', variant !== 'outline' && 'border-transparent')}
-          color="primary"
-          size="sm"
-          type="submit"
-          variant={variant}
-        >
+        <Button fullWidth color="primary" elevation="none" size="sm" type="submit" variant="solid">
           Invite
         </Button>
       </div>
@@ -370,175 +333,209 @@ function InviteForm({
   );
 }
 
-interface TeamSettingsCardProps {
-  readonly members: readonly TeamMemberRow[];
-  readonly highlightedId: string | null;
-  readonly variant: DemoVariant;
-  readonly mode: DemoMode;
-  readonly previewStyle: CSSProperties;
-  readonly onInvite: (email: string, role: MemberRole) => void;
+function MemberRowIdentity({ member, isNew }: Readonly<{ member: TeamMemberRow; isNew: boolean }>) {
+  return (
+    <div
+      className={cn(
+        '-mx-1.5 flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-0.5',
+        isNew && 'bg-primary-subtle/60',
+      )}
+      data-new-row={isNew ? 'true' : undefined}
+    >
+      <Avatar
+        className="shrink-0"
+        classNames={{ fallback: AVATAR_TEXT_CLASS[member.avatarColor] }}
+        color={member.avatarColor}
+        name={member.name}
+        size="sm"
+        variant="soft"
+      />
+      <div className="min-w-0">
+        <div className="text-content-primary truncate text-[13px] font-medium">{member.name}</div>
+        <div className="text-content-secondary truncate text-[13px]">{member.email}</div>
+      </div>
+    </div>
+  );
 }
 
-function TeamSettingsCard({
+interface TeamDemoCardProps {
+  readonly members: readonly TeamMemberRow[];
+  readonly newRowId: string | null;
+  readonly modeOverride: DemoMode | null;
+  readonly previewStyle: CSSProperties;
+  readonly onInvite: (email: string, role: MemberRole) => void;
+  readonly onRemove: (member: TeamMemberRow) => void;
+}
+
+function TeamDemoCard({
   members,
-  highlightedId,
-  variant,
-  mode,
+  newRowId,
+  modeOverride,
   previewStyle,
   onInvite,
-}: Readonly<TeamSettingsCardProps>) {
-  const [requireTwoStep, setRequireTwoStep] = useState(true);
-
+  onRemove,
+}: Readonly<TeamDemoCardProps>) {
   const columns: readonly TableColumnDef<TeamMemberRow>[] = useMemo(
     () => [
       {
         key: 'name',
         label: 'Member',
-        render: (row) => (
-          <div
-            className={cn(
-              '-mx-1.5 flex min-w-0 items-center gap-2.5 rounded-lg px-1.5 py-0.5 max-sm:gap-2',
-              row.id === highlightedId ? 'bg-primary-subtle/70' : 'bg-transparent',
-            )}
-          >
-            <Avatar
-              className="shrink-0 text-[13px] max-sm:hidden"
-              color="primary"
-              name={row.name}
-              size="sm"
-              variant="soft"
-            />
-            <div className="min-w-0">
-              <div className="text-content-primary truncate text-[13px] font-medium">
-                {row.name}
-              </div>
-              <div className="text-content-tertiary truncate text-[13px] max-sm:max-w-[130px]">
-                {row.email}
-              </div>
-            </div>
-          </div>
-        ),
+        render: (row) => <MemberRowIdentity isNew={row.id === newRowId} member={row} />,
       },
       {
         key: 'role',
         label: 'Role',
-        render: (row) => (
-          <Chip
-            classNames={{ label: getRoleChipLabelClass(row.role, variant) }}
-            color={row.role === 'Admin' ? 'primary' : 'neutral'}
-            size="sm"
-            variant={variant}
-          >
-            {row.role}
-          </Chip>
-        ),
+        render: (row) => <span className="text-content-secondary text-[13px]">{row.role}</span>,
       },
       {
         key: 'status',
         label: 'Status',
         render: (row) => (
-          <Chip
-            classNames={{
-              label: row.status === 'Active' ? 'text-[13px]' : 'text-[13px] text-on-warning-subtle',
-            }}
-            color={row.status === 'Active' ? 'success' : 'warning'}
-            size="sm"
-            variant="soft"
-          >
-            {row.status}
-          </Chip>
+          <div className="flex items-center justify-between gap-2">
+            <StatusBadge status={row.status} />
+            {row.status === 'Invited' ? (
+              <button
+                aria-label={`Remove invite for ${row.name}`}
+                className="text-content-tertiary hover:bg-surface-subtle hover:text-content-primary focus-visible:outline-border-focus inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1"
+                title="Remove invite"
+                type="button"
+                onClick={() => onRemove(row)}
+              >
+                <X aria-hidden="true" className="size-3.5" />
+              </button>
+            ) : null}
+          </div>
         ),
       },
     ],
-    [highlightedId, variant],
+    [newRowId, onRemove],
   );
 
   return (
     <div
       className={cn(
-        'team-preview-surface bg-surface border-border-base text-content-primary rounded-2xl border p-5 shadow-sm max-sm:p-4',
-        mode === 'dark' ? 'dark' : 'light',
+        'team-preview-surface bg-background border-border-base/60 text-content-primary rounded-2xl border p-6 shadow-[0_12px_32px_-16px_oklch(var(--ideasui-color-content-primary)/0.1)] max-sm:rounded-xl max-sm:p-4',
+        modeOverride,
       )}
-      data-theme={mode}
+      data-theme={modeOverride ?? undefined}
       style={previewStyle}
     >
-      {/* Header */}
-      <div className="border-border-base mb-5 flex flex-wrap items-start justify-between gap-3 border-b pb-4">
-        <div>
+      <div className="border-border-base mb-4 flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
+        <div className="min-w-0">
           <h2 className="text-content-primary text-base font-semibold tracking-tight">
-            Team settings
+            Your design team
           </h2>
           <p className="text-content-secondary mt-0.5 text-[13px]">
-            Invite people and manage workspace access.
+            Try inviting someone below. This is a demo, so nothing is sent.
           </p>
         </div>
-        <Chip
-          classNames={{ label: 'text-[13px] text-on-neutral-subtle' }}
-          color="neutral"
-          size="sm"
-          variant="soft"
+
+        <Avatar.Group
+          classNames={{
+            overflow: 'bg-surface-muted text-content-primary ring-2 ring-surface text-[13px]',
+          }}
+          label={`${members.length} team members`}
+          max={4}
+          size="md"
+          spacing="-0.4rem"
         >
-          {members.length} members
-        </Chip>
+          {members.map((member) => (
+            <Avatar
+              key={member.id}
+              className="ring-surface ring-2"
+              classNames={{ fallback: AVATAR_TEXT_CLASS[member.avatarColor] }}
+              color={member.avatarColor}
+              name={member.name}
+              size="md"
+              variant="soft"
+            />
+          ))}
+        </Avatar.Group>
       </div>
 
-      {/* Invite form (isolated so typing never re-renders the table) */}
-      <InviteForm variant={variant} onInvite={onInvite} />
+      <InviteForm onInvite={onInvite} />
 
-      {/* Live member table */}
-      <AnimatedTableHeight>
+      {/* Desktop semantic table */}
+      <div className="max-sm:hidden">
         <Table
-          aria-label="Workspace team members"
-          classNames={getTableClassNames(variant)}
+          aria-label="Design team members"
+          classNames={{
+            wrapper: 'border border-border-base',
+            table: 'border-separate border-spacing-0',
+            header: 'bg-surface-subtle',
+            body: 'bg-surface divide-y-0',
+            row: 'group',
+            head: 'border-b border-border-base text-[13px] font-semibold text-content-secondary',
+            cell: 'border-b border-border-base text-[13px] group-last:border-b-0',
+          }}
           columns={columns}
           radius="md"
           rows={[...members]}
           size="sm"
           variant="default"
         />
-      </AnimatedTableHeight>
-
-      <p className="text-content-secondary mt-2 hidden text-[13px] max-[359px]:block">
-        Swipe horizontally to view all columns.
-      </p>
-
-      {/* Footer policy row + toast trigger */}
-      <div className="border-border-base mt-4 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-        <Switch
-          classNames={{ labelText: 'text-[13px]' }}
-          isSelected={requireTwoStep}
-          size="sm"
-          onChange={(checked) => {
-            setRequireTwoStep(checked);
-            toast.info(
-              checked ? 'Two-step sign-in enabled for workspace.' : 'Two-step sign-in paused.',
-            );
-          }}
-        >
-          Require two-step sign-in
-        </Switch>
-
-        <Button
-          className={cn('border', variant !== 'outline' && 'border-transparent')}
-          color="primary"
-          size="sm"
-          variant={variant === 'solid' ? 'soft' : variant}
-          onPress={() => toast.success('Workspace settings saved.')}
-        >
-          Save changes
-        </Button>
       </div>
+
+      {/* Mobile simple list */}
+      <ul
+        aria-label="Design team members"
+        className="border-border-base divide-border-base hidden divide-y rounded-xl border max-sm:block"
+      >
+        {members.map((member) => {
+          const isNew = member.id === newRowId;
+
+          return (
+            <li
+              key={member.id}
+              className={cn('flex flex-col gap-2 px-3.5 py-3', isNew && 'bg-primary-subtle/60')}
+              data-new-row={isNew ? 'true' : undefined}
+            >
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Avatar
+                  className="shrink-0"
+                  classNames={{ fallback: AVATAR_TEXT_CLASS[member.avatarColor] }}
+                  color={member.avatarColor}
+                  name={member.name}
+                  size="sm"
+                  variant="soft"
+                />
+                <div className="min-w-0">
+                  <div className="text-content-primary truncate text-[13px] font-medium">
+                    {member.name}
+                  </div>
+                  <div className="text-content-secondary truncate text-[13px]">{member.email}</div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 ps-[42px]">
+                <span className="text-content-secondary text-[13px]">{member.role}</span>
+                <div className="flex items-center gap-1.5">
+                  <StatusBadge status={member.status} />
+                  {member.status === 'Invited' ? (
+                    <button
+                      aria-label={`Remove invite for ${member.name}`}
+                      className="text-content-tertiary hover:bg-surface-subtle hover:text-content-primary focus-visible:outline-border-focus inline-flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-1"
+                      type="button"
+                      onClick={() => onRemove(member)}
+                    >
+                      <X aria-hidden="true" className="size-3.5" />
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
 
 interface ThemeControlsProps {
-  readonly variant: DemoVariant;
   readonly colorId: DemoColorId;
   readonly radiusId: DemoRadiusId;
   readonly mode: DemoMode;
   readonly isModified: boolean;
-  readonly onVariantChange: (next: DemoVariant) => void;
   readonly onColorChange: (next: DemoColorId) => void;
   readonly onRadiusChange: (next: DemoRadiusId) => void;
   readonly onModeChange: (next: DemoMode) => void;
@@ -546,12 +543,10 @@ interface ThemeControlsProps {
 }
 
 function ThemeControlsBar({
-  variant,
   colorId,
   radiusId,
   mode,
   isModified,
-  onVariantChange,
   onColorChange,
   onRadiusChange,
   onModeChange,
@@ -559,215 +554,153 @@ function ThemeControlsBar({
 }: Readonly<ThemeControlsProps>) {
   return (
     <div
-      aria-label="Live preview theme controls"
-      className="bg-surface-subtle border-border-base mt-4 rounded-2xl border p-4"
+      aria-label="Restyle preview controls"
+      className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-3 px-2.5 pt-1 pb-1.5 max-md:flex-col max-md:items-start max-sm:px-1.5"
     >
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-content-primary text-[13px] font-semibold">
-          Restyle this screen live
+      {/* Accent colour */}
+      <fieldset className="flex items-center gap-2.5 pe-1">
+        <legend className="sr-only">Accent colour</legend>
+        <span aria-hidden="true" className="text-content-secondary text-[13px] font-medium">
+          Accent
         </span>
-        {isModified ? (
-          <button
-            className="text-content-secondary hover:text-content-primary inline-flex cursor-pointer items-center gap-1 text-[13px] font-medium transition-colors"
-            type="button"
-            onClick={onReset}
-          >
-            <RotateCcw className="size-3.5" />
-            Reset
-          </button>
-        ) : null}
-      </div>
+        <div className="inline-flex items-center gap-1.5 ps-0.5">
+          {COLOR_OPTIONS.map((option) => {
+            const selected = colorId === option.id;
 
-      <div className="grid grid-cols-2 items-center gap-x-6 gap-y-3 max-xl:grid-cols-1">
-        {/* Variant */}
-        <div className="flex items-center gap-2.5">
-          <span className="text-content-secondary w-14 shrink-0 text-[13px] font-medium">
-            Variant
-          </span>
-          <div
-            aria-label="Component variant"
-            className="bg-background border-border-base inline-flex rounded-lg border p-0.5"
-            role="radiogroup"
-          >
-            {(['solid', 'soft', 'outline'] as const).map((option) => {
-              const selected = variant === option;
-
-              return (
-                <button
-                  key={option}
-                  aria-checked={selected}
-                  className={cn(
-                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium capitalize transition-colors max-sm:min-h-8 max-sm:px-2.5 max-sm:py-1.5',
-                    selected
-                      ? 'text-on-primary'
-                      : 'text-content-secondary hover:text-content-primary',
-                  )}
-                  role="radio"
-                  type="button"
-                  onClick={() => onVariantChange(option)}
-                >
-                  {selected ? (
-                    <m.span
-                      aria-hidden="true"
-                      className="bg-primary absolute inset-0 rounded-md"
-                      layoutId="preview-variant-pill"
-                      transition={PILL_SPRING}
-                    />
-                  ) : null}
-                  <span className="relative z-10">{option}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Colour */}
-        <div className="flex items-center gap-2.5">
-          <span className="text-content-secondary w-14 shrink-0 text-[13px] font-medium">
-            Colour
-          </span>
-          <div
-            aria-label="Primary colour"
-            className="inline-flex items-center gap-2"
-            role="radiogroup"
-          >
-            {COLOR_OPTIONS.map((option) => {
-              const selected = colorId === option.id;
-
-              return (
-                <button
-                  key={option.id}
-                  aria-checked={selected}
+            return (
+              <label
+                key={option.id}
+                className={cn(
+                  'has-[:focus-visible]:outline-border-focus relative flex size-6 cursor-pointer items-center justify-center rounded-full has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2',
+                  selected &&
+                    'ring-content-primary ring-offset-surface-subtle ring-2 ring-offset-2',
+                )}
+                title={option.label}
+              >
+                <input
                   aria-label={option.label}
-                  className="relative flex size-7 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2"
-                  role="radio"
-                  type="button"
-                  onClick={() => onColorChange(option.id)}
-                >
-                  {selected ? (
-                    <m.span
-                      aria-hidden="true"
-                      className="border-content-primary absolute -inset-1 rounded-full border-2"
-                      layoutId="preview-color-ring"
-                      transition={PILL_SPRING}
-                    />
-                  ) : null}
-                  <span
-                    className={cn(
-                      'size-full rounded-full transition-opacity',
-                      selected ? 'opacity-100' : 'opacity-85 hover:opacity-100',
-                    )}
-                    style={{ backgroundColor: `oklch(${option.light.primary})` }}
-                  />
-                </button>
-              );
-            })}
-          </div>
+                  checked={selected}
+                  className="sr-only"
+                  name="demo-accent-color"
+                  type="radio"
+                  value={option.id}
+                  onChange={() => onColorChange(option.id)}
+                />
+                <span
+                  aria-hidden="true"
+                  className="size-full rounded-full"
+                  style={{
+                    backgroundColor: `oklch(${mode === 'dark' ? option.dark.primary : option.light.primary})`,
+                  }}
+                />
+              </label>
+            );
+          })}
         </div>
+      </fieldset>
 
-        {/* Radius */}
-        <div className="flex items-center gap-2.5">
-          <span className="text-content-secondary w-14 shrink-0 text-[13px] font-medium">
-            Radius
-          </span>
-          <div
-            aria-label="Corner radius"
-            className="bg-background border-border-base inline-flex flex-wrap rounded-lg border p-0.5"
-            role="radiogroup"
-          >
-            {RADIUS_OPTIONS.map((option) => {
-              const selected = radiusId === option.id;
+      {/* Corner radius */}
+      <fieldset className="flex items-center gap-2">
+        <legend className="sr-only">Corner radius</legend>
+        <span aria-hidden="true" className="text-content-secondary text-[13px] font-medium">
+          Radius
+        </span>
+        <div className="bg-background border-border-base/70 inline-flex flex-wrap rounded-full border p-0.5">
+          {RADIUS_OPTIONS.map((option) => {
+            const selected = radiusId === option.id;
 
-              return (
-                <button
-                  key={option.id}
-                  aria-checked={selected}
-                  className={cn(
-                    'relative cursor-pointer rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors max-sm:min-h-8 max-sm:px-2 max-sm:py-1.5',
-                    selected
-                      ? 'text-on-primary'
-                      : 'text-content-secondary hover:text-content-primary',
-                  )}
-                  role="radio"
-                  type="button"
-                  onClick={() => onRadiusChange(option.id)}
-                >
-                  {selected ? (
-                    <m.span
-                      aria-hidden="true"
-                      className="bg-primary absolute inset-0 rounded-md"
-                      layoutId="preview-radius-pill"
-                      transition={PILL_SPRING}
-                    />
-                  ) : null}
-                  <span className="relative z-10">{option.label}</span>
-                </button>
-              );
-            })}
-          </div>
+            return (
+              <label
+                key={option.id}
+                className={cn(
+                  'has-[:focus-visible]:outline-border-focus cursor-pointer rounded-full px-2.5 py-1 text-[13px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-1px] max-sm:min-h-8 max-sm:py-1.5',
+                  selected
+                    ? 'bg-primary text-on-primary'
+                    : 'text-content-secondary hover:text-content-primary',
+                )}
+              >
+                <input
+                  checked={selected}
+                  className="sr-only"
+                  name="demo-corner-radius"
+                  type="radio"
+                  value={option.id}
+                  onChange={() => onRadiusChange(option.id)}
+                />
+                {option.label}
+              </label>
+            );
+          })}
         </div>
+      </fieldset>
 
-        {/* Mode */}
-        <div className="flex items-center gap-2.5">
-          <span className="text-content-secondary w-14 shrink-0 text-[13px] font-medium">Mode</span>
-          <div
-            aria-label="Preview colour mode"
-            className="bg-background border-border-base inline-flex rounded-lg border p-0.5"
-            role="radiogroup"
-          >
-            {(
-              [
-                { id: 'light', label: 'Light', icon: Sun },
-                { id: 'dark', label: 'Dark', icon: Moon },
-              ] as const
-            ).map(({ id, label, icon: Icon }) => {
-              const selected = mode === id;
+      {/* Light / Dark */}
+      <fieldset className="flex items-center gap-2">
+        <legend className="sr-only">Light or dark preview</legend>
+        <span aria-hidden="true" className="text-content-secondary text-[13px] font-medium">
+          Theme
+        </span>
+        <div className="bg-background border-border-base/70 inline-flex rounded-full border p-0.5">
+          {(
+            [
+              { id: 'light', label: 'Light', icon: Sun },
+              { id: 'dark', label: 'Dark', icon: Moon },
+            ] as const
+          ).map(({ id, label, icon: Icon }) => {
+            const selected = mode === id;
 
-              return (
-                <button
-                  key={id}
-                  aria-checked={selected}
-                  className={cn(
-                    'relative inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 text-[13px] font-medium transition-colors max-sm:min-h-8 max-sm:py-1.5',
-                    selected
-                      ? 'text-on-primary'
-                      : 'text-content-secondary hover:text-content-primary',
-                  )}
-                  role="radio"
-                  type="button"
-                  onClick={() => onModeChange(id)}
-                >
-                  {selected ? (
-                    <m.span
-                      aria-hidden="true"
-                      className="bg-primary absolute inset-0 rounded-md"
-                      layoutId="preview-mode-pill"
-                      transition={PILL_SPRING}
-                    />
-                  ) : null}
-                  <span className="relative z-10 inline-flex items-center gap-1">
-                    <Icon className="size-3.5" />
-                    {label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+            return (
+              <label
+                key={id}
+                className={cn(
+                  'has-[:focus-visible]:outline-border-focus inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-[-1px] max-sm:min-h-8 max-sm:py-1.5',
+                  selected
+                    ? 'bg-primary text-on-primary'
+                    : 'text-content-secondary hover:text-content-primary',
+                )}
+              >
+                <input
+                  checked={selected}
+                  className="sr-only"
+                  name="demo-theme-mode"
+                  type="radio"
+                  value={id}
+                  onChange={() => onModeChange(id)}
+                />
+                <Icon aria-hidden="true" className="size-3.5" />
+                {label}
+              </label>
+            );
+          })}
         </div>
-      </div>
+      </fieldset>
+
+      <button
+        aria-hidden={!isModified}
+        className={cn(
+          'text-content-secondary hover:text-content-primary focus-visible:outline-border-focus ms-auto inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-1 rounded-full px-2 text-[13px] font-medium whitespace-nowrap transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 max-lg:ms-0',
+          !isModified && 'pointer-events-none invisible max-lg:hidden',
+        )}
+        tabIndex={isModified ? 0 : -1}
+        type="button"
+        onClick={onReset}
+      >
+        <RotateCcw aria-hidden="true" className="size-3.5" />
+        Reset
+      </button>
     </div>
   );
 }
 
-/** Realistic Team Settings screen built with real IdeasUI components and live scoped theme controls. */
+/** Interactive design team demo with live accent, radius, and light/dark controls. */
 export function HeroComponentPreview() {
   const { resolved: pageTheme } = useTheme();
   const [members, setMembers] = useState<readonly TeamMemberRow[]>(INITIAL_MEMBERS);
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const [variant, setVariant] = useState<DemoVariant>('solid');
+  const [newRowId, setNewRowId] = useState<string | null>(null);
   const [colorOverride, setColorOverride] = useState<DemoColorId | null>(null);
   const [radiusId, setRadiusId] = useState<DemoRadiusId>('soft');
   const [modeOverride, setModeOverride] = useState<DemoMode | null>(null);
+  const inviteCountRef = useRef(0);
 
   const pageMode: DemoMode = pageTheme === 'dark' ? 'dark' : 'light';
   const mode: DemoMode = modeOverride ?? pageMode;
@@ -780,63 +713,67 @@ export function HeroComponentPreview() {
     () => buildPreviewStyle(activeColorOption, mode, activeRadius.value),
     [activeColorOption, mode, activeRadius.value],
   );
-  const isModified =
-    variant !== 'solid' || colorOverride !== null || radiusId !== 'soft' || modeOverride !== null;
+  const isModified = colorOverride !== null || radiusId !== 'soft' || modeOverride !== null;
 
   function handleInvite(email: string, role: MemberRole) {
-    const id = `m-${Date.now()}`;
+    const name = deriveNameFromEmail(email);
+    const nextIndex = inviteCountRef.current;
+
+    inviteCountRef.current += 1;
+    const id = `m-invite-${Date.now()}-${nextIndex}`;
     const newMember: TeamMemberRow = {
       id,
-      name: deriveNameFromEmail(email),
+      name,
       email,
       role,
       status: 'Invited',
+      avatarColor: AVATAR_CYCLE[nextIndex % AVATAR_CYCLE.length],
     };
 
-    setMembers((prev) => [newMember, ...prev.slice(0, 3)]);
-    setHighlightedId(id);
+    setMembers((prev) => [newMember, ...prev.slice(0, 4)]);
+    setNewRowId(id);
     globalThis.setTimeout(() => {
-      setHighlightedId((current) => (current === id ? null : current));
-    }, 1600);
-    toast.success(`Invitation sent to ${email}`, {
-      description: `Added as ${role} in this preview.`,
+      setNewRowId((current) => (current === id ? null : current));
+    }, 1800);
+    toast.success(`Invite ready for ${name}`, {
+      description: 'Demo only — nothing was sent.',
+    });
+  }
+
+  function handleRemove(member: TeamMemberRow) {
+    setMembers((prev) => prev.filter((item) => item.id !== member.id));
+    toast.info(`Removed invite for ${member.name}`, {
+      description: 'Demo only — nothing was sent.',
     });
   }
 
   function handleReset() {
-    setVariant('solid');
     setColorOverride(null);
     setRadiusId('soft');
     setModeOverride(null);
   }
 
   return (
-    <LazyMotion features={domMax}>
-      <MotionConfig reducedMotion="user">
-        <div className="w-full min-w-0 text-start">
-          <TeamSettingsCard
-            highlightedId={highlightedId}
-            members={members}
-            mode={mode}
-            previewStyle={previewStyle}
-            variant={variant}
-            onInvite={handleInvite}
-          />
+    <div className="bg-surface-subtle/85 border-border-base/60 w-full min-w-0 rounded-3xl border p-3 text-start max-sm:rounded-2xl max-sm:p-2.5">
+      <TeamDemoCard
+        members={members}
+        modeOverride={modeOverride}
+        newRowId={newRowId}
+        previewStyle={previewStyle}
+        onInvite={handleInvite}
+        onRemove={handleRemove}
+      />
 
-          <ThemeControlsBar
-            colorId={colorOverride ?? 'indigo'}
-            isModified={isModified}
-            mode={mode}
-            radiusId={radiusId}
-            variant={variant}
-            onColorChange={setColorOverride}
-            onModeChange={setModeOverride}
-            onRadiusChange={setRadiusId}
-            onReset={handleReset}
-            onVariantChange={setVariant}
-          />
-        </div>
-      </MotionConfig>
-    </LazyMotion>
+      <ThemeControlsBar
+        colorId={colorOverride ?? 'indigo'}
+        isModified={isModified}
+        mode={mode}
+        radiusId={radiusId}
+        onColorChange={setColorOverride}
+        onModeChange={setModeOverride}
+        onRadiusChange={setRadiusId}
+        onReset={handleReset}
+      />
+    </div>
   );
 }

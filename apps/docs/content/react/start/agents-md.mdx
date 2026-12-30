@@ -1,0 +1,57 @@
+---
+title: AGENTS.md
+description: A drop-in AGENTS.md template for consumer projects using IdeasUI with AI coding agents.
+---
+
+Place an `AGENTS.md` file at the root of your application repository so tools like Antigravity, Codex, Cursor, Claude Code, and GitHub Copilot follow IdeasUI conventions on every edit.
+
+> Note: This template is for **consumer apps** built with IdeasUI. Contributors to the IdeasUI monorepo itself should follow `.agent/AGENTS.md` inside the repository.
+
+## Copy into Your Project
+
+Save the block below as `AGENTS.md` in your app's root directory:
+
+```markdown
+# UI Guidelines (IdeasUI)
+
+This project uses **IdeasUI** (`@ideasui/react` + `@ideasui/theme`) with React 19, Tailwind CSS v4, React Aria Components, and OKLCH design tokens.
+
+## Installation & Imports
+
+- Import components from `@ideasui/react` (or standalone `@ideasui/<component>` packages).
+- In Tailwind CSS v4 projects, keep `@import 'tailwindcss';` and `@import '@ideasui/theme/index.css';` in the root CSS file.
+- Without Tailwind CSS, import `@ideasui/styles/base.css` and `@ideasui/styles/styles.css` once in the entry file.
+
+## Styling Rules
+
+- Use semantic IdeasUI tokens only:
+  - Surfaces: `bg-background`, `bg-surface`, `bg-surface-subtle`, `bg-surface-muted`, `bg-surface-overlay`
+  - Text: `text-content-primary`, `text-content-secondary`, `text-content-tertiary`, `text-content-muted`
+  - Brand: `bg-primary`, `text-on-primary`, `bg-primary-subtle`, `text-primary`
+  - Borders: `border-border-base`, `border-border-subtle`, `border-border-strong`, `border-border-focus`
+  - Status: `bg-success`, `bg-warning`, `bg-danger`, `bg-info` (and `-subtle` / `text-on-*`)
+- Never hardcode raw Tailwind palette colors (`bg-gray-50`, `text-blue-600`, etc.).
+- Never use the `dark:` prefix — semantic tokens switch automatically for light and dark themes.
+- When overriding CSS variables, provide bare OKLCH `L C H` triplets (for example `--ideasui-color-primary: 0.46 0.22 272;`), never wrapped in `oklch(...)`.
+
+## Component & Accessibility Conventions
+
+- Use React Aria props: `onPress` on `Button`, plus `isDisabled`, `isRequired`, `isReadOnly`, `isInvalid`, `isSelected`, `isLoading`.
+- Provide `aria-label` on all icon-only buttons and triggers.
+- Customize internal elements via `classNames` and `slotProps` (`data-slot="*"`). Note: `InputField` uses `classNames={{ wrapper: ... }}`.
+- Add `'use client';` to Next.js App Router files using interactive components, hooks, or handlers.
+- Use `useTheme()` from `@ideasui/theme` — read `resolved` (not `resolvedTheme`) for the active `'light' | 'dark'` mode.
+- Mount `<Toaster />` once in the root layout and trigger notifications via `toast.success(...)`, `toast.info(...)`, `toast.error(...)`.
+
+## Live Docs Lookup
+
+- Index: https://ideasui.com/llms.txt
+- Full docs: https://ideasui.com/llms-full.txt
+- Component Markdown: https://ideasui.com/api/raw-doc/components/<slug>
+```
+
+## Related
+
+- [Agent Skills](/react/docs/start/agent-skills) — Progressive-disclosure skill package (`skills/ideasui/`).
+- [LLMs.txt](/react/docs/start/llms-txt) — Live machine-readable docs endpoints.
+- [DESIGN.md](/react/docs/start/design-md) — Visual tokens, typography, and layout principles.

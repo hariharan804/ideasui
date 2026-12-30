@@ -5,7 +5,7 @@
 import type { LinkItemType, MenuItemType } from '@/components/docs-ui/link-item';
 import type { SidebarTabWithProps } from 'fumadocs-ui/components/sidebar/tabs/dropdown';
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import type { ComponentProps, HTMLAttributes, PointerEvent, ReactNode, FC } from 'react';
+import type { ComponentProps, HTMLAttributes, PointerEvent, ReactNode, FC, RefObject } from 'react';
 import type { LayoutHeaderTabsProps as LayoutHeaderTabsProperties } from './header';
 
 import { useState, useRef, useEffect, Fragment } from 'react';
@@ -245,22 +245,23 @@ function NavbarDesktopActions({
     >
       <NavbarPillButton
         aria-label="Customize Theme"
-        className="bg-primary-subtle hover:bg-primary-muted text-primary hover:text-primary shrink-0 cursor-pointer gap-1.5 px-2.5 text-[13px] font-medium transition-colors xl:px-3.5"
+        className="text-content-secondary hover:bg-surface-muted hover:text-content-primary relative shrink-0 cursor-pointer bg-transparent px-2 text-[13px] font-medium transition-colors"
         onClick={onOpenThemeModal}
       >
         <Palette className="size-4 shrink-0" />
         <span
-          className="size-3.5 shrink-0 rounded-full shadow-xs transition-colors"
+          className="ring-background absolute top-1.5 right-1 size-2 rounded-full ring-2 transition-colors"
           style={{ backgroundColor: 'oklch(var(--ideasui-color-primary))' }}
         />
-        <span className="hidden xl:inline">Theme</span>
       </NavbarPillButton>
 
       <GitHubButton
-        className="text-[13px]"
+        iconOnly
+        showStarCount
+        className="px-2 text-[13px]"
         repo="ideas2logic-lab/ideasui"
-        showStarCount={false}
         showText={false}
+        variant="ghost"
       />
 
       {!!i18n && (
@@ -271,7 +272,7 @@ function NavbarDesktopActions({
         </LanguageToggle>
       )}
 
-      {themeSwitchEnabled ? (
+      {!isLanding && themeSwitchEnabled ? (
         <NavbarPill className="shrink-0 px-1">
           {themeSwitch?.component ?? <ThemeToggle mode={themeSwitchMode} />}
         </NavbarPill>
@@ -279,7 +280,7 @@ function NavbarDesktopActions({
 
       {isLanding && (
         <Link
-          className="bg-primary text-on-primary hover:bg-primary/90 ml-1 inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap shadow-xs transition-colors"
+          className="bg-primary text-on-primary hover:bg-primary/90 ml-1 inline-flex h-8.5 shrink-0 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold whitespace-nowrap transition-colors"
           href={ROUTES.docs.start}
         >
           <span>Get Started</span>
@@ -290,18 +291,113 @@ function NavbarDesktopActions({
   );
 }
 
+function NavbarMobileActions({
+  className,
+  isLanding,
+  mobileButtonRef,
+  mobileMenuOpen,
+  navMode,
+  onOpenThemeModal,
+  onToggleMobileMenu,
+  searchToggle,
+  sidebarCollapsible,
+}: Readonly<{
+  className: string;
+  isLanding: boolean;
+  mobileButtonRef: RefObject<HTMLButtonElement | null>;
+  mobileMenuOpen: boolean;
+  navMode: 'top' | 'auto';
+  onOpenThemeModal: () => void;
+  onToggleMobileMenu: () => void;
+  searchToggle: NonNullable<DocsNavbarProps['searchToggle']>;
+  sidebarCollapsible: boolean;
+}>) {
+  return (
+    <div className={cn('flex shrink-0 items-center gap-1.5', className)}>
+      {/* Theme Customizer Icon (Mobile / Tablet) */}
+      <NavbarPillButton
+        aria-label="Customize Theme"
+        className="text-content-secondary hover:bg-surface-muted hover:text-content-primary relative cursor-pointer bg-transparent px-2 text-[13px] font-medium transition-colors"
+        onClick={onOpenThemeModal}
+      >
+        <Palette className="size-4" />
+        <span
+          className="ring-background absolute top-1.5 right-1 size-2 rounded-full ring-2 transition-colors"
+          style={{ backgroundColor: 'oklch(var(--ideasui-color-primary))' }}
+        />
+      </NavbarPillButton>
+
+      {!isLanding &&
+        searchToggle.enabled !== false &&
+        (searchToggle.components?.sm ?? <SearchToggle hideIfDisabled className="p-2" />)}
+
+      <div className="max-sm:hidden">
+        <GitHubButton
+          iconOnly
+          showStarCount
+          className="px-2 text-[13px]"
+          repo="ideas2logic-lab/ideasui"
+          showText={false}
+          variant="ghost"
+        />
+      </div>
+
+      {sidebarCollapsible ? (
+        <>
+          <SidebarTrigger
+            className={cn(
+              buttonVariants({
+                className:
+                  'text-content-secondary hover:bg-surface-subtle hover:text-content-primary p-2 transition-colors',
+                color: 'ghost',
+                size: 'icon-sm',
+              }),
+            )}
+          >
+            <SidebarIcon />
+          </SidebarTrigger>
+          {navMode === 'top' && (
+            <SidebarCollapseTrigger
+              className={cn(
+                buttonVariants({
+                  color: 'secondary',
+                  size: 'icon-sm',
+                }),
+                'text-content-secondary hover:bg-surface-subtle hover:text-content-primary -me-1.5 rounded-3xl transition-transform duration-200 hover:rotate-180',
+              )}
+            >
+              <SidebarIcon />
+            </SidebarCollapseTrigger>
+          )}
+        </>
+      ) : (
+        <button
+          ref={mobileButtonRef}
+          aria-expanded={mobileMenuOpen}
+          aria-label="Toggle navigation menu"
+          className="text-content-primary bg-surface-subtle hover:bg-surface-muted border-border-base flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
+          type="button"
+          onClick={onToggleMobileMenu}
+        >
+          {mobileMenuOpen ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function getHeaderBodyClassName(isLanding: boolean, isTop: boolean): string {
   if (isLanding) {
     return cn(
-      'w-[95%] max-w-7xl gap-3 transition-all duration-300 sm:w-[92%] lg:w-[88%]',
+      'w-[96%] max-w-7xl gap-3 transition-all duration-300',
       isTop
         ? 'rounded-none border-transparent bg-transparent shadow-none backdrop-blur-none px-4.5 sm:px-6'
-        : 'bg-surface/90 border-border-subtle/80 rounded-full border px-4.5 shadow-xl backdrop-blur-2xl sm:px-6',
+        : 'bg-background/85 border-border-base rounded-full border px-4.5 shadow-sm backdrop-blur-md sm:px-6',
     );
   }
 
   return cn(
-    'max-w-[95%] min-w-10 gap-2 border transition-all duration-300 pr-3 pl-4 backdrop-blur-md sm:gap-4 sm:py-2 sm:pl-5 md:gap-6 md:pl-6',
+    'max-w-[95%] min-w-10 gap-2 border transition-all duration-300 pr-3 pl-4 backdrop-blur-md sm:gap-4 sm:py-2 sm:pl-5 md:gap-4 xl:gap-5 md:pl-6',
     isTop
       ? 'rounded-none border-transparent bg-transparent shadow-none'
       : 'border-surface-muted bg-surface/85 rounded-full shadow-sm',
@@ -310,10 +406,10 @@ function getHeaderBodyClassName(isLanding: boolean, isTop: boolean): string {
 
 function getResponsiveLayoutClasses(isLanding: boolean) {
   return {
-    centerRow: isLanding
-      ? 'justify-between gap-4 pl-6 max-lg:justify-end max-lg:pl-0'
-      : 'justify-end',
-    navLinks: isLanding ? 'mx-auto gap-5 xl:gap-7' : 'gap-2 sm:gap-3 lg:gap-4',
+    centerRow: 'justify-end',
+    navLinks: isLanding
+      ? 'lg:absolute lg:left-1/2 lg:-translate-x-1/2 gap-6 xl:gap-8'
+      : 'gap-2 sm:gap-3 lg:gap-4',
     mobileOnly: isLanding ? 'lg:hidden' : 'md:hidden',
   };
 }
@@ -414,7 +510,7 @@ export function DocsNavbar({
           className={cn(
             'flex items-center gap-2.5 sm:gap-4',
             isLanding && 'z-10 flex items-center',
-            !isLanding && navMode === 'top' && 'flex-1',
+            !isLanding && navMode === 'top' && 'shrink-0',
             !isLanding && navMode === 'auto' && 'max-md:flex has-data-[collapsed=true]:md:flex',
             !isLanding && navMode === 'auto' && 'hidden md:items-center',
           )}
@@ -442,9 +538,9 @@ export function DocsNavbar({
           </Link>
         </div>
 
-        {/* Center Section: Tabs (Perfectly Centered on Desktop) */}
+        {/* Center Section: Tabs (normal flex flow — zero overlap) */}
         {!!showLayoutTabs && (
-          <div className="flex items-center justify-center px-4 max-lg:hidden">
+          <div className="flex shrink-0 items-center justify-center px-2 max-lg:hidden xl:px-4">
             <LayoutHeaderTabs
               className={cn(headerTabsProps?.className)}
               data-header-tabs=""
@@ -457,12 +553,12 @@ export function DocsNavbar({
         {/* Center / Right Section: Search, Links & Actions (normal flex flow — zero overlap) */}
         <div className={cn('flex min-w-0 flex-1 items-center', layoutClasses.centerRow)}>
           {!isLanding && searchToggle.enabled !== false && (
-            <div className="mr-2 flex items-center justify-end sm:mr-4">
+            <div className="mr-2 flex shrink-0 items-center justify-end sm:mr-3">
               {searchToggle.components?.lg ? (
                 <div className="max-md:hidden">{searchToggle.components.lg}</div>
               ) : (
                 <>
-                  <DynamicSearchToggle hideIfDisabled className="w-64 max-xl:hidden" />
+                  <DynamicSearchToggle hideIfDisabled className="w-64 max-2xl:w-56 max-xl:hidden" />
                   <SearchToggle hideIfDisabled className="p-2 max-md:hidden xl:hidden" />
                 </>
               )}
@@ -499,70 +595,17 @@ export function DocsNavbar({
             onOpenThemeModal={() => setIsThemeModalOpen(true)}
           />
 
-          {/* Mobile & Tablet Controls */}
-          <div className={cn('flex shrink-0 items-center gap-1.5', layoutClasses.mobileOnly)}>
-            {/* Theme Customizer Pill (Mobile / Tablet) */}
-            <NavbarPillButton
-              aria-label="Customize Theme"
-              className="relative cursor-pointer px-2 text-[13px] font-medium"
-              onClick={() => setIsThemeModalOpen(true)}
-            >
-              <Palette className="size-4" />
-              <span
-                className="absolute top-1 right-1 size-1.5 rounded-full shadow-xs transition-colors"
-                style={{ backgroundColor: 'oklch(var(--ideasui-color-primary))' }}
-              />
-            </NavbarPillButton>
-
-            {!isLanding &&
-              searchToggle.enabled !== false &&
-              (searchToggle.components?.sm ?? <SearchToggle hideIfDisabled className="p-2" />)}
-
-            <div className="max-sm:hidden">
-              <GitHubButton repo="ideas2logic-lab/ideasui" showStarCount={false} showText={false} />
-            </div>
-
-            {sidebarCollapsible ? (
-              <>
-                <SidebarTrigger
-                  className={cn(
-                    buttonVariants({
-                      className:
-                        'text-content-secondary hover:bg-surface-subtle hover:text-content-primary p-2 transition-colors',
-                      color: 'ghost',
-                      size: 'icon-sm',
-                    }),
-                  )}
-                >
-                  <SidebarIcon />
-                </SidebarTrigger>
-                {navMode === 'top' && (
-                  <SidebarCollapseTrigger
-                    className={cn(
-                      buttonVariants({
-                        color: 'secondary',
-                        size: 'icon-sm',
-                      }),
-                      'text-content-secondary hover:bg-surface-subtle hover:text-content-primary -me-1.5 rounded-3xl transition-transform duration-200 hover:rotate-180',
-                    )}
-                  >
-                    <SidebarIcon />
-                  </SidebarCollapseTrigger>
-                )}
-              </>
-            ) : (
-              <button
-                ref={mobileButtonRef}
-                aria-expanded={mobileMenuOpen}
-                aria-label="Toggle navigation menu"
-                className="text-content-primary bg-surface-subtle hover:bg-surface-muted border-border-base flex size-9 cursor-pointer items-center justify-center rounded-full border transition-colors"
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              >
-                {mobileMenuOpen ? <X className="size-4.5" /> : <Menu className="size-4.5" />}
-              </button>
-            )}
-          </div>
+          <NavbarMobileActions
+            className={layoutClasses.mobileOnly}
+            isLanding={isLanding}
+            mobileButtonRef={mobileButtonRef}
+            mobileMenuOpen={mobileMenuOpen}
+            navMode={navMode}
+            searchToggle={searchToggle}
+            sidebarCollapsible={sidebarCollapsible}
+            onOpenThemeModal={() => setIsThemeModalOpen(true)}
+            onToggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)}
+          />
         </div>
       </div>
 
