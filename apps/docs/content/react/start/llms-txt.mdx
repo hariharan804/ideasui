@@ -1,0 +1,44 @@
+---
+title: LLMs.txt
+description: Use machine-readable IdeasUI documentation indexes with ChatGPT, Claude, Cursor, Gemini, and custom AI agents.
+---
+
+IdeasUI publishes plain-text Markdown endpoints built for large language models and AI coding tools, following the `llms.txt` convention.
+
+## Available Endpoints
+
+| Endpoint                           | Purpose                                                                                                 |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| [`/llms.txt`](/llms.txt)           | Compact documentation index linking core guides, all 45 components, and the consumer agent skill.       |
+| [`/llms-full.txt`](/llms-full.txt) | Complete documentation reference listing every guide and component with titles, descriptions, and URLs. |
+| `/api/raw-doc/components/<slug>`   | Raw Markdown source for any single component page (for example `/api/raw-doc/components/button`).       |
+| `/api/raw-doc/start/<slug>`        | Raw Markdown source for any Getting Started guide (for example `/api/raw-doc/start/theming`).           |
+
+## How to Use
+
+### Paste into an AI Chat
+
+Share the index URL directly in your prompt:
+
+```text
+Read https://ideasui.com/llms.txt to understand IdeasUI installation,
+semantic OKLCH tokens, and available components. Build a responsive
+settings form using @ideasui/react and @ideasui/theme.
+```
+
+### Fetch Single Component Docs
+
+When working on a specific component, fetch only that component's Markdown to keep context small:
+
+```bash
+curl https://ideasui.com/api/raw-doc/components/table
+curl https://ideasui.com/api/raw-doc/components/date-picker
+```
+
+Every documentation page also includes a **Copy Markdown** control directly under the page title so you can copy clean Markdown in one click.
+
+## Related
+
+- [Agent Skills](/react/docs/start/agent-skills) — Install the reusable `ideasui` skill for Antigravity, Claude Code, and Codex.
+- [AGENTS.md](/react/docs/start/agents-md) — Drop-in consumer rules file for your app repository.
+- [DESIGN.md](/react/docs/start/design-md) — Portable design-system specification for AI tools.

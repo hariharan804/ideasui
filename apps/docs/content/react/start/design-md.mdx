@@ -1,0 +1,70 @@
+---
+title: DESIGN.md
+description: A concise design-system specification describing IdeasUI's OKLCH token contract, typography, surfaces, spacing, and accessibility defaults for AI tools.
+---
+
+Share this `DESIGN.md` with AI design and coding tools so generated pages feel consistent with IdeasUI components out of the box.
+
+## Copy into Your Project
+
+Save the block below as `DESIGN.md` in your repository root:
+
+```markdown
+# IdeasUI Design Spec
+
+## Color System (OKLCH Semantic Tokens)
+
+All colors are defined as bare `L C H` OKLCH triplets in `@ideasui/theme` and exposed as semantic Tailwind CSS v4 utilities. Light and dark modes resolve automatically without `dark:` modifiers.
+
+| Role                   | Utility Tokens                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Primary Brand          | `bg-primary`, `text-on-primary`, `bg-primary-subtle`, `text-on-primary-subtle`, `bg-primary-muted`                                   |
+| Secondary / Tertiary   | `bg-secondary`, `bg-tertiary`, `bg-*-subtle`, `text-on-*`                                                                            |
+| Status                 | `bg-success`, `bg-warning`, `bg-danger`, `bg-info`, `bg-*-subtle`, `text-on-*`                                                       |
+| Backgrounds & Surfaces | `bg-background`, `bg-surface`, `bg-surface-subtle`, `bg-surface-muted`, `bg-surface-overlay`                                         |
+| Content / Ink          | `text-content-primary`, `text-content-secondary`, `text-content-tertiary`, `text-content-muted`, `text-content-inverse`              |
+| Borders                | `border-border`, `border-border-base`, `border-border-subtle`, `border-border-strong`, `border-border-focus`, `border-border-danger` |
+
+Default theme variables (override with bare `L C H` values):
+
+- Light primary: `--ideasui-color-primary: 0.46 0.22 272;` (`--ideasui-color-on-primary: 1 0 0;`)
+- Dark primary: `--ideasui-color-primary: 0.65 0.22 272;` (`--ideasui-color-on-primary: 0.14 0.04 272;`)
+- Light surface subtle: `--ideasui-color-surface-subtle: 0.967 0.003 260;`
+- Dark surface subtle: `--ideasui-color-surface-subtle: 0.18 0.008 260;`
+- Base radius: `--ideasui-radius: 0.5rem;` (`--ideasui-radius-md` derives via `calc(var(--ideasui-radius) * 0.75)`)
+
+## Typography & Hierarchy
+
+- Body copy stays at readable sizes (`>= 13px` minimum for labels and metadata, `15px–16px` body).
+- Use tight negative tracking (`-0.025em` to `-0.04em`) on bold headings and `tabular-nums` on counts, dates, and numeric tables.
+- Prefer `text-balance` on headlines and `text-pretty` on short paragraphs.
+
+## Surfaces, Borders & Depth
+
+- Favor calm layered surfaces (`bg-background` paired with `bg-surface-subtle` gallery-mat frames) over heavy drop shadows or glowing gradients.
+- Keep borders subtle (`border-border-base`) and use consistent border radii driven by `--ideasui-radius-*` tokens.
+- Avoid triple-nested bordered boxes; separate sibling items with hairlines or soft surface shifts.
+
+## Interaction & Motion
+
+- Respect `prefers-reduced-motion` on all transitions and animations.
+- Use motion only in response to user actions (tab indicators, switch thumbs, dialog/toast transitions).
+- Avoid jarring layout shifts when toggling active tabs, controls, or dynamic rows.
+
+## Accessibility (WCAG 2.1 AA Target)
+
+- Build on React Aria primitives and semantic HTML (`<button>`, `<a>`, `<label>`, `<nav>`, `<main>`).
+- Maintain visible focus rings (`border-border-focus`), keyboard navigation (`Tab`, `Arrow`, `Escape`, `Enter`/`Space`), and `>= 4.5:1` text contrast across light and dark modes.
+- Require `aria-label` on icon-only interactive triggers and announce dynamic feedback via `aria-live="polite"`.
+
+## RTL & Logical Properties
+
+- Prefer logical CSS properties and Tailwind utilities (`ps-*`, `pe-*`, `ms-*`, `me-*`, `inset-inline-start`, `padding-block`) for clean RTL support.
+```
+
+## Related
+
+- [Design Tokens](/react/docs/start/tokens) — Full token reference and Tailwind v4 mapping.
+- [Theming](/react/docs/start/theming) — Customize palettes, radii, and plugins.
+- [AGENTS.md](/react/docs/start/agents-md) — Coding rules for AI agents building with IdeasUI.
+- [Agent Skills](/react/docs/start/agent-skills) — Installable skill bundle.

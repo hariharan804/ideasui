@@ -36,6 +36,40 @@ const VARIANT_STYLES: Record<GitHubButtonVariant, string> = {
     'h-8 rounded-full px-2.5 text-xs font-medium bg-transparent hover:bg-surface-muted text-content-secondary hover:text-content-primary',
 };
 
+const STAR_CACHE_TTL_MS = 10 * 60 * 1000;
+
+function readCachedStars(repo: string): number | null {
+  try {
+    const raw = globalThis.sessionStorage?.getItem(`ideasui-gh-stars:${repo}`);
+
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { count?: unknown; ts?: unknown };
+
+    if (
+      typeof parsed.count === 'number' &&
+      typeof parsed.ts === 'number' &&
+      Date.now() - parsed.ts < STAR_CACHE_TTL_MS
+    ) {
+      return parsed.count;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+
+  return null;
+}
+
+function writeCachedStars(repo: string, count: number): void {
+  try {
+    globalThis.sessionStorage?.setItem(
+      `ideasui-gh-stars:${repo}`,
+      JSON.stringify({ count, ts: Date.now() }),
+    );
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 export function GitHubButton({
   repo = 'ideas2logic-lab/ideasui',
   starCount,
@@ -53,6 +87,14 @@ export function GitHubButton({
     let isMounted = true;
 
     async function fetchStars(): Promise<void> {
+      const cached = readCachedStars(repo);
+
+      if (cached !== null) {
+        if (isMounted) setStars(cached);
+
+        return;
+      }
+
       try {
         const response = await fetch(`https://api.github.com/repos/${repo}`);
 
@@ -68,6 +110,7 @@ export function GitHubButton({
           typeof data.stargazers_count === 'number'
         ) {
           setStars(data.stargazers_count);
+          writeCachedStars(repo, data.stargazers_count);
         }
       } catch {
         // Silently handle fetch failures without showing fake counts
@@ -82,6 +125,13 @@ export function GitHubButton({
   }, [repo, showStarCount, starCount]);
 
   const isButton = variant === 'button';
+  const badgePadding = isButton
+    ? 'ml-1.5 px-2.5 py-0.5 text-xs'
+    : 'ml-0.5 px-2 py-0.5 text-[11px] sm:ml-1';
+  const starCountClass =
+    variant === 'ghost'
+      ? 'text-content-secondary group-hover:text-content-primary text-[13px]'
+      : cn('text-content-secondary bg-surface-muted rounded-full font-bold', badgePadding);
 
   return (
     <a
@@ -115,8 +165,8 @@ export function GitHubButton({
       {showStarCount && stars !== null && stars > 0 ? (
         <span
           className={cn(
-            'text-content-secondary bg-surface-muted min-size-1 shrink-0 rounded-full font-bold whitespace-nowrap',
-            isButton ? 'ml-1.5 px-2.5 py-0.5 text-xs' : 'ml-0.5 px-2 py-0.5 text-[11px] sm:ml-1',
+            'shrink-0 font-medium whitespace-nowrap tabular-nums transition-colors',
+            starCountClass,
           )}
         >
           {formatStars(stars)}

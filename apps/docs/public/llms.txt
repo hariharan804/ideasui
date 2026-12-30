@@ -8,10 +8,17 @@
 
 ## Core Documentation
 - [Getting Started](https://ideasui.com/react/docs/start): Overview and architecture of IdeasUI.
-- [Installation Guide](https://ideasui.com/react/docs/start/installation): Installing `@ideasui/react` and setting up Tailwind CSS v4.
+- [Quick Start Guide](https://ideasui.com/react/docs/start/quick-start): Installing `@ideasui/react` and `@ideasui/theme` and setting up Tailwind CSS v4.
 - [Design Tokens](https://ideasui.com/react/docs/start/tokens): OKLCH semantic color system and token recipes.
 - [Dark Mode Integration](https://ideasui.com/react/docs/start/dark-mode): Configuring dynamic light and dark themes.
 
 ## Components
 - [All Components](https://ideasui.com/react/docs/components): Browse all 45 documented React components with live previews, API tables, and standalone CSS guides.
-- [Full Documentation Index](https://ideasui.com/llms-full.txt): Complete LLM-friendly reference of IdeasUI docs.
+- [Full Documentation Index](https://ideasui.com/llms-full.txt): Complete reference listing every guide and component with titles, descriptions, and URLs.
+
+## AI & Agents
+- [LLMs.txt Guide](https://ideasui.com/react/docs/start/llms-txt): Documentation endpoints and prompt recipes for AI tools.
+- [Agent Skills](https://ideasui.com/react/docs/start/agent-skills): Install the consumer `ideasui` skill (`npx skills add ideas2logic-lab/ideasui`).
+- [AGENTS.md Template](https://ideasui.com/react/docs/start/agents-md): Drop-in rules file for consumer apps using IdeasUI.
+- [DESIGN.md Spec](https://ideasui.com/react/docs/start/design-md): OKLCH design tokens, typography, and accessibility contract.
+- [Raw Skill File](https://raw.githubusercontent.com/ideas2logic-lab/ideasui/main/skills/ideasui/SKILL.md): Direct `SKILL.md` URL for AI agents.

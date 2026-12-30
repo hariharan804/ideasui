@@ -256,12 +256,12 @@ function NavbarDesktopActions({
       </NavbarPillButton>
 
       <GitHubButton
-        className={cn('text-[13px]', isLanding && 'px-2')}
-        iconOnly={isLanding}
+        iconOnly
+        showStarCount
+        className="px-2 text-[13px]"
         repo="ideas2logic-lab/ideasui"
-        showStarCount={isLanding}
         showText={false}
-        variant={isLanding ? 'ghost' : 'badge'}
+        variant="ghost"
       />
 
       {!!i18n && (
@@ -333,12 +333,12 @@ function NavbarMobileActions({
 
       <div className="max-sm:hidden">
         <GitHubButton
-          className={cn('text-[13px]', isLanding && 'px-2')}
-          iconOnly={isLanding}
+          iconOnly
+          showStarCount
+          className="px-2 text-[13px]"
           repo="ideas2logic-lab/ideasui"
-          showStarCount={isLanding}
           showText={false}
-          variant={isLanding ? 'ghost' : 'badge'}
+          variant="ghost"
         />
       </div>
 
@@ -558,7 +558,7 @@ export function DocsNavbar({
                 <div className="max-md:hidden">{searchToggle.components.lg}</div>
               ) : (
                 <>
-                  <DynamicSearchToggle hideIfDisabled className="w-64 max-2xl:w-48 max-xl:hidden" />
+                  <DynamicSearchToggle hideIfDisabled className="w-64 max-2xl:w-56 max-xl:hidden" />
                   <SearchToggle hideIfDisabled className="p-2 max-md:hidden xl:hidden" />
                 </>
               )}
