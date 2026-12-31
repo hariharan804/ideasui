@@ -61,11 +61,11 @@ export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
             src={imageSrc ?? src}
             {...properties}
             onError={(event) => {
-              renderOnError?.(event);
+              renderOnError?.();
               onError?.(event);
             }}
             onLoad={(event) => {
-              renderOnLoad?.(event);
+              renderOnLoad?.();
               properties.onLoad?.(event);
             }}
           />

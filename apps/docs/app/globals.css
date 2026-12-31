@@ -128,12 +128,14 @@ html.dark,
   inset-block: 0;
   inset-inline-start: 0.08em;
   margin-block: auto;
-  translate: none;
+  --tw-translate-x: 0px;
+  --tw-translate-y: 0px;
   transform: translateX(0);
 }
 
 .landing-scope .hero-theme-switch[data-selected='true'] .ideasui-switch__thumb {
-  translate: none;
+  --tw-translate-x: 0px;
+  --tw-translate-y: 0px;
   transform: translateX(0.6em);
   background-color: oklch(var(--ideasui-color-common-white));
 }
