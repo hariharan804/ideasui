@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/avatar/`
 - **Primary Exports:** `Avatar`, `AvatarGroup`, `AvatarImage`, `AvatarFallback`, `AvatarIcon`
 - **Category:** Display / Identity
-- **Recipe Location:** `packages/core/theme/src/recipes/avatar.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/avatar/avatar.ts`
 
 ### Purpose
 
@@ -437,7 +437,7 @@ export interface AvatarGroupContextValue {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/avatar.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/avatar/avatar.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -986,7 +986,7 @@ export type {
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/avatar.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/avatar/avatar.css`)
 
 ```css
 /* ─── Avatar root ─────────────────────────────────────────────── */
@@ -1041,7 +1041,7 @@ export type {
 /* ─── Bordered ────────────────────────────────────────────────── */
 .ideasui-avatar--bordered {
   box-shadow:
-    0 0 0 2px oklch(var(--ideasui-color-surface-default)),
+    0 0 0 2px oklch(var(---ideasui-color-surface-default)),
     0 0 0 4px currentColor;
 }
 
@@ -1053,46 +1053,46 @@ export type {
 
 /* ─── Variant: solid ──────────────────────────────────────────── */
 .ideasui-avatar--solid.ideasui-avatar--primary {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
   color: white;
 }
 .ideasui-avatar--solid.ideasui-avatar--neutral {
-  background-color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral));
   color: white;
 }
 .ideasui-avatar--solid.ideasui-avatar--success {
-  background-color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success));
   color: white;
 }
 .ideasui-avatar--solid.ideasui-avatar--warning {
-  background-color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning));
   color: white;
 }
 .ideasui-avatar--solid.ideasui-avatar--danger {
-  background-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
   color: white;
 }
 
 /* ─── Variant: soft ───────────────────────────────────────────── */
 .ideasui-avatar--soft.ideasui-avatar--primary {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
-  color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-avatar--soft.ideasui-avatar--neutral {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
-  color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-avatar--soft.ideasui-avatar--success {
-  background-color: oklch(var(--ideasui-color-success-subtle));
-  color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success-subtle));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-avatar--soft.ideasui-avatar--warning {
-  background-color: oklch(var(--ideasui-color-warning-subtle));
-  color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning-subtle));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-avatar--soft.ideasui-avatar--danger {
-  background-color: oklch(var(--ideasui-color-danger-subtle));
-  color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger-subtle));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Variant: outline ────────────────────────────────────────── */
@@ -1100,24 +1100,24 @@ export type {
   background-color: transparent;
 }
 .ideasui-avatar--outline.ideasui-avatar--primary {
-  border: 1px solid oklch(var(--ideasui-color-primary));
-  color: oklch(var(--ideasui-color-primary));
+  border: 1px solid oklch(var(---ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-avatar--outline.ideasui-avatar--neutral {
-  border: 1px solid oklch(var(--ideasui-color-neutral));
-  color: oklch(var(--ideasui-color-neutral));
+  border: 1px solid oklch(var(---ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-avatar--outline.ideasui-avatar--success {
-  border: 1px solid oklch(var(--ideasui-color-success));
-  color: oklch(var(--ideasui-color-success));
+  border: 1px solid oklch(var(---ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-avatar--outline.ideasui-avatar--warning {
-  border: 1px solid oklch(var(--ideasui-color-warning));
-  color: oklch(var(--ideasui-color-warning));
+  border: 1px solid oklch(var(---ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-avatar--outline.ideasui-avatar--danger {
-  border: 1px solid oklch(var(--ideasui-color-danger));
-  color: oklch(var(--ideasui-color-danger));
+  border: 1px solid oklch(var(---ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Variant: ghost ──────────────────────────────────────────── */
@@ -1126,19 +1126,19 @@ export type {
   border-color: transparent;
 }
 .ideasui-avatar--ghost.ideasui-avatar--primary {
-  color: oklch(var(--ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-avatar--ghost.ideasui-avatar--neutral {
-  color: oklch(var(--ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-avatar--ghost.ideasui-avatar--success {
-  color: oklch(var(--ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-avatar--ghost.ideasui-avatar--warning {
-  color: oklch(var(--ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-avatar--ghost.ideasui-avatar--danger {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Image ───────────────────────────────────────────────────── */
@@ -1202,9 +1202,9 @@ export type {
   text-transform: uppercase;
   user-select: none;
   border-radius: 9999px;
-  background-color: oklch(var(--ideasui-color-surface-muted));
-  color: oklch(var(--ideasui-color-content-secondary));
-  box-shadow: 0 0 0 2px oklch(var(--ideasui-color-surface-default));
+  background-color: oklch(var(---ideasui-color-surface-muted));
+  color: oklch(var(---ideasui-color-content-secondary));
+  box-shadow: 0 0 0 2px oklch(var(---ideasui-color-surface-default));
 }
 .ideasui-avatar-group__overflow--xs {
   width: 1.5rem;
@@ -1252,11 +1252,11 @@ export type {
 
 | `color`   | Tokens used                                                 |
 | --------- | ----------------------------------------------------------- |
-| `primary` | `--ideasui-color-primary`, `--ideasui-color-primary-subtle` |
-| `neutral` | `--ideasui-color-neutral`, `--ideasui-color-neutral-subtle` |
-| `success` | `--ideasui-color-success`, `--ideasui-color-success-subtle` |
-| `warning` | `--ideasui-color-warning`, `--ideasui-color-warning-subtle` |
-| `danger`  | `--ideasui-color-danger`, `--ideasui-color-danger-subtle`   |
+| `primary` | `---ideasui-color-primary`, `---ideasui-color-primary-subtle` |
+| `neutral` | `---ideasui-color-neutral`, `---ideasui-color-neutral-subtle` |
+| `success` | `---ideasui-color-success`, `---ideasui-color-success-subtle` |
+| `warning` | `---ideasui-color-warning`, `---ideasui-color-warning-subtle` |
+| `danger`  | `---ideasui-color-danger`, `---ideasui-color-danger-subtle`   |
 
 ### Sizes
 
@@ -1395,7 +1395,7 @@ it('disabled avatar has zero a11y violations', async () => {
 ## 13. Storybook Stories (`avatar.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Avatar, AvatarGroup, AvatarFallback, AvatarIcon } from '../src';
 
@@ -1660,8 +1660,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/avatar/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/avatar.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/avatar.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/avatar/avatar.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/avatar/avatar.css`
 - [ ] `index.ts` barrel exports all 5 sub-components, context hooks, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 4 variants (`solid`, `soft`, `outline`, `ghost`) implemented and verified
@@ -1694,5 +1694,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (with name, with src, icon fallback, group, disabled)
 - [ ] `prefers-reduced-motion` suppression verified via `@ideasui/styles` global rule
 - [ ] Storybook stories created (`Default`, `InitialsFallback`, `Variants`, `Colors`, `Sizes`, `Shapes`, `Bordered`, `IconFallback`, `SvgImage`, `NextJsImage`, `Disabled`, `Group`, `GroupWithOverflow`, `GroupSizes`, `GroupBordered`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/avatar.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(media)/avatar.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

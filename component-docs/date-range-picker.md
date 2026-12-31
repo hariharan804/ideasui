@@ -1,13 +1,11 @@
 # DateRangePicker — TRD (Technical Reference Document)
 
-> **Release Tier:** **Pro / Future** — Design specification only. Do **not** implement or publish until scheduled for the Pro release.
-
 ## 1. Overview
 
 The **`@ideasui/date-range-picker`** component provides an accessible, dual-month floating date-range picker built on top of **`@ideasui/range-calendar`**, **`@ideasui/date-core`**, and **`@ideasui/overlay`**.
 
 - **Package:** `@ideasui/date-range-picker` (`packages/components/date-range-picker/`)
-- **Re-exported by:** `@ideasui/react` _(or Pro entrypoint)_
+- **Re-exported by:** `@ideasui/react`
 - **Category:** Forms & Inputs
 - **Theme Recipe:** `packages/core/theme/src/recipes/date-range-picker/` (`date-range-picker.ts`, `date-range-picker.css`)
 - **Core Dependencies:** `@ideasui/date-core`, `@ideasui/range-calendar`, `@ideasui/overlay`, `@ideasui/theme`, `@ideasui/utils`
@@ -116,7 +114,7 @@ packages/components/date-range-picker/
 
 ---
 
-## 7. Planned Showcases & MDX Path
+## 7. Showcases & MDX Path
 
 Path: `apps/docs/content/react/components/(inputs)/date-range-picker.mdx`
 

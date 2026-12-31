@@ -8,7 +8,7 @@
 - **Primary Exports:** `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbSeparator`, `BreadcrumbEllipsis` (plus dot-notation `Breadcrumb.Item`, `Breadcrumb.Separator`, `Breadcrumb.Ellipsis`)
 - **Category:** Navigation
 - **Recipe Location:** `packages/core/theme/src/recipes/breadcrumb/breadcrumb.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/breadcrumb.css`
+- **Standalone CSS:** `packages/core/theme/src/recipes/breadcrumb/breadcrumb.css`
 
 ### Purpose
 

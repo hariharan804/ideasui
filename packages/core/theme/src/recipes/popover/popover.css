@@ -17,10 +17,14 @@
 
   .ideasui-popover__content {
     @apply border-border-base bg-surface-overlay text-content-primary rounded-2xl border shadow-xl outline-none;
+  }
+
+  .ideasui-popover__content[data-entering] {
     animation: ideasui-popover-in 150ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .ideasui-popover__content[data-exiting] {
+    animation: none;
     opacity: 0;
     transform: scale(0.97);
     transition:

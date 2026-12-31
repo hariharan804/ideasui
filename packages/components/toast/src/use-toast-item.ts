@@ -7,14 +7,21 @@ import { removeToastById } from './toast-store';
 
 const SWIPE_THRESHOLD = 45;
 
-function getSwipeDismissed(dx: number, dy: number, position: ToastPosition): boolean {
+function getSwipeDismissed(
+  dx: number,
+  dy: number,
+  position: ToastPosition,
+  isRtl: boolean,
+): boolean {
   if (position === 'top-center') {
     return dy < -SWIPE_THRESHOLD;
   }
   if (position === 'bottom-center') {
     return dy > SWIPE_THRESHOLD;
   }
-  if (position.endsWith('left')) {
+  const dismissLeft = isRtl ? position.endsWith('right') : position.endsWith('left');
+
+  if (dismissLeft) {
     return dx < -SWIPE_THRESHOLD;
   }
 
@@ -164,7 +171,9 @@ export function useToastItem({
 
       latestOffsetRef.current = { x: 0, y: 0 };
 
-      if (getSwipeDismissed(x, y, position)) {
+      const isRtl = el.closest('[dir="rtl"]') !== null;
+
+      if (getSwipeDismissed(x, y, position, isRtl)) {
         removeToastById(id, 'dismiss');
       } else {
         const { y: baseY, scale } = baseTransformRef.current;

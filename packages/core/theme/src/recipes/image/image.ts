@@ -4,7 +4,7 @@ import { tv } from 'tailwind-variants';
 
 export const image = tv({
   slots: {
-    wrapper: ['relative overflow-hidden', 'transition-transform duration-300'],
+    wrapper: ['relative overflow-hidden'],
     img: ['w-full h-full', 'transition-opacity duration-300'],
     fallback: [
       'absolute inset-0 flex items-center justify-center',
@@ -52,7 +52,7 @@ export const image = tv({
     isZoomed: {
       true: {
         wrapper: 'group/image',
-        img: 'group-hover/image:scale-110 transition-transform duration-500',
+        img: 'group-hover/image:scale-110 transition-[opacity,scale,transform] duration-500',
       },
     },
 

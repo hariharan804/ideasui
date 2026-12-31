@@ -18,6 +18,7 @@ pnpm add @ideasui/button @ideasui/theme
 For interactive examples, props, variants, accessibility notes, and standalone CSS usage, visit the official documentation:
 
 - [Docs](https://ideasui.com/react/docs/components/button)
+- [ButtonGroup Docs](https://ideasui.com/react/docs/components/button-group)
 - [All Components](https://ideasui.com/react/docs/components)
 - [Storybook](https://storybook.ideasui.com/?path=/docs/components-button)
 

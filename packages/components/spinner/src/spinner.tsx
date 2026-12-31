@@ -321,7 +321,7 @@ function resolveSpinnerSlotClasses(
 
 /**
  * Spinner communicates an indeterminate loading or pending state using OKLCH semantic tokens.
- * Supports 25 visual variants, `visualVariant` (`inline`, `full`, `overlay`), `backdrop`
+ * Supports 42 visual variants, `visualVariant` (`inline`, `full`, `overlay`), `backdrop`
  * (`blur`, `solid`, `opaque`, `transparent`), anti-flicker `delay`, `isSpinning`, `description`,
  * `thickness`, and wrapping content with `aria-busy`.
  */

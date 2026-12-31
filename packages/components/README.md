@@ -5,11 +5,16 @@ UI components with complete styling and behavior using tailwind-variants and OKL
 📚 **[Official Documentation & Live Demos →](https://ideasui.com)**
 🎨 **[Storybook Component Explorer →](https://storybook.ideasui.com)**
 
-## 📦 Available Components
+## 📦 Available Components (43 Packages)
 
-- **Button** (`@ideasui/button`) - Interactive button with variants, loading states, and ripple effects
-- **Box** (`@ideasui/box`) - Flexible container component with layout utilities
-- **Ripple** (`@ideasui/ripple`) - Material Design ripple effect component
+- **Buttons:** `@ideasui/button` (`Button`, `ButtonGroup`)
+- **Forms & Inputs:** `@ideasui/input-field` (`InputField`, `Textarea`), `@ideasui/checkbox`, `@ideasui/radio`, `@ideasui/switch`, `@ideasui/select`, `@ideasui/date-picker`, `@ideasui/date-range-picker`, `@ideasui/time-picker`, `@ideasui/time-clock-picker`, `@ideasui/file-upload`
+- **Typography & Layout:** `@ideasui/text`, `@ideasui/link`, `@ideasui/box`, `@ideasui/stack`, `@ideasui/grid`, `@ideasui/card`
+- **Media & Display:** `@ideasui/image`, `@ideasui/avatar`, `@ideasui/divider`, `@ideasui/chip`, `@ideasui/badge`
+- **Data Display:** `@ideasui/table`, `@ideasui/calendar`, `@ideasui/range-calendar`, `@ideasui/time-clock`, `@ideasui/empty-state`
+- **Feedback:** `@ideasui/alert`, `@ideasui/progress-bar`, `@ideasui/skeleton`, `@ideasui/spinner`
+- **Navigation:** `@ideasui/tabs`, `@ideasui/breadcrumb`, `@ideasui/accordion`, `@ideasui/pagination`, `@ideasui/sidebar`, `@ideasui/stepper`
+- **Overlays:** `@ideasui/modal`, `@ideasui/drawer`, `@ideasui/toast`, `@ideasui/dropdown-menu`, `@ideasui/tooltip`, `@ideasui/popover`
 
 ## 📁 Component Structure
 
@@ -18,14 +23,15 @@ Each component follows this structure:
 ```
 component-name/
 ├── src/
-│   ├── component-name.tsx    # Main component
-│   ├── use-component-name.ts # Custom hook
-│   ├── index.ts             # Exports
-│   └── __tests__/           # Unit tests
-├── stories/                 # Storybook stories
+│   ├── component-name.tsx       # Main component (forwardRef, displayName)
+│   ├── component-name.types.ts  # TypeScript types & JSDoc
+│   └── index.ts                 # Barrel export (public API only)
+├── __tests__/                   # Unit & visual tests
+├── stories/                     # Storybook stories
 ├── package.json
 ├── README.md
-└── tsconfig.json
+├── tsconfig.json
+└── tsup.config.ts
 ```
 
 ## 🚀 Creating New Components
@@ -72,7 +78,7 @@ pnpm run dev
 pnpm run storybook
 
 # Start playground for testing
-pnpm --filter playground dev
+pnpm --filter @ideasui/playground dev
 ```
 
 ### Testing Components
@@ -209,7 +215,7 @@ export const Component = React.forwardRef<HTMLElement, ComponentProps>(
   },
 );
 
-Component.displayName = 'Component';
+Component.displayName = 'IdeasUI.ComponentName';
 ```
 
 ## 📄 License

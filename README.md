@@ -55,15 +55,18 @@ function App() {
 ```
 ideasui/
 ├── packages/
-│   ├── components/          # UI Components
-│   │   └── button/         # Interactive button component (@ideasui/button)
+│   ├── components/         # 43 UI component packages (@ideasui/*)
 │   ├── core/               # Core system packages
 │   │   ├── theme/          # Theme system with recipes & tokens (@ideasui/theme)
-│   │   └── react/          # Main React entry point (@ideasui/react)
+│   │   ├── styles/         # Pre-compiled standalone CSS (@ideasui/styles)
+│   │   ├── overlay/        # Shared overlay positioning primitives (@ideasui/overlay)
+│   │   ├── date-core/      # Headless date/time engine (@ideasui/date-core)
+│   │   └── react/          # Main React barrel bundle (@ideasui/react)
 │   └── utils/              # Shared utilities (@ideasui/utils)
 ├── apps/
+│   ├── docs/               # Next.js documentation site
 │   ├── playground/         # Next.js playground app
-│   └── storybook/          # Storybook documentation app
+│   └── storybook/          # Storybook component explorer
 └── scripts/                # Build and utility scripts
 ```
 

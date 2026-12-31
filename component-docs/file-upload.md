@@ -312,6 +312,6 @@ Follow [COMPONENT_CHECKLIST.md](../docs/COMPONENT_CHECKLIST.md):
 - [ ] Registered in `scripts/props-extractor/props-extractor.config.mjs` and extracted via `pnpm extract:props`
 - [ ] Registered in `meta.json`, `components/index.mdx`, `components-registry.ts`, `apps/docs/components/mdx/thumbnails/`, `components-bem.ts`, and `showcase/index.ts`
 - [ ] All showcases created in `apps/docs/showcase/file-upload/` including mandatory `rtl.tsx`
-- [ ] MDX page created at `apps/docs/content/react/components/(forms)/file-upload.mdx` with `<QuickNav>`, `<Preview>`, `## Accessibility`, `## Standalone CSS`, `### BEM CSS Classes`, and `<APIReferenceViewer componentName="fileUpload" />`
+- [ ] MDX page created at `apps/docs/content/react/components/(inputs)/file-upload.mdx` with `<QuickNav>`, `<Preview>`, `## Accessibility`, `## Standalone CSS`, `### BEM CSS Classes`, and `<APIReferenceViewer componentName="fileUpload" />`
 - [ ] Storybook stories created using `@storybook/react-vite`
 - [ ] Builds (`@ideasui/theme`, `@ideasui/file-upload`, `@ideasui/styles`, `@ideasui/react`), `eslint --max-warnings=0`, typecheck, and `vitest-axe` pass cleanly

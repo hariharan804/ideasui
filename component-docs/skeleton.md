@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/skeleton/`
 - **Primary Exports:** `Skeleton`, `SkeletonText`, `SkeletonAvatar`, `SkeletonButton`
 - **Category:** Feedback / Loading
-- **Recipe Location:** `packages/core/theme/src/recipes/skeleton.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/skeleton.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/skeleton/skeleton.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/skeleton/skeleton.css`
 
 ### Purpose
 
@@ -311,7 +311,7 @@ export interface SkeletonButtonProps extends Omit<SkeletonProps, 'w' | 'h' | 'ra
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/skeleton.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/skeleton/skeleton.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -715,7 +715,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/skeleton.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/skeleton/skeleton.css`)
 
 ```css
 /* ─── Shimmer keyframe ────────────────────────────────────────── */
@@ -751,7 +751,7 @@ export type {
 .ideasui-skeleton {
   position: relative;
   overflow: hidden;
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 
 /* ─── Shimmer overlay ─────────────────────────────────────────── */
@@ -762,7 +762,7 @@ export type {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    oklch(var(--ideasui-color-surface-overlay) / 0.4) 50%,
+    oklch(var(---ideasui-color-surface-overlay) / 0.4) 50%,
     transparent 100%
   );
   transform: translateX(-100%);
@@ -790,13 +790,13 @@ export type {
 
 /* ─── Color variants ──────────────────────────────────────────── */
 .ideasui-skeleton--default {
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 .ideasui-skeleton--primary {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
 }
 .ideasui-skeleton--neutral {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
 }
 
 /* ─── Radius ──────────────────────────────────────────────────── */
@@ -1053,7 +1053,7 @@ it('loaded Skeleton renders children with zero a11y violations', async () => {
 ## 11. Storybook Stories (`skeleton.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, useEffect } from 'react';
 import { Skeleton, SkeletonText, SkeletonAvatar, SkeletonButton } from '../src';
 
@@ -1434,9 +1434,9 @@ function UserProfile({ userId }: { userId: string }) {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/skeleton/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/skeleton.ts`
+- [ ] Recipe created at `packages/core/theme/src/recipes/skeleton/skeleton.ts`
 - [ ] Shimmer keyframe registered in `@ideasui/styles` global CSS
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/skeleton.css`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/skeleton/skeleton.css`
 - [ ] `index.ts` barrel exports all 4 components and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] `Skeleton` base — `w`, `h`, `radius`, `animation`, `speed`, `color`, `isLoaded` all implemented
@@ -1463,5 +1463,5 @@ function UserProfile({ userId }: { userId: string }) {
 - [ ] `vitest-axe` passes with 0 violations (base, text, avatar, button, loaded state)
 - [ ] Storybook stories created (`Default`, `AnimationModes`, `Speed`, `TextVariants`, `AvatarVariants`, `ButtonVariants`, `IsLoadedTransition`, `CardSkeleton`, `ProfileSkeleton`, `ListSkeleton`, `TableSkeleton`, `DashboardSkeleton`, `Playground`)
 - [ ] Composition patterns documented (Card Skeleton, Profile Row, Page Header, `isLoaded` wrapper)
-- [ ] Documentation page created at `apps/docs/content/react/components/skeleton.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(feedback)/skeleton.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

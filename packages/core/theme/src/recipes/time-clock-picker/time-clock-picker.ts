@@ -19,7 +19,7 @@ export const timeClockPicker = tv({
     ],
     triggerWrapper: [
       'ideasui-time-clock-picker__trigger-wrapper',
-      'relative flex w-full items-center transition-all duration-150',
+      'relative flex w-full items-center transition-[border-color,background-color,box-shadow] duration-150 motion-reduce:transition-none',
     ],
     trigger: [
       'ideasui-time-clock-picker__trigger',
@@ -37,7 +37,7 @@ export const timeClockPicker = tv({
     ],
     clearButton: [
       'ideasui-time-clock-picker__clear',
-      'text-content-muted hover:text-content-primary me-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors',
+      'text-content-muted hover:text-content-primary me-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors motion-reduce:transition-none',
       'hover:bg-surface-muted focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2',
     ],
     description: ['ideasui-time-clock-picker__description', 'text-content-muted text-xs'],
@@ -57,12 +57,12 @@ export const timeClockPicker = tv({
     ],
     cancelButton: [
       'ideasui-time-clock-picker__cancel-button',
-      'border-border-base bg-surface text-content-secondary hover:bg-surface-muted hover:text-content-primary cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors',
+      'border-border-base bg-surface text-content-secondary hover:bg-surface-muted hover:text-content-primary cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors motion-reduce:transition-none',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2',
     ],
     applyButton: [
       'ideasui-time-clock-picker__apply-button',
-      'bg-primary text-on-primary hover:bg-primary/90 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors',
+      'bg-primary text-on-primary hover:bg-primary/90 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors motion-reduce:transition-none',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2',
     ],
   },

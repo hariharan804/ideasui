@@ -113,7 +113,15 @@ function ClockDialSvg({
         r={thumbRadius}
       />
       {hand.showCenterDot ? (
-        <circle className="fill-on-primary" cx={hand.x} cy={hand.y} r={1.8} />
+        <circle
+          className={cn(
+            'fill-on-primary transition-all duration-150 ease-out motion-reduce:transition-none',
+            isDragging && 'transition-none',
+          )}
+          cx={hand.x}
+          cy={hand.y}
+          r={1.8}
+        />
       ) : null}
     </svg>
   );

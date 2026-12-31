@@ -1,13 +1,11 @@
 # RangeCalendar — TRD (Technical Reference Document)
 
-> **Release Tier:** **Pro / Future** — Design specification only. Do **not** implement or publish until scheduled for the Pro release.
-
 ## 1. Overview
 
 The **`@ideasui/range-calendar`** component is the standalone inline calendar grid for selecting **start → end date ranges** with live hover preview, single- or multi-month layouts, and full constraint support. It powers `@ideasui/date-range-picker` and can be embedded directly in booking engines, analytics filters, and hotel/travel flows.
 
 - **Package:** `@ideasui/range-calendar` (`packages/components/range-calendar/`)
-- **Re-exported by:** `@ideasui/react` _(or Pro entrypoint)_
+- **Re-exported by:** `@ideasui/react`
 - **Category:** Data Display / Forms & Inputs
 - **Theme Recipe:** `packages/core/theme/src/recipes/range-calendar/` (`range-calendar.ts`, `range-calendar.css`)
 - **Core Dependency:** `@ideasui/date-core` (`useRangeSelection`, `useCalendarNavigation`, `normalizeRange`, `isDateInRange`, `isRangeStart`, `isRangeEnd`)
@@ -111,7 +109,7 @@ Each cell exposes clean mutually-friendly `data-*` attributes so start/end caps 
 
 ---
 
-## 8. Planned Showcases & MDX Path
+## 8. Showcases & MDX Path
 
 Path: `apps/docs/content/react/components/(data-display)/range-calendar.mdx`
 

@@ -155,9 +155,15 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .ideasui-stepper__trigger,
     .ideasui-stepper__indicator,
+    .ideasui-stepper__title,
     .ideasui-stepper__separator {
       transition: none;
+    }
+
+    .ideasui-stepper__spinner {
+      animation: none;
     }
   }
 }

@@ -157,7 +157,7 @@ export const radio = tv({
     indicator: [
       'relative flex items-center justify-center shrink-0',
       'border transition-all duration-150 ease-in-out',
-      'group-has-[:focus-visible]/radio:ring-2 group-has-[:focus-visible]/radio:ring-focus group-has-[:focus-visible]/radio:ring-offset-2',
+      'group-has-[:focus-visible]/radio:ring-2 group-has-[:focus-visible]/radio:ring-border-focus group-has-[:focus-visible]/radio:ring-offset-2',
       'group-hover/radio:scale-105',
     ],
     dot: [

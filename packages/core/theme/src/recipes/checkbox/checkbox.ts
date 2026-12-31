@@ -186,7 +186,7 @@ export const checkbox = tv({
     indicator: [
       'relative flex items-center justify-center shrink-0',
       'border transition-all duration-150 ease-in-out',
-      'group-has-[:focus-visible]/checkbox:ring-2 group-has-[:focus-visible]/checkbox:ring-focus group-has-[:focus-visible]/checkbox:ring-offset-2',
+      'group-has-[:focus-visible]/checkbox:ring-2 group-has-[:focus-visible]/checkbox:ring-border-focus group-has-[:focus-visible]/checkbox:ring-offset-2',
       'group-hover/checkbox:scale-105',
     ],
     icon: [

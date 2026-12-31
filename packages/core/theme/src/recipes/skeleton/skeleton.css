@@ -66,9 +66,12 @@
     animation-duration: 2.5s;
   }
 
-  .ideasui-skeleton--normal::before,
-  .ideasui-skeleton--normal.ideasui-skeleton--pulse {
+  .ideasui-skeleton--normal::before {
     animation-duration: 1.5s;
+  }
+
+  .ideasui-skeleton--normal.ideasui-skeleton--pulse {
+    animation-duration: 1.8s;
   }
 
   .ideasui-skeleton--fast::before,

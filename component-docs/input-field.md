@@ -1,5 +1,7 @@
 # InputField Component — TRD (Technical Reference Document)
 
+> **Note:** `@ideasui/input-field` also exports **`Textarea`**, **`InputField.Textarea`**, and **`useTextareaAutoResize`**. See [textarea.md](./textarea.md) for multi-line documentation.
+
 ## 1. Overview
 
 - **Component:** `InputField` (Compound)
@@ -7,8 +9,8 @@
 - **Directory:** `packages/components/input-field/`
 - **Primary Exports:** `InputField`, `InputFieldLabel`, `InputFieldInput`, `InputFieldDescription`, `InputFieldError`
 - **Category:** Form / Foundation
-- **Recipe Location:** `packages/core/theme/src/recipes/input-field.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/input-field.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/input-field/input-field.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/input-field/input-field.css`
 
 ### Purpose
 
@@ -297,7 +299,7 @@ export interface InputFieldContextValue {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/input-field.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/input-field/input-field.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens.
 
@@ -726,7 +728,7 @@ InputFieldError.displayName = 'IdeasUI.InputFieldError';
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/input-field.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/input-field/input-field.css`)
 
 For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modifiers mapping to OKLCH custom properties:
 
@@ -740,7 +742,7 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 /* Label */
 .ideasui-input-field__label {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   font-size: var(--ideasui-font-size-sm);
   font-weight: var(--ideasui-font-weight-medium, 500);
   transition: color 150ms ease;
@@ -756,33 +758,33 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
     box-shadow 150ms ease;
 }
 .ideasui-input-field__wrapper:focus-within {
-  box-shadow: 0 0 0 2px oklch(var(--ideasui-color-focus));
+  box-shadow: 0 0 0 2px oklch(var(---ideasui-color-focus));
 }
 
 /* Variants */
 .ideasui-input-field__wrapper--outline {
-  border: 1px solid oklch(var(--ideasui-color-border-default));
+  border: 1px solid oklch(var(---ideasui-color-border-default));
   border-radius: var(--ideasui-radius-md, 0.375rem);
-  background-color: oklch(var(--ideasui-color-surface-default));
+  background-color: oklch(var(---ideasui-color-surface-default));
 }
 .ideasui-input-field__wrapper--outline:hover {
-  border-color: oklch(var(--ideasui-color-border-strong));
+  border-color: oklch(var(---ideasui-color-border-strong));
 }
 .ideasui-input-field__wrapper--filled {
   border: 1px solid transparent;
   border-radius: var(--ideasui-radius-md, 0.375rem);
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 .ideasui-input-field__wrapper--filled:hover {
-  background-color: oklch(var(--ideasui-color-surface-subtle));
+  background-color: oklch(var(---ideasui-color-surface-subtle));
 }
 .ideasui-input-field__wrapper--flushed {
-  border-bottom: 1px solid oklch(var(--ideasui-color-border-default));
+  border-bottom: 1px solid oklch(var(---ideasui-color-border-default));
   border-radius: 0;
   background-color: transparent;
 }
 .ideasui-input-field__wrapper--flushed:hover {
-  border-bottom-color: oklch(var(--ideasui-color-border-strong));
+  border-bottom-color: oklch(var(---ideasui-color-border-strong));
 }
 .ideasui-input-field__wrapper--unstyled {
   border: none;
@@ -811,16 +813,16 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   flex: 1;
   min-width: 0;
   background: transparent;
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   outline: none;
   font-size: inherit;
 }
 .ideasui-input-field__input::placeholder {
-  color: oklch(var(--ideasui-color-content-muted));
+  color: oklch(var(---ideasui-color-content-muted));
 }
 .ideasui-input-field__input:disabled {
   cursor: not-allowed;
-  color: oklch(var(--ideasui-color-content-muted));
+  color: oklch(var(---ideasui-color-content-muted));
 }
 
 /* Adornments */
@@ -829,19 +831,19 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: oklch(var(--ideasui-color-content-tertiary));
+  color: oklch(var(---ideasui-color-content-tertiary));
 }
 
 /* Description */
 .ideasui-input-field__description {
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
 
 /* Error message */
 .ideasui-input-field__error {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
@@ -849,16 +851,16 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 /* Invalid state */
 .ideasui-input-field--invalid .ideasui-input-field__wrapper--outline,
 .ideasui-input-field--invalid .ideasui-input-field__wrapper--filled {
-  border-color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-input-field--invalid .ideasui-input-field__wrapper--flushed {
-  border-bottom-color: oklch(var(--ideasui-color-danger));
+  border-bottom-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-input-field--invalid .ideasui-input-field__wrapper:focus-within {
-  box-shadow: 0 0 0 2px oklch(var(--ideasui-color-danger));
+  box-shadow: 0 0 0 2px oklch(var(---ideasui-color-danger));
 }
 .ideasui-input-field--invalid .ideasui-input-field__label {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* Disabled state */

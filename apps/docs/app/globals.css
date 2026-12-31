@@ -125,15 +125,16 @@ html.dark,
 .landing-scope .hero-theme-switch .ideasui-switch__thumb {
   height: 0.54em;
   width: 0.54em;
-  inset-block-start: 50%;
+  inset-block: 0;
   inset-inline-start: 0.08em;
-  translate: 0 -50%;
-  transform: none;
+  margin-block: auto;
+  translate: none;
+  transform: translateX(0);
 }
 
 .landing-scope .hero-theme-switch[data-selected='true'] .ideasui-switch__thumb {
-  translate: 0.6em -50%;
-  transform: none;
+  translate: none;
+  transform: translateX(0.6em);
   background-color: oklch(var(--ideasui-color-common-white));
 }
 
@@ -168,7 +169,7 @@ html.dark,
 
   .landing-scope .hero-theme-switch .ideasui-switch__thumb {
     transition:
-      translate 360ms cubic-bezier(0.34, 1.35, 0.64, 1),
+      transform 360ms cubic-bezier(0.34, 1.35, 0.64, 1),
       background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
   }

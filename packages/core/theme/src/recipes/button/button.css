@@ -370,7 +370,10 @@
   @apply w-full;
 }
 .ideasui-btn.ideasui-btn--no-animation {
-  @apply transition-none active:scale-100;
+  @apply transition-none active:scale-100 data-[pressed=true]:scale-100;
+}
+.ideasui-btn.ideasui-btn--no-animation svg.animate-spin {
+  @apply animate-none;
 }
 
 /* ── Button Group Block ───────────────────────────────────────────────────── */
@@ -389,7 +392,7 @@
 
 /* ── Group / Attached ─────────────────────────────────────────────────────── */
 .ideasui-btn.ideasui-btn--attached {
-  @apply relative hover:z-10 focus-visible:z-20 active:scale-100 data-[hovered=true]:z-10 data-[pressed=true]:z-10;
+  @apply relative hover:z-10 focus-visible:z-20 active:scale-100 data-[hovered=true]:z-10 data-[pressed=true]:z-10 data-[pressed=true]:scale-100;
 }
 
 /* Horizontal Attached Buttons */

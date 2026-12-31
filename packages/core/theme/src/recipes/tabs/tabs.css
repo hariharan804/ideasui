@@ -39,7 +39,7 @@
   }
 
   .ideasui-tabs__tab {
-    @apply text-content-secondary data-[focus-visible]:outline-border-focus not-data-[selected]:hover:text-content-primary relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
+    @apply text-content-secondary data-[focus-visible]:outline-border-focus not-data-[selected]:hover:text-content-primary relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors duration-150 outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:-outline-offset-2;
   }
 
   .ideasui-tabs__tab[data-disabled] {

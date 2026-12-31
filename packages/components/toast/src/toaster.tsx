@@ -22,7 +22,7 @@ const noopSubscribe = (): (() => void) => noopUnsubscribe;
 const getClientMounted = (): boolean => true;
 const getServerMounted = (): boolean => false;
 
-const DEFAULT_TOAST_HEIGHT = 72;
+const DEFAULT_TOAST_HEIGHT = 64;
 const LIST_CLASS_CACHE = new Map<ToastPosition, string>();
 
 function getListClass(position: ToastPosition): string {

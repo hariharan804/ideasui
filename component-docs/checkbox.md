@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/checkbox/`
 - **Primary Exports:** `Checkbox`, `CheckboxGroup`, `CheckboxGroupLabel`, `CheckboxGroupDescription`, `CheckboxGroupError`
 - **Category:** Form / Selection
-- **Recipe Location:** `packages/core/theme/src/recipes/checkbox.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/checkbox.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/checkbox/checkbox.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/checkbox/checkbox.css`
 
 ### Purpose
 
@@ -375,7 +375,7 @@ export interface CheckboxGroupContextValue {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/checkbox.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/checkbox/checkbox.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -946,7 +946,7 @@ export type {
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/checkbox.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/checkbox/checkbox.css`)
 
 For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modifiers mapping to OKLCH custom properties:
 
@@ -985,16 +985,16 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid oklch(var(--ideasui-color-border-default));
+  border: 1px solid oklch(var(---ideasui-color-border-default));
   border-radius: var(--ideasui-radius-sm, 0.25rem);
-  background-color: oklch(var(--ideasui-color-surface-default));
+  background-color: oklch(var(---ideasui-color-surface-default));
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
     box-shadow 150ms ease;
 }
 .ideasui-checkbox__input:focus-visible + .ideasui-checkbox__indicator {
-  box-shadow: 0 0 0 2px oklch(var(--ideasui-color-focus));
+  box-shadow: 0 0 0 2px oklch(var(---ideasui-color-focus));
   outline: none;
 }
 
@@ -1018,8 +1018,8 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 /* ─── Variant: solid (default) ────────────────────────────────── */
 .ideasui-checkbox--solid[data-selected] .ideasui-checkbox__indicator,
 .ideasui-checkbox--solid[data-indeterminate] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-primary));
-  border-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
 }
 
 /* ─── Variant: outline ────────────────────────────────────────── */
@@ -1029,49 +1029,49 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 }
 .ideasui-checkbox--outline[data-selected] .ideasui-checkbox__indicator,
 .ideasui-checkbox--outline[data-indeterminate] .ideasui-checkbox__indicator {
-  border-color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
   background-color: transparent;
 }
 
 /* ─── Variant: subtle ─────────────────────────────────────────── */
 .ideasui-checkbox--subtle .ideasui-checkbox__indicator {
   border-color: transparent;
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 .ideasui-checkbox--subtle[data-selected] .ideasui-checkbox__indicator,
 .ideasui-checkbox--subtle[data-indeterminate] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
-  border-color: oklch(var(--ideasui-color-primary-subtle));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
+  border-color: oklch(var(---ideasui-color-primary-subtle));
 }
 
 /* ─── Color schemes ───────────────────────────────────────────── */
 .ideasui-checkbox--neutral[data-selected] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-neutral));
-  border-color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral));
+  border-color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-checkbox--success[data-selected] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-success));
-  border-color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success));
+  border-color: oklch(var(---ideasui-color-success));
 }
 .ideasui-checkbox--warning[data-selected] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-warning));
-  border-color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning));
+  border-color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-checkbox--danger[data-selected] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-danger));
-  border-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Invalid state ───────────────────────────────────────────── */
 .ideasui-checkbox--invalid .ideasui-checkbox__indicator {
-  border-color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-checkbox--invalid[data-selected] .ideasui-checkbox__indicator {
-  background-color: oklch(var(--ideasui-color-danger));
-  border-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-checkbox--invalid .ideasui-checkbox__label-text {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Icon ────────────────────────────────────────────────────── */
@@ -1082,12 +1082,12 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 }
 .ideasui-checkbox--outline .ideasui-checkbox__icon,
 .ideasui-checkbox--subtle .ideasui-checkbox__icon {
-  color: oklch(var(--ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 
 /* ─── Label text ──────────────────────────────────────────────── */
 .ideasui-checkbox__label-text {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   line-height: 1;
   transition: color 150ms ease;
 }
@@ -1113,13 +1113,13 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   flex-wrap: wrap;
 }
 .ideasui-checkbox-group__label {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   font-size: var(--ideasui-font-size-sm);
   font-weight: var(--ideasui-font-weight-medium, 500);
 }
 .ideasui-checkbox-group__label--required::after {
   content: ' *';
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-checkbox-group__items {
   display: flex;
@@ -1127,17 +1127,17 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   gap: var(--ideasui-spacing-2, 0.5rem);
 }
 .ideasui-checkbox-group__description {
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
 .ideasui-checkbox-group__error {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
 .ideasui-checkbox-group--invalid .ideasui-checkbox-group__label {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-checkbox-group--disabled {
   opacity: 0.5;
@@ -1163,11 +1163,11 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 | `color`   | Token used for checked bg/border |
 | --------- | -------------------------------- |
-| `primary` | `--ideasui-color-primary`        |
-| `neutral` | `--ideasui-color-neutral`        |
-| `success` | `--ideasui-color-success`        |
-| `warning` | `--ideasui-color-warning`        |
-| `danger`  | `--ideasui-color-danger`         |
+| `primary` | `---ideasui-color-primary`        |
+| `neutral` | `---ideasui-color-neutral`        |
+| `success` | `---ideasui-color-success`        |
+| `warning` | `---ideasui-color-warning`        |
+| `danger`  | `---ideasui-color-danger`         |
 
 ### Sizes
 
@@ -1278,7 +1278,7 @@ it('indeterminate checkbox has zero a11y violations', async () => {
 ## 12. Storybook Stories (`checkbox.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import {
   Checkbox,
@@ -1464,8 +1464,8 @@ export const Playground: Story = {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/checkbox/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/checkbox.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/checkbox.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/checkbox/checkbox.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/checkbox/checkbox.css`
 - [ ] `index.ts` barrel exports all 5 sub-components, context hooks, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 3 variants (`solid`, `outline`, `subtle`) implemented and verified
@@ -1486,5 +1486,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (standalone, group, invalid, indeterminate)
 - [ ] `prefers-reduced-motion` suppression verified via `@ideasui/styles` global rule
 - [ ] Storybook stories created (`Default`, `Variants`, `ColorSchemes`, `Sizes`, `States`, `IndeterminateSelectAll`, `Group`, `GroupHorizontal`, `GroupInvalid`, `GroupDisabled`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/checkbox.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(inputs)/checkbox.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

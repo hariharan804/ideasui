@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/text/`
 - **Primary Export:** `Text`
 - **Category:** Typography / Foundation
-- **Recipe Location:** `packages/core/theme/src/recipes/text.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/text.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/text/text.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/text/text.css`
 
 ### Purpose
 
@@ -201,7 +201,7 @@ export interface TextContextValue extends TextProps {
 
 ---
 
-## 4. Design Tokens & Recipe (`packages/core/theme/src/recipes/text.ts`)
+## 4. Design Tokens & Recipe (`packages/core/theme/src/recipes/text/text.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -378,13 +378,13 @@ Text.displayName = 'IdeasUI.Text';
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/text.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/text/text.css`)
 
 For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modifiers mapping to OKLCH custom properties:
 
 ```css
 .ideasui-text {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   transition: color 150ms ease;
 }
 
@@ -407,31 +407,31 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 /* Colors */
 .ideasui-text--primary {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
 }
 .ideasui-text--secondary {
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
 }
 .ideasui-text--tertiary {
-  color: oklch(var(--ideasui-color-content-tertiary));
+  color: oklch(var(---ideasui-color-content-tertiary));
 }
 .ideasui-text--muted {
-  color: oklch(var(--ideasui-color-content-muted));
+  color: oklch(var(---ideasui-color-content-muted));
 }
 .ideasui-text--inverse {
-  color: oklch(var(--ideasui-color-content-inverse));
+  color: oklch(var(---ideasui-color-content-inverse));
 }
 .ideasui-text--success {
-  color: oklch(var(--ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-text--warning {
-  color: oklch(var(--ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-text--danger {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-text--info {
-  color: oklch(var(--ideasui-color-info));
+  color: oklch(var(---ideasui-color-info));
 }
 
 /* Truncation */
@@ -479,8 +479,8 @@ it('should have zero accessibility violations', async () => {
 ## 10. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/text/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/text.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/text.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/text/text.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/text/text.css`
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] Polymorphic `as` prop works with semantic defaults
 - [ ] React Aria `slot?: string | null` integration verified
@@ -492,5 +492,5 @@ it('should have zero accessibility violations', async () => {
 - [ ] `data-slot="text"` / `data-slot={slot}` attribute rendered
 - [ ] `vitest-axe` accessibility tests pass with 0 violations
 - [ ] Storybook stories created (`Basic`, `Variants`, `Colors`, `Sizes`, `Slots`, `Truncate`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/text.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(typography)/text.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

@@ -11,7 +11,7 @@ export const timePicker = tv({
     ],
     triggerWrapper: [
       'ideasui-time-picker__trigger-wrapper',
-      'relative flex w-full items-center transition-all duration-150',
+      'relative flex w-full items-center transition-[border-color,background-color,box-shadow] duration-150 motion-reduce:transition-none',
       'data-[invalid=true]:border-border-danger data-[invalid=true]:focus-within:ring-danger/20',
       'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
     ],
@@ -33,7 +33,7 @@ export const timePicker = tv({
     ],
     clearButton: [
       'ideasui-time-picker__clear',
-      'text-content-muted hover:bg-surface-muted hover:text-content-primary inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors',
+      'text-content-muted hover:bg-surface-muted hover:text-content-primary inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors motion-reduce:transition-none',
       'focus-visible:outline-border-focus focus-visible:outline-2',
       '[-webkit-tap-highlight-color:transparent]',
     ],
@@ -65,7 +65,7 @@ export const timePicker = tv({
     ],
     presetButton: [
       'ideasui-time-picker__preset',
-      'border-border-base bg-surface-subtle/60 text-content-secondary hover:bg-surface-muted hover:text-content-primary cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors',
+      'border-border-base bg-surface-subtle/60 text-content-secondary hover:bg-surface-muted hover:text-content-primary cursor-pointer rounded-full border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors motion-reduce:transition-none',
       'data-[active=true]:border-primary/40 data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
       'focus-visible:outline-border-focus focus-visible:outline-2',
     ],
@@ -75,7 +75,7 @@ export const timePicker = tv({
     ],
     nowButton: [
       'ideasui-time-picker__now-button',
-      'text-primary hover:bg-primary-subtle cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold transition-colors',
+      'text-primary hover:bg-primary-subtle cursor-pointer rounded-lg px-2 py-1 text-xs font-semibold transition-colors motion-reduce:transition-none',
       'focus-visible:outline-border-focus focus-visible:outline-2',
     ],
     description: ['ideasui-time-picker__description', 'text-content-muted text-xs leading-relaxed'],

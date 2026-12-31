@@ -125,7 +125,7 @@ export interface ToasterProps {
   readonly invert?: boolean;
   /** Default auto-dismiss duration in milliseconds. @default 4000 */
   readonly duration?: number;
-  /** Vertical gap (in px) between expanded toasts. @default 14 */
+  /** Vertical gap (in px) between expanded toasts. @default 12 */
   readonly gap?: number;
   /** Distance from viewport edges (px or CSS length). @default '24px' */
   readonly offset?: string | number;

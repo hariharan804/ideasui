@@ -7,7 +7,7 @@
 @layer components {
   /* ── Root ────────────────────────────────────────────────────────────────── */
   .ideasui-link {
-    @apply inline-flex cursor-pointer items-center gap-1 rounded-sm no-underline transition-colors duration-150;
+    @apply inline-flex cursor-pointer items-center gap-1 rounded-sm no-underline transition-[color,background-color,border-color,opacity,text-decoration-color] duration-150;
   }
 
   .ideasui-link:focus-visible {
@@ -32,7 +32,7 @@
   }
 
   .ideasui-link--ghost {
-    @apply opacity-70 transition-opacity;
+    @apply opacity-70;
   }
 
   .ideasui-link--ghost:hover {

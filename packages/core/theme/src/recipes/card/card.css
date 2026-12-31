@@ -181,7 +181,9 @@
     }
 
     .ideasui-card--hoverable:hover,
-    .ideasui-card--pressable:active {
+    .ideasui-card--pressable:active,
+    .ideasui-card--hoverable:hover .ideasui-card__media--zoomed img,
+    .ideasui-card--hoverable:hover .ideasui-card__media--zoomed video {
       transform: none;
     }
   }

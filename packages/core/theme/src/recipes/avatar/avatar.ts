@@ -74,7 +74,7 @@ export const avatar = tv({
 
     isBordered: {
       true: {
-        root: 'ring-2 ring-offset-2 ring-offset-surface-default',
+        root: 'ring-2 ring-offset-2 ring-offset-surface',
       },
     },
 
@@ -140,7 +140,7 @@ export const avatarGroup = tv({
       'relative inline-flex items-center justify-center shrink-0',
       'font-semibold uppercase select-none',
       'bg-surface-muted text-content-secondary',
-      'ring-2 ring-surface-default',
+      'ring-2 ring-surface',
     ],
   },
   variants: {

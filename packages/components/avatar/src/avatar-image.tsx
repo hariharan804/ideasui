@@ -46,15 +46,28 @@ export const AvatarImage = forwardRef<HTMLImageElement, AvatarImageProps>(
         className={cn('h-full w-full', className)}
         data-slot="avatar-image-wrapper"
         objectFit="cover"
-        renderImage={({ alt: imageAlt, className: imgClassName, src: imageSrc }) => (
+        renderImage={({
+          alt: imageAlt,
+          className: imgClassName,
+          src: imageSrc,
+          onLoad: renderOnLoad,
+          onError: renderOnError,
+        }) => (
           <img
             ref={reference}
             alt={imageAlt ?? alt}
             className={cn(imageClass, imgClassName)}
             data-slot="avatar-image"
             src={imageSrc ?? src}
-            onError={onError}
             {...properties}
+            onError={(event) => {
+              renderOnError?.(event);
+              onError?.(event);
+            }}
+            onLoad={(event) => {
+              renderOnLoad?.(event);
+              properties.onLoad?.(event);
+            }}
           />
         )}
         src={src}

@@ -17,7 +17,7 @@ export const timeClock = tv({
     segments: ['ideasui-time-clock__segments', 'flex items-center gap-1'],
     segment: [
       'ideasui-time-clock__segment',
-      'bg-surface-subtle text-content-secondary hover:bg-surface-muted inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold tabular-nums transition-colors duration-150 select-none',
+      'bg-surface-subtle text-content-secondary hover:bg-surface-muted inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold tabular-nums transition-colors duration-150 select-none motion-reduce:transition-none',
       'data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -29,7 +29,7 @@ export const timeClock = tv({
     ],
     periodButton: [
       'ideasui-time-clock__period-button',
-      'text-content-muted hover:text-content-primary inline-flex cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[11px] leading-none font-semibold tracking-wide transition-colors select-none',
+      'text-content-muted hover:text-content-primary inline-flex cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[11px] leading-none font-semibold tracking-wide transition-colors select-none motion-reduce:transition-none',
       'data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -58,7 +58,7 @@ export const timeClock = tv({
     ],
     nowButton: [
       'ideasui-time-clock__now-button',
-      'text-primary hover:text-primary/80 cursor-pointer font-semibold transition-colors',
+      'text-primary hover:text-primary/80 cursor-pointer font-semibold transition-colors motion-reduce:transition-none',
       'focus-visible:ring-border-focus/40 rounded focus-visible:outline-none focus-visible:ring-2',
     ],
     viewLabel: [

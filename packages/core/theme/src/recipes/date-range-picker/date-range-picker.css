@@ -76,4 +76,14 @@
       @apply w-auto shrink-0 whitespace-nowrap;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-date-range-picker__trigger-wrapper,
+    .ideasui-date-range-picker__clear,
+    .ideasui-date-range-picker__preset-button,
+    .ideasui-date-range-picker__apply-button,
+    .ideasui-date-range-picker__cancel-button {
+      transition: none;
+    }
+  }
 }

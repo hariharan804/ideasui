@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/image/`
 - **Primary Exports:** `Image`, `ImageFallback`
 - **Category:** Media / Display
-- **Recipe Location:** `packages/core/theme/src/recipes/image.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/image.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/image/image.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/image/image.css`
 
 ### Purpose
 
@@ -491,7 +491,7 @@ export interface ImageFallbackProps extends HTMLAttributes<HTMLDivElement> {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/image.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/image/image.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -826,7 +826,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/image.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/image/image.css`)
 
 ```css
 /* ─── Wrapper ─────────────────────────────────────────────────── */
@@ -933,7 +933,7 @@ export type {
   position: absolute;
   inset: 0;
   z-index: 10;
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
   animation: ideasui-shimmer 1.5s infinite;
 }
 
@@ -956,8 +956,8 @@ export type {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: oklch(var(--ideasui-color-surface-muted));
-  color: oklch(var(--ideasui-color-content-secondary));
+  background-color: oklch(var(---ideasui-color-surface-muted));
+  color: oklch(var(---ideasui-color-content-secondary));
 }
 
 /* prefers-reduced-motion — suppressed via @ideasui/styles global rule */
@@ -1167,7 +1167,7 @@ import { Image } from '@ideasui/react';
 import { Image as UnpicImage } from '@unpic/react';
 
 <Image
-  src="<https://cdn.example.com/photo.jpg>"
+  src="https://cdn.example.com/photo.jpg"
   alt="Mountain"
   aspectRatio="video"
   renderImage={({ src, alt, width, height, className }) => (
@@ -1192,7 +1192,7 @@ import { Image as UnpicImage } from '@unpic/react';
 - **Skeleton `aria-hidden`**: The shimmer skeleton `<div>` is always `aria-hidden="true"`.
 - **`priority` images**: Setting `priority` on above-the-fold images improves LCP (Core Web Vitals) which indirectly improves perceived accessibility for users on slow connections.
 - **`prefers-reduced-motion`**: Zoom hover effect, skeleton animation, and opacity transitions are all suppressed via `@media (prefers-reduced-motion: reduce)` in the BEM CSS.
-- **Contrast**: `ImageFallback` background uses `-ideasui-color-surface-muted` and icon uses `-ideasui-color-content-secondary` — both meet 3:1 contrast ratio for non-text elements.
+- **Contrast**: `ImageFallback` background uses `--ideasui-color-surface-muted` and icon uses `--ideasui-color-content-secondary` — both meet 3:1 contrast ratio for non-text elements.
 - **A11y Tests (`vitest-axe`)**: Must pass zero-violation automated accessibility testing:
 
 ```tsx
@@ -1245,7 +1245,7 @@ it('image with renderImage has zero a11y violations', async () => {
 ## 12. Storybook Stories (`image.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Image, ImageFallback } from '../src';
 
@@ -1261,7 +1261,7 @@ type Story = StoryObj<typeof Image>;
 export const Default: Story = {
   render: () => (
     <Image
-      src="<https://picsum.photos/seed/ideasui/800/600>"
+      src="https://picsum.photos/seed/ideasui/800/600"
       alt="Random landscape"
       width={800}
       height={600}
@@ -1296,7 +1296,7 @@ export const ObjectFit: Story = {
         <div key={fit} style={{ width: 160, height: 120 }}>
           <p className="text-content-secondary mb-1 text-xs">{fit}</p>
           <Image
-            src="<https://picsum.photos/seed/fit/400/300>"
+            src="https://picsum.photos/seed/fit/400/300"
             alt={`Object fit ${fit}`}
             objectFit={fit}
             style={{ width: 160, height: 120 }}
@@ -1315,7 +1315,7 @@ export const Radius: Story = {
         <div key={radius}>
           <p className="text-content-secondary mb-1 text-xs">{radius}</p>
           <Image
-            src="<https://picsum.photos/seed/radius/200/200>"
+            src="https://picsum.photos/seed/radius/200/200"
             alt={`Radius ${radius}`}
             radius={radius}
             aspectRatio="square"
@@ -1335,7 +1335,7 @@ export const Shadow: Story = {
         <div key={shadow}>
           <p className="text-content-secondary mb-2 text-xs">{shadow}</p>
           <Image
-            src="<https://picsum.photos/seed/shadow/400/300>"
+            src="https://picsum.photos/seed/shadow/400/300"
             alt={`Shadow ${shadow}`}
             shadow={shadow}
             radius="md"
@@ -1351,7 +1351,7 @@ export const Shadow: Story = {
 export const Zoomed: Story = {
   render: () => (
     <Image
-      src="<https://picsum.photos/seed/zoom/800/600>"
+      src="https://picsum.photos/seed/zoom/800/600"
       alt="Hover to zoom"
       isZoomed
       radius="lg"
@@ -1365,7 +1365,7 @@ export const Zoomed: Story = {
 export const Priority: Story = {
   render: () => (
     <Image
-      src="<https://picsum.photos/seed/priority/1200/600>"
+      src="https://picsum.photos/seed/priority/1200/600"
       alt="Hero image — priority loaded"
       priority
       aspectRatio="video"
@@ -1378,7 +1378,7 @@ export const Priority: Story = {
 export const BlurPlaceholder: Story = {
   render: () => (
     <Image
-      src="<https://picsum.photos/seed/blur/800/600>"
+      src="https://picsum.photos/seed/blur/800/600"
       alt="Image with blur placeholder"
       blurDataURL="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZTJlOGYwIi8+PC9zdmc+"
       aspectRatio="video"
@@ -1479,7 +1479,7 @@ export const NextJsIntegration: Story = {
         <div>
           <p className="text-content-secondary mb-1 text-xs">Fill mode</p>
           <Image
-            src="<https://picsum.photos/seed/nextjs/800/600>"
+            src="https://picsum.photos/seed/nextjs/800/600"
             alt="Next.js fill mode"
             aspectRatio="video"
             radius="lg"
@@ -1491,7 +1491,7 @@ export const NextJsIntegration: Story = {
         <div>
           <p className="text-content-secondary mb-1 text-xs">Fixed dimensions</p>
           <Image
-            src="<https://picsum.photos/seed/nextjs2/800/600>"
+            src="https://picsum.photos/seed/nextjs2/800/600"
             alt="Next.js fixed dimensions"
             width={800}
             height={600}
@@ -1517,7 +1517,7 @@ export const NextJsIntegration: Story = {
 export const AllFeatures: Story = {
   render: () => (
     <Image
-      src="<https://picsum.photos/seed/all/800/600>"
+      src="https://picsum.photos/seed/all/800/600"
       alt="All features combined"
       aspectRatio="video"
       objectFit="cover"
@@ -1555,8 +1555,8 @@ export const Playground: Story = {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/image/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/image.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/image.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/image/image.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/image/image.css`
 - [ ] `index.ts` barrel exports `Image`, `ImageFallback`, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] Native `<img>` mode: renders with `src`, `alt`, `srcSet`, `sizes`, `loading`, `fetchPriority`
@@ -1588,5 +1588,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (basic, decorative, fallback, skeleton, renderImage)
 - [ ] `prefers-reduced-motion` suppression verified for zoom, skeleton, and transitions
 - [ ] Storybook stories created (`Default`, `AspectRatios`, `ObjectFit`, `Radius`, `Shadow`, `Zoomed`, `Priority`, `BlurPlaceholder`, `LoadingSkeleton`, `ErrorFallback`, `NextJsIntegration`, `AllFeatures`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/image.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(media)/image.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

@@ -183,17 +183,30 @@ export function useBottomSheetDrag({
       dragStateRef.current = null;
 
       if (state.currentHeight < dismissHeightThreshold) {
+        state.dialogElement.style.transition = '';
         onDismiss();
 
         return;
       }
 
+      const prefersReduced =
+        typeof globalThis.matchMedia === 'function' &&
+        globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       setDialogStyle(
         state.dialogElement,
         `${state.currentHeight}px`,
         '100dvh',
-        'height 160ms ease-out',
+        prefersReduced ? '' : 'height 160ms ease-out',
       );
+
+      if (!prefersReduced) {
+        globalThis.setTimeout(() => {
+          if (state.dialogElement && !dragStateRef.current) {
+            state.dialogElement.style.transition = '';
+          }
+        }, 180);
+      }
     },
     [dismissHeightThreshold, onDismiss],
   );

@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/chip/`
 - **Primary Exports:** `Chip`, `ChipGroup`, `ChipAvatar`, `ChipIcon`, `ChipDismiss`
 - **Category:** Display / Selection
-- **Recipe Location:** `packages/core/theme/src/recipes/chip.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/chip/chip.ts`
 
 ### Purpose
 
@@ -406,7 +406,7 @@ export interface ChipGroupContextValue {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/chip.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/chip/chip.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -1005,7 +1005,7 @@ export type {
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/chip.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/chip/chip.css`)
 
 ```css
 /* ─── Root ────────────────────────────────────────────────────── */
@@ -1027,8 +1027,8 @@ export type {
 .ideasui-chip:focus-visible {
   outline: none;
   box-shadow:
-    0 0 0 2px oklch(var(--ideasui-color-focus)),
-    0 0 0 4px oklch(var(--ideasui-color-surface-default));
+    0 0 0 2px oklch(var(---ideasui-color-focus)),
+    0 0 0 4px oklch(var(---ideasui-color-surface-default));
 }
 
 /* ─── Sizes ───────────────────────────────────────────────────── */
@@ -1053,72 +1053,72 @@ export type {
 
 /* ─── Variant: solid ──────────────────────────────────────────── */
 .ideasui-chip--solid.ideasui-chip--primary {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
   color: white;
 }
 .ideasui-chip--solid.ideasui-chip--neutral {
-  background-color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral));
   color: white;
 }
 .ideasui-chip--solid.ideasui-chip--success {
-  background-color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success));
   color: white;
 }
 .ideasui-chip--solid.ideasui-chip--warning {
-  background-color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning));
   color: white;
 }
 .ideasui-chip--solid.ideasui-chip--danger {
-  background-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
   color: white;
 }
 
 /* ─── Variant: soft ───────────────────────────────────────────── */
 .ideasui-chip--soft.ideasui-chip--primary {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
-  color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-chip--soft.ideasui-chip--neutral {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
-  color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-chip--soft.ideasui-chip--success {
-  background-color: oklch(var(--ideasui-color-success-subtle));
-  color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success-subtle));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-chip--soft.ideasui-chip--warning {
-  background-color: oklch(var(--ideasui-color-warning-subtle));
-  color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning-subtle));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-chip--soft.ideasui-chip--danger {
-  background-color: oklch(var(--ideasui-color-danger-subtle));
-  color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger-subtle));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Variant: outline ────────────────────────────────────────── */
 .ideasui-chip--outline.ideasui-chip--primary {
-  border-color: oklch(var(--ideasui-color-primary));
-  color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
   background-color: transparent;
 }
 .ideasui-chip--outline.ideasui-chip--neutral {
-  border-color: oklch(var(--ideasui-color-neutral));
-  color: oklch(var(--ideasui-color-neutral));
+  border-color: oklch(var(---ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
   background-color: transparent;
 }
 .ideasui-chip--outline.ideasui-chip--success {
-  border-color: oklch(var(--ideasui-color-success));
-  color: oklch(var(--ideasui-color-success));
+  border-color: oklch(var(---ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
   background-color: transparent;
 }
 .ideasui-chip--outline.ideasui-chip--warning {
-  border-color: oklch(var(--ideasui-color-warning));
-  color: oklch(var(--ideasui-color-warning));
+  border-color: oklch(var(---ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
   background-color: transparent;
 }
 .ideasui-chip--outline.ideasui-chip--danger {
-  border-color: oklch(var(--ideasui-color-danger));
-  color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
   background-color: transparent;
 }
 
@@ -1128,34 +1128,34 @@ export type {
   border-color: transparent;
 }
 .ideasui-chip--ghost.ideasui-chip--primary {
-  color: oklch(var(--ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-chip--ghost.ideasui-chip--primary:hover {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
 }
 .ideasui-chip--ghost.ideasui-chip--neutral {
-  color: oklch(var(--ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-chip--ghost.ideasui-chip--neutral:hover {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
 }
 .ideasui-chip--ghost.ideasui-chip--success {
-  color: oklch(var(--ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-chip--ghost.ideasui-chip--success:hover {
-  background-color: oklch(var(--ideasui-color-success-subtle));
+  background-color: oklch(var(---ideasui-color-success-subtle));
 }
 .ideasui-chip--ghost.ideasui-chip--warning {
-  color: oklch(var(--ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-chip--ghost.ideasui-chip--warning:hover {
-  background-color: oklch(var(--ideasui-color-warning-subtle));
+  background-color: oklch(var(---ideasui-color-warning-subtle));
 }
 .ideasui-chip--ghost.ideasui-chip--danger {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-chip--ghost.ideasui-chip--danger:hover {
-  background-color: oklch(var(--ideasui-color-danger-subtle));
+  background-color: oklch(var(---ideasui-color-danger-subtle));
 }
 
 /* ─── Selectable mode ─────────────────────────────────────────── */
@@ -1166,7 +1166,7 @@ export type {
 .ideasui-chip--selectable[data-selected] {
   box-shadow:
     0 0 0 2px currentColor,
-    0 0 0 4px oklch(var(--ideasui-color-surface-default));
+    0 0 0 4px oklch(var(---ideasui-color-surface-default));
 }
 
 /* ─── Disabled ────────────────────────────────────────────────── */
@@ -1191,8 +1191,8 @@ export type {
   flex-shrink: 0;
   border-radius: 9999px;
   overflow: hidden;
-  background-color: oklch(var(--ideasui-color-surface-muted));
-  color: oklch(var(--ideasui-color-content-secondary));
+  background-color: oklch(var(---ideasui-color-surface-muted));
+  color: oklch(var(---ideasui-color-content-secondary));
   font-weight: 600;
   text-transform: uppercase;
 }
@@ -1306,11 +1306,11 @@ export type {
 
 | `color`   | Tokens used                                                 |
 | --------- | ----------------------------------------------------------- |
-| `primary` | `--ideasui-color-primary`, `--ideasui-color-primary-subtle` |
-| `neutral` | `--ideasui-color-neutral`, `--ideasui-color-neutral-subtle` |
-| `success` | `--ideasui-color-success`, `--ideasui-color-success-subtle` |
-| `warning` | `--ideasui-color-warning`, `--ideasui-color-warning-subtle` |
-| `danger`  | `--ideasui-color-danger`, `--ideasui-color-danger-subtle`   |
+| `primary` | `---ideasui-color-primary`, `---ideasui-color-primary-subtle` |
+| `neutral` | `---ideasui-color-neutral`, `---ideasui-color-neutral-subtle` |
+| `success` | `---ideasui-color-success`, `---ideasui-color-success-subtle` |
+| `warning` | `---ideasui-color-warning`, `---ideasui-color-warning-subtle` |
+| `danger`  | `---ideasui-color-danger`, `---ideasui-color-danger-subtle`   |
 
 ### Sizes
 
@@ -1439,7 +1439,7 @@ it('chip with avatar has zero a11y violations', async () => {
 ## 13. Storybook Stories (`chip.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Chip, ChipGroup, ChipAvatar, ChipIcon, ChipDismiss } from '../src';
 
@@ -1732,8 +1732,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/chip/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/chip.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/chip.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/chip/chip.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/chip/chip.css`
 - [ ] `index.ts` barrel exports all 5 sub-components, context hooks, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 4 variants (`solid`, `soft`, `outline`, `ghost`) implemented and verified
@@ -1760,5 +1760,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (static, selectable, dismissible, group, with avatar)
 - [ ] `prefers-reduced-motion` suppression verified via `@ideasui/styles` global rule
 - [ ] Storybook stories created (`Default`, `Variants`, `colors`, `Sizes`, `Modes`, `WithAvatar`, `WithIcon`, `DismissibleList`, `FilterGroup`, `SingleSelectGroup`, `Disabled`, `StatusChips`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/chip.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(media)/chip.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

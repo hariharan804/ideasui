@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/drawer)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/components-drawer)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/overlays-drawer)
 
 ## License
 

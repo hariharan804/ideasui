@@ -11,6 +11,7 @@ export const pagination = tv({
     list: 'ideasui-pagination__list flex flex-wrap items-center',
     item: [
       'ideasui-pagination__item inline-flex cursor-pointer items-center justify-center gap-1.5 font-medium',
+      'transition-colors duration-150 motion-reduce:transition-none',
       'select-none outline-none [-webkit-tap-highlight-color:transparent]',
       'focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2',
       'disabled:pointer-events-none disabled:opacity-40 aria-disabled:pointer-events-none aria-disabled:opacity-40',
@@ -24,6 +25,7 @@ export const pagination = tv({
       'ideasui-pagination__page-size-label text-content-secondary text-sm whitespace-nowrap',
     pageSizeSelect: [
       'ideasui-pagination__page-size-select border-border-base bg-surface text-content-primary hover:border-border-strong',
+      'transition-colors duration-150 motion-reduce:transition-none',
       'focus-visible:outline-border-focus h-8 cursor-pointer appearance-none rounded-md border pr-7 pl-2.5 text-sm font-medium outline-none',
       'focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40',
     ],
