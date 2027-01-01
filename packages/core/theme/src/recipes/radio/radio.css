@@ -11,7 +11,7 @@
 
 /* ── Indicator Element ────────────────────────────────────────────────────── */
 .ideasui-radio__indicator {
-  @apply relative flex shrink-0 items-center justify-center rounded-full border transition-all duration-150 ease-in-out;
+  @apply relative flex shrink-0 items-center justify-center rounded-full border transition-[background-color,border-color,box-shadow,transform,scale] duration-150 ease-in-out motion-reduce:transition-none;
 }
 
 /* Focus Visible state on indicator when root radio child is focused */
@@ -21,7 +21,7 @@
 
 /* ── Dot Element ──────────────────────────────────────────────────────────── */
 .ideasui-radio__dot {
-  @apply pointer-events-none scale-0 rounded-full opacity-0 transition-all duration-150 ease-in-out;
+  @apply pointer-events-none scale-0 rounded-full opacity-0 transition-[opacity,transform,scale] duration-150 ease-in-out motion-reduce:transition-none;
 }
 .ideasui-radio[data-selected='true'] .ideasui-radio__dot {
   @apply scale-100 opacity-100;
@@ -29,7 +29,7 @@
 
 /* ── Label Text Element ───────────────────────────────────────────────────── */
 .ideasui-radio__label-text {
-  @apply text-content-primary leading-none transition-colors duration-150 ease-in-out;
+  @apply text-content-primary leading-none transition-colors duration-150 ease-in-out motion-reduce:transition-none;
 }
 
 /* ── Variants ─────────────────────────────────────────────────────────────── */

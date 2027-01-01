@@ -6,7 +6,7 @@
 @layer components {
   /* ── Root ────────────────────────────────────────────────────────────────── */
   .ideasui-card {
-    @apply relative box-border flex flex-col overflow-hidden transition-all duration-200 ease-out outline-none;
+    @apply relative box-border flex flex-col overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 ease-out outline-none;
   }
 
   /* ── Variants ────────────────────────────────────────────────────────────── */

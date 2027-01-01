@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/progress-bar)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/feedback-progressbar)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/feedback-progressbar--docs)
 
 ## License
 

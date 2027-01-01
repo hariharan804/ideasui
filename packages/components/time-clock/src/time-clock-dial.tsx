@@ -105,7 +105,7 @@ function ClockDialSvg({
       <circle className="fill-primary" cx={DIAL_CENTER} cy={DIAL_CENTER} r={2.2} />
       <circle
         className={cn(
-          'fill-primary transition-all duration-150 ease-out motion-reduce:transition-none',
+          'fill-primary transition-[fill,stroke,opacity] duration-150 ease-out motion-reduce:transition-none',
           isDragging && 'transition-none',
         )}
         cx={hand.x}
@@ -115,7 +115,7 @@ function ClockDialSvg({
       {hand.showCenterDot ? (
         <circle
           className={cn(
-            'fill-on-primary transition-all duration-150 ease-out motion-reduce:transition-none',
+            'fill-on-primary transition-[fill,stroke,opacity] duration-150 ease-out motion-reduce:transition-none',
             isDragging && 'transition-none',
           )}
           cx={hand.x}

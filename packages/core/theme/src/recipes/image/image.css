@@ -6,12 +6,12 @@
 
 /* ── Base Block ───────────────────────────────────────────────────────────── */
 .ideasui-image {
-  @apply relative inline-block overflow-hidden transition-transform duration-300;
+  @apply relative inline-block overflow-hidden transition-transform duration-300 motion-reduce:transition-none;
 }
 
 /* ── Elements ─────────────────────────────────────────────────────────────── */
 .ideasui-image__img {
-  @apply h-full w-full transition-opacity duration-300;
+  @apply h-full w-full transition-opacity duration-300 motion-reduce:transition-none;
 }
 
 .ideasui-image__img--cover {
@@ -38,11 +38,11 @@
 }
 
 .ideasui-image__blur {
-  @apply absolute inset-0 h-full w-full scale-110 blur-xl transition-opacity duration-500;
+  @apply absolute inset-0 h-full w-full scale-110 blur-xl transition-opacity duration-500 motion-reduce:transition-none;
 }
 
 .ideasui-image__skeleton {
-  @apply bg-surface-muted absolute inset-0 z-10 animate-pulse;
+  @apply bg-surface-muted absolute inset-0 z-10 animate-pulse motion-reduce:animate-none;
 }
 
 .ideasui-image__fallback {
@@ -93,7 +93,7 @@
 
 /* ── Zoom on Hover ────────────────────────────────────────────────────────── */
 .ideasui-image--zoomed .ideasui-image__img {
-  @apply transition-transform duration-500;
+  @apply transition-transform duration-500 motion-reduce:transition-none;
 }
 .ideasui-image--zoomed:hover .ideasui-image__img {
   @apply scale-110;

@@ -14,13 +14,58 @@ const ROOT_DIR = resolve(import.meta.dirname, '..');
 const COMPONENTS_DIR = join(ROOT_DIR, 'packages', 'components');
 const SITE_CONFIG = JSON.parse(readFileSync(join(ROOT_DIR, 'site.config.json'), 'utf8'));
 
-function buildReadme(componentName, pkg) {
+function getStorybookLinks(componentName, pkgDir) {
+  const storybookBase = SITE_CONFIG.storybookBaseUrl.replace(/\/$/, '');
+  const storiesDir = join(pkgDir, 'stories');
+
+  if (!existsSync(storiesDir)) {
+    return [`- [Storybook](${storybookBase}/?path=/docs/components-${componentName}--docs)`];
+  }
+
+  const storyFiles = readdirSync(storiesDir)
+    .filter((file) => /\.stories\.(js|jsx|ts|tsx|mdx)$/.test(file))
+    .sort((a, b) => {
+      const aPrimary = a.startsWith(`${componentName}.stories.`);
+      const bPrimary = b.startsWith(`${componentName}.stories.`);
+      if (aPrimary !== bPrimary) return aPrimary ? -1 : 1;
+      return a.localeCompare(b);
+    });
+
+  const entries = [];
+
+  for (const file of storyFiles) {
+    const content = readFileSync(join(storiesDir, file), 'utf8');
+    const metaBlock = content.match(/(?:const meta[^=]*=\s*\{|export default\s*\{)([\s\S]*?)^\};/m);
+    const titleMatch = (metaBlock ? metaBlock[1] : content).match(/\btitle:\s*['"]([^'"]+)['"]/);
+
+    if (!titleMatch) continue;
+
+    const fullTitle = titleMatch[1];
+    const shortName = fullTitle.split('/').pop() ?? componentName;
+    const slug = fullTitle
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    entries.push({ shortName, url: `${storybookBase}/?path=/docs/${slug}--docs` });
+  }
+
+  if (entries.length === 0) {
+    return [`- [Storybook](${storybookBase}/?path=/docs/components-${componentName}--docs)`];
+  }
+
+  return entries.map((entry, index) =>
+    index === 0 ? `- [Storybook](${entry.url})` : `- [${entry.shortName} Storybook](${entry.url})`,
+  );
+}
+
+function buildReadme(componentName, pkg, pkgDir) {
   const pkgName = pkg.name;
   const description = pkg.description || `${componentName} component for ${SITE_CONFIG.name}.`;
   const docsBase = SITE_CONFIG.docsBaseUrl.replace(/\/$/, '');
   const componentsBase = `${docsBase}${SITE_CONFIG.componentsDocsPath}`;
   const componentDocsUrl = `${componentsBase}/${componentName}`;
-  const storybookUrl = `${SITE_CONFIG.storybookBaseUrl.replace(/\/$/, '')}/?path=/docs/components-${componentName}`;
+  const storybookLinks = getStorybookLinks(componentName, pkgDir).join('\n');
   const licenseUrl = `${SITE_CONFIG.repositoryUrl.replace(/\/$/, '')}/blob/master/LICENSE`;
   const npmUrl = `https://www.npmjs.com/package/${pkgName}`;
 
@@ -45,7 +90,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](${componentDocsUrl})
 - [All Components](${componentsBase})
-- [Storybook](${storybookUrl})
+${storybookLinks}
 
 ## License
 
@@ -66,7 +111,7 @@ function generateForComponent(componentName) {
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
   const readmePath = join(pkgDir, 'README.md');
 
-  writeFileSync(readmePath, buildReadme(componentName, pkg), 'utf8');
+  writeFileSync(readmePath, buildReadme(componentName, pkg, pkgDir), 'utf8');
   console.log(`Generated ${readmePath}`);
 
   return true;

@@ -11,7 +11,7 @@ export const datePicker = tv({
     ],
     triggerWrapper: [
       'ideasui-date-picker__trigger-wrapper',
-      'relative flex w-full items-center transition-all duration-150',
+      'relative flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150',
       'data-[invalid=true]:border-border-danger data-[invalid=true]:focus-within:ring-danger/20',
       'data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50',
     ],

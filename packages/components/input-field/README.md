@@ -20,7 +20,8 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 - [Docs](https://ideasui.com/react/docs/components/input-field)
 - [Textarea Docs](https://ideasui.com/react/docs/components/textarea)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/components-inputfield)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-inputfield--docs)
+- [Textarea Storybook](https://storybook.ideasui.com/?path=/docs/components-textarea--docs)
 
 ## License
 

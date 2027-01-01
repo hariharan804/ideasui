@@ -8,7 +8,7 @@ export const avatar = tv({
       'ideasui-avatar',
       'relative inline-flex items-center justify-center shrink-0',
       'font-semibold uppercase select-none overflow-hidden',
-      'transition-opacity duration-150',
+      'transition-opacity duration-150 motion-reduce:transition-none',
     ],
     image: 'ideasui-avatar__image w-full h-full object-cover',
     fallback: 'ideasui-avatar__fallback absolute inset-0 flex items-center justify-center',

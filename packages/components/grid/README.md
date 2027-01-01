@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/grid)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/primitives-grid)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/primitives-grid--docs)
 
 ## License
 

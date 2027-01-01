@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/spinner)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/components-spinner)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-spinner--docs)
 
 ## License
 

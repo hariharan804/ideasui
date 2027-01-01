@@ -24,6 +24,7 @@ export interface TabsClassNames {
   readonly base?: string;
   readonly list?: string;
   readonly tab?: string;
+  readonly indicator?: string;
   readonly panel?: string;
 }
 

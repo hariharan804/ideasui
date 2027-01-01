@@ -6,7 +6,7 @@
 
 /* ── Avatar Root ─────────────────────────────────────────────────────────── */
 .ideasui-avatar {
-  @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden font-semibold uppercase transition-opacity duration-150 select-none;
+  @apply relative inline-flex shrink-0 items-center justify-center overflow-hidden font-semibold uppercase transition-opacity duration-150 select-none motion-reduce:transition-none;
 }
 
 /* ── Shapes ──────────────────────────────────────────────────────────────── */

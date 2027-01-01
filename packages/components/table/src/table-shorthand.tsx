@@ -318,7 +318,7 @@ export function renderShorthandTable<TRow extends TableRowData>(
                     data-slot="table-resize-handle"
                     onPointerDown={(event) => startColumnResize(event, column.key, onResizeColumn)}
                   >
-                    <span className="bg-content-muted/40 group-hover/resizer:bg-primary group-active/resizer:bg-primary h-4 w-[2px] rounded-full transition-all duration-150 group-hover/resizer:h-5 group-hover/resizer:w-[3px]" />
+                    <span className="bg-content-muted/40 group-hover/resizer:bg-primary group-active/resizer:bg-primary h-4 w-[2px] rounded-full transition-[background-color,width,height] duration-150 group-hover/resizer:h-5 group-hover/resizer:w-[3px] motion-reduce:transition-none" />
                   </span>
                 ) : null}
               </TableHead>

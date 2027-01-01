@@ -84,7 +84,7 @@
 
 /* ── Label ───────────────────────────────────────────────────────────────── */
 .ideasui-input-field__label {
-  @apply text-content-primary text-sm font-medium transition-all duration-150 ease-in-out select-none;
+  @apply text-content-primary text-sm font-medium transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out select-none motion-reduce:transition-none;
 }
 .ideasui-input-field__label.ideasui-input-field__label--sm {
   @apply text-xs;
@@ -137,7 +137,7 @@
 
 /* ── Inside-Floating Label Variant ─────────────────────────────────────────── */
 .ideasui-input-field__label.ideasui-input-field__label--inside-floating {
-  @apply pointer-events-none absolute z-10 transition-all duration-150 ease-in-out;
+  @apply pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out motion-reduce:transition-none;
   inset-inline-start: var(--ideasui-label-start);
 }
 
@@ -196,7 +196,7 @@
 
 /* ── Floating Label Variant ────────────────────────────────────────────────── */
 .ideasui-input-field__label.ideasui-input-field__label--floating {
-  @apply text-content-muted pointer-events-none absolute z-10 transition-all duration-150 ease-in-out;
+  @apply text-content-muted pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out motion-reduce:transition-none;
   inset-inline-start: var(--ideasui-label-start);
 }
 
@@ -268,7 +268,7 @@
 
 /* ── Input Wrapper ────────────────────────────────────────────────────────── */
 .ideasui-input-field__wrapper {
-  @apply flex w-full items-center transition-colors duration-150;
+  @apply flex w-full items-center transition-colors duration-150 motion-reduce:transition-none;
 }
 
 /* Wrapper Variants */
@@ -285,7 +285,7 @@
   @apply border-none bg-transparent focus-within:ring-0;
 }
 .ideasui-input-field__wrapper.ideasui-input-field__wrapper--shadow {
-  @apply border-border-base bg-surface hover:border-border-focus/60 focus-within:border-border-focus focus-within:ring-border-focus/20 rounded-xl border shadow-sm transition-all duration-200 focus-within:ring-2 hover:shadow-md;
+  @apply border-border-base bg-surface hover:border-border-focus/60 focus-within:border-border-focus focus-within:ring-border-focus/20 rounded-xl border shadow-sm transition-[border-color,box-shadow,background-color] duration-200 focus-within:ring-2 hover:shadow-md motion-reduce:transition-none;
 }
 
 /* Shadow Scale Classes */

@@ -12,7 +12,7 @@ export const chip = tv({
       'ideasui-chip',
       'inline-flex items-center gap-1 max-w-full',
       'font-medium leading-none whitespace-nowrap',
-      'transition-colors duration-150',
+      'transition-colors duration-150 motion-reduce:transition-none',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border-focus focus-visible:ring-offset-1',
     ],
     label: 'ideasui-chip__label truncate',
@@ -33,7 +33,7 @@ export const chip = tv({
       'text-current opacity-60',
       'hover:opacity-100 hover:bg-current/15',
       'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current',
-      'transition-opacity duration-100',
+      'transition-opacity duration-100 motion-reduce:transition-none',
     ],
   },
 

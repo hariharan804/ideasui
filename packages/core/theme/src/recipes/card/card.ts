@@ -9,7 +9,7 @@ export const card = tv({
   slots: {
     base: [
       'ideasui-card relative box-border flex flex-col overflow-hidden',
-      'transition-all duration-200 ease-out outline-none',
+      'transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 ease-out outline-none',
     ],
     header: 'ideasui-card__header flex shrink-0 items-center gap-3',
     body: 'ideasui-card__body flex flex-1 flex-col gap-2 overflow-y-auto',
