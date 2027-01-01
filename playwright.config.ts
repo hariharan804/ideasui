@@ -1,3 +1,5 @@
+import path from 'node:path';
+
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -28,6 +30,7 @@ export default defineConfig({
     toHaveScreenshot: {
       maxDiffPixelRatio: 0.1,
       threshold: 0.2,
+      stylePath: path.resolve(__dirname, 'playwright.screenshot.css'),
     },
   },
 
