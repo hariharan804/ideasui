@@ -36,7 +36,7 @@ packages/components/button/
 ├── package.json             # Package configuration
 ├── README.md               # Individual package documentation
 ├── tsconfig.json           # TypeScript configuration
-└── tsup.config.ts          # Build configuration (TSUp)
+└── tsdown.config.ts        # Build configuration (tsdown)
 ```
 
 ### Package Config (package.json)

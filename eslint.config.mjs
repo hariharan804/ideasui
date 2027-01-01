@@ -69,7 +69,7 @@ export default defineConfig([
     '**/.storybook/**/*',
     'tests/*',
     '**/coverage',
-    '!**/tsup.config.ts',
+    '!**/tsdown.config.ts',
     '**/storybook-static/**',
     'packages/core/styles-experimental/**', // Experimental package
     'apps/docs-rnd/**',
@@ -78,7 +78,7 @@ export default defineConfig([
     '.chrome-profile/**',
     '.commitlintrc.cjs',
     'plopfile.js',
-    'tsup-config.mjs',
+    'tsdown-config.mjs',
   ]),
 
   // SonarJS Recommended Rules

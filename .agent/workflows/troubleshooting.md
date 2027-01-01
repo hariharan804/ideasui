@@ -205,7 +205,7 @@ pnpm changeset
 ### Package Won't Build
 
 ```bash
-# Check tsup.config.ts exists
+# Check tsdown.config.ts exists
 # Ensure package.json has correct scripts
 # Verify dependencies are installed
 

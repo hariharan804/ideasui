@@ -18,7 +18,7 @@ export const overlay = tv({
     ],
     backdrop: [
       'ideasui-overlay__backdrop bg-neutral/40 fixed inset-0 outline-none',
-      'transition-opacity duration-200 ease-out motion-reduce:transition-none',
+      'transition-opacity duration-200 ease-decelerate motion-reduce:transition-none',
       'data-[entering]:opacity-0 data-[exiting]:opacity-0',
     ],
     arrow: 'ideasui-overlay__arrow fill-surface-overlay stroke-border-base',

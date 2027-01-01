@@ -49,7 +49,7 @@ ideasui/
 - **Styling**: Tailwind CSS + tailwind-variants
 - **Testing**: Vitest + Playwright
 - **Documentation**: Storybook
-- **Build**: tsup
+- **Build**: tsdown
 - **Linting**: ESLint + Prettier + Husky
 
 ## 🛠️ Development Commands

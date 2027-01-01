@@ -3,7 +3,7 @@
   "include": [
     "src/**/*.ts",
     "src/**/*.tsx",
-    "tsup.config.ts",
+    "tsdown.config.ts",
     "stories/**/*",
     "__tests__/**/*",
     "scripts/**/*"

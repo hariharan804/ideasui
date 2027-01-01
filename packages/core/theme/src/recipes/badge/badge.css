@@ -11,7 +11,7 @@
 
 /* ─── Badge Element ────────────────────────────────────────────── */
 .ideasui-badge {
-  @apply inline-flex items-center justify-center rounded-full border border-transparent leading-none font-semibold whitespace-nowrap transition-[scale,translate,transform,opacity] duration-200 ease-in-out motion-reduce:transition-none;
+  @apply ease-standard inline-flex items-center justify-center rounded-full border border-transparent leading-none font-semibold whitespace-nowrap transition-[scale,translate,transform,opacity] duration-200 motion-reduce:transition-none;
 }
 
 /* ─── Sizes ───────────────────────────────────────────────────── */

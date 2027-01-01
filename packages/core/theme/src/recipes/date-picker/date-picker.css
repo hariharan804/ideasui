@@ -20,8 +20,32 @@
     @apply min-w-0 flex-1 truncate tabular-nums;
   }
 
+  @keyframes ideasui-date-picker-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   .ideasui-date-picker__popover {
     @apply bg-surface-overlay border-border-base text-content-primary flex flex-row overflow-hidden rounded-2xl border shadow-xl outline-none;
+  }
+
+  .ideasui-date-picker__popover[data-entering] {
+    animation: ideasui-date-picker-popover-in var(--ideasui-duration-md)
+      var(--ideasui-easing-decelerate) both;
+  }
+
+  .ideasui-date-picker__popover[data-exiting] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity var(--ideasui-duration-sm) var(--ideasui-easing-accelerate),
+      transform var(--ideasui-duration-sm) var(--ideasui-easing-accelerate);
   }
 
   @media (width < 40rem) {
@@ -42,7 +66,9 @@
   @media (prefers-reduced-motion: reduce) {
     .ideasui-date-picker__trigger-wrapper,
     .ideasui-date-picker__cell,
-    .ideasui-date-picker__nav-button {
+    .ideasui-date-picker__nav-button,
+    .ideasui-date-picker__popover {
+      animation: none;
       transition: none;
     }
   }

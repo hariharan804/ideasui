@@ -18,7 +18,7 @@ export const progressBar = tv({
     indicator: [
       'ideasui-progress-bar__indicator',
       'h-full w-full origin-left rtl:origin-right',
-      'transition-transform duration-300 ease-out will-change-transform',
+      'transition-transform duration-300 ease-decelerate will-change-transform',
     ],
   },
   variants: {

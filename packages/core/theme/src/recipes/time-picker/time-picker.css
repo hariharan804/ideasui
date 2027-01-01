@@ -16,8 +16,32 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  @keyframes ideasui-time-picker-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   .ideasui-time-picker__popover {
     @apply bg-surface-overlay border-border-base text-content-primary flex flex-col overflow-hidden rounded-2xl border shadow-xl outline-none;
+  }
+
+  .ideasui-time-picker__popover[data-entering] {
+    animation: ideasui-time-picker-popover-in var(--ideasui-duration-md)
+      var(--ideasui-easing-decelerate) both;
+  }
+
+  .ideasui-time-picker__popover[data-exiting] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity var(--ideasui-duration-sm) var(--ideasui-easing-accelerate),
+      transform var(--ideasui-duration-sm) var(--ideasui-easing-accelerate);
   }
 
   .ideasui-time-picker__option {
@@ -27,7 +51,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ideasui-time-picker__trigger-wrapper,
-    .ideasui-time-picker__option {
+    .ideasui-time-picker__option,
+    .ideasui-time-picker__popover {
+      animation: none;
       transition: none;
     }
   }

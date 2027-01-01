@@ -214,7 +214,7 @@ packages/components/button/
 ├── package.json
 ├── README.md
 ├── tsconfig.json
-└── tsup.config.ts
+└── tsdown.config.ts
 ```
 
 ### Package.json Requirements
@@ -227,11 +227,11 @@ packages/components/button/
   "main": "./src/index.ts",
   "sideEffects": false,
   "scripts": {
-    "build": "tsup --dts",
+    "build": "tsdown --dts",
     "dev": "pnpm build:dev --watch",
     "clean": "rimraf dist .turbo",
     "typecheck": "tsc --noEmit",
-    "build:dev": "tsup src",
+    "build:dev": "tsdown --no-dts",
     "prepack": "clean-package",
     "postpack": "clean-package restore"
   }

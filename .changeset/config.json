@@ -10,7 +10,8 @@
   "updateInternalDependencies": "patch",
   "ignore": [
     "@ideasui/storybook",
-    "@ideasui/playground"
+    "@ideasui/playground",
+    "@ideasui/docs"
   ],
 
   "snapshot": {

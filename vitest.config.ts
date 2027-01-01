@@ -66,7 +66,7 @@ export default defineConfig({
         '**/__tests__/**',
         '**/stories/**',
         '**/*.stories.{ts,tsx}',
-        '**/tsup.config.ts',
+        '**/tsdown.config.ts',
         '**/*.d.ts',
         '**/*.types.ts',
         '**/types.ts',

@@ -41,7 +41,7 @@ export const timeClock = tv({
     ],
     hand: [
       'ideasui-time-clock__hand',
-      'stroke-primary transition-[stroke,stroke-width,opacity] duration-150 ease-out motion-reduce:transition-none',
+      'stroke-primary transition-[stroke,stroke-width,opacity] duration-150 ease-decelerate motion-reduce:transition-none',
       'data-[dragging=true]:transition-none',
     ],
     number: [

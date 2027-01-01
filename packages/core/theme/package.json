@@ -69,16 +69,16 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "tsup && pnpm build:theme",
+    "build": "tsdown && pnpm build:theme",
     "build:theme": "postcss src/index.css -o dist/index.css",
-    "dev": "tsup --watch --onSuccess \"pnpm build:theme\"",
+    "dev": "tsdown --watch --on-success \"pnpm build:theme\"",
     "typecheck": "tsc --noEmit",
     "prepack": "clean-package",
     "postpack": "clean-package restore"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18",
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19",
     "tailwindcss": ">=4.0.0"
   },
   "devDependencies": {
@@ -89,8 +89,7 @@
     "postcss-cli": "^11.0.1",
     "postcss-import": "^16.1.1",
     "tailwindcss": "^4.0.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "color": "^5.0.3",

@@ -6,7 +6,7 @@
 @layer components {
   /* ── Root ────────────────────────────────────────────────────────────────── */
   .ideasui-card {
-    @apply relative box-border flex flex-col overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 ease-out outline-none;
+    @apply ease-decelerate relative box-border flex flex-col overflow-hidden transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 outline-none;
   }
 
   /* ── Variants ────────────────────────────────────────────────────────────── */
@@ -157,7 +157,7 @@
 
   .ideasui-card__media img,
   .ideasui-card__media video {
-    @apply block h-full w-full transition-transform duration-300 ease-out;
+    @apply ease-decelerate block h-full w-full transition-transform duration-300;
   }
 
   .ideasui-card--hoverable:hover .ideasui-card__media--zoomed img,

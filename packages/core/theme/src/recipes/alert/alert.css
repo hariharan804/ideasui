@@ -1,6 +1,18 @@
 @layer components {
+  @keyframes ideasui-alert-in {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
   .ideasui-alert {
     @apply relative flex w-full items-start gap-3 text-start transition-colors duration-200;
+    animation: ideasui-alert-in var(--ideasui-duration-lg) var(--ideasui-easing-decelerate) both;
   }
 
   .ideasui-alert__icon {
@@ -188,6 +200,7 @@
   @media (prefers-reduced-motion: reduce) {
     .ideasui-alert,
     .ideasui-alert__close-button {
+      animation: none;
       transition: none;
     }
   }

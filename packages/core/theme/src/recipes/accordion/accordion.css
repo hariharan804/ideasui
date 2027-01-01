@@ -38,7 +38,7 @@
   }
 
   .ideasui-accordion__indicator {
-    @apply text-content-secondary inline-flex shrink-0 origin-center items-center justify-center transition-transform duration-200 ease-out will-change-transform;
+    @apply text-content-secondary ease-decelerate inline-flex shrink-0 origin-center items-center justify-center transition-transform duration-200 will-change-transform;
   }
 
   .ideasui-accordion__item[data-expanded] .ideasui-accordion__indicator {

@@ -137,8 +137,8 @@ utils      → (no dependencies)
   "files": ["dist"],
   "sideEffects": false,
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
   }
 }
 ```

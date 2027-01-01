@@ -9,7 +9,7 @@ export const badge = tv({
       'ideasui-badge',
       'inline-flex items-center justify-center',
       'font-semibold leading-none whitespace-nowrap',
-      'border transition-[scale,translate,transform,opacity] duration-200 ease-in-out motion-reduce:transition-none',
+      'border transition-[scale,translate,transform,opacity] duration-200 ease-standard motion-reduce:transition-none',
     ],
     anchor: 'ideasui-badge-anchor relative inline-flex shrink-0',
     badgeWrapper: 'ideasui-badge-anchor__wrapper absolute z-10',

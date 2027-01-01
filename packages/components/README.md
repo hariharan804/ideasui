@@ -31,7 +31,7 @@ component-name/
 ├── package.json
 ├── README.md
 ├── tsconfig.json
-└── tsup.config.ts
+└── tsdown.config.ts
 ```
 
 ## 🚀 Creating New Components

@@ -20,10 +20,10 @@ export const accordion = tv({
     ],
     indicator: [
       'ideasui-accordion__indicator text-content-secondary inline-flex shrink-0 origin-center items-center justify-center',
-      'transition-transform duration-200 ease-out will-change-transform group-data-[expanded]/item:rotate-180',
+      'transition-transform duration-200 ease-decelerate will-change-transform group-data-[expanded]/item:rotate-180',
     ],
     content: [
-      'ideasui-accordion__content grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-250 ease-out',
+      'ideasui-accordion__content grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-250 ease-decelerate',
       'group-data-[expanded]/item:grid-rows-[1fr] group-data-[expanded]/item:opacity-100',
     ],
     contentInner: 'ideasui-accordion__content-inner text-content-secondary text-sm leading-relaxed',

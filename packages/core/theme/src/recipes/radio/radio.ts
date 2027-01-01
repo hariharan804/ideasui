@@ -156,17 +156,17 @@ export const radio = tv({
     root: 'group/radio inline-flex items-center gap-2 cursor-pointer select-none w-fit',
     indicator: [
       'relative flex items-center justify-center shrink-0',
-      'border transition-[background-color,border-color,box-shadow,transform,scale] duration-150 ease-in-out motion-reduce:transition-none',
+      'border transition-[background-color,border-color,box-shadow,transform,scale] duration-150 ease-standard motion-reduce:transition-none',
       'group-has-[:focus-visible]/radio:ring-2 group-has-[:focus-visible]/radio:ring-border-focus group-has-[:focus-visible]/radio:ring-offset-2',
       'group-hover/radio:scale-105',
     ],
     dot: [
-      'pointer-events-none rounded-full transition-[opacity,transform,scale] duration-150 ease-in-out motion-reduce:transition-none',
+      'pointer-events-none rounded-full transition-[opacity,transform,scale] duration-150 ease-standard motion-reduce:transition-none',
       'opacity-0 scale-0',
       'group-data-[selected=true]/radio:opacity-100 group-data-[selected=true]/radio:scale-100 group-data-[selected=true]/radio:group-hover/radio:scale-110',
     ],
     labelText: [
-      'text-content-primary/85 leading-none transition-colors duration-150 ease-in-out motion-reduce:transition-none',
+      'text-content-primary/85 leading-none transition-colors duration-150 ease-standard motion-reduce:transition-none',
       'group-hover/radio:text-content-primary group-hover/radio:opacity-100',
     ],
   },

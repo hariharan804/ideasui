@@ -3,6 +3,6 @@
   "compilerOptions": {
     "jsx": "react-jsx"
   },
-  "include": ["src/**/*", "tsup.config.ts", "stories/**/*", "__tests__/**/*"],
+  "include": ["src/**/*", "tsdown.config.ts", "stories/**/*", "__tests__/**/*"],
   "exclude": ["dist", "node_modules"]
 }

@@ -155,7 +155,7 @@ Our development environment includes:
 ### Build & Development
 
 - **Turbo**: Monorepo build system
-- **tsup**: TypeScript bundler
+- **tsdown**: TypeScript bundler
 - **Tailwind CSS**: Utility-first CSS framework
 - **tailwind-variants**: Component variant management
 - **OKLCH**: Perceptually uniform color system
