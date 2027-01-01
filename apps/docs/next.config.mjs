@@ -108,7 +108,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/:file(IdeasUI.*\\.svg|IdeasUI-og-image\\.png|apple-icon-.*\\.png)',
+        source: String.raw`/:file(IdeasUI.*\.svg|IdeasUI-og-image\.png|apple-icon-.*\.png)`,
         headers: [
           {
             key: 'Cache-Control',

@@ -19,7 +19,7 @@ export function TimeClockPickerLabelSlot({
   readonly triggerId: string;
   readonly isRequired: boolean;
   readonly styles: TimeClockPickerReturnType;
-  readonly classNames?: TimeClockPickerProps['classNames'];
+  readonly classNames?: NonNullable<TimeClockPickerProps['classNames']>;
   readonly labelSlotProps?: NonNullable<TimeClockPickerProps['slotProps']>['label'];
 }>): ReactElement | null {
   if (label === undefined) {
@@ -59,8 +59,8 @@ export function TimeClockPickerMeta({
   readonly errorId: string;
   readonly isInvalid: boolean;
   readonly styles: TimeClockPickerReturnType;
-  readonly classNames?: TimeClockPickerProps['classNames'];
-  readonly slotProps?: TimeClockPickerProps['slotProps'];
+  readonly classNames?: NonNullable<TimeClockPickerProps['classNames']>;
+  readonly slotProps?: NonNullable<TimeClockPickerProps['slotProps']>;
 }>): ReactElement {
   return (
     <>
@@ -135,8 +135,8 @@ interface ClockTriggerProps {
   readonly isInvalid: boolean;
   readonly canClear: boolean;
   readonly styles: TimeClockPickerReturnType;
-  readonly classNames?: TimeClockPickerProps['classNames'];
-  readonly slotProps?: TimeClockPickerProps['slotProps'];
+  readonly classNames?: NonNullable<TimeClockPickerProps['classNames']>;
+  readonly slotProps?: NonNullable<TimeClockPickerProps['slotProps']>;
   readonly onToggleOpen: () => void;
   readonly onClear: () => void;
   readonly onCommitText?: (raw: string) => void;

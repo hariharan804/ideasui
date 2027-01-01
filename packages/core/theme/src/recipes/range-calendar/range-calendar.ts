@@ -115,7 +115,9 @@ export const rangeCalendar = tv({
         base: 'flex w-full',
         month: 'min-w-0 flex-1',
       },
-      false: {},
+      false: {
+        month: 'w-[252px]',
+      },
     },
   },
   defaultVariants: {

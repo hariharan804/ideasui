@@ -113,6 +113,6 @@ describe('RangeCalendar', () => {
       />,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

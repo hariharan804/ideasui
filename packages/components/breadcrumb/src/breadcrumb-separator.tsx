@@ -10,7 +10,7 @@ import { useRequiredBreadcrumbContext } from './breadcrumb-context';
 
 /**
  * Decorative separator rendered between breadcrumb items.
- * Uses `<li role="presentation" aria-hidden="true">` for valid HTML5 `<ol>` semantics.
+ * Uses `<li aria-hidden="true">` for valid HTML5 `<ol>` semantics.
  */
 export const BreadcrumbSeparator = forwardRef<HTMLLIElement, BreadcrumbSeparatorProps>(
   ({ className, children, ...rest }, reference): JSX.Element => {
@@ -23,7 +23,6 @@ export const BreadcrumbSeparator = forwardRef<HTMLLIElement, BreadcrumbSeparator
         aria-hidden="true"
         className={cn(styles.separator(), classNames?.separator, className)}
         data-slot="breadcrumb-separator"
-        role="presentation"
       >
         {children ?? separator}
       </li>

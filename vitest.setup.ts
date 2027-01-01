@@ -51,6 +51,14 @@ if (globalThis.window !== undefined) {
   // Mock for ResizeObserver
   // @ts-ignore
   globalThis.ResizeObserver = ResizeObserverStub;
+
+  // Polyfill Element.prototype.getAnimations for React Aria SharedElementTransition / SelectionIndicator in JSDOM
+  if (
+    globalThis.Element !== undefined &&
+    typeof globalThis.Element.prototype.getAnimations !== 'function'
+  ) {
+    globalThis.Element.prototype.getAnimations = () => [];
+  }
 }
 
 // Mock IntersectionObserver

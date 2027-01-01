@@ -162,7 +162,7 @@ describe('Radio', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('should apply hover classes on radio indicator recipe', () => {

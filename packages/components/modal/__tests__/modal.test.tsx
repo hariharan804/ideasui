@@ -224,7 +224,7 @@ describe('Modal Component Suite', () => {
         </Modal>,
       );
 
-      await expectAccessible(baseElement);
+      await expect(expectAccessible(baseElement)).resolves.toBeUndefined();
     });
     it('open shorthand modal has zero a11y violations', async () => {
       const { baseElement } = render(
@@ -238,7 +238,7 @@ describe('Modal Component Suite', () => {
         </Modal>,
       );
 
-      await expectAccessible(baseElement);
+      await expect(expectAccessible(baseElement)).resolves.toBeUndefined();
     });
 
     it('alertdialog modal has zero a11y violations', async () => {
@@ -253,7 +253,7 @@ describe('Modal Component Suite', () => {
         </Modal>,
       );
 
-      await expectAccessible(baseElement);
+      await expect(expectAccessible(baseElement)).resolves.toBeUndefined();
     });
   });
 });

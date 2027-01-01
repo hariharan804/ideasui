@@ -110,6 +110,6 @@ describe('DateRangePicker', () => {
       <DateRangePicker description="Choose check-in and check-out dates" label="Booking dates" />,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

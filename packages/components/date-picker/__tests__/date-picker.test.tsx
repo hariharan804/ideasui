@@ -130,6 +130,6 @@ describe('DatePicker', () => {
       </div>,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

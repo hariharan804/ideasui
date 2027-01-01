@@ -50,7 +50,10 @@ describe('Breadcrumb Component Suite', () => {
       expect(screen.getByRole('link', { name: 'Docs' })).toHaveAttribute('href', '/docs');
       expect(screen.getByText('Breadcrumb')).toHaveAttribute('aria-current', 'page');
 
-      const separators = screen.getAllByRole('presentation', { hidden: true });
+      const list = screen.getByRole('list');
+      const separators = within(list)
+        .getAllByRole('listitem', { hidden: true })
+        .filter((item) => item.dataset.slot === 'breadcrumb-separator');
 
       expect(separators).toHaveLength(2);
       for (const sep of separators) {
@@ -97,8 +100,11 @@ describe('Breadcrumb Component Suite', () => {
       );
 
       const list = screen.getByRole('list');
+      const separator = within(list)
+        .getAllByRole('listitem', { hidden: true })
+        .find((item) => item.dataset.slot === 'breadcrumb-separator');
 
-      expect(within(list).getByRole('presentation', { hidden: true })).toHaveTextContent('>');
+      expect(separator).toHaveTextContent('>');
     });
 
     it('collapses middle items when exceeding maxItems', () => {
@@ -180,7 +186,7 @@ describe('Breadcrumb Component Suite', () => {
         </Breadcrumb>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('collapsed breadcrumb has zero a11y violations', async () => {
@@ -194,7 +200,7 @@ describe('Breadcrumb Component Suite', () => {
         </Breadcrumb>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

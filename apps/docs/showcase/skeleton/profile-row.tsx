@@ -27,11 +27,10 @@ export function ProfileRow() {
 
       <Card className="w-full" variant="outlined">
         <CardBody>
-          <div
+          <output
             aria-busy={!isLoaded}
             aria-label={isLoaded ? undefined : 'Loading team member profile'}
             className="flex items-center gap-3.5"
-            role="status"
           >
             <SkeletonAvatar isLoaded={isLoaded} size="lg">
               <Avatar name="Hariharan" size="lg" />
@@ -62,7 +61,7 @@ export function ProfileRow() {
                 Follow
               </Button>
             </SkeletonButton>
-          </div>
+          </output>
         </CardBody>
       </Card>
     </VStack>

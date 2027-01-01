@@ -19,7 +19,7 @@ export function DateRangePickerLabelSlot({
   readonly triggerId: string;
   readonly isRequired: boolean;
   readonly styles: DateRangePickerReturnType;
-  readonly classNames?: DateRangePickerProps['classNames'];
+  readonly classNames?: NonNullable<DateRangePickerProps['classNames']>;
   readonly labelSlotProps?: NonNullable<DateRangePickerProps['slotProps']>['label'];
 }>): ReactElement | null {
   if (label === undefined) {
@@ -59,8 +59,8 @@ export function DateRangePickerMeta({
   readonly errorId: string;
   readonly isInvalid: boolean;
   readonly styles: DateRangePickerReturnType;
-  readonly classNames?: DateRangePickerProps['classNames'];
-  readonly slotProps?: DateRangePickerProps['slotProps'];
+  readonly classNames?: NonNullable<DateRangePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<DateRangePickerProps['slotProps']>;
 }>): ReactElement {
   return (
     <>
@@ -135,8 +135,8 @@ interface RangeTriggerProps {
   readonly isInvalid: boolean;
   readonly canClear: boolean;
   readonly styles: DateRangePickerReturnType;
-  readonly classNames?: DateRangePickerProps['classNames'];
-  readonly slotProps?: DateRangePickerProps['slotProps'];
+  readonly classNames?: NonNullable<DateRangePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<DateRangePickerProps['slotProps']>;
   readonly onToggleOpen: () => void;
   readonly onClear: () => void;
   readonly onCommitText?: (raw: string) => void;

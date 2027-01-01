@@ -197,7 +197,7 @@ describe('Text Component', () => {
       </main>,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
     expect(container).toBeInTheDocument();
   });
 });

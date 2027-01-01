@@ -258,7 +258,7 @@ describe('Box Component Suite', () => {
     it('has zero a11y violations for default Box', async () => {
       const { container } = render(<Box p="4">Content</Box>);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('has zero a11y violations for semantic section landmark', async () => {
@@ -269,7 +269,7 @@ describe('Box Component Suite', () => {
         </Box>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('has zero a11y violations for disabled Box', async () => {
@@ -279,13 +279,13 @@ describe('Box Component Suite', () => {
         </Box>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('has zero a11y violations for sr-only Box', async () => {
       const { container } = render(<Box srOnly>Screen reader only text</Box>);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('has zero a11y violations for nav landmark with aria-label', async () => {
@@ -295,7 +295,7 @@ describe('Box Component Suite', () => {
         </Box>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

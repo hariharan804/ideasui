@@ -71,10 +71,9 @@ export function InstallSnippet() {
 
       <span aria-hidden="true" className="bg-border-base h-5 w-px shrink-0 max-sm:hidden" />
 
-      <div
+      <section
         aria-label="Installation command"
         className="focus-visible:outline-border-focus flex min-w-0 flex-1 overflow-x-auto rounded-md px-1 py-1.5 font-mono text-[13px] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-[-2px] max-sm:rounded-none max-sm:px-3.5 max-sm:py-2.5"
-        role="region"
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
       >
@@ -84,7 +83,7 @@ export function InstallSnippet() {
         <span className="text-content-primary">
           <HighlightedCode code={INSTALL_COMMANDS[pkg]} lang="bash" />
         </span>
-      </div>
+      </section>
 
       <button
         aria-label={copied ? 'Copied installation command' : 'Copy installation command'}

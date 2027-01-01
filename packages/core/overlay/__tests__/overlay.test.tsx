@@ -111,6 +111,6 @@ describe('Overlay Foundation Suite', () => {
       </div>,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

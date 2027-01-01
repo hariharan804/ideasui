@@ -1,8 +1,7 @@
 'use client';
 
 import type { SelectTriggerProps } from './select.types';
-import type { JSX } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { JSX, KeyboardEvent } from 'react';
 
 import { forwardRef, useCallback } from 'react';
 import { Button as AriaButton } from 'react-aria-components';

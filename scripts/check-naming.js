@@ -21,9 +21,7 @@ const rules = {
 };
 
 class NamingChecker {
-  constructor() {
-    this.errors = [];
-  }
+  errors = [];
 
   checkFile(filePath) {
     const fileName = path.basename(filePath);

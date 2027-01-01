@@ -18,7 +18,7 @@ export function TimePickerLabelSlot({
   readonly triggerId: string;
   readonly isRequired: boolean;
   readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
+  readonly classNames?: NonNullable<TimePickerProps['classNames']>;
   readonly labelSlotProps?: NonNullable<TimePickerProps['slotProps']>['label'];
 }>): ReactElement | null {
   if (label === undefined) {
@@ -101,8 +101,8 @@ export function TimePickerTrigger({
   readonly isInvalid: boolean;
   readonly canClear: boolean;
   readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
-  readonly slotProps?: TimePickerProps['slotProps'];
+  readonly classNames?: NonNullable<TimePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<TimePickerProps['slotProps']>;
   readonly onToggle: () => void;
   readonly onClear: () => void;
 }>): ReactElement {
@@ -182,8 +182,8 @@ export function TimePickerMeta({
   readonly errorId: string;
   readonly isInvalid: boolean;
   readonly styles: ReturnType<typeof timePickerRecipe>;
-  readonly classNames?: TimePickerProps['classNames'];
-  readonly slotProps?: TimePickerProps['slotProps'];
+  readonly classNames?: NonNullable<TimePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<TimePickerProps['slotProps']>;
 }>): ReactElement {
   return (
     <>

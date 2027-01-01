@@ -31,8 +31,8 @@ function renderDefaultPaginationContent(options: {
   readonly showControls: boolean;
   readonly items: ReturnType<typeof usePagination>['items'];
   readonly styles: ReturnType<typeof paginationRecipe>;
-  readonly classNames?: PaginationProps['classNames'];
-  readonly slotProps?: PaginationProps['slotProps'];
+  readonly classNames?: NonNullable<PaginationProps['classNames']>;
+  readonly slotProps?: NonNullable<PaginationProps['slotProps']>;
 }): JSX.Element {
   const {
     showSummary,

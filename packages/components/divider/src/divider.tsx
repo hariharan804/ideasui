@@ -72,8 +72,8 @@ function renderLabeledDivider(options: {
   readonly label: DividerProps['label'];
   readonly labelPlacement: NonNullable<DividerProps['labelPlacement']>;
   readonly styles: ReturnType<typeof dividerRecipe>;
-  readonly classNames?: DividerProps['classNames'];
-  readonly slotProps?: DividerProps['slotProps'];
+  readonly classNames?: NonNullable<DividerProps['classNames']>;
+  readonly slotProps?: NonNullable<DividerProps['slotProps']>;
 }): JSX.Element {
   const { label, labelPlacement, styles, classNames, slotProps } = options;
   const showStartLine = labelPlacement === 'center' || labelPlacement === 'end';

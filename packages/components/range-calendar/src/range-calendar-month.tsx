@@ -72,17 +72,17 @@ function RangeDayButton({
   readonly cellClassName: string;
   readonly showOutsideDays: boolean;
   readonly isCurrentMonth: boolean;
-  readonly renderDay?: RangeCalendarProps['renderDay'];
+  readonly renderDay?: NonNullable<RangeCalendarProps['renderDay']>;
   readonly onSelectDay: (date: CalendarDate) => void;
   readonly onHoverDay: (date: CalendarDate) => void;
   readonly onKeyDown: (event: KeyboardEvent<HTMLButtonElement>, date: CalendarDate) => void;
 }>): ReactElement {
   if (!showOutsideDays && !isCurrentMonth) {
-    return <div role="gridcell" />;
+    return <td className="px-0 py-0.5" />;
   }
 
   return (
-    <div role="gridcell">
+    <td className="px-0 py-0.5 text-center align-middle">
       <button
         aria-current={cell.isToday ? 'date' : undefined}
         aria-label={cell.key}
@@ -109,7 +109,7 @@ function RangeDayButton({
       >
         {renderDay ? renderDay(cell, state) : cell.day}
       </button>
-    </div>
+    </td>
   );
 }
 
@@ -139,7 +139,7 @@ function RangeCalendarMonthInner({
   readonly styles: RangeCalendarReturnType;
   readonly classNames?: RangeCalendarClassNames;
   readonly slotProps?: RangeCalendarSlotProps;
-  readonly renderDay?: RangeCalendarProps['renderDay'];
+  readonly renderDay?: NonNullable<RangeCalendarProps['renderDay']>;
   readonly onSelectDay: (date: CalendarDate) => void;
   readonly onFocusDay: (date: CalendarDate) => void;
   readonly onHoverDay: (date: CalendarDate) => void;
@@ -166,45 +166,52 @@ function RangeCalendarMonthInner({
         <span className={cn(styles.monthTitle(), classNames?.monthTitle)}>{month.label}</span>
       ) : null}
 
-      <div aria-hidden="true" className={cn(styles.weekdays(), classNames?.weekdays)}>
-        {month.weekdayHeaders.map((header) => (
-          <span key={header.id} className={cn(styles.weekday(), classNames?.weekday)}>
-            {header.label}
-          </span>
-        ))}
-      </div>
-
-      <div
+      <table
         aria-label={month.label}
         data-slot="range-calendar-grid"
         role="grid"
-        {...slotProps?.grid}
-        className={cn(styles.grid(), classNames?.grid, slotProps?.grid?.className)}
+        {...(slotProps?.grid as object)}
+        className={cn(
+          'w-full table-fixed border-collapse',
+          classNames?.grid,
+          slotProps?.grid?.className,
+        )}
       >
-        {month.weeks.map((week) => (
-          <div key={week[0]?.key} className="contents" role="row">
-            {week.map((cell) => {
-              const state = getDayRangeState(cell, bounds);
+        <thead aria-hidden="true">
+          <tr className={classNames?.weekdays}>
+            {month.weekdayHeaders.map((header) => (
+              <th key={header.id} className="px-0 py-0.5 text-center align-middle" scope="col">
+                <span className={cn(styles.weekday(), classNames?.weekday)}>{header.label}</span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {month.weeks.map((week) => (
+            <tr key={week[0]?.key}>
+              {week.map((cell) => {
+                const state = getDayRangeState(cell, bounds);
 
-              return (
-                <RangeDayButton
-                  key={cell.key}
-                  cell={cell}
-                  cellClassName={cellClassName}
-                  isCurrentMonth={cell.isCurrentMonth}
-                  isTabStop={cell.key === tabStopKey}
-                  renderDay={renderDay}
-                  showOutsideDays={showOutsideDays}
-                  state={state}
-                  onHoverDay={onHoverDay}
-                  onKeyDown={handleCellKeyDown}
-                  onSelectDay={onSelectDay}
-                />
-              );
-            })}
-          </div>
-        ))}
-      </div>
+                return (
+                  <RangeDayButton
+                    key={cell.key}
+                    cell={cell}
+                    cellClassName={cellClassName}
+                    isCurrentMonth={cell.isCurrentMonth}
+                    isTabStop={cell.key === tabStopKey}
+                    renderDay={renderDay}
+                    showOutsideDays={showOutsideDays}
+                    state={state}
+                    onHoverDay={onHoverDay}
+                    onKeyDown={handleCellKeyDown}
+                    onSelectDay={onSelectDay}
+                  />
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

@@ -108,7 +108,7 @@ interface BuildMainImagePropsOptions {
   readonly handleError: () => void;
   readonly handleLoad: () => void;
   readonly referrerPolicy?: HTMLAttributeReferrerPolicy;
-  readonly renderImage?: ImageProps['renderImage'];
+  readonly renderImage?: NonNullable<ImageProps['renderImage']>;
   readonly sizes?: string;
   readonly slotProps?: ImageSlotProps;
   readonly src?: string;

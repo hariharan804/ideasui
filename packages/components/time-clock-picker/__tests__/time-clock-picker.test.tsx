@@ -91,6 +91,6 @@ describe('TimeClockPicker', () => {
       <TimeClockPicker description="Pick your wake-up time" label="Reminder time" />,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

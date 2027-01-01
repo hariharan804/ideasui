@@ -31,8 +31,8 @@ interface CalendarPanelProps {
   readonly months: readonly CalendarMonthItem[];
   readonly years: readonly CalendarYearItem[];
   readonly showTodayButton: boolean;
-  readonly renderDay?: DatePickerProps['renderDay'];
-  readonly getDayTooltip?: DatePickerProps['getDayTooltip'];
+  readonly renderDay?: NonNullable<DatePickerProps['renderDay']>;
+  readonly getDayTooltip?: NonNullable<DatePickerProps['getDayTooltip']>;
   readonly onPrev: () => void;
   readonly onNext: () => void;
   readonly onToggleView: () => void;
@@ -66,12 +66,12 @@ function CalendarDayButton({
   readonly cell: CalendarDayCell;
   readonly isSelected: boolean;
   readonly cellClassName: string;
-  readonly renderDay?: DatePickerProps['renderDay'];
+  readonly renderDay?: NonNullable<DatePickerProps['renderDay']>;
   readonly onSelectDay: (date: CalendarDate) => void;
   readonly onPreviewDay?: (cell: CalendarDayCell) => void;
 }>): ReactElement {
   return (
-    <div role="gridcell">
+    <td className="p-0.5 text-center align-middle">
       <button
         aria-current={cell.isToday ? 'date' : undefined}
         aria-label={cell.key}
@@ -94,7 +94,7 @@ function CalendarDayButton({
       >
         {renderDay ? renderDay(cell, { isSelected }) : cell.day}
       </button>
-    </div>
+    </td>
   );
 }
 
@@ -217,7 +217,7 @@ function DayOnlyGrid({
   readonly onSelectDayNumber: (day: number) => void;
 }>): ReactElement {
   return (
-    <div aria-label="Select day of month" className={styles.dayGrid()} role="group">
+    <fieldset aria-label="Select day of month" className={cn('m-0 border-0 p-0', styles.dayGrid())}>
       {DAY_NUMBERS.map((day) => {
         const isSelected = selectedDate?.day === day;
 
@@ -234,7 +234,7 @@ function DayOnlyGrid({
           </button>
         );
       })}
-    </div>
+    </fieldset>
   );
 }
 
@@ -415,31 +415,35 @@ export const DatePickerCalendarPanel = memo(function DatePickerCalendarPanel({
 
       {pickerMode !== 'day' && view === 'day' && (
         <>
-          <div aria-hidden="true" className={styles.weekdays()}>
-            {weekdayHeaders.map((header) => (
-              <span key={header.id} className={styles.weekday()}>
-                {header.label}
-              </span>
-            ))}
-          </div>
           <div onMouseLeave={getDayTooltip ? handleClearPreview : undefined}>
-            <div aria-label={monthLabel} className={styles.grid()} role="grid">
-              {weeks.map((week) => (
-                <div key={week[0]?.key} className="contents" role="row">
-                  {week.map((cell) => (
-                    <CalendarDayButton
-                      key={cell.key}
-                      cell={cell}
-                      cellClassName={cellClassName}
-                      isSelected={selectedDate ? isSameDay(selectedDate, cell.date) : false}
-                      renderDay={renderDay}
-                      onPreviewDay={getDayTooltip ? handlePreviewDay : undefined}
-                      onSelectDay={onSelectDay}
-                    />
+            <table aria-label={monthLabel} className="border-collapse" role="grid">
+              <thead aria-hidden="true">
+                <tr>
+                  {weekdayHeaders.map((header) => (
+                    <th key={header.id} className="p-0.5 text-center align-middle" scope="col">
+                      <span className={styles.weekday()}>{header.label}</span>
+                    </th>
                   ))}
-                </div>
-              ))}
-            </div>
+                </tr>
+              </thead>
+              <tbody>
+                {weeks.map((week) => (
+                  <tr key={week[0]?.key}>
+                    {week.map((cell) => (
+                      <CalendarDayButton
+                        key={cell.key}
+                        cell={cell}
+                        cellClassName={cn(cellClassName, 'mx-auto')}
+                        isSelected={selectedDate ? isSameDay(selectedDate, cell.date) : false}
+                        renderDay={renderDay}
+                        onPreviewDay={getDayTooltip ? handlePreviewDay : undefined}
+                        onSelectDay={onSelectDay}
+                      />
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
           {getDayTooltip ? (
             <DatePickerDayTooltipBar

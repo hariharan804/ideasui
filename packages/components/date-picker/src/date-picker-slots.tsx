@@ -71,8 +71,8 @@ export function DatePickerMeta({
   readonly errorId: string;
   readonly isInvalid: boolean;
   readonly styles: ReturnType<typeof datePickerRecipe>;
-  readonly classNames?: DatePickerProps['classNames'];
-  readonly slotProps?: DatePickerProps['slotProps'];
+  readonly classNames?: NonNullable<DatePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<DatePickerProps['slotProps']>;
 }>): ReactElement {
   return (
     <>
@@ -117,7 +117,7 @@ export function DatePickerLabelSlot({
   readonly triggerId: string;
   readonly isRequired: boolean;
   readonly styles: ReturnType<typeof datePickerRecipe>;
-  readonly classNames?: DatePickerProps['classNames'];
+  readonly classNames?: NonNullable<DatePickerProps['classNames']>;
   readonly labelSlotProps?: NonNullable<DatePickerProps['slotProps']>['label'];
 }>): ReactElement | null {
   if (label === undefined) {
@@ -183,8 +183,8 @@ interface TriggerCommonProps {
   readonly isInvalid: boolean;
   readonly canClear: boolean;
   readonly styles: ReturnType<typeof datePickerRecipe>;
-  readonly classNames?: DatePickerProps['classNames'];
-  readonly slotProps?: DatePickerProps['slotProps'];
+  readonly classNames?: NonNullable<DatePickerProps['classNames']>;
+  readonly slotProps?: NonNullable<DatePickerProps['slotProps']>;
   readonly onToggleOpen: () => void;
   readonly onClear: () => void;
   readonly onCommitText?: (raw: string) => void;

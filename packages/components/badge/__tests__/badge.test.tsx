@@ -369,7 +369,7 @@ describe('Badge Component Suite', () => {
     it('standalone count badge has zero a11y violations', async () => {
       const { container } = render(<Badge color="danger">5</Badge>);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('anchored badge with mail icon has zero a11y violations', async () => {
@@ -379,7 +379,7 @@ describe('Badge Component Suite', () => {
         </Badge>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('anchored circular avatar with dot badge has zero a11y violations', async () => {
@@ -389,7 +389,7 @@ describe('Badge Component Suite', () => {
         </Badge>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('invisible badge has zero a11y violations', async () => {
@@ -399,7 +399,7 @@ describe('Badge Component Suite', () => {
         </Badge>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

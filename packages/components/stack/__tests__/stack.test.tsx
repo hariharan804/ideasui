@@ -249,7 +249,7 @@ describe('Stack Component Suite', () => {
         </VStack>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('HStack has zero a11y violations', async () => {
@@ -260,7 +260,7 @@ describe('Stack Component Suite', () => {
         </HStack>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('Stack as nav with aria-label has zero a11y violations', async () => {
@@ -271,7 +271,7 @@ describe('Stack Component Suite', () => {
         </HStack>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('Stack as ul with li children has zero a11y violations', async () => {
@@ -282,7 +282,7 @@ describe('Stack Component Suite', () => {
         </Stack>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('Stack with divider has zero a11y violations', async () => {
@@ -294,7 +294,7 @@ describe('Stack Component Suite', () => {
         </HStack>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

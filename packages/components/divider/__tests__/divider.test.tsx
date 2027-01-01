@@ -249,14 +249,14 @@ describe('Divider Component', () => {
     it('plain horizontal divider has zero a11y violations', async () => {
       const { container } = render(<Divider />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
     it('horizontal divider with label has zero a11y violations', async () => {
       const { container } = render(<Divider label="OR" />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
@@ -269,21 +269,21 @@ describe('Divider Component', () => {
         </div>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
     it('decorative divider has zero a11y violations', async () => {
       const { container } = render(<Divider decorative />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
     it('divider with start label placement has zero a11y violations', async () => {
       const { container } = render(<Divider label="Section Heading" labelPlacement="start" />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
   });

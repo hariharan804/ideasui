@@ -44,8 +44,8 @@ interface DefaultContentProps {
   readonly isInvalid: boolean;
   readonly hideFileList: boolean;
   readonly styles: ReturnType<typeof fileUpload>;
-  readonly classNames?: FileUploadProps['classNames'];
-  readonly slotProps?: FileUploadProps['slotProps'];
+  readonly classNames?: NonNullable<FileUploadProps['classNames']>;
+  readonly slotProps?: NonNullable<FileUploadProps['slotProps']>;
 }
 
 function FileUploadDefaultContent({
