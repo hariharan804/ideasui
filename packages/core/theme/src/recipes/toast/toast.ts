@@ -20,10 +20,7 @@ export const toast = tv({
       'inline-flex size-7 shrink-0 items-center justify-center rounded-full [&_svg]:size-3.5',
     ],
     content: ['ideasui-toast__content', 'flex min-w-0 flex-1 flex-col gap-0.5'],
-    title: [
-      'ideasui-toast__title',
-      'text-[13.5px] leading-snug font-semibold tracking-[-0.015em]',
-    ],
+    title: ['ideasui-toast__title', 'text-[13.5px] leading-snug font-semibold tracking-[-0.015em]'],
     description: [
       'ideasui-toast__description',
       'text-content-secondary text-[12.5px] leading-relaxed',
