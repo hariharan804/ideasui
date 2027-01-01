@@ -241,7 +241,7 @@ describe('Link Component Suite', () => {
     it('basic link has zero a11y violations', async () => {
       const { container } = render(<Link href="/about">About us</Link>);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('external link has zero a11y violations', async () => {
@@ -251,7 +251,7 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('external link with icon has zero a11y violations', async () => {
@@ -261,7 +261,7 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('disabled link has zero a11y violations', async () => {
@@ -271,7 +271,7 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('icon-only link with aria-label has zero a11y violations', async () => {
@@ -283,7 +283,7 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('download link has zero a11y violations', async () => {
@@ -293,7 +293,7 @@ describe('Link Component Suite', () => {
         </Link>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

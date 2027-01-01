@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/switch/`
 - **Primary Exports:** `Switch`, `SwitchGroup`, `SwitchGroupLabel`, `SwitchGroupDescription`, `SwitchGroupError`
 - **Category:** Form / Selection
-- **Recipe Location:** `packages/core/theme/src/recipes/switch.ts`
-- **Standalone CSS:** auto generate file - `packages/core/styles/src/components/switch.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/switch/switch.ts`
+- **Standalone CSS:** auto generate file - `packages/core/theme/src/recipes/switch/switch.css`
 
 ### Purpose
 
@@ -409,7 +409,7 @@ export interface SwitchGroupContextValue {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/switch.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/switch/switch.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -975,7 +975,7 @@ export type {
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/switch.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/switch/switch.css`)
 
 For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modifiers mapping to OKLCH custom properties:
 
@@ -1013,7 +1013,7 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   border-width: 0;
 }
 .ideasui-switch__input:focus-visible ~ .ideasui-switch__track {
-  box-shadow: 0 0 0 2px oklch(var(--ideasui-color-focus));
+  box-shadow: 0 0 0 2px oklch(var(---ideasui-color-focus));
   outline: none;
 }
 
@@ -1025,7 +1025,7 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   flex-shrink: 0;
   border-radius: 9999px;
   border: 1px solid transparent;
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
   transition:
     background-color 200ms ease,
     border-color 200ms ease,
@@ -1087,64 +1087,64 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 /* ─── Variant: solid (default) ────────────────────────────────── */
 .ideasui-switch--solid[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
   border-color: transparent;
 }
 
 /* ─── Variant: outline ────────────────────────────────────────── */
 .ideasui-switch--outline .ideasui-switch__track {
   border-width: 2px;
-  border-color: oklch(var(--ideasui-color-border-default));
+  border-color: oklch(var(---ideasui-color-border-default));
   background-color: transparent;
 }
 .ideasui-switch--outline .ideasui-switch__thumb {
-  background-color: oklch(var(--ideasui-color-border-default));
+  background-color: oklch(var(---ideasui-color-border-default));
 }
 .ideasui-switch--outline[data-selected] .ideasui-switch__track {
-  border-color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-switch--outline[data-selected] .ideasui-switch__thumb {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
 }
 
 /* ─── Variant: soft ───────────────────────────────────────────── */
 .ideasui-switch--soft .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 .ideasui-switch--soft .ideasui-switch__thumb {
-  background-color: oklch(var(--ideasui-color-content-tertiary));
+  background-color: oklch(var(---ideasui-color-content-tertiary));
 }
 .ideasui-switch--soft[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
 }
 .ideasui-switch--soft[data-selected] .ideasui-switch__thumb {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
 }
 
 /* ─── Color schemes ───────────────────────────────────────────── */
 .ideasui-switch--neutral[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-switch--success[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success));
 }
 .ideasui-switch--warning[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-switch--danger[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Invalid state ───────────────────────────────────────────── */
 .ideasui-switch--invalid .ideasui-switch__track {
-  border-color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-switch--invalid[data-selected] .ideasui-switch__track {
-  background-color: oklch(var(--ideasui-color-danger));
-  border-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-switch--invalid .ideasui-switch__label-text {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── On / Off track labels ───────────────────────────────────── */
@@ -1162,7 +1162,7 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 }
 .ideasui-switch__off-label {
   right: 0.375rem;
-  color: oklch(var(--ideasui-color-content-tertiary));
+  color: oklch(var(---ideasui-color-content-tertiary));
 }
 .ideasui-switch__on-label--sm,
 .ideasui-switch__off-label--sm {
@@ -1179,7 +1179,7 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 /* ─── Label text ──────────────────────────────────────────────── */
 .ideasui-switch__label-text {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   line-height: 1;
   transition: color 150ms ease;
 }
@@ -1205,13 +1205,13 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   flex-wrap: wrap;
 }
 .ideasui-switch-group__label {
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
   font-size: var(--ideasui-font-size-sm);
   font-weight: var(--ideasui-font-weight-medium, 500);
 }
 .ideasui-switch-group__label--required::after {
   content: ' *';
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-switch-group__items {
   display: flex;
@@ -1219,17 +1219,17 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
   gap: var(--ideasui-spacing-2, 0.5rem);
 }
 .ideasui-switch-group__description {
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
 .ideasui-switch-group__error {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
   font-size: var(--ideasui-font-size-xs);
   line-height: normal;
 }
 .ideasui-switch-group--invalid .ideasui-switch-group__label {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-switch-group--disabled {
   opacity: 0.5;
@@ -1255,11 +1255,11 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 | `color`   | Token used for on-state track |
 | --------- | ----------------------------- |
-| `primary` | `--ideasui-color-primary`     |
-| `neutral` | `--ideasui-color-neutral`     |
-| `success` | `--ideasui-color-success`     |
-| `warning` | `--ideasui-color-warning`     |
-| `danger`  | `--ideasui-color-danger`      |
+| `primary` | `---ideasui-color-primary`    |
+| `neutral` | `---ideasui-color-neutral`    |
+| `success` | `---ideasui-color-success`    |
+| `warning` | `---ideasui-color-warning`    |
+| `danger`  | `---ideasui-color-danger`     |
 
 ### Sizes
 
@@ -1394,7 +1394,7 @@ it('disabled switch has zero a11y violations', async () => {
 ## 13. Storybook Stories (`switch.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import {
   Switch,
@@ -1620,8 +1620,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/switch/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/switch.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/switch.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/switch/switch.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/switch/switch.css`
 - [ ] `index.ts` barrel exports all 5 sub-components, context hooks, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 3 variants (`solid`, `outline`, `soft`) implemented and verified
@@ -1646,5 +1646,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (standalone, group, invalid, disabled)
 - [ ] `prefers-reduced-motion` suppression verified via `@ideasui/styles` global rule
 - [ ] Storybook stories created (`Default`, `Variants`, `colors`, `Sizes`, `LabelPlacement`, `WithTrackLabels`, `States`, `Controlled`, `Group`, `GroupHorizontal`, `GroupInvalid`, `GroupDisabled`, `SettingsPanel`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/switch.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(inputs)/switch.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

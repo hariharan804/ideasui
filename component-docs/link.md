@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/link/`
 - **Primary Exports:** `Link`
 - **Category:** Navigation / Typography
-- **Recipe Location:** `packages/core/theme/src/recipes/link.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/link/link.ts`
 
 ### Purpose
 
@@ -122,7 +122,7 @@ Pattern 1 — Internal navigation (plain)
   <Link href="/about">About us</Link>
 
 Pattern 2 — External link
-  <Link href="<https://example.com>" isExternal>Visit site</Link>
+  <Link href="https://example.com" isExternal>Visit site</Link>
 
 Pattern 3 — Next.js App Router
   <Link href="/dashboard" as={(p) => <NextLink href="/dashboard" {...p} />}>
@@ -154,8 +154,8 @@ import { Link } from '@ideasui/react';
 <Link href="/about">About us</Link>
 
 // External link — auto rel + optional icon
-<Link href="<https://github.com>" isExternal>GitHub</Link>
-<Link href="<https://github.com>" isExternal showExternalIcon>GitHub</Link>
+<Link href="https://github.com" isExternal>GitHub</Link>
+<Link href="https://github.com" isExternal showExternalIcon>GitHub</Link>
 
 // Variants
 <Link href="/a" variant="default">Default</Link>
@@ -349,7 +349,7 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/link.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/link/link.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -572,7 +572,7 @@ export type { LinkProps, LinkRenderProps, LinkVariant, LinkColor, LinkSize } fro
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/link.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/link/link.css`)
 
 ```css
 /* ─── Link root ───────────────────────────────────────────────── */
@@ -589,7 +589,7 @@ export type { LinkProps, LinkRenderProps, LinkVariant, LinkColor, LinkSize } fro
 }
 
 .ideasui-link:focus-visible {
-  outline: 2px solid oklch(var(--ideasui-color-focus));
+  outline: 2px solid oklch(var(---ideasui-color-focus));
   outline-offset: 2px;
 }
 
@@ -615,38 +615,38 @@ export type { LinkProps, LinkRenderProps, LinkVariant, LinkColor, LinkSize } fro
 
 /* ─── Colors ──────────────────────────────────────────────────── */
 .ideasui-link--primary {
-  color: oklch(var(--ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-link--primary:hover {
-  color: oklch(var(--ideasui-color-primary-hover));
+  color: oklch(var(---ideasui-color-primary-hover));
 }
 
 .ideasui-link--neutral {
-  color: oklch(var(--ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-link--neutral:hover {
-  color: oklch(var(--ideasui-color-neutral-hover));
+  color: oklch(var(---ideasui-color-neutral-hover));
 }
 
 .ideasui-link--success {
-  color: oklch(var(--ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-link--success:hover {
-  color: oklch(var(--ideasui-color-success-hover));
+  color: oklch(var(---ideasui-color-success-hover));
 }
 
 .ideasui-link--warning {
-  color: oklch(var(--ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-link--warning:hover {
-  color: oklch(var(--ideasui-color-warning-hover));
+  color: oklch(var(---ideasui-color-warning-hover));
 }
 
 .ideasui-link--danger {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 .ideasui-link--danger:hover {
-  color: oklch(var(--ideasui-color-danger-hover));
+  color: oklch(var(---ideasui-color-danger-hover));
 }
 
 .ideasui-link--inherit {
@@ -709,14 +709,14 @@ export type { LinkProps, LinkRenderProps, LinkVariant, LinkColor, LinkSize } fro
 
 ### Color Schemes
 
-| `color`             | Tokens used                                                | Use case                                   |
-| ------------------- | ---------------------------------------------------------- | ------------------------------------------ |
-| `primary` (default) | `--ideasui-color-primary`, `--ideasui-color-primary-hover` | Standard navigation and body links         |
-| `neutral`           | `--ideasui-color-neutral`, `--ideasui-color-neutral-hover` | Muted links in footers, metadata           |
-| `success`           | `--ideasui-color-success`, `--ideasui-color-success-hover` | Confirmation links, success state          |
-| `warning`           | `--ideasui-color-warning`, `--ideasui-color-warning-hover` | Caution links                              |
-| `danger`            | `--ideasui-color-danger`, `--ideasui-color-danger-hover`   | Destructive action links, error context    |
-| `inherit`           | `color: inherit`                                           | Links inside colored text blocks, headings |
+| `color`             | Tokens used                                                  | Use case                                   |
+| ------------------- | ------------------------------------------------------------ | ------------------------------------------ |
+| `primary` (default) | `---ideasui-color-primary`, `---ideasui-color-primary-hover` | Standard navigation and body links         |
+| `neutral`           | `---ideasui-color-neutral`, `---ideasui-color-neutral-hover` | Muted links in footers, metadata           |
+| `success`           | `---ideasui-color-success`, `---ideasui-color-success-hover` | Confirmation links, success state          |
+| `warning`           | `---ideasui-color-warning`, `---ideasui-color-warning-hover` | Caution links                              |
+| `danger`            | `---ideasui-color-danger`, `---ideasui-color-danger-hover`   | Destructive action links, error context    |
+| `inherit`           | `color: inherit`                                             | Links inside colored text blocks, headings |
 
 ### Sizes
 
@@ -826,7 +826,7 @@ Screen readers and search engines both use link text to understand destination c
 - **`isDisabled`**: Uses `aria-disabled="true"` + `tabIndex={-1}` — NOT the `disabled` HTML attribute (which is invalid on `<a>`). `aria-disabled` announces the disabled state to screen readers. `tabIndex={-1}` removes it from the tab order.
 - **External links**: `<span className="sr-only">(opens in new tab)</span>` is always appended when `isExternal=true`. This satisfies WCAG 2.4.4 — users are warned before context changes.
 - **External icon**: `aria-hidden="true"` on the icon SVG — the sr-only text carries the accessible meaning.
-- **Focus ring**: `focus-visible` outline using `-ideasui-color-focus` token — visible only on keyboard navigation, not mouse click. Meets WCAG 2.4.7 (Focus Visible).
+- **Focus ring**: `focus-visible` outline using `--ideasui-color-focus` token — visible only on keyboard navigation, not mouse click. Meets WCAG 2.4.7 (Focus Visible).
 - **Contrast**: All color tokens meet 4.5:1 contrast ratio for normal text and 3:1 for large text in both light and dark modes.
 - **`color="inherit"`**: Consumer is responsible for ensuring the inherited color meets contrast requirements in context.
 - **`download` links**: Inform users of file type and size in the link text or `aria-label` (e.g. "Download Q4 Report (PDF, 2.4 MB)").
@@ -846,7 +846,7 @@ it('basic link has zero a11y violations', async () => {
 
 it('external link has zero a11y violations', async () => {
   const { container } = render(
-    <Link href="<https://example.com>" isExternal>
+    <Link href="https://example.com" isExternal>
       Visit site
     </Link>,
   );
@@ -855,7 +855,7 @@ it('external link has zero a11y violations', async () => {
 
 it('external link with icon has zero a11y violations', async () => {
   const { container } = render(
-    <Link href="<https://example.com>" isExternal showExternalIcon>
+    <Link href="https://example.com" isExternal showExternalIcon>
       GitHub
     </Link>,
   );
@@ -897,7 +897,7 @@ it('download link has zero a11y violations', async () => {
 ## 12. Storybook Stories (`link.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link } from '../src';
 
 const meta: Meta<typeof Link> = {
@@ -973,13 +973,13 @@ export const Sizes: Story = {
 export const External: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <Link href="<https://github.com>" isExternal>
+      <Link href="https://github.com" isExternal>
         GitHub (sr-only hint only)
       </Link>
-      <Link href="<https://github.com>" isExternal showExternalIcon>
+      <Link href="https://github.com" isExternal showExternalIcon>
         GitHub (with visible icon)
       </Link>
-      <Link href="<https://example.com>" isExternal showExternalIcon rel="nofollow">
+      <Link href="https://example.com" isExternal showExternalIcon rel="nofollow">
         Nofollow external link
       </Link>
     </div>
@@ -1111,7 +1111,7 @@ export const InBodyCopy: Story = {
         getting started guide
       </Link>{' '}
       or explore the{' '}
-      <Link href="<https://github.com/ideasui>" isExternal showExternalIcon variant="underline">
+      <Link href="https://github.com/ideasui" isExternal showExternalIcon variant="underline">
         GitHub repository
       </Link>{' '}
       to contribute.
@@ -1172,8 +1172,8 @@ export const Playground: Story = {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/link/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/link.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/link.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/link/link.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/link/link.css`
 - [ ] `index.ts` barrel exports `Link`, `LinkRenderProps`, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] Always renders native `<a href>` — never `<button>` or `<div>` for navigation
@@ -1194,7 +1194,7 @@ export const Playground: Story = {
 - [ ] `download` prop forwarded to `<a download>`
 - [ ] `hrefLang` prop forwarded to `<a hreflang>`
 - [ ] `referrerPolicy` prop forwarded to `<a referrerpolicy>`
-- [ ] `focus-visible` outline uses `-ideasui-color-focus` token — not shown on mouse click
+- [ ] `focus-visible` outline uses `--ideasui-color-focus` token — not shown on mouse click
 - [ ] `color="inherit"` renders `color: inherit` correctly in colored text contexts
 - [ ] `displayName` set to `'IdeasUI.Link'`
 - [ ] `data-slot` rendered on `link` root and `link-external-icon`
@@ -1203,6 +1203,6 @@ export const Playground: Story = {
 - [ ] Descriptive link text requirement documented and enforced in code review checklist
 - [ ] `prefers-reduced-motion` suppresses color/opacity transitions
 - [ ] Storybook stories created (`Default`, `Variants`, `Colors`, `InheritColor`, `Sizes`, `External`, `Disabled`, `Bold`, `Block`, `IconOnly`, `Download`, `NextJsIntegration`, `InBodyCopy`, `Breadcrumb`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/link.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(typography)/link.mdx`
 - [ ] SEO decision guide (Link vs Button) documented and linked from docs
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

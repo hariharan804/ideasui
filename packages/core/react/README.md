@@ -45,11 +45,16 @@ function App() {
 
 ## What's Included?
 
-This package is a monolithic bundle that includes:
+This package is the master barrel bundle that re-exports all **43 component packages**, core primitives, theming, and utilities:
 
-- **@ideasui/theme** — Design tokens and theme engine.
-- **@ideasui/button** — Button and ButtonGroup components.
-- **@ideasui/utils** — Performance and styling utilities.
+- **Core & Utilities:** `@ideasui/theme`, `@ideasui/overlay`, `@ideasui/utils`
+- **Buttons:** `@ideasui/button` (`Button`, `ButtonGroup`)
+- **Forms & Inputs:** `@ideasui/input-field` (`InputField`, `Textarea`), `@ideasui/checkbox`, `@ideasui/radio`, `@ideasui/switch`, `@ideasui/select`, `@ideasui/date-picker`, `@ideasui/date-range-picker`, `@ideasui/time-picker`, `@ideasui/time-clock-picker`, `@ideasui/file-upload`
+- **Typography & Layout:** `@ideasui/text`, `@ideasui/link`, `@ideasui/box`, `@ideasui/stack`, `@ideasui/grid`, `@ideasui/card`
+- **Media & Data Display:** `@ideasui/image`, `@ideasui/avatar`, `@ideasui/divider`, `@ideasui/chip`, `@ideasui/badge`, `@ideasui/table`, `@ideasui/calendar`, `@ideasui/range-calendar`, `@ideasui/time-clock`, `@ideasui/empty-state`
+- **Feedback:** `@ideasui/alert`, `@ideasui/progress-bar`, `@ideasui/skeleton`, `@ideasui/spinner`
+- **Navigation:** `@ideasui/tabs`, `@ideasui/breadcrumb`, `@ideasui/accordion`, `@ideasui/pagination`, `@ideasui/sidebar`, `@ideasui/stepper`
+- **Overlays:** `@ideasui/modal`, `@ideasui/drawer`, `@ideasui/toast`, `@ideasui/dropdown-menu`, `@ideasui/tooltip`, `@ideasui/popover`
 
 ## Documentation
 

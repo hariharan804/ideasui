@@ -8,7 +8,7 @@
 - **Primary Exports:** `Tabs`, `TabList`, `Tab`, `TabPanel` (plus dot-notation `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`)
 - **Category:** Navigation / Composition
 - **Recipe Location:** `packages/core/theme/src/recipes/tabs/tabs.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/tabs.css`
+- **Standalone CSS:** `packages/core/theme/src/recipes/tabs/tabs.css`
 
 ### Purpose
 
@@ -340,7 +340,7 @@ export type TabsReturnType = ReturnType<typeof tabs>;
 - Arrow keys move selection between tabs (`ArrowLeft`/`ArrowRight` in horizontal, `ArrowUp`/`ArrowDown` in vertical); `Home` and `End` jump to first/last tab
 - Active tab sets `aria-selected="true"` and roving `tabIndex={0}` (inactive tabs `tabIndex={-1}`)
 - `TabPanel` links automatically to its paired `Tab` via `aria-labelledby`
-- Focus ring uses `--ideasui-color-border-focus` via `:focus-visible`
+- Focus ring uses `---ideasui-color-border-focus` via `:focus-visible`
 - Must pass `vitest-axe` with zero violations
 
 ---

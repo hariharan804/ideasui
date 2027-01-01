@@ -222,7 +222,7 @@ describe('Accordion Component Suite', () => {
         </Accordion>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('splitted multiple accordion has zero a11y violations', async () => {
@@ -239,7 +239,7 @@ describe('Accordion Component Suite', () => {
         </Accordion>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

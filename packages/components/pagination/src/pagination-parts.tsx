@@ -132,7 +132,6 @@ export const PaginationEllipsis = forwardRef<HTMLLIElement, PaginationEllipsisPr
         aria-hidden="true"
         className={cn(context.styles.ellipsis(), context.classNames?.ellipsis, className)}
         data-slot="pagination-ellipsis"
-        role="presentation"
       >
         {children ?? '…'}
       </li>

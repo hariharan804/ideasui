@@ -17,7 +17,7 @@ export const table = tv({
     body: 'ideasui-table__body divide-border-base divide-y',
     footer:
       'ideasui-table__footer bg-surface-subtle border-border-base text-content-primary border-t font-medium',
-    row: 'ideasui-table__row transition-colors duration-150',
+    row: 'ideasui-table__row transition-colors duration-150 motion-reduce:transition-none',
     head: [
       'ideasui-table__head text-content-secondary font-semibold whitespace-nowrap align-middle',
     ],

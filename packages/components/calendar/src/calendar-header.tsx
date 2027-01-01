@@ -75,7 +75,7 @@ export function CalendarHeader({
       </div>
 
       {showViewSwitcher && (view === 'month' || view === 'week') ? (
-        <div aria-label="Calendar view" className="flex justify-center" role="group">
+        <fieldset aria-label="Calendar view" className="m-0 flex justify-center border-0 p-0">
           <div className={styles.viewTabs()}>
             {(['month', 'week'] as const).map((mode) => (
               <button
@@ -90,7 +90,7 @@ export function CalendarHeader({
               </button>
             ))}
           </div>
-        </div>
+        </fieldset>
       ) : null}
     </div>
   );

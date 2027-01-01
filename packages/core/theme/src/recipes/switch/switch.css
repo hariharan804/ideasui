@@ -11,7 +11,7 @@
 
 /* ── Track Element ────────────────────────────────────────────────────────── */
 .ideasui-switch__track {
-  @apply relative inline-flex shrink-0 items-center transition-all duration-200 ease-in-out;
+  @apply relative inline-flex shrink-0 items-center transition-[background-color,border-color,box-shadow,transform,scale] duration-200 ease-in-out motion-reduce:transition-none;
 }
 
 /* Focus Visible state on track */
@@ -25,11 +25,11 @@
 
 /* ── Thumb Element ────────────────────────────────────────────────────────── */
 .ideasui-switch__thumb {
-  @apply text-content-primary pointer-events-none absolute z-10 flex items-center justify-center transition-all duration-200 ease-in-out;
+  @apply text-content-primary pointer-events-none absolute z-10 flex items-center justify-center transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 ease-in-out motion-reduce:transition-none;
 }
 
 .ideasui-switch__thumb-icon {
-  @apply pointer-events-none flex size-full shrink-0 items-center justify-center p-0.5 text-current transition-transform duration-200;
+  @apply pointer-events-none flex size-full shrink-0 items-center justify-center p-0.5 text-current transition-transform duration-200 motion-reduce:transition-none;
 }
 
 /* ── On / Off Labels ──────────────────────────────────────────────────────── */
@@ -42,7 +42,7 @@
 
 /* ── Label Text Element ───────────────────────────────────────────────────── */
 .ideasui-switch__label-text {
-  @apply text-content-primary leading-none transition-colors duration-150;
+  @apply text-content-primary leading-none transition-colors duration-150 motion-reduce:transition-none;
 }
 
 /* ── Variants ─────────────────────────────────────────────────────────────── */

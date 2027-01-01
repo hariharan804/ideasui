@@ -337,7 +337,7 @@ describe('InputField', () => {
     );
 
     expect(c1).toBeInTheDocument();
-    await expectAccessible(c1);
+    await expect(expectAccessible(c1)).resolves.toBeUndefined();
 
     const { container: c2 } = render(
       <InputField labelVariant="inside-fixed">
@@ -347,7 +347,7 @@ describe('InputField', () => {
     );
 
     expect(c2).toBeInTheDocument();
-    await expectAccessible(c2);
+    await expect(expectAccessible(c2)).resolves.toBeUndefined();
 
     const { container: c3 } = render(
       <InputField labelVariant="inside-floating">
@@ -357,7 +357,7 @@ describe('InputField', () => {
     );
 
     expect(c3).toBeInTheDocument();
-    await expectAccessible(c3);
+    await expect(expectAccessible(c3)).resolves.toBeUndefined();
 
     const { container: c4 } = render(
       <InputField labelVariant="floating">
@@ -367,7 +367,7 @@ describe('InputField', () => {
     );
 
     expect(c4).toBeInTheDocument();
-    await expectAccessible(c4);
+    await expect(expectAccessible(c4)).resolves.toBeUndefined();
 
     const { container: c5 } = render(
       <InputField isInvalid labelVariant="floating">
@@ -378,7 +378,7 @@ describe('InputField', () => {
     );
 
     expect(c5).toBeInTheDocument();
-    await expectAccessible(c5);
+    await expect(expectAccessible(c5)).resolves.toBeUndefined();
   });
 
   it('should apply root has-start-content modifier when startContent is provided', () => {

@@ -160,7 +160,7 @@ describe('Tabs Component Suite', () => {
         </Tabs>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('vertical tabs have zero a11y violations', async () => {
@@ -175,7 +175,7 @@ describe('Tabs Component Suite', () => {
         </Tabs>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

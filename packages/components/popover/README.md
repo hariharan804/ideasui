@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/popover)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/components-popover)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/components-popover--docs)
 
 ## License
 

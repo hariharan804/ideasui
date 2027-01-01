@@ -110,7 +110,7 @@ const ButtonSpinner = forwardRef<HTMLSpanElement, ButtonSpinnerProperties>(
       >
         <svg
           aria-hidden="true"
-          className="size-full animate-spin"
+          className="size-full animate-spin motion-reduce:animate-none"
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"

@@ -279,7 +279,7 @@ describe('Chip Component Suite', () => {
       const { container } = render(<Chip>Accessible Static</Chip>);
 
       expect(screen.getByText('Accessible Static')).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('selectable chip has zero a11y violations', async () => {
@@ -290,7 +290,7 @@ describe('Chip Component Suite', () => {
       );
 
       expect(screen.getByRole('button', { name: 'Accessible Selectable' })).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('dismissible chip has zero a11y violations', async () => {
@@ -301,7 +301,7 @@ describe('Chip Component Suite', () => {
       );
 
       expect(screen.getByText('Accessible Dismissible')).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('chip group has zero a11y violations', async () => {
@@ -313,7 +313,7 @@ describe('Chip Component Suite', () => {
       );
 
       expect(screen.getByText('React')).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('chip with avatar has zero a11y violations', async () => {
@@ -322,7 +322,7 @@ describe('Chip Component Suite', () => {
       );
 
       expect(screen.getByText('John Doe')).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

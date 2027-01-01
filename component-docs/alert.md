@@ -14,7 +14,7 @@
 
 `Alert` displays a prominent, contextual inline feedback message to communicate system status, validation summaries, tips, warnings, or errors. It supports both **Single Component (Shorthand)** usage for quick banners and a **Compound API** for rich, custom layouts — composable with `@ideasui/button`, `@ideasui/link`, `@ideasui/chip`, and `@ideasui/spinner`.
 
-> For transient, auto-dismissing notifications triggered asynchronously, use a future `@ideasui/toast` component. `Alert` is intended for inline, persistent or user-dismissable feedback anchored within page flow.
+> For transient, auto-dismissing notifications triggered asynchronously, use `@ideasui/toast`. `Alert` is intended for inline, persistent or user-dismissable feedback anchored within page flow.
 
 Key Features:
 

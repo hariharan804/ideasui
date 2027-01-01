@@ -268,8 +268,31 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
 
   const pressableTabIndex = isDisabled ? -1 : (rest.tabIndex ?? 0);
 
+  if (isPressable) {
+    return (
+      <CardContext.Provider value={contextValue}>
+        <button
+          {...(rest as HTMLAttributes<HTMLButtonElement>)}
+          ref={reference as Ref<HTMLButtonElement>}
+          aria-disabled={ariaDisabled}
+          className={cn(rootClassName, 'text-start')}
+          data-disabled={isDisabled || undefined}
+          data-slot="card"
+          style={style}
+          tabIndex={pressableTabIndex}
+          type="button"
+          onClick={handleClick}
+          onKeyDown={handleKeyDown}
+        >
+          {cardContent}
+        </button>
+      </CardContext.Provider>
+    );
+  }
+
   return (
     <CardContext.Provider value={contextValue}>
+      {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions */}
       <div
         {...(rest as HTMLAttributes<HTMLDivElement>)}
         ref={reference as Ref<HTMLDivElement>}
@@ -277,11 +300,9 @@ export const CardBase = forwardRef<HTMLElement, CardProps>((props, reference): J
         className={rootClassName}
         data-disabled={isDisabled || undefined}
         data-slot="card"
-        role={isPressable ? 'button' : rest.role}
         style={style}
-        tabIndex={isPressable ? pressableTabIndex : rest.tabIndex}
-        onClick={isPressable || onClick ? handleClick : undefined}
-        onKeyDown={isPressable || onKeyDown ? handleKeyDown : undefined}
+        onClick={onClick ? handleClick : undefined}
+        onKeyDown={onKeyDown ? handleKeyDown : undefined}
       >
         {cardContent}
       </div>

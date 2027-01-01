@@ -258,7 +258,7 @@ describe('Checkbox', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });
 
@@ -357,7 +357,7 @@ describe('CheckboxGroup', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('should pass accessibility audit for invalid group', async () => {
@@ -370,7 +370,7 @@ describe('CheckboxGroup', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('should apply hover classes on checkbox indicator recipe', () => {

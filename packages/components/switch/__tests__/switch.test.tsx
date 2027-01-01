@@ -394,7 +394,7 @@ describe('Switch Component', () => {
       const { container } = render(<Switch defaultSelected>Dark mode</Switch>);
 
       expect(container).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('switch group has zero a11y violations', async () => {
@@ -408,7 +408,7 @@ describe('Switch Component', () => {
       );
 
       expect(container).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('invalid switch group has zero a11y violations', async () => {
@@ -421,14 +421,14 @@ describe('Switch Component', () => {
       );
 
       expect(container).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('disabled switch has zero a11y violations', async () => {
       const { container } = render(<Switch isDisabled>Locked setting</Switch>);
 
       expect(container).toBeInTheDocument();
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

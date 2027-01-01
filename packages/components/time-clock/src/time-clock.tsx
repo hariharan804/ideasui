@@ -90,10 +90,10 @@ function useTimeClockController(props: Readonly<TimeClockProps>): ClockControlle
     (hour24: number) => {
       let nextMinute = value.minute;
 
-      if (minTime && hour24 === minTime.hour && nextMinute < minTime.minute) {
+      if (hour24 === minTime?.hour && nextMinute < minTime.minute) {
         nextMinute = minTime.minute;
       }
-      if (maxTime && hour24 === maxTime.hour && nextMinute > maxTime.minute) {
+      if (hour24 === maxTime?.hour && nextMinute > maxTime.minute) {
         nextMinute = maxTime.minute;
       }
       commit({ hour: hour24, minute: nextMinute, second: 0 });
@@ -200,15 +200,20 @@ const TimeClockInner = forwardRef<HTMLDivElement, TimeClockProps>((props, ref): 
   const styles = useMemo(() => timeClockRecipeFn({ variant, size }), [variant, size]);
 
   return (
-    <div
-      ref={ref}
+    <fieldset
+      ref={ref as React.Ref<HTMLFieldSetElement>}
       aria-label={ariaLabel}
       data-disabled={isDisabled || undefined}
       data-slot="time-clock"
       data-view={ctrl.view}
-      role="group"
-      {...slotProps?.base}
-      className={cn(styles.base(), classNames?.base, slotProps?.base?.className, className)}
+      {...(slotProps?.base as object)}
+      className={cn(
+        'm-0 border-0 p-0',
+        styles.base(),
+        classNames?.base,
+        slotProps?.base?.className,
+        className,
+      )}
     >
       {showHeader ? (
         <TimeClockHeader
@@ -252,7 +257,7 @@ const TimeClockInner = forwardRef<HTMLDivElement, TimeClockProps>((props, ref): 
           onNow={ctrl.handleNow}
         />
       ) : null}
-    </div>
+    </fieldset>
   );
 });
 

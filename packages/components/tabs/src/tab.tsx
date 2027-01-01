@@ -4,7 +4,7 @@ import type { TabProps } from './tabs.types';
 import type { JSX } from 'react';
 
 import { forwardRef } from 'react';
-import { Tab as AriaTab } from 'react-aria-components';
+import { SelectionIndicator, Tab as AriaTab } from 'react-aria-components';
 import { cn } from '@ideasui/utils';
 
 import { useRequiredTabsContext } from './tabs-context';
@@ -21,15 +21,22 @@ export const Tab = forwardRef<HTMLDivElement, TabProps>(
         className={cn(styles.tab(), classNames?.tab, className)}
         data-slot="tab"
       >
-        {startContent ? (
-          <span aria-hidden="true" className="inline-flex shrink-0 items-center">
-            {startContent}
-          </span>
-        ) : null}
-        {children}
-        {endContent ? (
-          <span className="inline-flex shrink-0 items-center">{endContent}</span>
-        ) : null}
+        <SelectionIndicator
+          aria-hidden="true"
+          className={cn(styles.indicator(), classNames?.indicator)}
+          data-slot="tab-indicator"
+        />
+        <span className="relative z-10 inline-flex items-center gap-2">
+          {startContent ? (
+            <span aria-hidden="true" className="inline-flex shrink-0 items-center">
+              {startContent}
+            </span>
+          ) : null}
+          {children}
+          {endContent ? (
+            <span className="inline-flex shrink-0 items-center">{endContent}</span>
+          ) : null}
+        </span>
       </AriaTab>
     );
   },

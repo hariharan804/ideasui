@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/card/`
 - **Primary Exports:** `Card`, `CardHeader`, `CardBody`, `CardFooter`, `CardMedia`, `CardTitle`, `CardDescription`
 - **Category:** Display / Layout
-- **Recipe Location:** `packages/core/theme/src/recipes/card.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/card.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/card/card.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/card/card.css`
 
 ### Purpose
 
@@ -415,7 +415,7 @@ export interface CardDescriptionProps extends HTMLAttributes<HTMLParagraphElemen
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/card.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/card/card.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -1024,7 +1024,7 @@ export type {
 
 ---
 
-## 8. Standalone BEM CSS Specification (`packages/core/styles/src/components/card.css`)
+## 8. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/card/card.css`)
 
 ```css
 /* ─── Card root ───────────────────────────────────────────────── */
@@ -1043,17 +1043,17 @@ export type {
 
 /* ─── Variants ────────────────────────────────────────────────── */
 .ideasui-card--elevated {
-  background-color: oklch(var(--ideasui-color-surface-raised));
+  background-color: oklch(var(---ideasui-color-surface-raised));
   box-shadow: var(--ideasui-shadow-md);
   border: none;
 }
 .ideasui-card--outlined {
-  background-color: oklch(var(--ideasui-color-surface-default));
-  border: 1px solid oklch(var(--ideasui-color-border-default));
+  background-color: oklch(var(---ideasui-color-surface-default));
+  border: 1px solid oklch(var(---ideasui-color-border-default));
   box-shadow: none;
 }
 .ideasui-card--filled {
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
   border: none;
   box-shadow: none;
 }
@@ -1065,19 +1065,19 @@ export type {
 
 /* ─── Color tints ─────────────────────────────────────────────── */
 .ideasui-card--primary {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
 }
 .ideasui-card--neutral {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
 }
 .ideasui-card--success {
-  background-color: oklch(var(--ideasui-color-success-subtle));
+  background-color: oklch(var(---ideasui-color-success-subtle));
 }
 .ideasui-card--warning {
-  background-color: oklch(var(--ideasui-color-warning-subtle));
+  background-color: oklch(var(---ideasui-color-warning-subtle));
 }
 .ideasui-card--danger {
-  background-color: oklch(var(--ideasui-color-danger-subtle));
+  background-color: oklch(var(---ideasui-color-danger-subtle));
 }
 
 /* ─── Radius ──────────────────────────────────────────────────── */
@@ -1131,7 +1131,7 @@ export type {
 }
 .ideasui-card--hoverable.ideasui-card--outlined:hover {
   box-shadow: var(--ideasui-shadow-md);
-  border-color: oklch(var(--ideasui-color-border-strong));
+  border-color: oklch(var(---ideasui-color-border-strong));
 }
 
 /* ─── Pressable ───────────────────────────────────────────────── */
@@ -1144,7 +1144,7 @@ export type {
   box-shadow: var(--ideasui-shadow-sm);
 }
 .ideasui-card--pressable:focus-visible {
-  outline: 2px solid oklch(var(--ideasui-color-focus));
+  outline: 2px solid oklch(var(---ideasui-color-focus));
   outline-offset: 2px;
 }
 
@@ -1169,7 +1169,7 @@ export type {
   flex-shrink: 0;
 }
 .ideasui-card__header--divider {
-  border-bottom: 1px solid oklch(var(--ideasui-color-border-default));
+  border-bottom: 1px solid oklch(var(---ideasui-color-border-default));
 }
 
 /* Size padding */
@@ -1210,7 +1210,7 @@ export type {
   flex-shrink: 0;
 }
 .ideasui-card__footer--divider {
-  border-top: 1px solid oklch(var(--ideasui-color-border-default));
+  border-top: 1px solid oklch(var(---ideasui-color-border-default));
 }
 .ideasui-card__footer--start {
   justify-content: flex-start;
@@ -1260,7 +1260,7 @@ export type {
 .ideasui-card__title {
   font-weight: 600;
   line-height: 1.375;
-  color: oklch(var(--ideasui-color-content-primary));
+  color: oklch(var(---ideasui-color-content-primary));
 }
 .ideasui-card--sm .ideasui-card__title {
   font-size: var(--ideasui-font-size-sm);
@@ -1275,7 +1275,7 @@ export type {
 /* ─── CardDescription ─────────────────────────────────────────── */
 .ideasui-card__description {
   line-height: 1.625;
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
   font-size: var(--ideasui-font-size-sm);
 }
 
@@ -1397,7 +1397,7 @@ export type {
 - **`CardMedia alt`**: Required prop — always provide descriptive alt text. For decorative images, pass `alt=""`.
 - **`CardMedia renderMedia`**: When using Next.js `<Image>` or similar, the `alt` prop from `CardMediaRenderProps` must be forwarded to the underlying `<img>`.
 - **`isBlurred`**: Frosted glass effect does not affect accessibility. Ensure text contrast meets 4.5:1 against the blurred background.
-- **Focus ring**: Pressable cards show `focus-visible` ring using `-ideasui-color-focus` token — not shown on mouse click.
+- **Focus ring**: Pressable cards show `focus-visible` ring using `--ideasui-color-focus` token — not shown on mouse click.
 - **`prefers-reduced-motion`**: Hover lift (`translateY`), press scale, and media zoom transitions are all suppressed via `@media (prefers-reduced-motion: reduce)`.
 - **Card groups**: When rendering a grid of cards, wrap in `<ul>` + `<li>` for list semantics, or use `role="list"` + `role="listitem"` on the grid container and cards.
 
@@ -1486,7 +1486,7 @@ it('pressable card fires onPress on Enter', async () => {
 ## 12. Storybook Stories (`card.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import {
   Card,
@@ -1573,7 +1573,7 @@ export const WithMedia: Story = {
   render: () => (
     <Card className="max-w-sm" isHoverable>
       <CardMedia
-        src="<https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600>"
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600"
         alt="Mountain landscape"
         aspectRatio="16/9"
         isZoomed
@@ -1715,7 +1715,7 @@ export const ProductCard: Story = {
   render: () => (
     <Card className="max-w-xs" isHoverable>
       <CardMedia
-        src="<https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400>"
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
         alt="Premium watch"
         aspectRatio="4/3"
         isZoomed
@@ -1746,7 +1746,7 @@ export const ProfileCard: Story = {
   render: () => (
     <Card className="max-w-xs" variant="elevated">
       <CardMedia
-        src="<https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400>"
+        src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400"
         alt="Jane Doe profile photo"
         aspectRatio="1/1"
       />
@@ -1948,8 +1948,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/card/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/card.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/card.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/card/card.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/card/card.css`
 - [ ] `index.ts` barrel exports all 7 components and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 4 variants (`elevated`, `outlined`, `filled`, `ghost`) implemented and verified
@@ -1987,5 +1987,5 @@ export const Playground: Story = {
 - [ ] Keyboard: pressable card activates on `Enter` and `Space`
 - [ ] Storybook stories created (`Default`, `Variants`, `Colors`, `Sizes`, `WithMedia`, `Hoverable`, `Pressable`, `Linkable`, `WithHeaderFooter`, `ProductCard`, `ProfileCard`, `Glassmorphism`, `Disabled`, `Playground`)
 - [ ] Composition patterns documented (Blog Post Grid, Pricing Cards, Stat/KPI Card)
-- [ ] Documentation page created at `apps/docs/content/react/components/card.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(layout)/card.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

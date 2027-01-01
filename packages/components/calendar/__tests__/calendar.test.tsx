@@ -34,7 +34,7 @@ describe('Calendar', () => {
     render(<Calendar showViewSwitcher defaultFocusedDate="2026-12-15" />);
 
     await user.click(screen.getByRole('button', { name: 'Week' }));
-    expect(screen.getAllByRole('gridcell')).toHaveLength(7);
+    expect(screen.getAllByRole('cell')).toHaveLength(7);
 
     await user.click(screen.getByRole('button', { name: 'Month' }));
     await user.click(screen.getByRole('button', { name: 'December 2026' }));
@@ -117,6 +117,6 @@ describe('Calendar', () => {
       />,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

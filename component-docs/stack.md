@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/stack/`
 - **Primary Exports:** `Stack`, `HStack`, `VStack`
 - **Category:** Layout / Primitive
-- **Recipe Location:** `packages/core/theme/src/recipes/stack.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/stack.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/stack/stack.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/stack/stack.css`
 
 ### Purpose
 
@@ -304,7 +304,7 @@ export type VStackProps<T extends ElementType = 'div'> = Omit<StackProps<T>, 'di
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/stack.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/stack/stack.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -476,7 +476,7 @@ export type { StackProps, HStackProps, VStackProps, StackDirection } from './sta
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/stack.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/stack/stack.css`)
 
 ```css
 /* ─── Stack root ──────────────────────────────────────────────── */
@@ -729,7 +729,7 @@ it('Stack with divider has zero a11y violations', async () => {
 ## 12. Storybook Stories (`stack.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@ideasui/box';
 import { Stack, HStack, VStack } from '../src';
 
@@ -1205,8 +1205,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/stack/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/stack.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/stack.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/stack/stack.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/stack/stack.css`
 - [ ] `index.ts` barrel exports `Stack`, `HStack`, `VStack`, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] `Stack` defaults to `direction="column"`
@@ -1230,5 +1230,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` passes with 0 violations (VStack, HStack, nav with aria-label, ul with li, with divider)
 - [ ] Storybook stories created (`Vertical`, `Horizontal`, `GapScale`, `Align`, `Justify`, `Wrap`, `WithDividerHorizontal`, `WithDividerVertical`, `Inline`, `SemanticList`, `NavBar`, `FormFields`, `CenteredHero`, `Playground`)
 - [ ] Composition patterns documented (Sidebar Layout, Avatar+Name, Button Group, Breadcrumb, Stat Cards)
-- [ ] Documentation page created at `apps/docs/content/react/components/stack.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(layout)/stack.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

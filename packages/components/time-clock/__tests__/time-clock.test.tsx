@@ -28,8 +28,11 @@ describe('TimeClock', () => {
       'true',
     );
 
+    await user.click(screen.getByRole('button', { name: 'AM' }));
+    expect(onChange).toHaveBeenLastCalledWith({ hour: 21, minute: 30, second: 0 });
+
     await user.click(screen.getByRole('button', { name: 'PM' }));
-    expect(onChange).toHaveBeenCalledWith({ hour: 21, minute: 30, second: 0 });
+    expect(onChange).toHaveBeenLastCalledWith({ hour: 9, minute: 30, second: 0 });
   });
 
   it('supports keyboard stepping and Enter advance/complete', async () => {
@@ -90,6 +93,6 @@ describe('TimeClock', () => {
   it('has zero accessibility violations', async () => {
     const { container } = render(<TimeClock showNowButton defaultValue="09:30" />);
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

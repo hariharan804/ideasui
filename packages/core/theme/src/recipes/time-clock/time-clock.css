@@ -48,7 +48,7 @@
   }
 
   .ideasui-time-clock__hand {
-    @apply stroke-primary transition-all duration-150 ease-out;
+    @apply stroke-primary transition-[stroke,stroke-width,opacity] duration-150 ease-out motion-reduce:transition-none;
   }
 
   .ideasui-time-clock__hand[data-dragging='true'] {

@@ -48,7 +48,6 @@ export function CustomHook(): JSX.Element {
                   key={item.key}
                   aria-hidden="true"
                   className="text-content-muted inline-flex h-8 min-w-6 items-center justify-center text-xs select-none"
-                  role="presentation"
                 >
                   …
                 </li>

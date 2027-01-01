@@ -66,14 +66,14 @@ export const stepper = tv({
     item: ['ideasui-stepper__item', 'relative flex min-w-0'],
     trigger: [
       'ideasui-stepper__trigger',
-      'group relative z-10 flex min-w-0 items-center gap-3 rounded-xl px-1.5 py-1 text-start transition-all duration-150',
+      'group relative z-10 flex min-w-0 items-center gap-3 rounded-xl px-1.5 py-1 text-start transition-[color,background-color,border-color,box-shadow] duration-150',
       'hover:bg-surface-subtle/70 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent',
       'focus-visible:outline-border-focus/60 focus-visible:outline-2 focus-visible:outline-offset-2',
       '[-webkit-tap-highlight-color:transparent]',
     ],
     indicator: [
       'ideasui-stepper__indicator',
-      'inline-flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums transition-all duration-200',
+      'inline-flex shrink-0 items-center justify-center rounded-full font-semibold tabular-nums transition-[color,background-color,border-color,box-shadow] duration-200',
       'data-[status=error]:bg-danger data-[status=error]:border-danger data-[status=error]:text-on-danger data-[status=error]:ring-4 data-[status=error]:ring-danger/15',
     ],
     textGroup: ['ideasui-stepper__text', 'flex min-w-0 flex-col gap-0.5'],

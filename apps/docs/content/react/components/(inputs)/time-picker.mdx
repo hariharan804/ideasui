@@ -65,6 +65,11 @@ links:
       href: '#rtl-support',
     },
     {
+      title: 'Accessibility',
+      description: 'Listbox roles, ARIA states, validation alerts, and Escape support.',
+      href: '#accessibility',
+    },
+    {
       title: 'Standalone CSS',
       description: 'Framework-agnostic BEM CSS bundle.',
       href: '#standalone-css',
@@ -131,7 +136,16 @@ import { TimePicker, formatTimeDisplay, formatTimeISO, parseTimeInput } from '@i
 
 <Preview name="time-picker-rtl" />
 
+## Accessibility
+
+- **Trigger & Dialog Semantics:** The trigger exposes `aria-haspopup="dialog"`, `aria-expanded`, `aria-describedby`, and `aria-label`. The clear button is labelled `"Clear time"`.
+- **Time Selection Columns:** Each scrollable column (hours, minutes, seconds, period) renders as a labelled `role="listbox"` containing `role="option"` buttons with `aria-selected`.
+- **Validation & Decorative Icons:** Validation errors render with `role="alert"`, and decorative icons (including required indicator asterisks) are marked `aria-hidden="true"`.
+- **Keyboard Dismissal:** Pressing `Escape` closes the time popover unless `isKeyboardDismissDisabled` is set to `true`.
+
 ## Standalone CSS
+
+`TimePicker` can also be used in non-Tailwind projects via the pre-compiled `@ideasui/styles` package.
 
 <StandaloneCSS componentName="time-picker" />
 

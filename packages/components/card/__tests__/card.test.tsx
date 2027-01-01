@@ -268,7 +268,7 @@ describe('Card Component Suite', () => {
         </Card>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('pressable card has zero a11y violations', async () => {
@@ -280,7 +280,7 @@ describe('Card Component Suite', () => {
         </Card>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('linkable card has zero a11y violations', async () => {
@@ -292,7 +292,7 @@ describe('Card Component Suite', () => {
         </Card>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('disabled card has zero a11y violations', async () => {
@@ -304,7 +304,7 @@ describe('Card Component Suite', () => {
         </Card>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('card with media has zero a11y violations', async () => {
@@ -317,7 +317,7 @@ describe('Card Component Suite', () => {
         </Card>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

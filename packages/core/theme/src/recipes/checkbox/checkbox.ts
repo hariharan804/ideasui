@@ -185,18 +185,18 @@ export const checkbox = tv({
     root: 'group/checkbox inline-flex items-center gap-2 cursor-pointer select-none w-fit',
     indicator: [
       'relative flex items-center justify-center shrink-0',
-      'border transition-all duration-150 ease-in-out',
-      'group-has-[:focus-visible]/checkbox:ring-2 group-has-[:focus-visible]/checkbox:ring-focus group-has-[:focus-visible]/checkbox:ring-offset-2',
+      'border transition-[background-color,border-color,box-shadow,transform,scale] duration-150 ease-in-out motion-reduce:transition-none',
+      'group-has-[:focus-visible]/checkbox:ring-2 group-has-[:focus-visible]/checkbox:ring-border-focus group-has-[:focus-visible]/checkbox:ring-offset-2',
       'group-hover/checkbox:scale-105',
     ],
     icon: [
-      'pointer-events-none transition-all duration-150 ease-in-out',
+      'pointer-events-none transition-[opacity,transform,scale] duration-150 ease-in-out motion-reduce:transition-none',
       'opacity-0 scale-50',
       'group-data-[selected=true]/checkbox:opacity-100 group-data-[selected=true]/checkbox:scale-100 group-data-[selected=true]/checkbox:group-hover/checkbox:scale-110',
       'group-data-[indeterminate=true]/checkbox:opacity-100 group-data-[indeterminate=true]/checkbox:scale-100 group-data-[indeterminate=true]/checkbox:group-hover/checkbox:scale-110',
     ],
     labelText: [
-      'text-content-primary/85 leading-none transition-all duration-150 ease-in-out',
+      'text-content-primary/85 leading-none transition-colors duration-150 ease-in-out motion-reduce:transition-none',
       'group-hover/checkbox:text-content-primary group-hover/checkbox:opacity-100',
     ],
   },

@@ -78,8 +78,8 @@ function SidebarShorthandContent(options: {
   readonly footer?: SidebarProps['footer'];
   readonly ariaLabel: string;
   readonly collapsible: NonNullable<SidebarProps['collapsible']>;
-  readonly classNames?: SidebarProps['classNames'];
-  readonly slotProps?: SidebarProps['slotProps'];
+  readonly classNames?: NonNullable<SidebarProps['classNames']>;
+  readonly slotProps?: NonNullable<SidebarProps['slotProps']>;
   readonly renderedItems: JSX.Element[] | null;
 }): JSX.Element {
   const { header, footer, ariaLabel, collapsible, classNames, slotProps, renderedItems } = options;

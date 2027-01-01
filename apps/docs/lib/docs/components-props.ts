@@ -11436,9 +11436,9 @@ export const propsDocumentation: PropsDocumentation = {
           name: 'gap',
           type: 'number',
           required: false,
-          defaultValue: '14',
+          defaultValue: '12',
           deprecated: false,
-          description: 'Vertical gap (in px) between expanded toasts. @default 14',
+          description: 'Vertical gap (in px) between expanded toasts. @default 12',
         },
         {
           name: 'offset',

@@ -19,7 +19,7 @@ export function getFileKey(file: File): string {
 }
 
 function parseAcceptTokens(accept?: string): string[] {
-  if (!accept || !accept.trim()) {
+  if (!accept?.trim()) {
     return [];
   }
 

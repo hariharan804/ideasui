@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/badge/`
 - **Primary Exports:** `Badge`, `BadgeAnchor`
 - **Category:** Display / Feedback
-- **Recipe Location:** `packages/core/theme/src/recipes/badge.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/badge/badge.ts`
 
 ### Purpose
 
@@ -271,7 +271,7 @@ export interface BadgeAnchorProps extends HTMLAttributes<HTMLSpanElement> {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/badge.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/badge/badge.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -534,7 +534,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/badge.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/badge/badge.css`)
 
 ```css
 /* ─── Badge root ──────────────────────────────────────────────── */
@@ -598,46 +598,46 @@ export type {
 
 /* ─── Variant: solid ──────────────────────────────────────────── */
 .ideasui-badge--solid.ideasui-badge--primary {
-  background-color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary));
   color: white;
 }
 .ideasui-badge--solid.ideasui-badge--neutral {
-  background-color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral));
   color: white;
 }
 .ideasui-badge--solid.ideasui-badge--success {
-  background-color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success));
   color: white;
 }
 .ideasui-badge--solid.ideasui-badge--warning {
-  background-color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning));
   color: white;
 }
 .ideasui-badge--solid.ideasui-badge--danger {
-  background-color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger));
   color: white;
 }
 
 /* ─── Variant: soft ───────────────────────────────────────────── */
 .ideasui-badge--soft.ideasui-badge--primary {
-  background-color: oklch(var(--ideasui-color-primary-subtle));
-  color: oklch(var(--ideasui-color-primary));
+  background-color: oklch(var(---ideasui-color-primary-subtle));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-badge--soft.ideasui-badge--neutral {
-  background-color: oklch(var(--ideasui-color-neutral-subtle));
-  color: oklch(var(--ideasui-color-neutral));
+  background-color: oklch(var(---ideasui-color-neutral-subtle));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-badge--soft.ideasui-badge--success {
-  background-color: oklch(var(--ideasui-color-success-subtle));
-  color: oklch(var(--ideasui-color-success));
+  background-color: oklch(var(---ideasui-color-success-subtle));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-badge--soft.ideasui-badge--warning {
-  background-color: oklch(var(--ideasui-color-warning-subtle));
-  color: oklch(var(--ideasui-color-warning));
+  background-color: oklch(var(---ideasui-color-warning-subtle));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-badge--soft.ideasui-badge--danger {
-  background-color: oklch(var(--ideasui-color-danger-subtle));
-  color: oklch(var(--ideasui-color-danger));
+  background-color: oklch(var(---ideasui-color-danger-subtle));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Variant: outline ────────────────────────────────────────── */
@@ -645,24 +645,24 @@ export type {
   background-color: transparent;
 }
 .ideasui-badge--outline.ideasui-badge--primary {
-  border-color: oklch(var(--ideasui-color-primary));
-  color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-badge--outline.ideasui-badge--neutral {
-  border-color: oklch(var(--ideasui-color-neutral));
-  color: oklch(var(--ideasui-color-neutral));
+  border-color: oklch(var(---ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-badge--outline.ideasui-badge--success {
-  border-color: oklch(var(--ideasui-color-success));
-  color: oklch(var(--ideasui-color-success));
+  border-color: oklch(var(---ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-badge--outline.ideasui-badge--warning {
-  border-color: oklch(var(--ideasui-color-warning));
-  color: oklch(var(--ideasui-color-warning));
+  border-color: oklch(var(---ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-badge--outline.ideasui-badge--danger {
-  border-color: oklch(var(--ideasui-color-danger));
-  color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Variant: ghost ──────────────────────────────────────────── */
@@ -671,19 +671,19 @@ export type {
   border-color: transparent;
 }
 .ideasui-badge--ghost.ideasui-badge--primary {
-  color: oklch(var(--ideasui-color-primary));
+  color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-badge--ghost.ideasui-badge--neutral {
-  color: oklch(var(--ideasui-color-neutral));
+  color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-badge--ghost.ideasui-badge--success {
-  color: oklch(var(--ideasui-color-success));
+  color: oklch(var(---ideasui-color-success));
 }
 .ideasui-badge--ghost.ideasui-badge--warning {
-  color: oklch(var(--ideasui-color-warning));
+  color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-badge--ghost.ideasui-badge--danger {
-  color: oklch(var(--ideasui-color-danger));
+  color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Anchor wrapper ──────────────────────────────────────────── */
@@ -743,13 +743,13 @@ export type {
 
 ### Color Schemes
 
-| `color`   | Tokens used                                                 |
-| --------- | ----------------------------------------------------------- |
-| `primary` | `--ideasui-color-primary`, `--ideasui-color-primary-subtle` |
-| `neutral` | `--ideasui-color-neutral`, `--ideasui-color-neutral-subtle` |
-| `success` | `--ideasui-color-success`, `--ideasui-color-success-subtle` |
-| `warning` | `--ideasui-color-warning`, `--ideasui-color-warning-subtle` |
-| `danger`  | `--ideasui-color-danger`, `--ideasui-color-danger-subtle`   |
+| `color`   | Tokens used                                                   |
+| --------- | ------------------------------------------------------------- |
+| `primary` | `---ideasui-color-primary`, `---ideasui-color-primary-subtle` |
+| `neutral` | `---ideasui-color-neutral`, `---ideasui-color-neutral-subtle` |
+| `success` | `---ideasui-color-success`, `---ideasui-color-success-subtle` |
+| `warning` | `---ideasui-color-warning`, `---ideasui-color-warning-subtle` |
+| `danger`  | `---ideasui-color-danger`, `---ideasui-color-danger-subtle`   |
 
 ### Sizes
 
@@ -885,7 +885,7 @@ it('invisible badge has zero a11y violations', async () => {
 ## 12. Storybook Stories (`badge.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Badge, BadgeAnchor } from '../src';
 
@@ -898,8 +898,8 @@ const AvatarPlaceholder = ({ name }: { name: string }) => (
       width: 40,
       height: 40,
       borderRadius: '50%',
-      background: 'oklch(var(--ideasui-color-surface-muted))',
-      color: 'oklch(var(--ideasui-color-content-primary))',
+      background: 'oklch(var(---ideasui-color-surface-muted))',
+      color: 'oklch(var(---ideasui-color-content-primary))',
       fontWeight: 600,
       fontSize: 14,
     }}
@@ -1156,8 +1156,8 @@ export const Playground: Story = {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/badge/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/badge.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/badge.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/badge/badge.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/badge/badge.css`
 - [ ] `index.ts` barrel exports `Badge`, `BadgeAnchor`, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] All 4 variants (`solid`, `soft`, `outline`, `ghost`) implemented and verified
@@ -1178,5 +1178,5 @@ export const Playground: Story = {
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (standalone count, standalone label, anchored, dot, invisible)
 - [ ] `prefers-reduced-motion` suppression verified via `@ideasui/styles` global rule
 - [ ] Storybook stories created (`Default`, `Variants`, `colors`, `Sizes`, `MaxCount`, `DotMode`, `Invisible`, `AnchoredPlacements`, `AnchoredDot`, `NotificationCounter`, `StatusLabels`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/badge.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(media)/badge.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

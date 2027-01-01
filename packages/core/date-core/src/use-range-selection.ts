@@ -41,7 +41,7 @@ export function useRangeSelection(
   const isControlled = controlledValue !== undefined;
   const [internalValue, setInternalValue] = useState<DateRange | null>(defaultValue);
   const [anchorDate, setAnchorDate] = useState<CalendarDate | null>(null);
-  const [hoveredDate, setHoveredState] = useState<CalendarDate | null>(null);
+  const [hoveredState, setHoveredState] = useState<CalendarDate | null>(null);
 
   const value = isControlled ? (controlledValue ?? null) : internalValue;
   const onChangeRef = useRef(onChange);
@@ -118,11 +118,11 @@ export function useRangeSelection(
 
   const previewRange = useMemo<PartialDateRange | null>(() => {
     if (anchorDate) {
-      return hoveredDate ? normalizeRange(anchorDate, hoveredDate) : { start: anchorDate };
+      return hoveredState ? normalizeRange(anchorDate, hoveredState) : { start: anchorDate };
     }
 
     return value;
-  }, [anchorDate, hoveredDate, value]);
+  }, [anchorDate, hoveredState, value]);
 
   const isInRange = useCallback(
     (date: DateValue) => isDateInRange(date, previewRange),

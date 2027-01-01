@@ -4,7 +4,7 @@ import type { ModalProps } from './modal.types';
 import type { UseBottomSheetDragReturn } from './use-bottom-sheet';
 import type { JSX } from 'react';
 
-import { forwardRef, useCallback, useId, useState } from 'react';
+import { forwardRef, useCallback, useId, useMemo, useState } from 'react';
 import {
   Dialog as AriaDialog,
   Modal as AriaModal,
@@ -207,7 +207,10 @@ const ModalBase = forwardRef<HTMLDivElement, ModalProps>((props, reference): JSX
     className,
     style,
   );
-  const contextValue = { size, descriptionId, close, styles, classNames };
+  const contextValue = useMemo(
+    () => ({ size, descriptionId, close, styles, classNames }),
+    [size, descriptionId, close, styles, classNames],
+  );
   const hasShorthand = title !== undefined || description !== undefined || footer !== undefined;
 
   return (

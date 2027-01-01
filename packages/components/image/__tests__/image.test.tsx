@@ -144,14 +144,14 @@ describe('Image Component', () => {
     const { container } = render(<Image alt="Mountain landscape" src="/photo.jpg" />);
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('has zero accessibility violations for decorative image with empty alt', async () => {
     const { container } = render(<Image alt="" src="/bg.jpg" />);
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('has zero accessibility violations with fallback content', async () => {
@@ -164,14 +164,14 @@ describe('Image Component', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('has zero accessibility violations when isLoading', async () => {
     const { container } = render(<Image isLoading alt="Loading image" />);
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('has zero accessibility violations with custom renderImage', async () => {
@@ -186,7 +186,7 @@ describe('Image Component', () => {
     );
 
     expect(container).toBeInTheDocument();
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('does not forward component-specific props like aspectRatio, radius, shadow to the DOM element', () => {

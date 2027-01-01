@@ -6,7 +6,7 @@ links:
   npm: true
   source: time-clock/src/time-clock.tsx
   recipe: core/theme/src/recipes/time-clock/time-clock.ts
-  storybook: Data Display/TimeClock
+  storybook: Forms/TimeClock
 ---
 
 <QuickNav
@@ -113,6 +113,8 @@ import { TimeClock, formatClockTime, formatClockISO, parseClockTime } from '@ide
 - Zero `vitest-axe` violations in automated tests.
 
 ## Standalone CSS
+
+`TimeClock` can also be used in non-Tailwind projects via the pre-compiled `@ideasui/styles` package.
 
 <StandaloneCSS componentName="time-clock" />
 

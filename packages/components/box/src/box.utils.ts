@@ -130,31 +130,31 @@ function sizingClass(prefix: SizingPrefix, value?: BoxSizing): string {
 }
 
 export interface BoxLayoutProps {
-  readonly p?: BoxOwnProps['p'];
-  readonly px?: BoxOwnProps['px'];
-  readonly py?: BoxOwnProps['py'];
-  readonly pt?: BoxOwnProps['pt'];
-  readonly pr?: BoxOwnProps['pr'];
-  readonly pb?: BoxOwnProps['pb'];
-  readonly pl?: BoxOwnProps['pl'];
-  readonly m?: BoxOwnProps['m'];
-  readonly mx?: BoxOwnProps['mx'];
-  readonly my?: BoxOwnProps['my'];
-  readonly mt?: BoxOwnProps['mt'];
-  readonly mr?: BoxOwnProps['mr'];
-  readonly mb?: BoxOwnProps['mb'];
-  readonly ml?: BoxOwnProps['ml'];
-  readonly gap?: BoxOwnProps['gap'];
-  readonly gapX?: BoxOwnProps['gapX'];
-  readonly gapY?: BoxOwnProps['gapY'];
-  readonly w?: BoxOwnProps['w'];
-  readonly h?: BoxOwnProps['h'];
-  readonly minW?: BoxOwnProps['minW'];
-  readonly minH?: BoxOwnProps['minH'];
-  readonly maxW?: BoxOwnProps['maxW'];
-  readonly maxH?: BoxOwnProps['maxH'];
-  readonly cols?: BoxOwnProps['cols'];
-  readonly rows?: BoxOwnProps['rows'];
+  readonly p?: NonNullable<BoxOwnProps['p']>;
+  readonly px?: NonNullable<BoxOwnProps['px']>;
+  readonly py?: NonNullable<BoxOwnProps['py']>;
+  readonly pt?: NonNullable<BoxOwnProps['pt']>;
+  readonly pr?: NonNullable<BoxOwnProps['pr']>;
+  readonly pb?: NonNullable<BoxOwnProps['pb']>;
+  readonly pl?: NonNullable<BoxOwnProps['pl']>;
+  readonly m?: NonNullable<BoxOwnProps['m']>;
+  readonly mx?: NonNullable<BoxOwnProps['mx']>;
+  readonly my?: NonNullable<BoxOwnProps['my']>;
+  readonly mt?: NonNullable<BoxOwnProps['mt']>;
+  readonly mr?: NonNullable<BoxOwnProps['mr']>;
+  readonly mb?: NonNullable<BoxOwnProps['mb']>;
+  readonly ml?: NonNullable<BoxOwnProps['ml']>;
+  readonly gap?: NonNullable<BoxOwnProps['gap']>;
+  readonly gapX?: NonNullable<BoxOwnProps['gapX']>;
+  readonly gapY?: NonNullable<BoxOwnProps['gapY']>;
+  readonly w?: NonNullable<BoxOwnProps['w']>;
+  readonly h?: NonNullable<BoxOwnProps['h']>;
+  readonly minW?: NonNullable<BoxOwnProps['minW']>;
+  readonly minH?: NonNullable<BoxOwnProps['minH']>;
+  readonly maxW?: NonNullable<BoxOwnProps['maxW']>;
+  readonly maxH?: NonNullable<BoxOwnProps['maxH']>;
+  readonly cols?: NonNullable<BoxOwnProps['cols']>;
+  readonly rows?: NonNullable<BoxOwnProps['rows']>;
 }
 
 /**

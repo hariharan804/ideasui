@@ -4,17 +4,21 @@ import { tv } from 'tailwind-variants';
 
 export const image = tv({
   slots: {
-    wrapper: ['relative overflow-hidden', 'transition-transform duration-300'],
-    img: ['w-full h-full', 'transition-opacity duration-300'],
+    wrapper: ['relative overflow-hidden'],
+    img: ['w-full h-full', 'transition-opacity duration-300 motion-reduce:transition-none'],
     fallback: [
       'absolute inset-0 flex items-center justify-center',
       'bg-surface-muted text-content-secondary',
     ],
-    skeleton: ['absolute inset-0 z-10', 'bg-surface-muted', 'animate-pulse'],
+    skeleton: [
+      'absolute inset-0 z-10',
+      'bg-surface-muted',
+      'animate-pulse motion-reduce:animate-none',
+    ],
     blur: [
       'absolute inset-0 w-full h-full',
       'scale-110 blur-xl',
-      'transition-opacity duration-500',
+      'transition-opacity duration-500 motion-reduce:transition-none',
     ],
   },
 
@@ -52,7 +56,7 @@ export const image = tv({
     isZoomed: {
       true: {
         wrapper: 'group/image',
-        img: 'group-hover/image:scale-110 transition-transform duration-500',
+        img: 'group-hover/image:scale-110 transition-[opacity,scale,transform] duration-500 motion-reduce:transition-none',
       },
     },
 

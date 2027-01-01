@@ -157,6 +157,6 @@ describe('Drawer', () => {
       </Drawer>,
     );
 
-    await expectAccessible(baseElement);
+    await expect(expectAccessible(baseElement)).resolves.toBeUndefined();
   });
 });

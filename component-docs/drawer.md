@@ -125,9 +125,9 @@ import { Button, Drawer, InputField } from '@ideasui/react';
       <InputField label="Search" placeholder="Search by name..." />
     </Drawer.Body>
     <Drawer.Footer>
-      <Drawer.CloseButton asChild>
-        <Button variant="outline">Cancel</Button>
-      </Drawer.CloseButton>
+      <Button slot="close" variant="outline">
+        Cancel
+      </Button>
       <Button color="primary">Apply filters</Button>
     </Drawer.Footer>
   </Drawer.Content>

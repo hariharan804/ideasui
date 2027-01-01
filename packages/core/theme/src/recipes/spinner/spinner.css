@@ -929,8 +929,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ideasui-spinner__indicator * {
+    .ideasui-spinner__indicator {
       animation: ideasui-spinner-pulse-slow 1.6s ease-in-out infinite;
+    }
+
+    .ideasui-spinner__indicator * {
+      animation: none;
+      will-change: auto;
     }
   }
 }

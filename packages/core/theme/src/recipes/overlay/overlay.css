@@ -34,23 +34,23 @@
     opacity: 0;
   }
 
-  .ideasui-overlay__positioner[data-placement='bottom'][data-entering],
-  .ideasui-overlay__positioner[data-placement='bottom'][data-exiting] {
+  .ideasui-overlay__positioner[data-placement^='bottom'][data-entering],
+  .ideasui-overlay__positioner[data-placement^='bottom'][data-exiting] {
     transform: translateY(-4px);
   }
 
-  .ideasui-overlay__positioner[data-placement='top'][data-entering],
-  .ideasui-overlay__positioner[data-placement='top'][data-exiting] {
+  .ideasui-overlay__positioner[data-placement^='top'][data-entering],
+  .ideasui-overlay__positioner[data-placement^='top'][data-exiting] {
     transform: translateY(4px);
   }
 
-  .ideasui-overlay__positioner[data-placement='left'][data-entering],
-  .ideasui-overlay__positioner[data-placement='left'][data-exiting] {
+  .ideasui-overlay__positioner[data-placement^='left'][data-entering],
+  .ideasui-overlay__positioner[data-placement^='left'][data-exiting] {
     transform: translateX(4px);
   }
 
-  .ideasui-overlay__positioner[data-placement='right'][data-entering],
-  .ideasui-overlay__positioner[data-placement='right'][data-exiting] {
+  .ideasui-overlay__positioner[data-placement^='right'][data-entering],
+  .ideasui-overlay__positioner[data-placement^='right'][data-exiting] {
     transform: translateX(-4px);
   }
 
@@ -66,6 +66,41 @@
 
   .ideasui-overlay__arrow {
     @apply fill-surface-overlay stroke-border-base;
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .ideasui-overlay__arrow svg {
+    display: block;
+    transform-origin: center;
+  }
+
+  .ideasui-overlay__arrow[data-placement^='top'] {
+    top: 100%;
+  }
+
+  .ideasui-overlay__arrow[data-placement^='bottom'] {
+    bottom: 100%;
+  }
+
+  .ideasui-overlay__arrow[data-placement^='bottom'] svg {
+    transform: rotate(180deg);
+  }
+
+  .ideasui-overlay__arrow[data-placement^='left'] {
+    left: 100%;
+  }
+
+  .ideasui-overlay__arrow[data-placement^='left'] svg {
+    transform: rotate(-90deg);
+  }
+
+  .ideasui-overlay__arrow[data-placement^='right'] {
+    right: 100%;
+  }
+
+  .ideasui-overlay__arrow[data-placement^='right'] svg {
+    transform: rotate(90deg);
   }
 
   @media (prefers-reduced-motion: reduce) {

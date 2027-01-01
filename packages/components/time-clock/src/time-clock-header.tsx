@@ -79,6 +79,13 @@ export function TimeClockHeader({
           className={cn(styles.periodGroup(), classNames?.periodGroup)}
           data-slot="time-clock-period"
         >
+          <span
+            aria-hidden="true"
+            className={cn(
+              'bg-primary-subtle pointer-events-none absolute inset-x-0.5 top-0.5 z-0 h-[calc(50%-2px)] rounded-[9px] transition-[translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+              period === 'PM' ? 'translate-y-full' : 'translate-y-0',
+            )}
+          />
           {(['AM', 'PM'] as const).map((item) => (
             <button
               key={item}
@@ -87,7 +94,7 @@ export function TimeClockHeader({
               data-active={period === item || undefined}
               disabled={isDisabled || isReadOnly}
               type="button"
-              onClick={() => onPeriodChange(item)}
+              onClick={() => onPeriodChange(period === 'AM' ? 'PM' : 'AM')}
             >
               {item}
             </button>

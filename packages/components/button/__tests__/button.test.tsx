@@ -51,7 +51,7 @@ describe('Button', () => {
   it('should not have accessibility violations', async () => {
     const { container } = render(<Button>Click me</Button>);
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
     expect(container).toBeInTheDocument();
   });
 

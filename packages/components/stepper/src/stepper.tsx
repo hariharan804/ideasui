@@ -57,7 +57,7 @@ interface ShorthandListProps {
   readonly steps: readonly StepperStepConfig[];
   readonly styles: ReturnType<typeof stepper>;
   readonly orientation: StepperOrientation;
-  readonly slotProps?: StepperProps['slotProps'];
+  readonly slotProps?: NonNullable<StepperProps['slotProps']>;
 }
 
 function StepperShorthandItems({
@@ -104,8 +104,8 @@ function StepperShorthandItems({
 function renderStepperPanel(options: {
   readonly content: StepperStepConfig['content'];
   readonly styles: ReturnType<typeof stepper>;
-  readonly classNames?: StepperProps['classNames'];
-  readonly slotProps?: StepperProps['slotProps'];
+  readonly classNames?: NonNullable<StepperProps['classNames']>;
+  readonly slotProps?: NonNullable<StepperProps['slotProps']>;
 }): ReactElement | null {
   const { content, styles, classNames, slotProps } = options;
 

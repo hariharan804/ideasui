@@ -41,7 +41,11 @@ function ToastActionControl({
   style,
 }: Readonly<ActionControlProps>): ReactElement {
   if (!isToastAction(control)) {
-    return <span>{control}</span>;
+    return (
+      <span data-slot={slot} style={style}>
+        {control}
+      </span>
+    );
   }
 
   return (
@@ -219,9 +223,14 @@ function ToastItemViewComponent(props: Readonly<ToastItemViewProps>): ReactEleme
 
   const isTop = position.startsWith('top');
   const sign = isTop ? 1 : -1;
-  const stackOffset = isExpanded ? expandedOffset : index * 14;
-  const baseScale = isExpanded ? 1 : Math.max(0.88, 1 - index * 0.05);
+  const stackOffset = isExpanded ? expandedOffset : index * 12;
+  const baseScale = isExpanded ? 1 : Math.max(0.9, 1 - index * 0.04);
   const baseTranslateY = sign * stackOffset;
+  const isCompact =
+    item.jsx === undefined &&
+    item.description === undefined &&
+    item.action === undefined &&
+    item.cancel === undefined;
 
   useLayoutEffect(() => {
     const el = itemRef.current;
@@ -272,10 +281,16 @@ function ToastItemViewComponent(props: Readonly<ToastItemViewProps>): ReactEleme
   return (
     <li
       ref={itemRef}
-      className={cn(styles.toast(), toasterClassNames?.toast, item.classNames?.toast)}
+      className={cn(
+        styles.toast(),
+        isCompact && 'items-center',
+        toasterClassNames?.toast,
+        item.classNames?.toast,
+      )}
       data-index={index}
       data-invert={invert || undefined}
       data-mounted="true"
+      data-position={position}
       data-rich-colors={richColors || undefined}
       data-slot="toast"
       data-testid={item.testId}

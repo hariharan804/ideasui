@@ -7,7 +7,7 @@ const iconProps = {
   stroke: 'currentColor',
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
-  strokeWidth: 2,
+  strokeWidth: 1.85,
   viewBox: '0 0 24 24',
 };
 

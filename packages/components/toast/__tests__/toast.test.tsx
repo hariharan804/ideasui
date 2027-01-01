@@ -123,6 +123,6 @@ describe('Toast', () => {
       toast.error('Sync failed', { description: 'Please try again.' });
     });
 
-    await expectAccessible(baseElement);
+    await expect(expectAccessible(baseElement)).resolves.toBeUndefined();
   });
 });

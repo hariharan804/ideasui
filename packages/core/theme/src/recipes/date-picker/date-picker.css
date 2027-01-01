@@ -8,7 +8,7 @@
   }
 
   .ideasui-date-picker__trigger-wrapper {
-    @apply relative flex w-full items-center transition-all duration-150;
+    @apply relative flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150;
   }
 
   .ideasui-date-picker__trigger {

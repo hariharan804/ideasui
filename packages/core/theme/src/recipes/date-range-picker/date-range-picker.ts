@@ -21,7 +21,7 @@ export const dateRangePicker = tv({
     ],
     triggerWrapper: [
       'ideasui-date-range-picker__trigger-wrapper',
-      'relative flex w-full items-center transition-all duration-150',
+      'relative flex w-full items-center transition-[border-color,box-shadow,background-color] duration-150',
     ],
     trigger: [
       'ideasui-date-range-picker__trigger',

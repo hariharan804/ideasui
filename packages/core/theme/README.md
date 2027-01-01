@@ -141,8 +141,8 @@ export default function RootLayout({ children }) {
 ```css
 /* CSS variables */
 .my-element {
-  background: var(--ideasui-color-surface-elevated);
-  color: var(--ideasui-color-content-primary);
+  background: oklch(var(--ideasui-color-surface));
+  color: oklch(var(--ideasui-color-content-primary));
 }
 ```
 
@@ -311,15 +311,15 @@ ideasUIPlugin({
     light: {
       semanticTokens: {
         surface: {
-          base: 'oklch(1 0 0)', // bg-surface-base
-          elevated: 'oklch(0.98 0.01 240)',
+          base: 'oklch(1 0 0)', // bg-surface
+          subtle: 'oklch(0.98 0.01 240)', // bg-surface-subtle
         },
         content: {
           primary: 'oklch(0.2 0.02 240)', // text-content-primary
           secondary: 'oklch(0.4 0.02 240)',
         },
         border: {
-          default: 'oklch(0.85 0 0)', // border-default
+          base: 'oklch(0.85 0 0)', // border-border-base
         },
       },
     },

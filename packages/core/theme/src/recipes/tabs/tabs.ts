@@ -12,10 +12,13 @@ export const tabs = tv({
     tab: [
       'ideasui-tabs__tab relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap',
       'text-content-secondary outline-none select-none [-webkit-tap-highlight-color:transparent]',
+      'transition-[color,background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
       'not-data-[selected]:hover:text-content-primary',
       'data-[focus-visible]:outline-border-focus data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
     ],
+    indicator:
+      'ideasui-tabs__indicator pointer-events-none absolute z-0 transition-[translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
     panel: 'ideasui-tabs__panel text-content-primary flex-1 outline-none',
   },
 
@@ -23,7 +26,7 @@ export const tabs = tv({
     orientation: {
       horizontal: {
         base: 'ideasui-tabs--horizontal flex-col',
-        list: 'flex-row overflow-x-auto',
+        list: 'flex-row overflow-x-auto overflow-y-hidden',
       },
       vertical: {
         base: 'ideasui-tabs--vertical flex-row items-start',
@@ -35,7 +38,8 @@ export const tabs = tv({
     variant: {
       solid: {
         list: 'ideasui-tabs__list--solid bg-surface-muted gap-1 rounded-xl p-1',
-        tab: 'rounded-lg data-[selected]:bg-surface data-[selected]:text-content-primary data-[selected]:shadow-xs',
+        tab: 'rounded-lg data-[selected]:text-content-primary',
+        indicator: 'inset-0 rounded-lg bg-surface shadow-xs',
       },
       underline: {
         list: 'ideasui-tabs__list--underline border-border-base gap-4',
@@ -44,10 +48,12 @@ export const tabs = tv({
       bordered: {
         list: 'ideasui-tabs__list--bordered border-border-base bg-surface gap-1 rounded-xl border p-1',
         tab: 'rounded-lg',
+        indicator: 'inset-0 rounded-lg',
       },
       light: {
         list: 'ideasui-tabs__list--light gap-1',
         tab: 'rounded-lg',
+        indicator: 'inset-0 rounded-lg',
       },
     },
 
@@ -82,8 +88,9 @@ export const tabs = tv({
       variant: 'underline',
       orientation: 'horizontal',
       class: {
-        list: 'flex w-full border-b',
-        tab: '-mb-px border-b-2 pb-2.5',
+        list: 'flex w-full shadow-[inset_0_-1px_0_0_oklch(var(--ideasui-color-border-base))]',
+        tab: 'pb-2.5',
+        indicator: 'inset-x-0 bottom-0 h-[2px]',
       },
     },
     {
@@ -91,7 +98,8 @@ export const tabs = tv({
       orientation: 'vertical',
       class: {
         list: 'border-r pr-0',
-        tab: '-mr-px border-r-2 pr-4',
+        tab: 'pr-4',
+        indicator: 'inset-y-0 inset-e-0 w-[2px]',
       },
     },
 
@@ -99,81 +107,81 @@ export const tabs = tv({
     {
       variant: 'underline',
       color: 'primary',
-      class: { tab: 'data-[selected]:text-primary data-[selected]:border-primary' },
+      class: { tab: 'data-[selected]:text-primary', indicator: 'bg-primary' },
     },
     {
       variant: 'underline',
       color: 'neutral',
-      class: { tab: 'data-[selected]:text-content-primary data-[selected]:border-border-strong' },
+      class: { tab: 'data-[selected]:text-content-primary', indicator: 'bg-border-strong' },
     },
     {
       variant: 'underline',
       color: 'success',
-      class: { tab: 'data-[selected]:text-success data-[selected]:border-success' },
+      class: { tab: 'data-[selected]:text-success', indicator: 'bg-success' },
     },
     {
       variant: 'underline',
       color: 'warning',
-      class: { tab: 'data-[selected]:text-warning data-[selected]:border-warning' },
+      class: { tab: 'data-[selected]:text-warning', indicator: 'bg-warning' },
     },
     {
       variant: 'underline',
       color: 'danger',
-      class: { tab: 'data-[selected]:text-danger data-[selected]:border-danger' },
+      class: { tab: 'data-[selected]:text-danger', indicator: 'bg-danger' },
     },
 
     // Bordered selected colors
     {
       variant: 'bordered',
       color: 'primary',
-      class: { tab: 'data-[selected]:bg-primary data-[selected]:text-on-primary' },
+      class: { tab: 'data-[selected]:text-on-primary', indicator: 'bg-primary' },
     },
     {
       variant: 'bordered',
       color: 'neutral',
-      class: { tab: 'data-[selected]:bg-neutral data-[selected]:text-on-neutral' },
+      class: { tab: 'data-[selected]:text-on-neutral', indicator: 'bg-neutral' },
     },
     {
       variant: 'bordered',
       color: 'success',
-      class: { tab: 'data-[selected]:bg-success data-[selected]:text-on-success' },
+      class: { tab: 'data-[selected]:text-on-success', indicator: 'bg-success' },
     },
     {
       variant: 'bordered',
       color: 'warning',
-      class: { tab: 'data-[selected]:bg-warning data-[selected]:text-on-warning' },
+      class: { tab: 'data-[selected]:text-on-warning', indicator: 'bg-warning' },
     },
     {
       variant: 'bordered',
       color: 'danger',
-      class: { tab: 'data-[selected]:bg-danger data-[selected]:text-on-danger' },
+      class: { tab: 'data-[selected]:text-on-danger', indicator: 'bg-danger' },
     },
 
     // Light selected colors
     {
       variant: 'light',
       color: 'primary',
-      class: { tab: 'data-[selected]:bg-primary-subtle data-[selected]:text-primary' },
+      class: { tab: 'data-[selected]:text-primary', indicator: 'bg-primary-subtle' },
     },
     {
       variant: 'light',
       color: 'neutral',
-      class: { tab: 'data-[selected]:bg-surface-muted data-[selected]:text-content-primary' },
+      class: { tab: 'data-[selected]:text-content-primary', indicator: 'bg-surface-muted' },
     },
     {
       variant: 'light',
       color: 'success',
-      class: { tab: 'data-[selected]:bg-success-subtle data-[selected]:text-success' },
+      class: { tab: 'data-[selected]:text-success', indicator: 'bg-success-subtle' },
     },
     {
       variant: 'light',
       color: 'warning',
-      class: { tab: 'data-[selected]:bg-warning-subtle data-[selected]:text-warning' },
+      class: { tab: 'data-[selected]:text-warning', indicator: 'bg-warning-subtle' },
     },
     {
       variant: 'light',
       color: 'danger',
-      class: { tab: 'data-[selected]:bg-danger-subtle data-[selected]:text-danger' },
+      class: { tab: 'data-[selected]:text-danger', indicator: 'bg-danger-subtle' },
     },
   ],
 

@@ -7,23 +7,24 @@ export const switchRecipe = tv({
     root: 'group/switch inline-flex items-center gap-2 cursor-pointer select-none w-fit',
     track: [
       'relative inline-flex items-center shrink-0',
-      'transition-all duration-200 ease-in-out',
+      'transition-[background-color,border-color,box-shadow,transform,scale] duration-200 ease-in-out motion-reduce:transition-none',
       'group-has-[:focus-visible]/switch:ring-2 group-has-[:focus-visible]/switch:ring-border-focus group-has-[:focus-visible]/switch:ring-offset-2',
-      'group-hover/switch:scale-105',
+      'group-hover/switch:scale-105 motion-reduce:group-hover/switch:scale-100',
     ],
     thumb: [
       'absolute flex items-center justify-center z-10',
-      'transition-all duration-200 ease-in-out',
+      'transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 ease-in-out motion-reduce:transition-none',
       'pointer-events-none',
       'text-content-primary',
     ],
     thumbIcon:
-      'size-full p-0.5 shrink-0 flex items-center justify-center text-current pointer-events-none transition-transform duration-200 [&>svg]:max-size-full [&>svg]:shrink-0',
+      'size-full p-0.5 shrink-0 flex items-center justify-center text-current pointer-events-none transition-transform duration-200 motion-reduce:transition-none [&>svg]:max-size-full [&>svg]:shrink-0',
     onLabel:
       'absolute font-bold uppercase tracking-wider text-content-inverse leading-none pointer-events-none select-none z-0',
     offLabel:
       'absolute font-bold uppercase tracking-wider text-content-muted leading-none pointer-events-none select-none z-0',
-    labelText: 'text-content-primary leading-none transition-colors duration-150',
+    labelText:
+      'text-content-primary leading-none transition-colors duration-150 motion-reduce:transition-none',
   },
 
   variants: {

@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/box/`
 - **Primary Exports:** `Box`
 - **Category:** Layout / Primitive
-- **Recipe Location:** `packages/core/theme/src/recipes/box.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/box/box.ts`
 
 ### Purpose
 
@@ -372,12 +372,12 @@ export type BoxProps<T extends ElementType = 'div'> = {
   // ── Surface ──────────────────────────────────────────────────
   /**
    * Background surface token.
-   * Maps to `--ideasui-color-surface-{value}`.
+   * Maps to `---ideasui-color-surface-{value}`.
    */
   readonly surface?: BoxSurface;
 
   // ── Border ───────────────────────────────────────────────────
-  /** Renders a 1px border using `--ideasui-color-border-{borderColor}` token. */
+  /** Renders a 1px border using `---ideasui-color-border-{borderColor}` token. */
   readonly border?: boolean;
   /** Border color token. Only applies when `border` is true. @default 'default' */
   readonly borderColor?: BoxBorderColor;
@@ -444,7 +444,7 @@ export type BoxProps<T extends ElementType = 'div'> = {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/box.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/box/box.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -791,7 +791,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/box.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/box/box.css`)
 
 ```css
 /* ─── Box root ────────────────────────────────────────────────── */
@@ -801,19 +801,19 @@ export type {
 
 /* ─── Surface tokens ──────────────────────────────────────────── */
 .ideasui-box--surface-default {
-  background-color: oklch(var(--ideasui-color-surface-default));
+  background-color: oklch(var(---ideasui-color-surface-default));
 }
 .ideasui-box--surface-muted {
-  background-color: oklch(var(--ideasui-color-surface-muted));
+  background-color: oklch(var(---ideasui-color-surface-muted));
 }
 .ideasui-box--surface-subtle {
-  background-color: oklch(var(--ideasui-color-surface-subtle));
+  background-color: oklch(var(---ideasui-color-surface-subtle));
 }
 .ideasui-box--surface-raised {
-  background-color: oklch(var(--ideasui-color-surface-raised));
+  background-color: oklch(var(---ideasui-color-surface-raised));
 }
 .ideasui-box--surface-overlay {
-  background-color: oklch(var(--ideasui-color-surface-overlay));
+  background-color: oklch(var(---ideasui-color-surface-overlay));
 }
 
 /* ─── Border radius ───────────────────────────────────────────── */
@@ -869,22 +869,22 @@ export type {
 }
 
 .ideasui-box--border-default {
-  border-color: oklch(var(--ideasui-color-border-default));
+  border-color: oklch(var(---ideasui-color-border-default));
 }
 .ideasui-box--border-primary {
-  border-color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
 }
 .ideasui-box--border-neutral {
-  border-color: oklch(var(--ideasui-color-neutral));
+  border-color: oklch(var(---ideasui-color-neutral));
 }
 .ideasui-box--border-success {
-  border-color: oklch(var(--ideasui-color-success));
+  border-color: oklch(var(---ideasui-color-success));
 }
 .ideasui-box--border-warning {
-  border-color: oklch(var(--ideasui-color-warning));
+  border-color: oklch(var(---ideasui-color-warning));
 }
 .ideasui-box--border-danger {
-  border-color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Disabled ────────────────────────────────────────────────── */
@@ -914,13 +914,13 @@ export type {
 
 ### Surface Tokens
 
-| `surface` | Token                             | Use case                              |
-| --------- | --------------------------------- | ------------------------------------- |
-| `default` | `--ideasui-color-surface-default` | Standard page background              |
-| `muted`   | `--ideasui-color-surface-muted`   | Sidebar, secondary panels, table rows |
-| `subtle`  | `--ideasui-color-surface-subtle`  | Hover states, zebra stripes           |
-| `raised`  | `--ideasui-color-surface-raised`  | Cards, dropdowns, popovers            |
-| `overlay` | `--ideasui-color-surface-overlay` | Modals, drawers, tooltips             |
+| `surface` | Token                              | Use case                              |
+| --------- | ---------------------------------- | ------------------------------------- |
+| `default` | `---ideasui-color-surface-default` | Standard page background              |
+| `muted`   | `---ideasui-color-surface-muted`   | Sidebar, secondary panels, table rows |
+| `subtle`  | `---ideasui-color-surface-subtle`  | Hover states, zebra stripes           |
+| `raised`  | `---ideasui-color-surface-raised`  | Cards, dropdowns, popovers            |
+| `overlay` | `---ideasui-color-surface-overlay` | Modals, drawers, tooltips             |
 
 ### Border Radius
 
@@ -1027,7 +1027,7 @@ Special sizing values: `'full'` (100%), `'screen'` (100vw/vh), `'prose'` (65ch),
 - **`as="div"` for interactive regions**: If a `Box` wraps interactive content and needs keyboard interaction, add `role`, `tabIndex`, and keyboard event handlers explicitly. `Box` does not add these automatically.
 - **Landmark roles**: `<Box as="nav">` renders `<nav>` with implicit `role="navigation"`. If multiple `<nav>` elements exist on a page, add `aria-label` to distinguish them.
 - **`aria-label` on `Box`**: Supported via prop spread — use for landmark regions that need a descriptive label (e.g. `<Box as="section" aria-labelledby="section-heading">`).
-- **Contrast**: `Box` itself has no text — contrast requirements apply to child content. Surface tokens are designed to maintain sufficient contrast with `-ideasui-color-content-primary` text.
+- **Contrast**: `Box` itself has no text — contrast requirements apply to child content. Surface tokens are designed to maintain sufficient contrast with `--ideasui-color-content-primary` text.
 - **`prefers-reduced-motion`**: `Box` has no transitions by default. Any animations added via `className` should respect the global `@media (prefers-reduced-motion: reduce)` rule.
 - **A11y Tests (`vitest-axe`)**:
 
@@ -1080,7 +1080,7 @@ it('nav box with aria-label has zero a11y violations', async () => {
 ## 12. Storybook Stories (`box.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '../src';
 
 const meta: Meta<typeof Box> = {
@@ -1440,7 +1440,7 @@ Common real-world compositions built entirely from `Box`:
   justify="center"
   className="inset-0 z-50"
   surface="overlay"
-  style={{ backgroundColor: 'oklch(var(--ideasui-color-scrim) / 0.5)' }}
+  style={{ backgroundColor: 'oklch(var(---ideasui-color-scrim) / 0.5)' }}
 >
   <Box
     surface="raised"
@@ -1463,8 +1463,8 @@ Common real-world compositions built entirely from `Box`:
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/box/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/box.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/box.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/box/box.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/box/box.css`
 - [ ] `index.ts` barrel exports `Box` and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] Polymorphic `as` prop works with all standard HTML elements
@@ -1494,5 +1494,5 @@ Common real-world compositions built entirely from `Box`:
 - [ ] Semantic HTML landmark usage documented (main, nav, aside, header, footer, section, article)
 - [ ] Storybook stories created (`Default`, `Surfaces`, `Radius`, `Shadow`, `Spacing`, `Border`, `FlexLayout`, `GridLayout`, `SemanticHTML`, `CardComposition`, `Disabled`, `ScreenReaderOnly`, `OverflowScroll`, `Playground`)
 - [ ] Composition patterns documented (Page Layout Shell, Card Grid, Modal Shell)
-- [ ] Documentation page created at `apps/docs/content/react/components/box.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(layout)/box.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

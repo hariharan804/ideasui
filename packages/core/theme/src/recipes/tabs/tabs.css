@@ -39,20 +39,41 @@
   }
 
   .ideasui-tabs__tab {
-    @apply text-content-secondary data-[focus-visible]:outline-border-focus not-data-[selected]:hover:text-content-primary relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2;
+    @apply text-content-secondary data-[focus-visible]:outline-border-focus not-data-[selected]:hover:text-content-primary relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-200 ease-out outline-none select-none [-webkit-tap-highlight-color:transparent] data-[focus-visible]:outline-2 data-[focus-visible]:-outline-offset-2 motion-reduce:transition-none;
   }
 
   .ideasui-tabs__tab[data-disabled] {
     @apply pointer-events-none opacity-50;
   }
 
+  .ideasui-tabs__indicator {
+    @apply pointer-events-none absolute z-0 transition-[translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none;
+  }
+
   .ideasui-tabs__panel {
     @apply text-content-primary flex-1 outline-none;
+    animation: ideasui-tab-panel-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes ideasui-tab-panel-in {
+    from {
+      opacity: 0.85;
+      translate: 0 3px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ideasui-tabs__tab {
+    .ideasui-tabs__tab,
+    .ideasui-tabs__indicator {
       transition: none;
+    }
+
+    .ideasui-tabs__panel {
+      animation: none;
     }
   }
 }

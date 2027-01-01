@@ -17,7 +17,7 @@ export const timeClock = tv({
     segments: ['ideasui-time-clock__segments', 'flex items-center gap-1'],
     segment: [
       'ideasui-time-clock__segment',
-      'bg-surface-subtle text-content-secondary hover:bg-surface-muted inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold tabular-nums transition-colors duration-150 select-none',
+      'bg-surface-subtle text-content-secondary hover:bg-surface-muted inline-flex cursor-pointer items-center justify-center rounded-xl font-semibold tabular-nums transition-colors duration-150 select-none motion-reduce:transition-none',
       'data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2',
       'disabled:pointer-events-none disabled:opacity-50',
@@ -25,12 +25,12 @@ export const timeClock = tv({
     colon: ['ideasui-time-clock__colon', 'text-content-muted font-bold select-none'],
     periodGroup: [
       'ideasui-time-clock__period',
-      'border-border-base/70 bg-surface-subtle grid shrink-0 grid-rows-2 gap-0.5 rounded-xl border p-0.5',
+      'border-border-base/70 bg-surface-subtle relative grid shrink-0 grid-rows-2 rounded-xl border p-0.5',
     ],
     periodButton: [
       'ideasui-time-clock__period-button',
-      'text-content-muted hover:text-content-primary inline-flex cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[11px] leading-none font-semibold tracking-wide transition-colors select-none',
-      'data-[active=true]:bg-primary-subtle data-[active=true]:text-primary',
+      'text-content-muted hover:text-content-primary relative z-10 inline-flex cursor-pointer items-center justify-center rounded-[9px] px-2.5 text-[11px] leading-none font-semibold tracking-wide transition-colors duration-200 select-none motion-reduce:transition-none',
+      'data-[active=true]:text-primary',
       'focus-visible:ring-border-focus/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset',
       'disabled:pointer-events-none disabled:opacity-50',
     ],
@@ -41,7 +41,7 @@ export const timeClock = tv({
     ],
     hand: [
       'ideasui-time-clock__hand',
-      'stroke-primary transition-all duration-150 ease-out motion-reduce:transition-none',
+      'stroke-primary transition-[stroke,stroke-width,opacity] duration-150 ease-out motion-reduce:transition-none',
       'data-[dragging=true]:transition-none',
     ],
     number: [
@@ -58,7 +58,7 @@ export const timeClock = tv({
     ],
     nowButton: [
       'ideasui-time-clock__now-button',
-      'text-primary hover:text-primary/80 cursor-pointer font-semibold transition-colors',
+      'text-primary hover:text-primary/80 cursor-pointer font-semibold transition-colors motion-reduce:transition-none',
       'focus-visible:ring-border-focus/40 rounded focus-visible:outline-none focus-visible:ring-2',
     ],
     viewLabel: [

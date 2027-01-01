@@ -7,7 +7,7 @@
 - **Directory:** `packages/components/divider/`
 - **Primary Exports:** `Divider`
 - **Category:** Layout / Display
-- **Recipe Location:** `packages/core/theme/src/recipes/divider.ts`
+- **Recipe Location:** `packages/core/theme/src/recipes/divider/divider.ts`
 
 ### Purpose
 
@@ -269,7 +269,7 @@ export interface DividerProps extends HTMLAttributes<HTMLElement> {
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/divider.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/divider/divider.ts`)
 
 Styles are managed using **Tailwind Variants (`tv()`)** and mapped to IdeasUI OKLCH semantic tokens. **Raw Tailwind palette colors (e.g. `gray-50`, `blue-600`) and `dark:` modifier prefixes are strictly forbidden.**
 
@@ -466,7 +466,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/divider.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/divider/divider.css`)
 
 ```css
 /* ─── Root — no label ─────────────────────────────────────────── */
@@ -557,37 +557,37 @@ export type {
 /* ─── Color: default ──────────────────────────────────────────── */
 .ideasui-divider--default,
 .ideasui-divider__line--default {
-  border-color: oklch(var(--ideasui-color-border-default));
+  border-color: oklch(var(---ideasui-color-border-default));
 }
 
 /* ─── Color: primary ──────────────────────────────────────────── */
 .ideasui-divider--primary,
 .ideasui-divider__line--primary {
-  border-color: oklch(var(--ideasui-color-primary));
+  border-color: oklch(var(---ideasui-color-primary));
 }
 
 /* ─── Color: neutral ──────────────────────────────────────────── */
 .ideasui-divider--neutral,
 .ideasui-divider__line--neutral {
-  border-color: oklch(var(--ideasui-color-neutral));
+  border-color: oklch(var(---ideasui-color-neutral));
 }
 
 /* ─── Color: success ──────────────────────────────────────────── */
 .ideasui-divider--success,
 .ideasui-divider__line--success {
-  border-color: oklch(var(--ideasui-color-success));
+  border-color: oklch(var(---ideasui-color-success));
 }
 
 /* ─── Color: warning ──────────────────────────────────────────── */
 .ideasui-divider--warning,
 .ideasui-divider__line--warning {
-  border-color: oklch(var(--ideasui-color-warning));
+  border-color: oklch(var(---ideasui-color-warning));
 }
 
 /* ─── Color: danger ───────────────────────────────────────────── */
 .ideasui-divider--danger,
 .ideasui-divider__line--danger {
-  border-color: oklch(var(--ideasui-color-danger));
+  border-color: oklch(var(---ideasui-color-danger));
 }
 
 /* ─── Label ───────────────────────────────────────────────────── */
@@ -595,7 +595,7 @@ export type {
   flex-shrink: 0;
   padding: 0 0.75rem;
   font-size: var(--ideasui-font-size-sm);
-  color: oklch(var(--ideasui-color-content-secondary));
+  color: oklch(var(---ideasui-color-content-secondary));
   white-space: nowrap;
 }
 
@@ -627,14 +627,14 @@ export type {
 
 ### Color Schemes
 
-| `color`             | Token                            | Use case                  |
-| ------------------- | -------------------------------- | ------------------------- |
-| `default` (default) | `--ideasui-color-border-default` | Standard neutral divider  |
-| `primary`           | `--ideasui-color-primary`        | Branded section separator |
-| `neutral`           | `--ideasui-color-neutral`        | Muted separator           |
-| `success`           | `--ideasui-color-success`        | Positive section boundary |
-| `warning`           | `--ideasui-color-warning`        | Caution zone separator    |
-| `danger`            | `--ideasui-color-danger`         | Critical section boundary |
+| `color`             | Token                             | Use case                  |
+| ------------------- | --------------------------------- | ------------------------- |
+| `default` (default) | `---ideasui-color-border-default` | Standard neutral divider  |
+| `primary`           | `---ideasui-color-primary`        | Branded section separator |
+| `neutral`           | `---ideasui-color-neutral`        | Muted separator           |
+| `success`           | `---ideasui-color-success`        | Positive section boundary |
+| `warning`           | `---ideasui-color-warning`        | Caution zone separator    |
+| `danger`            | `---ideasui-color-danger`         | Critical section boundary |
 
 ### Thickness
 
@@ -748,7 +748,7 @@ it('divider with start label placement has zero a11y violations', async () => {
 ## 12. Storybook Stories (`divider.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Divider } from '../src';
 
 const meta: Meta<typeof Divider> = {
@@ -969,8 +969,8 @@ export const Playground: Story = {
 ## 13. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/divider/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/divider.ts`
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/divider.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/divider/divider.ts`
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/divider/divider.css`
 - [ ] `index.ts` barrel exports `Divider` and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] `orientation="horizontal"` without label renders `<hr>` with `role="separator"`
@@ -993,5 +993,5 @@ export const Playground: Story = {
 - [ ] All semantic OKLCH colors used — no hardcoded colors or `dark:` prefixes
 - [ ] `vitest-axe` accessibility tests pass with 0 violations (plain, with label, vertical, decorative, start placement)
 - [ ] Storybook stories created (`Default`, `WithLabelCenter`, `LabelPlacements`, `Variants`, `Colors`, `Thickness`, `Vertical`, `Decorative`, `IconLabel`, `FormSection`, `AllVariants`, `Playground`)
-- [ ] Documentation page created at `apps/docs/content/react/components/divider.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(media)/divider.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

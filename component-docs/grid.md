@@ -7,8 +7,8 @@
 - **Directory:** `packages/components/grid/`
 - **Primary Exports:** `Grid`, `GridItem`
 - **Category:** Layout / Primitive
-- **Recipe Location:** `packages/core/theme/src/recipes/grid.ts`
-- **Standalone CSS:** `packages/core/styles/src/components/grid.css`
+- **Recipe Location:** `packages/core/theme/src/recipes/grid/grid.ts`
+- **Standalone CSS:** `packages/core/theme/src/recipes/grid/grid.css`
 
 ### Purpose
 
@@ -424,7 +424,7 @@ export type GridItemProps<T extends ElementType = 'div'> = Omit<BoxProps<T>, 'di
 
 ---
 
-## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/grid.ts`)
+## 5. Design Tokens & Recipe (`packages/core/theme/src/recipes/grid/grid.ts`)
 
 ```tsx
 import { tv, type VariantProps } from 'tailwind-variants';
@@ -828,7 +828,7 @@ export type {
 
 ---
 
-## 7. Standalone BEM CSS Specification (`packages/core/styles/src/components/grid.css`)
+## 7. Standalone BEM CSS Specification (`packages/core/theme/src/recipes/grid/grid.css`)
 
 ```css
 /* ─── Grid root ───────────────────────────────────────────────── */
@@ -1316,7 +1316,7 @@ it('auto-fill responsive grid has zero a11y violations', async () => {
 ## 12. Storybook Stories (`grid.stories.tsx`)
 
 ```tsx
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '@ideasui/box';
 import { Grid, GridItem } from '../src';
 
@@ -1765,8 +1765,8 @@ export const Playground: Story = {
 ## 14. Definition of Done Checklist
 
 - [ ] Package created at `packages/components/grid/`
-- [ ] Recipe created at `packages/core/theme/src/recipes/grid.ts` (both `grid` and `gridItem`)
-- [ ] Standalone BEM CSS created at `packages/core/styles/src/components/grid.css`
+- [ ] Recipe created at `packages/core/theme/src/recipes/grid/grid.ts` (both `grid` and `gridItem`)
+- [ ] Standalone BEM CSS created at `packages/core/theme/src/recipes/grid/grid.css`
 - [ ] `index.ts` barrel exports `Grid`, `GridItem`, and all public types
 - [ ] Exported through `@ideasui/react` master barrel
 - [ ] `cols` number (1–12) resolves to `grid-cols-{n}` Tailwind class
@@ -1800,5 +1800,5 @@ export const Playground: Story = {
 - [ ] Visual vs DOM order hazard documented for `colStart`/`rowStart` reordering
 - [ ] Storybook stories created (`EqualColumns`, `AsymmetricColumns`, `Spanning`, `AutoFillResponsive`, `NamedAreas`, `ExplicitPlacement`, `AutoFlowDense`, `Alignment`, `CardGrid`, `MasonryStyle`, `SemanticListGrid`, `Playground`)
 - [ ] Composition patterns documented (App Shell, Responsive Card Grid, Feature Grid, Dashboard Stats)
-- [ ] Documentation page created at `apps/docs/content/react/components/grid.mdx`
+- [ ] Documentation page created at `apps/docs/content/react/components/(layout)/grid.mdx`
 - [ ] Monorepo `pnpm typecheck` and `pnpm lint` pass cleanly

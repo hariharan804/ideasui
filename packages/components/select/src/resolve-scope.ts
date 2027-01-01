@@ -43,6 +43,8 @@ export function resolveLabelScope<T extends object>(
   }
 
   const record = item as Record<string, unknown>;
+  const fallback =
+    typeof record.id === 'string' || typeof record.id === 'number' ? String(record.id) : '';
 
-  return (record.label ?? record.name ?? String(record.id ?? '')) as ReactNode;
+  return (record.label ?? record.name ?? fallback) as ReactNode;
 }

@@ -6,7 +6,7 @@
 
 /* ── Base Block ───────────────────────────────────────────────────────────── */
 .ideasui-btn {
-  @apply focus-visible:ring-primary relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium transition-all duration-200 ease-in-out select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 data-[pressed=true]:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[pressed=true]:scale-100;
+  @apply focus-visible:ring-primary relative inline-flex cursor-pointer items-center justify-center gap-2 overflow-hidden font-medium transition-[color,background-color,border-color,box-shadow,transform,scale,opacity] duration-200 ease-in-out select-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 data-[pressed=true]:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100 motion-reduce:data-[pressed=true]:scale-100;
 }
 
 /* ── Elements ─────────────────────────────────────────────────────────────── */
@@ -370,7 +370,10 @@
   @apply w-full;
 }
 .ideasui-btn.ideasui-btn--no-animation {
-  @apply transition-none active:scale-100;
+  @apply transition-none active:scale-100 data-[pressed=true]:scale-100;
+}
+.ideasui-btn.ideasui-btn--no-animation svg.animate-spin {
+  @apply animate-none;
 }
 
 /* ── Button Group Block ───────────────────────────────────────────────────── */
@@ -389,7 +392,7 @@
 
 /* ── Group / Attached ─────────────────────────────────────────────────────── */
 .ideasui-btn.ideasui-btn--attached {
-  @apply relative hover:z-10 focus-visible:z-20 active:scale-100 data-[hovered=true]:z-10 data-[pressed=true]:z-10;
+  @apply relative hover:z-10 focus-visible:z-20 active:scale-100 data-[hovered=true]:z-10 data-[pressed=true]:z-10 data-[pressed=true]:scale-100;
 }
 
 /* Horizontal Attached Buttons */

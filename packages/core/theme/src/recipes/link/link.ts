@@ -11,7 +11,7 @@ export const link = tv({
     base: [
       'ideasui-link inline-flex items-center gap-1',
       'cursor-pointer rounded-sm',
-      'transition-colors duration-150',
+      'transition-[color,background-color,border-color,opacity,text-decoration-color] duration-150 motion-reduce:transition-none',
       'focus-visible:outline-border-focus focus-visible:outline-2 focus-visible:outline-offset-2',
     ],
     externalIcon: 'ideasui-link__external-icon inline-flex shrink-0 items-center',
@@ -29,7 +29,7 @@ export const link = tv({
         base: 'ideasui-link--hover-underline hover:decoration-current no-underline hover:underline hover:underline-offset-2',
       },
       ghost: {
-        base: 'ideasui-link--ghost opacity-70 no-underline transition-opacity hover:opacity-100',
+        base: 'ideasui-link--ghost opacity-70 no-underline hover:opacity-100',
       },
     },
 

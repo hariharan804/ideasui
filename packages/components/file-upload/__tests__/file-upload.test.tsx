@@ -182,6 +182,6 @@ describe('FileUpload', () => {
       </div>,
     );
 
-    await expectAccessible(container);
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 });

@@ -56,8 +56,8 @@ function renderSpinnerText(options: {
   readonly description?: SpinnerProps['description'];
   readonly ariaLabel: string;
   readonly styles: ReturnType<typeof spinnerRecipe>;
-  readonly classNames?: SpinnerProps['classNames'];
-  readonly slotProps?: SpinnerProps['slotProps'];
+  readonly classNames?: NonNullable<SpinnerProps['classNames']>;
+  readonly slotProps?: NonNullable<SpinnerProps['slotProps']>;
 }): JSX.Element {
   const { label, description, ariaLabel, styles, classNames, slotProps } = options;
   const hasLabel = isRenderable(label);
@@ -244,8 +244,8 @@ interface SpinnerStatusProps {
   readonly style?: CSSProperties;
   readonly indicatorStyle?: CSSProperties;
   readonly styles: ReturnType<typeof spinnerRecipe>;
-  readonly classNames?: SpinnerProps['classNames'];
-  readonly slotProps?: SpinnerProps['slotProps'];
+  readonly classNames?: NonNullable<SpinnerProps['classNames']>;
+  readonly slotProps?: NonNullable<SpinnerProps['slotProps']>;
 }
 
 const SpinnerStatusNode = forwardRef<HTMLDivElement, SpinnerStatusProps>(
@@ -304,8 +304,8 @@ SpinnerStatusNode.displayName = 'IdeasUI.SpinnerStatusNode';
 
 function resolveSpinnerSlotClasses(
   styles: ReturnType<typeof spinnerRecipe>,
-  classNames?: SpinnerProps['classNames'],
-  slotProps?: SpinnerProps['slotProps'],
+  classNames?: NonNullable<SpinnerProps['classNames']>,
+  slotProps?: NonNullable<SpinnerProps['slotProps']>,
   className?: string,
 ): { wrapperClass: string; overlayClass: string } {
   return {
@@ -321,7 +321,7 @@ function resolveSpinnerSlotClasses(
 
 /**
  * Spinner communicates an indeterminate loading or pending state using OKLCH semantic tokens.
- * Supports 25 visual variants, `visualVariant` (`inline`, `full`, `overlay`), `backdrop`
+ * Supports 42 visual variants, `visualVariant` (`inline`, `full`, `overlay`), `backdrop`
  * (`blur`, `solid`, `opaque`, `transparent`), anti-flicker `delay`, `isSpinning`, `description`,
  * `thickness`, and wrapping content with `aria-busy`.
  */

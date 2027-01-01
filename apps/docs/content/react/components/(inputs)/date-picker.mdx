@@ -89,6 +89,11 @@ links:
       href: '#rtl-support',
     },
     {
+      title: 'Accessibility',
+      description: 'Grid roles, ARIA states, validation alerts, and Escape support.',
+      href: '#accessibility',
+    },
+    {
       title: 'Standalone CSS',
       description: 'Framework-agnostic BEM CSS bundle.',
       href: '#standalone-css',
@@ -181,7 +186,16 @@ import {
 
 <Preview name="date-picker-rtl" />
 
+## Accessibility
+
+- **Trigger & Dialog Semantics:** The trigger exposes `aria-haspopup="dialog"`, `aria-expanded`, `aria-describedby`, and `aria-label`. The calendar trigger icon button is labelled `"Open calendar"`, and the clear button is labelled `"Clear date"`.
+- **Calendar Grid & Controls:** Dates render inside a `role="grid"` / `role="row"` / `role="gridcell"` structure labelled with the active month. Day, month, and year buttons expose `aria-pressed` (and `aria-current="date"` for today), with `"Previous month"` / `"Next month"` (or range) labels on navigation buttons.
+- **Validation & Live Announcements:** Invalid inputs set `aria-invalid`, error messages render with `role="alert"`, and event details appear in a `role="status"` region with `aria-live="polite"`. Decorative icons are marked `aria-hidden="true"`.
+- **Keyboard Dismissal:** Pressing `Escape` closes the calendar popover unless `isKeyboardDismissDisabled` is set to `true`.
+
 ## Standalone CSS
+
+`DatePicker` can also be used in non-Tailwind projects via the pre-compiled `@ideasui/styles` package.
 
 <StandaloneCSS componentName="date-picker" />
 

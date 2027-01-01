@@ -196,7 +196,7 @@ describe('Grid Component Suite', () => {
         </Grid>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('grid with GridItem spanning has zero a11y violations', async () => {
@@ -207,7 +207,7 @@ describe('Grid Component Suite', () => {
         </Grid>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('grid as ul with li items has zero a11y violations', async () => {
@@ -219,7 +219,7 @@ describe('Grid Component Suite', () => {
         </Grid>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('named area grid has zero a11y violations', async () => {
@@ -242,7 +242,7 @@ describe('Grid Component Suite', () => {
         </Grid>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('auto-fill responsive grid has zero a11y violations', async () => {
@@ -254,7 +254,7 @@ describe('Grid Component Suite', () => {
         </Grid>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

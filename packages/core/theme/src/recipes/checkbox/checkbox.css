@@ -11,7 +11,7 @@
 
 /* ── Indicator Element ────────────────────────────────────────────────────── */
 .ideasui-checkbox__indicator {
-  @apply relative flex shrink-0 items-center justify-center border transition-all duration-150 ease-in-out;
+  @apply relative flex shrink-0 items-center justify-center border transition-[background-color,border-color,box-shadow,transform,scale] duration-150 ease-in-out motion-reduce:transition-none;
 }
 
 /* Focus Visible state on indicator when root checkbox child is focused */
@@ -21,7 +21,7 @@
 
 /* ── Icon Element ─────────────────────────────────────────────────────────── */
 .ideasui-checkbox__icon {
-  @apply pointer-events-none scale-50 opacity-0 transition-all duration-150 ease-in-out;
+  @apply pointer-events-none scale-50 opacity-0 transition-[opacity,transform,scale] duration-150 ease-in-out motion-reduce:transition-none;
 }
 .ideasui-checkbox[data-selected='true'] .ideasui-checkbox__icon,
 .ideasui-checkbox[data-indeterminate='true'] .ideasui-checkbox__icon {
@@ -30,7 +30,7 @@
 
 /* ── Label Text Element ───────────────────────────────────────────────────── */
 .ideasui-checkbox__label-text {
-  @apply text-content-primary leading-none transition-colors duration-150 ease-in-out;
+  @apply text-content-primary leading-none transition-colors duration-150 ease-in-out motion-reduce:transition-none;
 }
 
 /* ── Variants ─────────────────────────────────────────────────────────────── */

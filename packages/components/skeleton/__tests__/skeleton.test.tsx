@@ -163,7 +163,7 @@ describe('Skeleton Component Suite', () => {
         </div>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('SkeletonText has zero a11y violations', async () => {
@@ -173,7 +173,7 @@ describe('Skeleton Component Suite', () => {
         </div>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('SkeletonAvatar has zero a11y violations', async () => {
@@ -183,7 +183,7 @@ describe('Skeleton Component Suite', () => {
         </div>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('SkeletonButton has zero a11y violations', async () => {
@@ -193,7 +193,7 @@ describe('Skeleton Component Suite', () => {
         </div>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('loaded Skeleton renders children with zero a11y violations', async () => {
@@ -203,7 +203,7 @@ describe('Skeleton Component Suite', () => {
         </Skeleton>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });

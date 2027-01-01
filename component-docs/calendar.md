@@ -9,7 +9,7 @@ The **`@ideasui/calendar`** component is the standalone, inline, accessible **Ca
 - **Category:** Data Display / Forms & Inputs
 - **Theme Recipe:** `packages/core/theme/src/recipes/calendar/` (`calendar.ts`, `calendar.css`)
 - **Core Dependency:** `@ideasui/date-core` (powered by `@internationalized/date@^3.12.2`)
-- **Scope Boundary:** This package covers **single-date & inline event calendars** (Month, Week, Year, Decade views). **Date-range / multi-month range selection** (`RangeCalendar`) is intentionally reserved for a future **Pro** release.
+- **Scope Boundary:** This package covers **single-date & inline event calendars** (Month, Week, Year, Decade views). For **date-range / multi-month range selection**, use `@ideasui/range-calendar`.
 
 ---
 
@@ -224,4 +224,4 @@ Path: `apps/docs/content/react/components/(data-display)/calendar.mdx`
 - [ ] Registered in `@ideasui/react`, `apps/docs/components-registry.ts`, `meta.json`, `components-bem.ts`, `thumbnails/`, and `props-extractor.config.mjs`.
 - [ ] Minimal npm `README.md` generated via `node scripts/generate-readme.mjs calendar`.
 - [ ] `pnpm extract:props`, `eslint --max-warnings=0`, `typecheck`, `vitest` (`vitest-axe` 0 violations), and `build` all pass.
-- [ ] `RangeCalendar` kept excluded for the future Pro version.
+- [x] For date-range selection, use `@ideasui/range-calendar` (implemented).

@@ -10,7 +10,7 @@ Grid and GridItem layout primitive components for IdeasUI
 ## Install
 
 ```bash
-pnpm add @ideasui/grid @ideasui/theme
+pnpm add @ideasui/grid @ideasui/box @ideasui/theme
 ```
 
 ## Documentation
@@ -19,7 +19,7 @@ For interactive examples, props, variants, accessibility notes, and standalone C
 
 - [Docs](https://ideasui.com/react/docs/components/grid)
 - [All Components](https://ideasui.com/react/docs/components)
-- [Storybook](https://storybook.ideasui.com/?path=/docs/components-grid)
+- [Storybook](https://storybook.ideasui.com/?path=/docs/primitives-grid--docs)
 
 ## License
 

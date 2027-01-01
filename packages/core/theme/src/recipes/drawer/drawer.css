@@ -17,15 +17,19 @@
   }
 
   .ideasui-drawer__overlay[data-entering] {
-    animation: ideasui-drawer-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    animation: ideasui-drawer-fade-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .ideasui-drawer__overlay[data-exiting] {
-    animation: ideasui-drawer-fade-in 160ms ease-in reverse forwards;
+    animation: ideasui-drawer-fade-in 180ms ease-in reverse forwards;
   }
 
   .ideasui-drawer__content {
     @apply bg-surface border-border-base text-content-primary relative flex max-h-dvh w-full flex-col shadow-2xl outline-none;
+  }
+
+  .ideasui-drawer__content[data-entering],
+  .ideasui-drawer__content[data-exiting] {
     will-change: transform;
   }
 
@@ -172,9 +176,18 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ideasui-drawer__content[data-entering],
+    .ideasui-drawer__overlay[data-entering],
+    .ideasui-drawer__content[data-entering] {
+      animation: ideasui-drawer-fade-in 140ms ease both;
+    }
+
+    .ideasui-drawer__overlay[data-exiting],
     .ideasui-drawer__content[data-exiting] {
-      animation: ideasui-drawer-fade-in 140ms ease;
+      animation: ideasui-drawer-fade-in 120ms ease reverse forwards;
+    }
+
+    .ideasui-drawer__close-button {
+      transition: none;
     }
   }
 }

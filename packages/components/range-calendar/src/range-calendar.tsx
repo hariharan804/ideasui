@@ -85,14 +85,14 @@ const RangeCalendarInner = forwardRef<HTMLDivElement, RangeCalendarProps>(
     const colsClass = getMonthGridColsClass(opts.visibleMonths);
 
     return (
-      <div
-        ref={setRefs}
+      <fieldset
+        ref={setRefs as React.Ref<HTMLFieldSetElement>}
         aria-label={opts.ariaLabel}
         data-disabled={opts.isDisabled || undefined}
         data-slot="range-calendar"
-        role="group"
-        {...props.slotProps?.base}
+        {...(props.slotProps?.base as object)}
         className={cn(
+          'm-0 border-0 p-0',
           styles.base(),
           props.classNames?.base,
           props.slotProps?.base?.className,
@@ -174,7 +174,7 @@ const RangeCalendarInner = forwardRef<HTMLDivElement, RangeCalendarProps>(
             ) : null}
           </div>
         ) : null}
-      </div>
+      </fieldset>
     );
   },
 );

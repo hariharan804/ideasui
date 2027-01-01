@@ -409,14 +409,14 @@ describe('Avatar Component', () => {
     it('avatar with name has zero a11y violations', async () => {
       const { container } = render(<Avatar name="Jane Doe" />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
     it('avatar with src and name has zero a11y violations', async () => {
       const { container } = render(<Avatar name="Jane Doe" src="/user.jpg" />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
@@ -431,7 +431,7 @@ describe('Avatar Component', () => {
         </Avatar>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
@@ -445,14 +445,14 @@ describe('Avatar Component', () => {
         </AvatarGroup>,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
 
     it('disabled avatar has zero a11y violations', async () => {
       const { container } = render(<Avatar isDisabled name="Jane Doe" />);
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
       expect(container).toBeInTheDocument();
     });
   });

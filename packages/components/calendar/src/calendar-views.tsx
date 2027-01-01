@@ -63,18 +63,18 @@ function CalendarDayButton({
   readonly events: readonly CalendarEvent[];
   readonly cellClassName: string;
   readonly showOutsideDays: boolean;
-  readonly renderDay?: CalendarProps['renderDay'];
+  readonly renderDay?: NonNullable<CalendarProps['renderDay']>;
   readonly onSelectDay: (date: CalendarDate) => void;
   readonly onPinDay?: (cell: CalendarDayCell, events: readonly CalendarEvent[]) => void;
   readonly onPreviewDay?: (cell: CalendarDayCell, events: readonly CalendarEvent[]) => void;
   readonly onKeyDown: (event: KeyboardEvent<HTMLButtonElement>, date: CalendarDate) => void;
 }>): ReactElement {
   if (!showOutsideDays && !cell.isCurrentMonth) {
-    return <div role="gridcell" />;
+    return <td className="p-0.5" />;
   }
 
   return (
-    <div role="gridcell">
+    <td className="p-0.5 text-center align-middle">
       <button
         aria-current={cell.isToday ? 'date' : undefined}
         aria-label={cell.key}
@@ -106,7 +106,7 @@ function CalendarDayButton({
           </>
         )}
       </button>
-    </div>
+    </td>
   );
 }
 
@@ -162,17 +162,14 @@ export function CalendarDaysGrid({
   readonly styles: ReturnType<typeof calendarRecipe>;
   readonly classNames?: CalendarClassNames;
   readonly slotProps?: CalendarSlotProps;
-  readonly renderDay?: CalendarProps['renderDay'];
+  readonly renderDay?: NonNullable<CalendarProps['renderDay']>;
   readonly hasPreview: boolean;
   readonly onSelectDay: (date: CalendarDate) => void;
   readonly onFocusDay: (date: CalendarDate) => void;
   readonly onPinDay: (cell: CalendarDayCell, events: readonly CalendarEvent[]) => void;
   readonly onPreviewDay: (cell: CalendarDayCell, events: readonly CalendarEvent[]) => void;
 }>): ReactElement {
-  const cellClassName = cn(styles.cell(), classNames?.cell);
-  const gridColsClass = showWeekNumbers
-    ? 'grid-cols-[auto_repeat(7,minmax(0,1fr))]'
-    : 'grid-cols-7';
+  const cellClassName = cn(styles.cell(), 'mx-auto', classNames?.cell);
   const tabStopKey = resolveTabStopKey(weeks, focusedKey, selectedDate);
   const handleCellKeyDown = (event: KeyboardEvent<HTMLButtonElement>, date: CalendarDate): void => {
     const isRtl = event.currentTarget.closest('[dir="rtl"]') !== null;
@@ -190,41 +187,43 @@ export function CalendarDaysGrid({
   };
 
   return (
-    <div className="flex flex-col gap-1">
-      <div
-        aria-hidden="true"
-        className={cn(styles.weekdays(), gridColsClass, classNames?.weekdays)}
-      >
-        {showWeekNumbers ? (
-          <span className={cn(styles.weekNumber(), classNames?.weekNumber)}>W</span>
-        ) : null}
-        {weekdayHeaders.map((header) => (
-          <span key={header.id} className={cn(styles.weekday(), classNames?.weekday)}>
-            {header.label}
-          </span>
-        ))}
-      </div>
-
-      <div
-        aria-label={label}
-        data-slot="calendar-grid"
-        role="grid"
-        {...slotProps?.grid}
-        className={cn(styles.grid(), gridColsClass, classNames?.grid, slotProps?.grid?.className)}
-      >
+    <table
+      aria-label={label}
+      data-slot="calendar-grid"
+      role="grid"
+      {...(slotProps?.grid as object)}
+      className={cn('border-collapse', classNames?.grid, slotProps?.grid?.className)}
+    >
+      <thead aria-hidden="true">
+        <tr className={classNames?.weekdays}>
+          {showWeekNumbers ? (
+            <th className="w-8 p-0.5 text-center align-middle" scope="col">
+              <span className={cn(styles.weekNumber(), 'mx-auto', classNames?.weekNumber)}>W</span>
+            </th>
+          ) : null}
+          {weekdayHeaders.map((header) => (
+            <th key={header.id} className="p-0.5 text-center align-middle" scope="col">
+              <span className={cn(styles.weekday(), classNames?.weekday)}>{header.label}</span>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
         {weeks.map((week) => {
           const firstDay = week[0];
 
           return (
-            <div key={firstDay?.key} className="contents" role="row">
+            <tr key={firstDay?.key}>
               {showWeekNumbers && firstDay ? (
-                <span
+                <th
                   aria-label={`Week ${getISOWeekNumber(firstDay.date)}`}
-                  className={cn(styles.weekNumber(), classNames?.weekNumber)}
-                  role="rowheader"
+                  className="p-0.5 text-center align-middle"
+                  scope="row"
                 >
-                  {getISOWeekNumber(firstDay.date)}
-                </span>
+                  <span className={cn(styles.weekNumber(), 'mx-auto', classNames?.weekNumber)}>
+                    {getISOWeekNumber(firstDay.date)}
+                  </span>
+                </th>
               ) : null}
               {week.map((cell) => (
                 <CalendarDayButton
@@ -242,11 +241,11 @@ export function CalendarDaysGrid({
                   onSelectDay={onSelectDay}
                 />
               ))}
-            </div>
+            </tr>
           );
         })}
-      </div>
-    </div>
+      </tbody>
+    </table>
   );
 }
 
@@ -292,7 +291,7 @@ function CalendarEventBarBody({
   readonly content: ReactNode;
   readonly events: readonly CalendarEvent[];
   readonly cellKey: string | null;
-  readonly onEventClick?: CalendarProps['onEventClick'];
+  readonly onEventClick?: NonNullable<CalendarProps['onEventClick']>;
 }>): ReactElement {
   if (content) {
     return <div className="min-w-0 flex-1">{content}</div>;
@@ -351,7 +350,7 @@ export function CalendarEventBar({
   readonly styles: ReturnType<typeof calendarRecipe>;
   readonly className?: string;
   readonly slotProps?: CalendarSlotProps['eventBar'];
-  readonly onEventClick?: CalendarProps['onEventClick'];
+  readonly onEventClick?: NonNullable<CalendarProps['onEventClick']>;
   readonly onDismiss: () => void;
 }>): ReactElement {
   const hasContent = Boolean(content) || events.length > 0;

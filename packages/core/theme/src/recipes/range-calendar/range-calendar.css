@@ -90,4 +90,12 @@
   .ideasui-range-calendar__clear-button {
     @apply text-primary cursor-pointer font-semibold transition-colors;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-range-calendar__nav-button,
+    .ideasui-range-calendar__cell,
+    .ideasui-range-calendar__clear-button {
+      transition: none;
+    }
+  }
 }

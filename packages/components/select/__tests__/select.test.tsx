@@ -194,7 +194,7 @@ describe('Select Component Suite', () => {
         />,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
 
     it('invalid select has zero a11y violations', async () => {
@@ -208,7 +208,7 @@ describe('Select Component Suite', () => {
         />,
       );
 
-      await expectAccessible(container);
+      await expect(expectAccessible(container)).resolves.toBeUndefined();
     });
   });
 });
