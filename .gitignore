@@ -172,3 +172,6 @@ apps/docs-rnd
 *.log
 
 .chrome-profile
+
+# Generated component documentation
+component-docs/

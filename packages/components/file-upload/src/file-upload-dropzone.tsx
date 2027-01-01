@@ -109,8 +109,7 @@ export const FileUploadDropzone = forwardRef<HTMLDivElement, FileUploadDropzoneP
         data-drag-active={isDragActive || undefined}
         data-invalid={isInvalid || undefined}
         data-slot="file-upload-dropzone"
-        // NOSONAR: cannot use <button> because compound dropzone wraps nested interactive triggers
-        role="button"
+        role="button" // NOSONAR: compound dropzone may wrap nested interactive triggers (<button> invalid)
         tabIndex={isInteractive ? 0 : -1}
         {...rest}
         onClick={handleClick}
