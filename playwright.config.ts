@@ -42,6 +42,7 @@ export default defineConfig({
             '--disable-font-subpixel-positioning',
             '--disable-lcd-text',
             '--force-color-profile=srgb',
+            '--hide-scrollbars',
           ],
         },
       },
@@ -54,6 +55,7 @@ export default defineConfig({
           firefoxUserPrefs: {
             'ui.prefersReducedMotion': 1,
             'gfx.webrender.all': true,
+            'ui.useOverlayScrollbars': 1,
           },
         },
       },
