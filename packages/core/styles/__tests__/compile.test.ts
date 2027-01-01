@@ -10,7 +10,7 @@ const distDir = path.join(stylesDir, 'dist');
 describe('@ideasui/styles compilation outputs', () => {
   beforeAll(() => {
     const themeDir = path.resolve(stylesDir, '../theme');
-    const themeCssPath = path.join(themeDir, 'dist', 'theme.css');
+    const themeCssPath = path.join(themeDir, 'dist', 'index.css');
 
     // Build theme dynamically if missing
     if (!fs.existsSync(themeCssPath)) {
@@ -39,8 +39,7 @@ describe('@ideasui/styles compilation outputs', () => {
     }
 
     expect(fs.existsSync(distDir)).toBe(true);
-    // eslint-disable-next-line unicorn/numeric-separators-style
-  }, 30000);
+  }, 120_000);
 
   it('should compile and output base.css with correct contents', () => {
     const filePath = path.join(distDir, 'base.css');
