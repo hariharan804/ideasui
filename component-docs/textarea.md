@@ -32,27 +32,27 @@ packages/components/input-field/
 
 ## 3. Props API (`TextareaProps`)
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `label` / `description` / `errorMessage` | `ReactNode` | — | Visible label, helper text, and validation error message. |
-| `variant` | `InputFieldVariant` (`'outline' \| 'filled' \| 'flushed' \| 'unstyled' \| 'shadow'`) | `'outline'` | Visual surface variant. |
-| `labelVariant` | `InputFieldLabelVariant` (`'default' \| 'inside-fixed' \| 'inside-floating' \| 'floating' \| 'inside'`) | `'default'` | Label positioning and floating behavior. |
-| `size` | `InputFieldSize` (`'sm' \| 'md' \| 'lg'`) | `'md'` | Size scale. |
-| `shadow` | `InputFieldShadow` | `false` *(JSDoc)* | Shadow elevation level. |
-| `minRows` | `number` | `3` | Minimum visible rows. |
-| `maxRows` | `number` | — | Maximum visible rows before vertical scrolling. |
-| `autoResize` | `boolean` | `true` | Auto-resizes height to fit content. |
-| `resize` | `'none' \| 'vertical' \| 'horizontal' \| 'both'` | `'none'` | Directional resize handle control. |
-| `showCharacterCount` | `boolean \| ((count: number, maxLength?: number) => ReactNode)` | `false` | Displays character counter (e.g. `24 / 200`). |
-| `maxLength` | `number` | — | Maximum characters allowed. |
-| `startContent` / `endContent` | `ReactNode` | — | Leading / trailing adornments inside the wrapper. |
-| `value` / `defaultValue` | `string \| number \| readonly string[]` | — | Controlled / uncontrolled value. |
-| `placeholder` / `id` / `name` / `autoFocus` | standard | — | Native textarea attributes. |
-| `isDisabled` / `isReadOnly` / `isRequired` / `isInvalid` | `boolean` | `false` | Standard form field states. |
-| `onChange` / `onValueChange` / `onFocus` / `onBlur` | callbacks | — | Event handlers (`onValueChange` receives string). |
-| `classNames` | `TextareaClassNames` | — | Extends `InputFieldClassNames` with `textarea` and `counter`. |
-| `slotProps` | `TextareaSlotProps` | — | Extends `InputFieldSlotProps` with `textarea`. |
-| `className` / `style` / `children` | standard | — | Root styling and compound subcomponent children. |
+| Prop                                                     | Type                                                                                                    | Default           | Description                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------------------------------------------- |
+| `label` / `description` / `errorMessage`                 | `ReactNode`                                                                                             | —                 | Visible label, helper text, and validation error message.     |
+| `variant`                                                | `InputFieldVariant` (`'outline' \| 'filled' \| 'flushed' \| 'unstyled' \| 'shadow'`)                    | `'outline'`       | Visual surface variant.                                       |
+| `labelVariant`                                           | `InputFieldLabelVariant` (`'default' \| 'inside-fixed' \| 'inside-floating' \| 'floating' \| 'inside'`) | `'default'`       | Label positioning and floating behavior.                      |
+| `size`                                                   | `InputFieldSize` (`'sm' \| 'md' \| 'lg'`)                                                               | `'md'`            | Size scale.                                                   |
+| `shadow`                                                 | `InputFieldShadow`                                                                                      | `false` _(JSDoc)_ | Shadow elevation level.                                       |
+| `minRows`                                                | `number`                                                                                                | `3`               | Minimum visible rows.                                         |
+| `maxRows`                                                | `number`                                                                                                | —                 | Maximum visible rows before vertical scrolling.               |
+| `autoResize`                                             | `boolean`                                                                                               | `true`            | Auto-resizes height to fit content.                           |
+| `resize`                                                 | `'none' \| 'vertical' \| 'horizontal' \| 'both'`                                                        | `'none'`          | Directional resize handle control.                            |
+| `showCharacterCount`                                     | `boolean \| ((count: number, maxLength?: number) => ReactNode)`                                         | `false`           | Displays character counter (e.g. `24 / 200`).                 |
+| `maxLength`                                              | `number`                                                                                                | —                 | Maximum characters allowed.                                   |
+| `startContent` / `endContent`                            | `ReactNode`                                                                                             | —                 | Leading / trailing adornments inside the wrapper.             |
+| `value` / `defaultValue`                                 | `string \| number \| readonly string[]`                                                                 | —                 | Controlled / uncontrolled value.                              |
+| `placeholder` / `id` / `name` / `autoFocus`              | standard                                                                                                | —                 | Native textarea attributes.                                   |
+| `isDisabled` / `isReadOnly` / `isRequired` / `isInvalid` | `boolean`                                                                                               | `false`           | Standard form field states.                                   |
+| `onChange` / `onValueChange` / `onFocus` / `onBlur`      | callbacks                                                                                               | —                 | Event handlers (`onValueChange` receives string).             |
+| `classNames`                                             | `TextareaClassNames`                                                                                    | —                 | Extends `InputFieldClassNames` with `textarea` and `counter`. |
+| `slotProps`                                              | `TextareaSlotProps`                                                                                     | —                 | Extends `InputFieldSlotProps` with `textarea`.                |
+| `className` / `style` / `children`                       | standard                                                                                                | —                 | Root styling and compound subcomponent children.              |
 
 ---
 

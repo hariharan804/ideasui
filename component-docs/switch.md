@@ -1255,11 +1255,11 @@ For standalone CSS usage (without Tailwind), `@ideasui/styles` exports BEM modif
 
 | `color`   | Token used for on-state track |
 | --------- | ----------------------------- |
-| `primary` | `---ideasui-color-primary`     |
-| `neutral` | `---ideasui-color-neutral`     |
-| `success` | `---ideasui-color-success`     |
-| `warning` | `---ideasui-color-warning`     |
-| `danger`  | `---ideasui-color-danger`      |
+| `primary` | `---ideasui-color-primary`    |
+| `neutral` | `---ideasui-color-neutral`    |
+| `success` | `---ideasui-color-success`    |
+| `warning` | `---ideasui-color-warning`    |
+| `danger`  | `---ideasui-color-danger`     |
 
 ### Sizes
 

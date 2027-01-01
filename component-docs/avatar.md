@@ -1250,8 +1250,8 @@ export type {
 
 ### Color Schemes
 
-| `color`   | Tokens used                                                 |
-| --------- | ----------------------------------------------------------- |
+| `color`   | Tokens used                                                   |
+| --------- | ------------------------------------------------------------- |
 | `primary` | `---ideasui-color-primary`, `---ideasui-color-primary-subtle` |
 | `neutral` | `---ideasui-color-neutral`, `---ideasui-color-neutral-subtle` |
 | `success` | `---ideasui-color-success`, `---ideasui-color-success-subtle` |

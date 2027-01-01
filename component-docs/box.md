@@ -914,8 +914,8 @@ export type {
 
 ### Surface Tokens
 
-| `surface` | Token                             | Use case                              |
-| --------- | --------------------------------- | ------------------------------------- |
+| `surface` | Token                              | Use case                              |
+| --------- | ---------------------------------- | ------------------------------------- |
 | `default` | `---ideasui-color-surface-default` | Standard page background              |
 | `muted`   | `---ideasui-color-surface-muted`   | Sidebar, secondary panels, table rows |
 | `subtle`  | `---ideasui-color-surface-subtle`  | Hover states, zebra stripes           |

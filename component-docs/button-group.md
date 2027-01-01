@@ -16,19 +16,19 @@
 
 Extends `Omit<HTMLAttributes<HTMLDivElement>, 'color'>` and `ButtonGroupContextType`.
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Shared size for child buttons. |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'primary'` | Shared semantic color. |
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link' \| 'text' \| 'elevated' \| 'surface'` | `'solid'` | Shared visual variant. |
-| `radius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` | Shared corner radius. |
-| `isDisabled` | `boolean` | — | Disables all grouped buttons. |
-| `isAttached` | `boolean` | `true` | Joins buttons seamlessly without gaps. |
-| `isVertical` | `boolean` | `false` | Stacks buttons vertically. |
-| `fullWidth` | `boolean` | — | Stretches group across container width. |
-| `disableAnimation` | `boolean` | `false` | Suppresses transitions on grouped buttons. |
-| `divider` | `'full' \| 'middle' \| 'none'` | `'full'` (when attached) | Divider style between attached buttons. |
-| `children` | `ReactNode` | required | Child `Button` elements. |
+| Prop               | Type                                                                                                  | Default                  | Description                                |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------ |
+| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                | `'md'`                   | Shared size for child buttons.             |
+| `color`            | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'primary'`              | Shared semantic color.                     |
+| `variant`          | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link' \| 'text' \| 'elevated' \| 'surface'`            | `'solid'`                | Shared visual variant.                     |
+| `radius`           | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`                                                    | `'md'`                   | Shared corner radius.                      |
+| `isDisabled`       | `boolean`                                                                                             | —                        | Disables all grouped buttons.              |
+| `isAttached`       | `boolean`                                                                                             | `true`                   | Joins buttons seamlessly without gaps.     |
+| `isVertical`       | `boolean`                                                                                             | `false`                  | Stacks buttons vertically.                 |
+| `fullWidth`        | `boolean`                                                                                             | —                        | Stretches group across container width.    |
+| `disableAnimation` | `boolean`                                                                                             | `false`                  | Suppresses transitions on grouped buttons. |
+| `divider`          | `'full' \| 'middle' \| 'none'`                                                                        | `'full'` (when attached) | Divider style between attached buttons.    |
+| `children`         | `ReactNode`                                                                                           | required                 | Child `Button` elements.                   |
 
 ---
 

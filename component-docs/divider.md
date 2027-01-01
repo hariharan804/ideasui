@@ -627,8 +627,8 @@ export type {
 
 ### Color Schemes
 
-| `color`             | Token                            | Use case                  |
-| ------------------- | -------------------------------- | ------------------------- |
+| `color`             | Token                             | Use case                  |
+| ------------------- | --------------------------------- | ------------------------- |
 | `default` (default) | `---ideasui-color-border-default` | Standard neutral divider  |
 | `primary`           | `---ideasui-color-primary`        | Branded section separator |
 | `neutral`           | `---ideasui-color-neutral`        | Muted separator           |

@@ -42,21 +42,21 @@ packages/components/button/
 
 ## 3. Recipe Variants & Defaults (`packages/core/theme/src/recipes/button/button.ts`)
 
-| Variant | Values | Default |
-| --- | --- | --- |
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link' \| 'text' \| 'elevated' \| 'surface'` | `'solid'` |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` |
-| `color` | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'primary'` |
-| `elevation` | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'` | `'sm'` |
-| `radius` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'md'` |
-| `isDisabled` | `boolean` | `false` |
-| `isLoading` | `boolean` | `false` |
-| `disableAnimation` | `boolean` | `false` |
-| `fullWidth` | `boolean` | `false` |
-| `isIconOnly` | `boolean` | `false` |
-| `isAttached` | `boolean` | `false` |
-| `isVertical` | `boolean` | `false` |
-| `divider` | `'none' \| 'full' \| 'middle'` | `'full'` (when attached) |
+| Variant            | Values                                                                                                | Default                  |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------ |
+| `variant`          | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link' \| 'text' \| 'elevated' \| 'surface'`            | `'solid'`                |
+| `size`             | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'`                                                                | `'md'`                   |
+| `color`            | `'primary' \| 'secondary' \| 'tertiary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| 'neutral'` | `'primary'`              |
+| `elevation`        | `'none' \| 'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| '2xl'`                                             | `'sm'`                   |
+| `radius`           | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'`                                                    | `'md'`                   |
+| `isDisabled`       | `boolean`                                                                                             | `false`                  |
+| `isLoading`        | `boolean`                                                                                             | `false`                  |
+| `disableAnimation` | `boolean`                                                                                             | `false`                  |
+| `fullWidth`        | `boolean`                                                                                             | `false`                  |
+| `isIconOnly`       | `boolean`                                                                                             | `false`                  |
+| `isAttached`       | `boolean`                                                                                             | `false`                  |
+| `isVertical`       | `boolean`                                                                                             | `false`                  |
+| `divider`          | `'none' \| 'full' \| 'middle'`                                                                        | `'full'` (when attached) |
 
 ---
 

@@ -41,38 +41,38 @@ packages/components/time-picker/
 
 ## 3. Props API
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `id` | `string` | auto-generated | Explicit field ID. |
-| `name` | `string` | — | Hidden `<input>` name emitting `HH:mm` or `HH:mm:ss`. |
-| `label` / `description` / `errorMessage` | `ReactNode` | — | Standard form field text slots. |
-| `placeholder` | `string` | `'Select time'` | Placeholder text when empty. |
-| `value` / `defaultValue` | `TimeInput \| null` | `null` | Controlled / uncontrolled time value (`TimeValue` or `'HH:mm'` / `'HH:mm:ss'`). |
-| `onChange` | `(value: TimeValue \| null) => void` | — | Fired on time change or clear. |
-| `isOpen` / `defaultOpen` | `boolean` | `false` | Controlled / uncontrolled popover state. |
-| `onOpenChange` | `(isOpen: boolean) => void` | — | Fired on open state changes. |
-| `pickerMode` | `'time' \| 'hour'` | `'time'` | Full time columns or hour-only mode. |
-| `hourCycle` | `12 \| 24` | `12` | 12-hour (AM/PM) or 24-hour format. |
-| `minuteStep` | `number` | `5` | Step increment for minute column. |
-| `showSeconds` | `boolean` | `false` | Displays seconds column. |
-| `minTime` / `maxTime` | `TimeInput` | — | Inclusive selectable bounds. |
-| `presets` | `readonly TimePreset[]` | — | Custom quick presets inside the popover. |
-| `showPresets` | `boolean` | `false` | Shows built-in presets (`09:00 AM`, `12:00 PM`, `02:30 PM`, `05:30 PM`). |
-| `showNowButton` | `boolean` | `true` | Displays quick _Now_ button in footer. |
-| `isClearable` | `boolean` | `true` | Displays clear button when a time is selected. |
-| `variant` | `'outline' \| 'filled' \| 'flushed' \| 'shadow'` | `'outline'` | Trigger surface variant. |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Trigger and column density preset. |
-| `fullWidth` | `boolean` | `true` | Stretches field to container width. |
-| `icon` / `clearIcon` | `ReactNode` | defaults | Custom trigger and clear icons. |
-| `iconPosition` | `'start' \| 'end'` | `'end'` | Logical start/end icon placement. |
-| `placement` | `OverlayPlacement` | `'bottom start'` | Popover placement relative to trigger. |
-| `isDismissable` | `boolean` | `true` | Closes popover on outside click. |
-| `isKeyboardDismissDisabled` | `boolean` | `false` | Disables Escape dismissal. |
-| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `boolean` | `false` | Form field states. |
-| `aria-label` | `string` | — | Accessible label fallback when `label` is omitted. |
-| `classNames` | `TimePickerClassNames` | — | Overrides for `base`, `label`, `triggerWrapper`, `trigger`, `value`, `icon`, `clearButton`, `popover`, `panel`, `presets`, `presetButton`, `footer`, `description`, `error`. |
-| `slotProps` | `TimePickerSlotProps` | — | Attributes for `label`, `triggerWrapper`, `trigger`, `icon`, `clearButton`, `popover`, `presets`, `footer`, `description`, `error`. |
-| `className` | `string` | — | Custom root class name. |
+| Prop                                                     | Type                                             | Default          | Description                                                                                                                                                                  |
+| -------------------------------------------------------- | ------------------------------------------------ | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                                     | `string`                                         | auto-generated   | Explicit field ID.                                                                                                                                                           |
+| `name`                                                   | `string`                                         | —                | Hidden `<input>` name emitting `HH:mm` or `HH:mm:ss`.                                                                                                                        |
+| `label` / `description` / `errorMessage`                 | `ReactNode`                                      | —                | Standard form field text slots.                                                                                                                                              |
+| `placeholder`                                            | `string`                                         | `'Select time'`  | Placeholder text when empty.                                                                                                                                                 |
+| `value` / `defaultValue`                                 | `TimeInput \| null`                              | `null`           | Controlled / uncontrolled time value (`TimeValue` or `'HH:mm'` / `'HH:mm:ss'`).                                                                                              |
+| `onChange`                                               | `(value: TimeValue \| null) => void`             | —                | Fired on time change or clear.                                                                                                                                               |
+| `isOpen` / `defaultOpen`                                 | `boolean`                                        | `false`          | Controlled / uncontrolled popover state.                                                                                                                                     |
+| `onOpenChange`                                           | `(isOpen: boolean) => void`                      | —                | Fired on open state changes.                                                                                                                                                 |
+| `pickerMode`                                             | `'time' \| 'hour'`                               | `'time'`         | Full time columns or hour-only mode.                                                                                                                                         |
+| `hourCycle`                                              | `12 \| 24`                                       | `12`             | 12-hour (AM/PM) or 24-hour format.                                                                                                                                           |
+| `minuteStep`                                             | `number`                                         | `5`              | Step increment for minute column.                                                                                                                                            |
+| `showSeconds`                                            | `boolean`                                        | `false`          | Displays seconds column.                                                                                                                                                     |
+| `minTime` / `maxTime`                                    | `TimeInput`                                      | —                | Inclusive selectable bounds.                                                                                                                                                 |
+| `presets`                                                | `readonly TimePreset[]`                          | —                | Custom quick presets inside the popover.                                                                                                                                     |
+| `showPresets`                                            | `boolean`                                        | `false`          | Shows built-in presets (`09:00 AM`, `12:00 PM`, `02:30 PM`, `05:30 PM`).                                                                                                     |
+| `showNowButton`                                          | `boolean`                                        | `true`           | Displays quick _Now_ button in footer.                                                                                                                                       |
+| `isClearable`                                            | `boolean`                                        | `true`           | Displays clear button when a time is selected.                                                                                                                               |
+| `variant`                                                | `'outline' \| 'filled' \| 'flushed' \| 'shadow'` | `'outline'`      | Trigger surface variant.                                                                                                                                                     |
+| `size`                                                   | `'sm' \| 'md' \| 'lg'`                           | `'md'`           | Trigger and column density preset.                                                                                                                                           |
+| `fullWidth`                                              | `boolean`                                        | `true`           | Stretches field to container width.                                                                                                                                          |
+| `icon` / `clearIcon`                                     | `ReactNode`                                      | defaults         | Custom trigger and clear icons.                                                                                                                                              |
+| `iconPosition`                                           | `'start' \| 'end'`                               | `'end'`          | Logical start/end icon placement.                                                                                                                                            |
+| `placement`                                              | `OverlayPlacement`                               | `'bottom start'` | Popover placement relative to trigger.                                                                                                                                       |
+| `isDismissable`                                          | `boolean`                                        | `true`           | Closes popover on outside click.                                                                                                                                             |
+| `isKeyboardDismissDisabled`                              | `boolean`                                        | `false`          | Disables Escape dismissal.                                                                                                                                                   |
+| `isRequired` / `isDisabled` / `isReadOnly` / `isInvalid` | `boolean`                                        | `false`          | Form field states.                                                                                                                                                           |
+| `aria-label`                                             | `string`                                         | —                | Accessible label fallback when `label` is omitted.                                                                                                                           |
+| `classNames`                                             | `TimePickerClassNames`                           | —                | Overrides for `base`, `label`, `triggerWrapper`, `trigger`, `value`, `icon`, `clearButton`, `popover`, `panel`, `presets`, `presetButton`, `footer`, `description`, `error`. |
+| `slotProps`                                              | `TimePickerSlotProps`                            | —                | Attributes for `label`, `triggerWrapper`, `trigger`, `icon`, `clearButton`, `popover`, `presets`, `footer`, `description`, `error`.                                          |
+| `className`                                              | `string`                                         | —                | Custom root class name.                                                                                                                                                      |
 
 ---
 

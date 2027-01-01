@@ -67,41 +67,41 @@ packages/components/time-clock/
 
 ## 5. Props API
 
-| Prop                        | Type                                            | Default        | Description                                                                                                    |
-| --------------------------- | ----------------------------------------------- | -------------- | -------------------------------------------------------------------------------------------------------------- |
-| `value` / `defaultValue`    | `TimeClockInput \| null`                        | `'09:00'`      | Controlled / uncontrolled time (`TimeClockValue` or `'HH:mm'` / `'HH:mm:ss'`).                                 |
-| `onChange`                  | `(value: TimeClockValue) => void`               | —              | Fired whenever hour, minute, or AM/PM changes.                                                                 |
-| `onComplete`                | `(value: TimeClockValue) => void`               | —              | Fired when pointer drag/click completes on the minute dial (ideal for closing drawers).                        |
-| `view` / `defaultView`      | `'hour' \| 'minute'`                            | `'hour'`       | Controlled / uncontrolled active dial ring.                                                                    |
-| `onViewChange`              | `(view: TimeClockView) => void`                 | —              | Fired when switching between hour & minute faces.                                                              |
-| `autoAdvance`               | `boolean`                                       | `true`         | Automatically transitions from `'hour'` → `'minute'` after selecting an hour.                                  |
-| `hourCycle`                 | `12 \| 24`                                      | `12`           | 12h single ring with AM/PM toggle, or 24h dual concentric ring (`00–11` inner, `12–23` outer).                 |
-| `minuteStep`                | `number`                                        | `5`            | Minute snap step (`1`, `5`, `10`, `15`, `30`).                                                                 |
-| `minTime` / `maxTime`       | `TimeClockInput`                                | —              | Inclusive minimum / maximum selectable time.                                                                   |
-| `showHeader`                | `boolean`                                       | `true`         | Shows digital `HH:MM` + AM/PM clickable header above the dial.                                                 |
-| `showNowButton`             | `boolean`                                       | `false`        | Shows a quick _Now_ button below the dial.                                                                     |
-| `variant`                   | `'bordered' \| 'surface' \| 'shadow' \| 'flat'` | `'bordered'`   | Container surface variant.                                                                                     |
-| `size`                      | `'sm' \| 'md' \| 'lg'`                          | `'md'`         | Dial diameter preset: `sm` (`200px`), `md` (`240px`), `lg` (`288px`).                                          |
-| `isDisabled` / `isReadOnly` | `boolean`                                       | `false`        | Interaction guards.                                                                                            |
-| `aria-label`                | `string`                                        | `'Time clock'` | Accessible label for the clock picker.                                                                         |
+| Prop                        | Type                                            | Default        | Description                                                                                                                                                     |
+| --------------------------- | ----------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `value` / `defaultValue`    | `TimeClockInput \| null`                        | `'09:00'`      | Controlled / uncontrolled time (`TimeClockValue` or `'HH:mm'` / `'HH:mm:ss'`).                                                                                  |
+| `onChange`                  | `(value: TimeClockValue) => void`               | —              | Fired whenever hour, minute, or AM/PM changes.                                                                                                                  |
+| `onComplete`                | `(value: TimeClockValue) => void`               | —              | Fired when pointer drag/click completes on the minute dial (ideal for closing drawers).                                                                         |
+| `view` / `defaultView`      | `'hour' \| 'minute'`                            | `'hour'`       | Controlled / uncontrolled active dial ring.                                                                                                                     |
+| `onViewChange`              | `(view: TimeClockView) => void`                 | —              | Fired when switching between hour & minute faces.                                                                                                               |
+| `autoAdvance`               | `boolean`                                       | `true`         | Automatically transitions from `'hour'` → `'minute'` after selecting an hour.                                                                                   |
+| `hourCycle`                 | `12 \| 24`                                      | `12`           | 12h single ring with AM/PM toggle, or 24h dual concentric ring (`00–11` inner, `12–23` outer).                                                                  |
+| `minuteStep`                | `number`                                        | `5`            | Minute snap step (`1`, `5`, `10`, `15`, `30`).                                                                                                                  |
+| `minTime` / `maxTime`       | `TimeClockInput`                                | —              | Inclusive minimum / maximum selectable time.                                                                                                                    |
+| `showHeader`                | `boolean`                                       | `true`         | Shows digital `HH:MM` + AM/PM clickable header above the dial.                                                                                                  |
+| `showNowButton`             | `boolean`                                       | `false`        | Shows a quick _Now_ button below the dial.                                                                                                                      |
+| `variant`                   | `'bordered' \| 'surface' \| 'shadow' \| 'flat'` | `'bordered'`   | Container surface variant.                                                                                                                                      |
+| `size`                      | `'sm' \| 'md' \| 'lg'`                          | `'md'`         | Dial diameter preset: `sm` (`200px`), `md` (`240px`), `lg` (`288px`).                                                                                           |
+| `isDisabled` / `isReadOnly` | `boolean`                                       | `false`        | Interaction guards.                                                                                                                                             |
+| `aria-label`                | `string`                                        | `'Time clock'` | Accessible label for the clock picker.                                                                                                                          |
 | `classNames`                | `TimeClockClassNames`                           | —              | Slot overrides (`base`, `header`, `segments`, `segment`, `colon`, `periodGroup`, `periodButton`, `dial`, `hand`, `number`, `footer`, `nowButton`, `viewLabel`). |
-| `slotProps`                 | `TimeClockSlotProps`                            | —              | HTML attribute overrides (`base`, `header`, `dial`, `footer`, `nowButton`).                                    |
-| `className`                 | `string`                                        | —              | Custom root class name.                                                                                        |
+| `slotProps`                 | `TimeClockSlotProps`                            | —              | HTML attribute overrides (`base`, `header`, `dial`, `footer`, `nowButton`).                                                                                     |
+| `className`                 | `string`                                        | —              | Custom root class name.                                                                                                                                         |
 
 ---
 
 ## 6. Slot Map & BEM Contract
 
-| Slot                  | `data-slot`          | BEM Class                          |
-| --------------------- | -------------------- | ---------------------------------- |
-| Root                  | `time-clock`         | `.ideasui-time-clock`              |
-| Header                | `time-clock-header`  | `.ideasui-time-clock__header`      |
-| Hour / Minute Segment | `time-clock-segment` | `.ideasui-time-clock__segment`     |
-| AM / PM Period Group  | `time-clock-period`  | `.ideasui-time-clock__period`      |
-| Dial Container        | `time-clock-dial`    | `.ideasui-time-clock__dial`        |
-| Clock Hand            | *(no `data-slot`)*   | `.ideasui-time-clock__hand`        |
-| Dial Number           | `time-clock-number`  | `.ideasui-time-clock__number`      |
-| Footer                | `time-clock-footer`  | `.ideasui-time-clock__footer`      |
+| Slot                  | `data-slot`          | BEM Class                      |
+| --------------------- | -------------------- | ------------------------------ |
+| Root                  | `time-clock`         | `.ideasui-time-clock`          |
+| Header                | `time-clock-header`  | `.ideasui-time-clock__header`  |
+| Hour / Minute Segment | `time-clock-segment` | `.ideasui-time-clock__segment` |
+| AM / PM Period Group  | `time-clock-period`  | `.ideasui-time-clock__period`  |
+| Dial Container        | `time-clock-dial`    | `.ideasui-time-clock__dial`    |
+| Clock Hand            | _(no `data-slot`)_   | `.ideasui-time-clock__hand`    |
+| Dial Number           | `time-clock-number`  | `.ideasui-time-clock__number`  |
+| Footer                | `time-clock-footer`  | `.ideasui-time-clock__footer`  |
 
 > Recipe `time-clock.ts` also exposes slots `segments`, `colon`, `periodButton`, `nowButton`, and `viewLabel` for `classNames` targeting.
 

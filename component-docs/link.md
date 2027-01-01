@@ -709,14 +709,14 @@ export type { LinkProps, LinkRenderProps, LinkVariant, LinkColor, LinkSize } fro
 
 ### Color Schemes
 
-| `color`             | Tokens used                                                | Use case                                   |
-| ------------------- | ---------------------------------------------------------- | ------------------------------------------ |
+| `color`             | Tokens used                                                  | Use case                                   |
+| ------------------- | ------------------------------------------------------------ | ------------------------------------------ |
 | `primary` (default) | `---ideasui-color-primary`, `---ideasui-color-primary-hover` | Standard navigation and body links         |
 | `neutral`           | `---ideasui-color-neutral`, `---ideasui-color-neutral-hover` | Muted links in footers, metadata           |
 | `success`           | `---ideasui-color-success`, `---ideasui-color-success-hover` | Confirmation links, success state          |
 | `warning`           | `---ideasui-color-warning`, `---ideasui-color-warning-hover` | Caution links                              |
 | `danger`            | `---ideasui-color-danger`, `---ideasui-color-danger-hover`   | Destructive action links, error context    |
-| `inherit`           | `color: inherit`                                           | Links inside colored text blocks, headings |
+| `inherit`           | `color: inherit`                                             | Links inside colored text blocks, headings |
 
 ### Sizes
 
