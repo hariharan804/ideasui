@@ -65,6 +65,7 @@
     "dist",
     "src"
   ],
+  "clean-package": "./clean-package.config.json",
   "sideEffects": [
     "**/*.css"
   ],
@@ -102,10 +103,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideas2logic-lab/ideasui.git",
+    "url": "git+https://github.com/ideas2logic/ideasui.git",
     "directory": "packages/core/theme"
   },
   "bugs": {
-    "url": "https://github.com/ideas2logic-lab/ideasui/issues"
+    "url": "https://github.com/ideas2logic/ideasui/issues"
   }
 }

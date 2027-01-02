@@ -3,6 +3,7 @@
   "root": true,
   "pages": [
     "index",
+    "why-ideasui",
     "quick-start",
     "frameworks",
     "theming",
@@ -11,6 +12,9 @@
     "standalone-css",
     "tokens",
     "design-principles",
+    "---Policies---",
+    "browser-support",
+    "versioning",
     "---AI & Agents---",
     "llms-txt",
     "agent-skills",

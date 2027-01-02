@@ -8,7 +8,7 @@ body:
       value: |
         Have a question about using IdeasUI? We're here to help!
 
-        **Note**: For general discussions, consider using [GitHub Discussions](https://github.com/ideas2logic-lab/ideasui/discussions) instead.
+        **Note**: For general discussions, consider using [GitHub Discussions](https://github.com/ideas2logic/ideasui/discussions) instead.
 
   - type: dropdown
     id: category

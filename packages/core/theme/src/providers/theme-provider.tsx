@@ -28,7 +28,7 @@ export function ThemeProvider({
     [userThemes],
   );
 
-  const { theme, setTheme, hasMounted } = useThemeStorage({
+  const { theme, setTheme } = useThemeStorage({
     defaultTheme,
     themes,
     storageKey: defaultConfig.storageKey,
@@ -62,11 +62,7 @@ export function ThemeProvider({
     [theme, resolved, themes, systemThemes, setTheme],
   );
 
-  // Suppress hydration warning to allow the HTML attribute to differ initially
-  return (
-    <ThemeContext.Provider value={value}>
-      {/* We only render children once mounted to avoid hydration mismatch if needed */}
-      {hasMounted ? children : <div style={{ visibility: 'hidden' }}>{children}</div>}
-    </ThemeContext.Provider>
-  );
+  // ThemeScript sets data-theme and .dark before paint, so render children directly
+  // without hiding first paint or remounting the React tree after hydration.
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

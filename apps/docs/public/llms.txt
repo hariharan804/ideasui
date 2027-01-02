@@ -4,7 +4,7 @@
 
 ## Quick Links
 - Website: https://ideasui.com
-- Repository: https://github.com/ideas2logic-lab/ideasui
+- Repository: https://github.com/ideas2logic/ideasui
 
 ## Core Documentation
 - [Getting Started](https://ideasui.com/react/docs/start): Overview and architecture of IdeasUI.
@@ -18,7 +18,7 @@
 
 ## AI & Agents
 - [LLMs.txt Guide](https://ideasui.com/react/docs/start/llms-txt): Documentation endpoints and prompt recipes for AI tools.
-- [Agent Skills](https://ideasui.com/react/docs/start/agent-skills): Install the consumer `ideasui` skill (`npx skills add ideas2logic-lab/ideasui`).
+- [Agent Skills](https://ideasui.com/react/docs/start/agent-skills): Install the consumer `ideasui` skill (`npx skills add ideas2logic/ideasui`).
 - [AGENTS.md Template](https://ideasui.com/react/docs/start/agents-md): Drop-in rules file for consumer apps using IdeasUI.
 - [DESIGN.md Spec](https://ideasui.com/react/docs/start/design-md): OKLCH design tokens, typography, and accessibility contract.
-- [Raw Skill File](https://raw.githubusercontent.com/ideas2logic-lab/ideasui/main/skills/ideasui/SKILL.md): Direct `SKILL.md` URL for AI agents.
+- [Raw Skill File](https://raw.githubusercontent.com/ideas2logic/ideasui/main/skills/ideasui/SKILL.md): Direct `SKILL.md` URL for AI agents.

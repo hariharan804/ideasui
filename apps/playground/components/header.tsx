@@ -123,7 +123,7 @@ function Header({
           <div className="flex items-center gap-2 sm:gap-3">
             <a
               aria-label="GitHub Repository"
-              href="https://github.com/ideas2logic-lab/ideasui"
+              href="https://github.com/ideas2logic/ideasui"
               rel="noopener noreferrer"
               target="_blank"
             >

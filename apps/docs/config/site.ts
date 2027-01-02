@@ -11,9 +11,9 @@ export const siteConfig = {
   logo: 'https://ideasui.com/apple-icon-180.png',
   ogImage: 'https://ideasui.com/IdeasUI-og-image.png',
   links: {
-    github: 'https://github.com/ideas2logic-lab/ideasui',
-    packageBase: 'https://github.com/ideas2logic-lab/ideasui/tree/main/packages',
-    componentsBase: 'https://github.com/ideas2logic-lab/ideasui/tree/main/packages/components',
+    github: 'https://github.com/ideas2logic/ideasui',
+    packageBase: 'https://github.com/ideas2logic/ideasui/tree/main/packages',
+    componentsBase: 'https://github.com/ideas2logic/ideasui/tree/main/packages/components',
     figmaDefault: 'https://www.figma.com',
     storybook: 'https://storybook.ideasui.com',
   },

@@ -32,15 +32,31 @@ describe('Skeleton Component Suite', () => {
         'ideasui-skeleton--normal',
         'ideasui-skeleton--default',
         'rounded-lg',
-        'w-48',
-        'h-6',
       );
+      expect(element).toHaveStyle({
+        width: 'calc(var(--spacing, 0.25rem) * 48)',
+        height: 'calc(var(--spacing, 0.25rem) * 6)',
+      });
     });
 
     it('supports CSS length and percentage values for w and h', () => {
       render(<Skeleton data-testid="skel" h="48px" w="40%" />);
 
       expect(screen.getByTestId('skel')).toHaveStyle({ width: '40%', height: '48px' });
+    });
+
+    it('resolves fractions, keywords, and text gaps via inline styles', () => {
+      render(
+        <>
+          <Skeleton data-testid="frac" h="screen" w="1/2" />
+          <SkeletonText data-testid="text-gap" gap="3" />
+        </>,
+      );
+
+      expect(screen.getByTestId('frac')).toHaveStyle({ width: '50%', height: '100vh' });
+      expect(screen.getByTestId('text-gap')).toHaveStyle({
+        gap: 'calc(var(--spacing, 0.25rem) * 3)',
+      });
     });
 
     it('forwards refs cleanly across all sub-components', () => {
@@ -137,21 +153,29 @@ describe('Skeleton Component Suite', () => {
 
       const wrapper = screen.getByTestId('avatar');
 
-      expect(wrapper.querySelector('[data-slot="skeleton-avatar-circle"]')).toHaveClass(
-        'w-12',
-        'h-12',
-        'rounded-full',
-      );
-      expect(wrapper.querySelector('[data-slot="skeleton-avatar-label"]')).toHaveClass(
-        'w-28',
-        'h-3',
-      );
+      const circle = wrapper.querySelector('[data-slot="skeleton-avatar-circle"]');
+
+      expect(circle).toHaveClass('rounded-full');
+      expect(circle).toHaveStyle({
+        width: 'calc(var(--spacing, 0.25rem) * 12)',
+        height: 'calc(var(--spacing, 0.25rem) * 12)',
+      });
+      expect(wrapper.querySelector('[data-slot="skeleton-avatar-label"]')).toHaveStyle({
+        width: 'calc(var(--spacing, 0.25rem) * 28)',
+        height: 'calc(var(--spacing, 0.25rem) * 3)',
+      });
     });
 
     it('renders SkeletonButton with size and full width', () => {
       render(<SkeletonButton data-testid="btn" size="lg" width="full" />);
 
-      expect(screen.getByTestId('btn')).toHaveClass('w-full', 'h-11', 'rounded-lg');
+      const button = screen.getByTestId('btn');
+
+      expect(button).toHaveClass('rounded-lg');
+      expect(button).toHaveStyle({
+        width: '100%',
+        height: 'calc(var(--spacing, 0.25rem) * 11)',
+      });
     });
   });
 

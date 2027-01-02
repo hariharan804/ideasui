@@ -38,11 +38,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideas2logic-lab/ideasui.git",
+    "url": "git+https://github.com/ideas2logic/ideasui.git",
     "directory": "packages/components/toast"
   },
   "bugs": {
-    "url": "https://github.com/ideas2logic-lab/ideasui/issues"
+    "url": "https://github.com/ideas2logic/ideasui/issues"
   },
   "scripts": {
     "build": "tsdown --dts",

@@ -3,9 +3,13 @@
 Accessible dialog modal component for IdeasUI built on @ideasui/overlay and React Aria
 
 [![npm version](https://img.shields.io/npm/v/@ideasui/modal.svg)](https://www.npmjs.com/package/@ideasui/modal)
-[![License](https://img.shields.io/npm/l/@ideasui/modal.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+[![License](https://img.shields.io/npm/l/@ideasui/modal.svg)](https://github.com/ideas2logic/ideasui/blob/master/LICENSE)
 
 **[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/modal)**
+
+## Preview
+
+![Modal Default](https://raw.githubusercontent.com/ideas2logic/ideasui/master/packages/components/modal/__tests__/snapshots/modal-default-chromium.png)
 
 ## Install
 

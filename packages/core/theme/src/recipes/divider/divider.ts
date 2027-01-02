@@ -181,22 +181,22 @@ export const divider = tv({
     {
       orientation: 'vertical',
       layout: 'inset',
-      class: { root: 'mt-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mt-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       layout: 'inset-start',
-      class: { root: 'mt-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mt-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       layout: 'inset-end',
-      class: { root: 'mb-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mb-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       layout: 'middle',
-      class: { root: 'my-2.5 h-[calc(100%-1.25rem)]' },
+      class: { root: 'my-2.5 h-[calc(100%_-_1.25rem)]' },
     },
 
     // ── Direct variant support (when layout is passed via variant) ──
@@ -228,22 +228,22 @@ export const divider = tv({
     {
       orientation: 'vertical',
       variant: 'inset',
-      class: { root: 'mt-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mt-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       variant: 'inset-start',
-      class: { root: 'mt-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mt-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       variant: 'inset-end',
-      class: { root: 'mb-4 h-[calc(100%-1rem)]' },
+      class: { root: 'mb-4 h-[calc(100%_-_1rem)]' },
     },
     {
       orientation: 'vertical',
       variant: 'middle',
-      class: { root: 'my-2.5 h-[calc(100%-1.25rem)]' },
+      class: { root: 'my-2.5 h-[calc(100%_-_1.25rem)]' },
     },
     {
       orientation: 'vertical',

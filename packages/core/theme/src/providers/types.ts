@@ -23,7 +23,7 @@ export interface ThemeScriptProperties extends Partial<ThemeScriptConfig> {
   nonce?: string;
   scriptProps?: Omit<
     React.ScriptHTMLAttributes<HTMLScriptElement>,
-    'id' | 'nonce' | 'errorouslySetInnerHTML' | 'suppressHydrationWarning'
+    'id' | 'nonce' | 'dangerouslySetInnerHTML' | 'suppressHydrationWarning'
   >;
   id?: string;
 }

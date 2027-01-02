@@ -7,6 +7,7 @@ import { forwardRef } from 'react';
 import { cn } from '@ideasui/utils';
 
 import { SkeletonBase } from './skeleton-base';
+import { resolveSkeletonDimension } from './skeleton-utils';
 
 /** Multi-line text block loading placeholder. */
 export const SkeletonText = forwardRef<HTMLDivElement, SkeletonTextProps>(
@@ -41,13 +42,16 @@ export const SkeletonText = forwardRef<HTMLDivElement, SkeletonTextProps>(
 
     const lineIds = Array.from({ length: lines }, (_, index) => index + 1);
 
+    const resolvedGap = resolveSkeletonDimension(gap, 'gap');
+
     return (
       <div
         {...rest}
         ref={reference}
         aria-hidden="true"
-        className={cn('ideasui-skeleton-text flex flex-col', `gap-${gap}`, className)}
+        className={cn('ideasui-skeleton-text flex flex-col', className)}
         data-slot="skeleton-text"
+        style={resolvedGap ? { gap: resolvedGap } : undefined}
       >
         {lineIds.map((lineNumber) => {
           const isLast = lineNumber === lines;

@@ -295,7 +295,7 @@ corepack prepare pnpm@10.26.0 --activate
 
 ## Getting Help
 
-1. **Search Issues**: [GitHub Issues](https://github.com/ideas2logic-lab/ideasui/issues)
+1. **Search Issues**: [GitHub Issues](https://github.com/ideas2logic/ideasui/issues)
 2. **Documentation**: Check `/docs` directory
 3. **Create Issue**: Include:
    - Error message

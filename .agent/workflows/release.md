@@ -230,5 +230,5 @@ For automated publishing:
 ## Monitoring Releases
 
 - **NPM**: https://www.npmjs.com/org/ideasui
-- **GitHub Releases**: https://github.com/ideas2logic-lab/ideasui/releases
+- **GitHub Releases**: https://github.com/ideas2logic/ideasui/releases
 - **Changeset Bot**: Comments on PRs with changeset status

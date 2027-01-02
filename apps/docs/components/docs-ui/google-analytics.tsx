@@ -27,6 +27,34 @@ export function trackEvent(eventName: string, eventParams?: Record<string, unkno
   globalThis.window.gtag('event', eventName, eventParams);
 }
 
+/**
+ * Tracks a docs search query and reports zero-result misses to Google Analytics 4.
+ */
+export function trackSearch(query: string, resultsCount: number): void {
+  const trimmed = query.trim();
+
+  if (trimmed.length < 2) {
+    return;
+  }
+
+  const hasResults = resultsCount > 0;
+  const pagePath = globalThis.window ? globalThis.location.pathname : '';
+
+  trackEvent('search', {
+    search_term: trimmed,
+    results_count: resultsCount,
+    has_results: hasResults,
+    page_path: pagePath,
+  });
+
+  if (!hasResults) {
+    trackEvent('search_no_results', {
+      search_term: trimmed,
+      page_path: pagePath,
+    });
+  }
+}
+
 const GA_ID_PATTERN = /^(?:g|gt|aw|dc)-[\da-z]+$/i;
 
 /**

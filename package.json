@@ -18,10 +18,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideas2logic-lab/ideasui.git"
+    "url": "git+https://github.com/ideas2logic/ideasui.git"
   },
   "bugs": {
-    "url": "https://github.com/ideas2logic-lab/ideasui/issues"
+    "url": "https://github.com/ideas2logic/ideasui/issues"
   },
   "scripts": {
     "preinstall": "node scripts/check-versions.cjs",
@@ -48,6 +48,7 @@
     "test:visual:update": "pnpm run storybook:build && playwright test --update-snapshots",
     "test:visual:ui": "playwright test --ui",
     "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:docs:e2e": "playwright test -c apps/docs/playwright.config.ts",
     "playwright:install": "playwright install",
     "typecheck": "turbo run typecheck",
     "lint": "eslint --max-warnings=0 --cache",

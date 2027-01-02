@@ -12,6 +12,7 @@ type Listener = () => void;
 const listeners = new Set<Listener>();
 const EMPTY_TOASTS: readonly ToastItem[] = [];
 const INFINITE_DURATION = Number.POSITIVE_INFINITY;
+const MAX_TOASTS = 50;
 
 let toastsState: readonly ToastItem[] = EMPTY_TOASTS;
 let idCounter = 1;
@@ -50,11 +51,17 @@ function nextToastId(explicitId?: string | number): string | number {
   return id;
 }
 
+function hasToastId(id: string | number): boolean {
+  return toastsState.some((item) => item.id === id);
+}
+
 function upsertToast(item: ToastItem): string | number {
   const existingIndex = toastsState.findIndex((t) => t.id === item.id);
 
   if (existingIndex === -1) {
-    toastsState = [item, ...toastsState];
+    const next = [item, ...toastsState];
+
+    toastsState = next.length > MAX_TOASTS ? next.slice(0, MAX_TOASTS) : next;
   } else {
     const next = [...toastsState];
 
@@ -145,15 +152,26 @@ function promiseToast<T>(
   const run = async (): Promise<void> => {
     try {
       const data = await promise;
+
+      if (!hasToastId(id)) {
+        return;
+      }
+
       const title = typeof options.success === 'function' ? options.success(data) : options.success;
       const description =
         typeof options.description === 'function' ? options.description(data) : options.description;
 
       createTypedToast('success', title, { id, description });
     } catch (error: unknown) {
-      const title = typeof options.error === 'function' ? options.error(error) : options.error;
+      if (!hasToastId(id)) {
+        return;
+      }
 
-      createTypedToast('error', title, { id });
+      const title = typeof options.error === 'function' ? options.error(error) : options.error;
+      const description =
+        typeof options.description === 'function' ? undefined : options.description;
+
+      createTypedToast('error', title, { id, description });
     } finally {
       const onFinally = options.finally;
 

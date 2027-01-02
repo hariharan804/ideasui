@@ -64,7 +64,7 @@ The playground includes examples of:
 To learn more about IdeasUI:
 
 - [IdeasUI Documentation](https://ideasui.com) - Component library documentation
-- [GitHub Repository](https://github.com/ideas2logic-lab/ideasui) - Source code and issues
+- [GitHub Repository](https://github.com/ideas2logic/ideasui) - Source code and issues
 
 To learn more about Next.js:
 

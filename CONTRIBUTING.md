@@ -14,7 +14,7 @@ Thank you for your interest in contributing to IdeasUI! This guide will help you
 
 ```bash
 # 1. Fork and clone the repository
-git clone https://github.com/ideas2logic-lab/ideasui.git
+git clone https://github.com/ideas2logic/ideasui.git
 cd ideasui
 
 # 2. Install dependencies

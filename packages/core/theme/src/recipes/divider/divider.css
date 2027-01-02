@@ -115,21 +115,21 @@
 }
 .ideasui-divider[data-orientation='vertical'].ideasui-divider--inset,
 .ideasui-divider[data-orientation='vertical'].ideasui-divider--inset-start {
-  @apply mt-4 h-[calc(100%-1rem)];
+  @apply mt-4 h-[calc(100%_-_1rem)];
 }
 
 .ideasui-divider[data-orientation='horizontal'].ideasui-divider--inset-end {
   @apply me-16 w-auto;
 }
 .ideasui-divider[data-orientation='vertical'].ideasui-divider--inset-end {
-  @apply mb-4 h-[calc(100%-1rem)];
+  @apply mb-4 h-[calc(100%_-_1rem)];
 }
 
 .ideasui-divider[data-orientation='horizontal'].ideasui-divider--middle {
   @apply mx-6 w-auto;
 }
 .ideasui-divider[data-orientation='vertical'].ideasui-divider--middle {
-  @apply my-2.5 h-[calc(100%-1.25rem)];
+  @apply my-2.5 h-[calc(100%_-_1.25rem)];
 }
 
 /* ── Color Schemes ───────────────────────────────────────────────────────── */

@@ -359,7 +359,7 @@ export default function DocsPage(): JSX.Element {
               </h4>
               <a
                 className="text-content-secondary hover:text-primary flex items-center gap-2.5 text-sm font-semibold transition-colors"
-                href="https://github.com/ideas2logic-lab/ideasui"
+                href="https://github.com/ideas2logic/ideasui"
                 rel="noopener noreferrer"
                 target="_blank"
               >

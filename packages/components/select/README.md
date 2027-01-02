@@ -3,9 +3,19 @@
 Accessible single and multiple select component for IdeasUI with auto-flip overlay positioning
 
 [![npm version](https://img.shields.io/npm/v/@ideasui/select.svg)](https://www.npmjs.com/package/@ideasui/select)
-[![License](https://img.shields.io/npm/l/@ideasui/select.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+[![License](https://img.shields.io/npm/l/@ideasui/select.svg)](https://github.com/ideas2logic/ideasui/blob/master/LICENSE)
 
 **[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/select)**
+
+## Preview
+
+![Select Default](https://raw.githubusercontent.com/ideas2logic/ideasui/master/packages/components/select/__tests__/snapshots/select-default-chromium.png)
+
+### Variants
+
+**Select Multiple**
+
+![Select Multiple](https://raw.githubusercontent.com/ideas2logic/ideasui/master/packages/components/select/__tests__/snapshots/select-multiple-chromium.png)
 
 ## Install
 
