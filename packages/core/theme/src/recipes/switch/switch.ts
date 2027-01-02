@@ -7,13 +7,13 @@ export const switchRecipe = tv({
     root: 'group/switch inline-flex items-center gap-2 cursor-pointer select-none w-fit',
     track: [
       'relative inline-flex items-center shrink-0',
-      'transition-[background-color,border-color,box-shadow,transform,scale] duration-200 ease-in-out motion-reduce:transition-none',
+      'transition-[background-color,border-color,box-shadow,transform,scale] duration-200 ease-standard motion-reduce:transition-none',
       'group-has-[:focus-visible]/switch:ring-2 group-has-[:focus-visible]/switch:ring-border-focus group-has-[:focus-visible]/switch:ring-offset-2',
       'group-hover/switch:scale-105 motion-reduce:group-hover/switch:scale-100',
     ],
     thumb: [
       'absolute flex items-center justify-center z-10',
-      'transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 ease-in-out motion-reduce:transition-none',
+      'transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 ease-standard motion-reduce:transition-none',
       'pointer-events-none',
       'text-content-primary',
     ],

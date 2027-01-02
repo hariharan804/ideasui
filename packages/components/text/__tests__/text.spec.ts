@@ -7,3 +7,21 @@ test('Text visual regression', async ({ page }) => {
     timeout: 15_000,
   });
 });
+
+const VARIANT_CASES = [
+  { name: 'variants', id: 'components-text--variants' },
+  { name: 'colors', id: 'components-text--colors' },
+  { name: 'sizes', id: 'components-text--sizes' },
+  { name: 'alignment', id: 'components-text--alignment' },
+  { name: 'truncate-and-clamp', id: 'components-text--truncate-and-clamp' },
+] as const;
+
+for (const variant of VARIANT_CASES) {
+  test(`Text ${variant.name} visual regression`, async ({ page }) => {
+    await page.goto(`/iframe.html?id=${variant.id}`);
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#storybook-root')).toHaveScreenshot(`text-${variant.name}.png`, {
+      animations: 'disabled',
+    });
+  });
+}

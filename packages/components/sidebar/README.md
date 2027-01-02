@@ -3,9 +3,13 @@
 Collapsible, responsive navigation sidebar shell for IdeasUI with shorthand and compound APIs
 
 [![npm version](https://img.shields.io/npm/v/@ideasui/sidebar.svg)](https://www.npmjs.com/package/@ideasui/sidebar)
-[![License](https://img.shields.io/npm/l/@ideasui/sidebar.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+[![License](https://img.shields.io/npm/l/@ideasui/sidebar.svg)](https://github.com/ideas2logic/ideasui/blob/master/LICENSE)
 
 **[Read the full documentation, live demos & API reference →](https://ideasui.com/react/docs/components/sidebar)**
+
+## Preview
+
+![Sidebar Default](https://raw.githubusercontent.com/ideas2logic/ideasui/master/packages/components/sidebar/__tests__/snapshots/sidebar-default-chromium.png)
 
 ## Install
 

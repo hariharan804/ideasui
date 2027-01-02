@@ -7,27 +7,7 @@ import { forwardRef, useMemo } from 'react';
 import { skeleton as skeletonRecipe } from '@ideasui/theme/recipes';
 import { cn } from '@ideasui/utils';
 
-const CSS_LENGTH_REGEX = /[%a-z]$/i;
-const TW_KEYWORDS = new Set([
-  'auto',
-  'full',
-  'screen',
-  'svh',
-  'lvh',
-  'dvh',
-  'min',
-  'max',
-  'fit',
-  'px',
-]);
-
-function isCssLength(value: string | undefined): boolean {
-  if (!value || TW_KEYWORDS.has(value) || value.includes('/')) {
-    return false;
-  }
-
-  return CSS_LENGTH_REGEX.test(value);
-}
+import { resolveSkeletonDimension } from './skeleton-utils';
 
 /**
  * Base Skeleton loading placeholder primitive.
@@ -70,14 +50,13 @@ export const SkeletonBase = forwardRef<HTMLDivElement, SkeletonProps>(
       );
     }
 
-    const widthIsCss = isCssLength(w);
-    const heightIsCss = isCssLength(h);
-    const sizeClasses = cn(w && !widthIsCss ? `w-${w}` : '', h && !heightIsCss ? `h-${h}` : '');
+    const resolvedWidth = resolveSkeletonDimension(w, 'width');
+    const resolvedHeight = resolveSkeletonDimension(h, 'height');
     const mergedStyle: CSSProperties | undefined =
-      widthIsCss || heightIsCss || style
+      resolvedWidth || resolvedHeight || style
         ? {
-            ...(widthIsCss ? { width: w } : {}),
-            ...(heightIsCss ? { height: h } : {}),
+            ...(resolvedWidth ? { width: resolvedWidth } : {}),
+            ...(resolvedHeight ? { height: resolvedHeight } : {}),
             ...style,
           }
         : undefined;
@@ -87,7 +66,7 @@ export const SkeletonBase = forwardRef<HTMLDivElement, SkeletonProps>(
         {...rest}
         ref={reference}
         aria-hidden="true"
-        className={cn(recipeClassName, sizeClasses, className)}
+        className={cn(recipeClassName, className)}
         data-loaded={isLoaded || undefined}
         data-slot={dataSlot}
         style={mergedStyle}

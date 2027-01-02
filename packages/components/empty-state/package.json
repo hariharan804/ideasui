@@ -37,24 +37,24 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideas2logic-lab/ideasui.git",
+    "url": "git+https://github.com/ideas2logic/ideasui.git",
     "directory": "packages/components/empty-state"
   },
   "bugs": {
-    "url": "https://github.com/ideas2logic-lab/ideasui/issues"
+    "url": "https://github.com/ideas2logic/ideasui/issues"
   },
   "scripts": {
-    "build": "tsup --dts",
+    "build": "tsdown --dts",
     "dev": "pnpm build:dev --watch",
     "clean": "rimraf dist .turbo",
     "typecheck": "tsc --noEmit",
-    "build:dev": "tsup src",
+    "build:dev": "tsdown --no-dts",
     "prepack": "clean-package",
     "postpack": "clean-package restore"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
   },
   "dependencies": {
     "@ideasui/theme": "workspace:*",
@@ -64,6 +64,6 @@
     "clean-package": "^2.2.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   }
 }

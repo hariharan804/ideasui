@@ -14,7 +14,7 @@ Thank you for your interest in contributing to IdeasUI! This guide will help you
 
 ```bash
 # 1. Fork and clone the repository
-git clone https://github.com/ideas2logic-lab/ideasui.git
+git clone https://github.com/ideas2logic/ideasui.git
 cd ideasui
 
 # 2. Install dependencies
@@ -155,7 +155,7 @@ Our development environment includes:
 ### Build & Development
 
 - **Turbo**: Monorepo build system
-- **tsup**: TypeScript bundler
+- **tsdown**: TypeScript bundler
 - **Tailwind CSS**: Utility-first CSS framework
 - **tailwind-variants**: Component variant management
 - **OKLCH**: Perceptually uniform color system

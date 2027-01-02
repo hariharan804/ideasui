@@ -3,7 +3,7 @@
 A high-performance, accessible component library built with **TypeScript**, **Tailwind CSS v4**, and **React Aria**.
 
 [![NPM Version](https://img.shields.io/npm/v/@ideasui/react.svg)](https://www.npmjs.com/package/@ideasui/react)
-[![License](https://img.shields.io/npm/l/@ideasui/react.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+[![License](https://img.shields.io/npm/l/@ideasui/react.svg)](https://github.com/ideas2logic/ideasui/blob/master/LICENSE)
 
 📚 **[Official Documentation & Live Demos →](https://ideasui.com)**
 🎨 **[Storybook Component Explorer →](https://storybook.ideasui.com)**
@@ -12,7 +12,7 @@ A high-performance, accessible component library built with **TypeScript**, **Ta
 
 ```bash
 # Clone the repository
-git clone https://github.com/ideas2logic-lab/ideasui.git
+git clone https://github.com/ideas2logic/ideasui.git
 cd ideasui
 
 # Install dependencies

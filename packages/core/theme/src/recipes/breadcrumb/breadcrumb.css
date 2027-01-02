@@ -21,7 +21,11 @@
   }
 
   .ideasui-breadcrumb__item {
-    @apply text-content-secondary inline-flex items-center gap-1.5;
+    @apply text-content-secondary ease-standard inline-flex items-center gap-1.5 transition-colors duration-150;
+  }
+
+  .ideasui-breadcrumb__item a {
+    @apply ease-standard transition-colors duration-150;
   }
 
   .ideasui-breadcrumb__item[data-current='true'] {
@@ -34,5 +38,12 @@
 
   .ideasui-breadcrumb__ellipsis {
     @apply text-content-muted inline-flex shrink-0 items-center px-1 select-none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-breadcrumb__item,
+    .ideasui-breadcrumb__item a {
+      transition: none;
+    }
   }
 }

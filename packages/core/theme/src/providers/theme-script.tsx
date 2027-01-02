@@ -32,17 +32,25 @@ const validateThemeConfig = (config: ThemeScriptConfig): ThemeScriptConfig => {
 };
 
 export const ThemeScript = memo<ThemeScriptProperties>((properties) => {
-  const { nonce, scriptProps, id = 'ideasui-theme-script', ...themeProperties } = properties;
+  const {
+    nonce,
+    scriptProps,
+    id = 'ideasui-theme-script',
+    defaultTheme,
+    themes,
+    systemThemes,
+  } = properties;
 
   const script = useMemo(() => {
     const merged: ThemeScriptConfig = {
       ...defaultConfig,
-      ...themeProperties,
-      themes: [...new Set([...(defaultConfig.themes || []), ...(themeProperties.themes || [])])],
+      ...(defaultTheme === undefined ? {} : { defaultTheme }),
+      ...(systemThemes === undefined ? {} : { systemThemes }),
+      themes: [...new Set([...(defaultConfig.themes || []), ...(themes || [])])],
     };
 
     return createScript(validateThemeConfig(merged));
-  }, [themeProperties]);
+  }, [defaultTheme, systemThemes, themes]);
 
   return (
     <script

@@ -27,8 +27,32 @@
     @apply text-content-muted me-2 inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors;
   }
 
+  @keyframes ideasui-time-clock-picker-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
   .ideasui-time-clock-picker__popover {
     @apply border-border-base bg-surface flex max-w-[calc(100vw-1.5rem)] flex-col overflow-hidden rounded-2xl border shadow-xl;
+  }
+
+  .ideasui-time-clock-picker__popover[data-entering] {
+    animation: ideasui-time-clock-picker-popover-in var(--ideasui-duration-md)
+      var(--ideasui-easing-decelerate) both;
+  }
+
+  .ideasui-time-clock-picker__popover[data-exiting] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity var(--ideasui-duration-sm) var(--ideasui-easing-accelerate),
+      transform var(--ideasui-duration-sm) var(--ideasui-easing-accelerate);
   }
 
   .ideasui-time-clock-picker__clock-wrap {
@@ -45,5 +69,16 @@
 
   .ideasui-time-clock-picker__cancel-button {
     @apply border-border-base bg-surface text-content-secondary cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ideasui-time-clock-picker__trigger-wrapper,
+    .ideasui-time-clock-picker__clear,
+    .ideasui-time-clock-picker__apply-button,
+    .ideasui-time-clock-picker__cancel-button,
+    .ideasui-time-clock-picker__popover {
+      animation: none;
+      transition: none;
+    }
   }
 }

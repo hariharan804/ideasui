@@ -71,7 +71,7 @@ function writeCachedStars(repo: string, count: number): void {
 }
 
 export function GitHubButton({
-  repo = 'ideas2logic-lab/ideasui',
+  repo = 'ideas2logic/ideasui',
   starCount,
   showStarCount = false,
   variant = 'badge',

@@ -52,9 +52,9 @@ export function useThemeStorage({
     setThemeState((previous) => (previous === next ? previous : next));
   }, []);
 
-  // Storage Persistence
+  // Storage Persistence — wait until hydrated from storage so defaultTheme never overwrites it
   useEffect(() => {
-    if (globalThis.window === undefined) {
+    if (!hasMounted || globalThis.window === undefined) {
       return;
     }
 
@@ -63,7 +63,7 @@ export function useThemeStorage({
     } else {
       storage.setItem(storageKey, themeState);
     }
-  }, [themeState, storageKey]);
+  }, [hasMounted, themeState, storageKey]);
 
   // Cross-Tab Sync
   useEffect(() => {

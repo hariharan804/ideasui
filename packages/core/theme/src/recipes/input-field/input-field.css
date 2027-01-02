@@ -84,7 +84,7 @@
 
 /* ── Label ───────────────────────────────────────────────────────────────── */
 .ideasui-input-field__label {
-  @apply text-content-primary text-sm font-medium transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out select-none motion-reduce:transition-none;
+  @apply text-content-primary ease-standard text-sm font-medium transition-[color,font-size,transform,top,inset-block-start] duration-150 select-none motion-reduce:transition-none;
 }
 .ideasui-input-field__label.ideasui-input-field__label--sm {
   @apply text-xs;
@@ -137,7 +137,7 @@
 
 /* ── Inside-Floating Label Variant ─────────────────────────────────────────── */
 .ideasui-input-field__label.ideasui-input-field__label--inside-floating {
-  @apply pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out motion-reduce:transition-none;
+  @apply ease-standard pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 motion-reduce:transition-none;
   inset-inline-start: var(--ideasui-label-start);
 }
 
@@ -196,7 +196,7 @@
 
 /* ── Floating Label Variant ────────────────────────────────────────────────── */
 .ideasui-input-field__label.ideasui-input-field__label--floating {
-  @apply text-content-muted pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 ease-in-out motion-reduce:transition-none;
+  @apply text-content-muted ease-standard pointer-events-none absolute z-10 transition-[color,font-size,transform,top,inset-block-start] duration-150 motion-reduce:transition-none;
   inset-inline-start: var(--ideasui-label-start);
 }
 

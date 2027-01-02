@@ -1,30 +1,30 @@
 # Global owners - fallback for any unmatched files
-* @ideas2logic-lab/ideasui-maintainers
+* @ideas2logic/ideasui-maintainers
 
 # Component packages
-/packages/components/ @ideas2logic-lab/ideasui-maintainers
+/packages/components/ @ideas2logic/ideasui-maintainers
 
 # Core packages (theme, variants)
-/packages/core/ @ideas2logic-lab/ideasui-maintainers
+/packages/core/ @ideas2logic/ideasui-maintainers
 
 # Utility packages
-/packages/hooks/ @ideas2logic-lab/ideasui-maintainers
-/packages/icons/ @ideas2logic-lab/ideasui-maintainers
-/packages/utils/ @ideas2logic-lab/ideasui-maintainers
-/packages/cli/ @ideas2logic-lab/ideasui-maintainers
+/packages/hooks/ @ideas2logic/ideasui-maintainers
+/packages/icons/ @ideas2logic/ideasui-maintainers
+/packages/utils/ @ideas2logic/ideasui-maintainers
+/packages/cli/ @ideas2logic/ideasui-maintainers
 
 # Applications
-/apps/ @ideas2logic-lab/ideasui-maintainers
+/apps/ @ideas2logic/ideasui-maintainers
 
 # Documentation
-/docs/ @ideas2logic-lab/ideasui-maintainers
-*.md @ideas2logic-lab/ideasui-maintainers
+/docs/ @ideas2logic/ideasui-maintainers
+*.md @ideas2logic/ideasui-maintainers
 
 # GitHub workflows and templates
-/.github/ @ideas2logic-lab/ideasui-maintainers
+/.github/ @ideas2logic/ideasui-maintainers
 
 # Configuration files
-/package.json @ideas2logic-lab/ideasui-maintainers
-/tsconfig.json @ideas2logic-lab/ideasui-maintainers
-/turbo.json @ideas2logic-lab/ideasui-maintainers
-/eslint.config.mjs @ideas2logic-lab/ideasui-maintainers
+/package.json @ideas2logic/ideasui-maintainers
+/tsconfig.json @ideas2logic/ideasui-maintainers
+/turbo.json @ideas2logic/ideasui-maintainers
+/eslint.config.mjs @ideas2logic/ideasui-maintainers

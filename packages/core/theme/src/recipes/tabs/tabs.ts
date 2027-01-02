@@ -12,7 +12,7 @@ export const tabs = tv({
     tab: [
       'ideasui-tabs__tab relative inline-flex cursor-pointer items-center justify-center gap-2 font-medium whitespace-nowrap',
       'text-content-secondary outline-none select-none [-webkit-tap-highlight-color:transparent]',
-      'transition-[color,background-color,border-color,box-shadow] duration-200 ease-out motion-reduce:transition-none',
+      'transition-[color,background-color,border-color,box-shadow] duration-200 ease-decelerate motion-reduce:transition-none',
       'not-data-[selected]:hover:text-content-primary',
       'data-[focus-visible]:outline-border-focus data-[focus-visible]:outline-2 data-[focus-visible]:outline-offset-2',
       'data-[disabled]:pointer-events-none data-[disabled]:opacity-50',

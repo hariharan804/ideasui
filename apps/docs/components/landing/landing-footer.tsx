@@ -15,12 +15,12 @@ const NAV_LINKS: readonly NavLink[] = [
   { label: 'Changelog', href: ROUTES.docs.changelog },
   {
     label: 'GitHub',
-    href: 'https://github.com/ideas2logic-lab/ideasui',
+    href: 'https://github.com/ideas2logic/ideasui',
     isExternal: true,
   },
   {
     label: 'MIT License',
-    href: 'https://github.com/ideas2logic-lab/ideasui/blob/main/LICENSE',
+    href: 'https://github.com/ideas2logic/ideasui/blob/main/LICENSE',
     isExternal: true,
   },
 ];

@@ -115,6 +115,49 @@ describe('Toast', () => {
     expect(screen.queryByText('Auto close test')).not.toBeInTheDocument();
   });
 
+  it('caps stored toasts to prevent unbounded growth', () => {
+    render(<Toaster visibleToasts={100} />);
+
+    act(() => {
+      for (let i = 1; i <= 60; i += 1) {
+        toast(`Toast ${i}`, { id: `cap-${i}` });
+      }
+    });
+
+    expect(screen.getAllByRole('status').length).toBeLessThanOrEqual(50);
+    expect(screen.getByText('Toast 60')).toBeInTheDocument();
+  });
+
+  it('does not resurrect a dismissed loading toast when toast.promise settles', async () => {
+    render(<Toaster />);
+
+    let resolvePromise!: (value: string) => void;
+    const pending = new Promise<string>((resolve) => {
+      resolvePromise = resolve;
+    });
+
+    act(() => {
+      void toast.promise(pending, {
+        loading: 'Saving...',
+        success: (value) => `Saved ${value}`,
+        error: 'Failed',
+      });
+    });
+
+    expect(screen.getByText('Saving...')).toBeInTheDocument();
+
+    act(() => {
+      toast.dismiss();
+    });
+
+    await act(async () => {
+      resolvePromise('doc');
+      await pending;
+    });
+
+    expect(screen.queryByText('Saved doc')).not.toBeInTheDocument();
+  });
+
   it('has zero accessibility violations with active toasts', async () => {
     const { baseElement } = render(<Toaster closeButton expand richColors />);
 

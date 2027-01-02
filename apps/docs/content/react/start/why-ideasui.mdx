@@ -1,0 +1,111 @@
+---
+title: Why IdeasUI?
+description: Why teams choose IdeasUI for accessible, themeable React applications — and how it compares to other approaches.
+---
+
+Choosing a UI library is a long-term commitment. **IdeasUI** is built for teams that want accessible, production-ready components without sacrificing styling control, bundle size, or developer experience.
+
+---
+
+## What Makes IdeasUI Different
+
+### 1. Accessibility Is Built In, Not Bolted On
+
+Every interactive component is built on **React Aria primitives** and tested against **WCAG 2.1 Level AA** with `vitest-axe` and cross-browser Playwright suites (Chromium, Firefox, WebKit).
+
+Keyboard navigation, focus traps, roving tabindex, escape handling, and screen reader labels work out of the box — including complex controls like `Calendar`, `RangeCalendar`, `DatePicker`, `DateRangePicker`, `TimeClockPicker`, `Select`, `Modal`, and `Drawer`.
+
+### 2. Zero Runtime CSS-in-JS & Server Components Ready
+
+IdeasUI ships pure ESM packages with **no runtime CSS-in-JS overhead**, full React `18` and `19` support, and `'use client';` boundaries already preserved in the built bundles.
+
+- Styles compile at build time through Tailwind CSS v4 (or pre-compiled CSS via `@ideasui/styles`).
+- All 47 JS/component packages declare `"sideEffects": false` for reliable tree-shaking.
+- Bundle sizes are tracked continuously with `size-limit`.
+
+### 3. Perceptual OKLCH Theming That Actually Scales
+
+Instead of hardcoding hex palettes or scattering `dark:` modifiers across components, IdeasUI uses **semantic OKLCH CSS custom properties** (`--ideasui-color-primary`, `--ideasui-color-surface`, `--ideasui-color-content-primary`).
+
+Change one primary token and every component, subtle background, border, focus ring, and dark-mode contrast pair adapts automatically.
+
+### 4. Tailwind v4 Native _or_ Zero-Tailwind Standalone CSS
+
+Most libraries lock you into one styling setup. IdeasUI supports both:
+
+- **With Tailwind CSS v4:** Import `@ideasui/theme/index.css` and customize slots with `className`, `classNames`, `slotProps`, or `tv()` recipes.
+- **Without Tailwind CSS:** Use `@ideasui/styles` for pre-compiled global and per-component BEM stylesheets (`.ideasui-btn`, `.ideasui-card`, etc.).
+
+### 5. Modular Packages — Install Everything or Just One
+
+Use the umbrella package when you want to move fast:
+
+```tsx
+import { Button, DatePicker, Modal } from '@ideasui/react';
+```
+
+Or install individual packages when you want minimal, explicit dependencies:
+
+```tsx
+import { Button } from '@ideasui/button';
+```
+
+### 6. Built for Humans _and_ AI Coding Tools
+
+Predictable slot anatomy (`data-slot="*"`), full TypeScript types, strict prop naming, and dedicated AI resources make IdeasUI easy for both developers and coding agents to use correctly:
+
+- **[LLMs.txt](/react/docs/start/llms-txt)** — concise index and `/llms-full.txt` complete reference.
+- **[Agent Skills](/react/docs/start/agent-skills)** — drop-in skill pack for AI coding assistants.
+- **[AGENTS.md](/react/docs/start/agents-md)** & **[DESIGN.md](/react/docs/start/design-md)** — architecture and design token guidelines.
+- **Raw Markdown docs** — `/api/raw-doc/[...slug]` for copying any page directly into an AI chat.
+
+### 7. Complete Suite of Complex Date, Time & App Components
+
+Beyond basic inputs and buttons, IdeasUI includes **45 components** covering everyday product UI:
+
+- **Forms & Scheduling:** `DatePicker`, `DateRangePicker`, `TimePicker`, `TimeClockPicker`, `Calendar`, `RangeCalendar`, `TimeClock`, `Select`, `FileUpload`, `InputField`, `Textarea`
+- **Navigation & Layout:** `Sidebar`, `Tabs`, `Accordion`, `Breadcrumb`, `Pagination`, `Stepper`, `Card`, `Grid`, `Stack`, `Box`
+- **Overlays & Feedback:** `Modal`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu`, `Toast`, `Alert`, `ProgressBar`, `Skeleton`, `Spinner`
+
+---
+
+## How IdeasUI Compares
+
+| Capability                             | IdeasUI                 | Styled CSS-in-JS Kits | Pure Headless Primitives |
+| -------------------------------------- | ----------------------- | --------------------- | ------------------------ |
+| **WCAG 2.1 AA / React Aria**           | Built in                | Varies                | Built in                 |
+| **Zero runtime CSS-in-JS**             | Yes                     | Usually no            | Yes                      |
+| **Ready-to-ship polished UI**          | Yes                     | Yes                   | No (DIY styling)         |
+| **Works without Tailwind**             | Yes (`@ideasui/styles`) | Yes                   | Yes                      |
+| **OKLCH semantic theming**             | Built in                | Rare                  | DIY                      |
+| **Modular per-component npm packages** | Yes (`49` packages)     | Sometimes             | Varies                   |
+| **Built-in `llms.txt` & Agent Skills** | Yes                     | Rare                  | Rare                     |
+
+---
+
+## When IdeasUI Is a Great Fit
+
+- You're building a **SaaS app, dashboard, internal tool, or multi-step form workflow** in React `18` or `19`.
+- Accessibility, keyboard navigation, and dark mode are **non-negotiable requirements**.
+- You want **full styling control** via Tailwind CSS v4 tokens, `classNames`, `slotProps`, or BEM CSS.
+- You want **standalone packages** and small, tree-shakeable ESM bundles with TypeScript-first APIs.
+
+---
+
+## When You Might Choose Something Else
+
+To help you make the right call, IdeasUI may not be the best fit if:
+
+- You must support **Internet Explorer 11** or **Safari older than 15.4** (see [Browser Support](/react/docs/start/browser-support)).
+- You need a **strictly unstyled** library with zero default visual recipes and want to write every CSS rule from scratch.
+- You need **CommonJS (`require()`)** outputs in a legacy Node build pipeline (IdeasUI ships modern ESM).
+
+---
+
+## Next Steps
+
+- **[Quick Start](/react/docs/start/quick-start)**: Install IdeasUI and render your first component.
+- **[Theming](/react/docs/start/theming)**: Customize OKLCH tokens and light/dark themes.
+- **[Standalone CSS](/react/docs/start/standalone-css)**: Use IdeasUI without Tailwind CSS.
+- **[Browser Support](/react/docs/start/browser-support)**: Check supported browsers and runtime requirements.
+- **[Components](/react/docs/components)**: Browse all 45 components and live examples.

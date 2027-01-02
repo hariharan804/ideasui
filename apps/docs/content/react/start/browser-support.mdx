@@ -1,0 +1,76 @@
+---
+title: Browser Support
+description: Supported browsers, runtime versions, CSS capabilities, and assistive technology targets for IdeasUI.
+---
+
+IdeasUI targets modern evergreen browsers with native support for CSS custom properties, OKLCH colors, and Tailwind CSS v4.
+
+---
+
+## Desktop & Mobile Browsers
+
+| Browser             | Minimum Version | Support Level | Notes                                                        |
+| ------------------- | --------------- | ------------- | ------------------------------------------------------------ |
+| **Chrome**          | `111+`          | Full          | Native `oklch()`, `@property`, and Tailwind CSS v4 support   |
+| **Edge** (Chromium) | `111+`          | Full          | Same Blink engine baseline as Chrome                         |
+| **Firefox**         | `128+`          | Full          | Full `@property`, `color-mix()`, and Tailwind CSS v4 support |
+| **Safari** (macOS)  | `16.4+`         | Full          | Required for Tailwind CSS v4 and modern OKLCH rendering      |
+| **iOS Safari**      | `16.4+`         | Full          | Full touch, focus, and overlay support                       |
+| **Chrome Android**  | `111+`          | Full          | Same Blink engine baseline as desktop Chrome                 |
+
+> **Docs site `browserslist` floor:** The docs application build config includes `chrome >= 90`, `edge >= 90`, `firefox >= 88`, and `safari >= 15` for JavaScript compatibility, while full visual fidelity for OKLCH tokens and Tailwind CSS v4 utilities requires the minimum versions listed above.
+
+### Unsupported Browsers
+
+The following browsers are **not supported**:
+
+- Internet Explorer (all versions, including IE 11)
+- Legacy EdgeHTML (Edge 12–18)
+- Safari / iOS Safari older than `15.4` (no native `oklch()` support)
+
+---
+
+## Ecosystem & Runtime Requirements
+
+| Requirement       | Supported Range | Notes                                                                    |
+| ----------------- | --------------- | ------------------------------------------------------------------------ |
+| **React**         | `^18 \|\| ^19`  | Peer dependency across component packages                                |
+| **React DOM**     | `^18 \|\| ^19`  | Required for DOM rendering and portals                                   |
+| **Tailwind CSS**  | `>=4.0.0`       | Required for `@ideasui/theme` plugin (optional with `@ideasui/styles`)   |
+| **Node.js**       | `>=22.18.0`     | For building apps and tooling in the workspace                           |
+| **Module Format** | ESM             | Tree-shakeable `.mjs` / `.js` outputs with TypeScript `.d.mts` / `.d.ts` |
+| **TypeScript**    | `>=5.x`         | Tested against TypeScript `6.0`                                          |
+
+---
+
+## Progressive Enhancement & User Preferences
+
+IdeasUI honors system-level accessibility and display preferences out of the box:
+
+- **`prefers-reduced-motion`**: Component animations and transitions respect reduced-motion preferences via `motion-reduce:` utilities and CSS media queries.
+- **`prefers-color-scheme`**: `@ideasui/theme` supports automatic system light/dark resolution alongside explicit theme switching.
+- **Logical CSS Properties**: Layouts and spacing use logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) for RTL compatibility.
+- **Standalone CSS**: Teams not using Tailwind CSS can consume pre-compiled CSS via `@ideasui/styles` with the same browser baseline.
+
+---
+
+## Assistive Technology & Testing Matrix
+
+All interactive components target **WCAG 2.1 Level AA** compliance using React Aria primitives, and are validated with automated checks (`vitest-axe`) and cross-browser Playwright suites (Chromium, Firefox, WebKit).
+
+| Platform    | Screen Reader | Browser          |
+| ----------- | ------------- | ---------------- |
+| **macOS**   | VoiceOver     | Safari           |
+| **iOS**     | VoiceOver     | Safari           |
+| **Windows** | NVDA          | Chrome / Firefox |
+| **Android** | TalkBack      | Chrome           |
+
+Keyboard navigation (Tab, Shift+Tab, Enter, Space, Arrow keys, Escape) and visible focus rings are supported across all interactive components.
+
+---
+
+## Next Steps
+
+- **[Versioning & Deprecation Policy](/react/docs/start/versioning)**: Learn how releases, breaking changes, and deprecations are handled.
+- **[Quick Start](/react/docs/start/quick-start)**: Install IdeasUI in your project.
+- **[Standalone CSS](/react/docs/start/standalone-css)**: Use pre-compiled CSS without Tailwind CSS.

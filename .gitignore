@@ -175,3 +175,6 @@ apps/docs-rnd
 
 # Generated component documentation
 component-docs/
+
+# Local playground app
+apps/playground/

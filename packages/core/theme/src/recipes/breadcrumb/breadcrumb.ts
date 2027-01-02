@@ -9,7 +9,7 @@ export const breadcrumb = tv({
   slots: {
     base: 'ideasui-breadcrumb inline-flex max-w-full',
     list: 'ideasui-breadcrumb__list m-0 flex list-none flex-wrap items-center gap-1.5 p-0',
-    item: 'ideasui-breadcrumb__item text-content-secondary inline-flex items-center gap-1.5',
+    item: 'ideasui-breadcrumb__item text-content-secondary inline-flex items-center gap-1.5 transition-colors duration-150 ease-standard motion-reduce:transition-none [&_a]:transition-colors [&_a]:duration-150 [&_a]:ease-standard motion-reduce:[&_a]:transition-none',
     separator:
       'ideasui-breadcrumb__separator text-content-muted inline-flex shrink-0 items-center select-none',
     ellipsis:

@@ -205,7 +205,7 @@ packages/components/button/
 │   └── button.stories.tsx   # Storybook stories
 ├── package.json
 ├── tsconfig.json
-├── tsup.config.ts           # TSUp compiler configuration
+├── tsdown.config.ts         # tsdown compiler configuration
 └── README.md
 ```
 

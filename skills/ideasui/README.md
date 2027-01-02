@@ -7,7 +7,7 @@ Consumer-facing skill for AI coding assistants (Antigravity, Claude Code, Codex,
 ### Using the `skills` CLI
 
 ```bash
-npx skills add ideas2logic-lab/ideasui
+npx skills add ideas2logic/ideasui
 ```
 
 ### Manual Copy

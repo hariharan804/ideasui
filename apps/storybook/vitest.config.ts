@@ -49,7 +49,7 @@ export default mergeConfig(viteConfig, {
         '**/__tests__/**',
         '**/stories/**',
         '**/*.stories.{ts,tsx}',
-        '**/tsup.config.ts',
+        '**/tsdown.config.ts',
         '**/*.d.ts',
         '**/index.{ts,tsx}',
       ],

@@ -28,7 +28,7 @@ export const select = tv({
       'ideasui-select__end-content text-content-secondary inline-flex shrink-0 items-center gap-1.5',
     indicator: [
       'ideasui-select__indicator text-content-secondary inline-flex shrink-0 origin-center items-center justify-center',
-      'transition-transform duration-200 ease-out will-change-transform',
+      'transition-[rotate,transform] duration-200 ease-decelerate will-change-transform motion-reduce:transition-none',
     ],
     popover: 'ideasui-select__popover',
     listbox: 'ideasui-select__listbox flex max-h-80 flex-col gap-0.5 overflow-y-auto outline-none',

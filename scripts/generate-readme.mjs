@@ -59,6 +59,66 @@ function getStorybookLinks(componentName, pkgDir) {
   );
 }
 
+function formatSnapshotLabel(fileName) {
+  return fileName
+    .replace(/-chromium\.png$/, '')
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(' ');
+}
+
+function getPreviewSection(componentName, pkgDir) {
+  const snapshotsDir = join(pkgDir, '__tests__', 'snapshots');
+
+  if (!existsSync(snapshotsDir)) {
+    return '';
+  }
+
+  const chromiumFiles = readdirSync(snapshotsDir)
+    .filter((file) => file.endsWith('-chromium.png'))
+    .sort((a, b) => {
+      const aDefault =
+        a === `${componentName}-default-chromium.png` ||
+        a === `${componentName}-basic-chromium.png`;
+      const bDefault =
+        b === `${componentName}-default-chromium.png` ||
+        b === `${componentName}-basic-chromium.png`;
+
+      if (aDefault !== bDefault) return aDefault ? -1 : 1;
+
+      return a.localeCompare(b);
+    });
+
+  if (chromiumFiles.length === 0) {
+    return '';
+  }
+
+  const repoSlug = SITE_CONFIG.repositoryUrl
+    .replace(/\/$/, '')
+    .replace(/^https?:\/\/github\.com\//, '');
+  const rawBaseUrl = `https://raw.githubusercontent.com/${repoSlug}/master/packages/components/${componentName}/__tests__/snapshots`;
+  const [primary, ...variants] = chromiumFiles;
+  const lines = ['## Preview', '', `![${formatSnapshotLabel(primary)}](${rawBaseUrl}/${primary})`];
+
+  if (variants.length > 0) {
+    lines.push('', '### Variants', '');
+
+    for (const file of variants) {
+      lines.push(
+        `**${formatSnapshotLabel(file)}**`,
+        '',
+        `![${formatSnapshotLabel(file)}](${rawBaseUrl}/${file})`,
+        '',
+      );
+    }
+
+    // Drop trailing blank line
+    lines.pop();
+  }
+
+  return `\n${lines.join('\n')}\n`;
+}
+
 function buildReadme(componentName, pkg, pkgDir) {
   const pkgName = pkg.name;
   const description = pkg.description || `${componentName} component for ${SITE_CONFIG.name}.`;
@@ -66,6 +126,7 @@ function buildReadme(componentName, pkg, pkgDir) {
   const componentsBase = `${docsBase}${SITE_CONFIG.componentsDocsPath}`;
   const componentDocsUrl = `${componentsBase}/${componentName}`;
   const storybookLinks = getStorybookLinks(componentName, pkgDir).join('\n');
+  const previewSection = getPreviewSection(componentName, pkgDir);
   const licenseUrl = `${SITE_CONFIG.repositoryUrl.replace(/\/$/, '')}/blob/master/LICENSE`;
   const npmUrl = `https://www.npmjs.com/package/${pkgName}`;
 
@@ -77,7 +138,7 @@ ${description}
 [![License](https://img.shields.io/npm/l/${pkgName}.svg)](${licenseUrl})
 
 **[Read the full documentation, live demos & API reference →](${componentDocsUrl})**
-
+${previewSection}
 ## Install
 
 \`\`\`bash

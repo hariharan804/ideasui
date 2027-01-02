@@ -30,7 +30,7 @@ describe('@ideasui/styles compilation outputs', () => {
     if (!fs.existsSync(distDir) || !fs.existsSync(baseCssPath)) {
       try {
         // eslint-disable-next-line sonarjs/no-os-command-from-path
-        execSync('npx tsup --minify --dts', { cwd: stylesDir, stdio: 'inherit' });
+        execSync('npx tsdown --minify --dts', { cwd: stylesDir, stdio: 'inherit' });
         // eslint-disable-next-line sonarjs/no-os-command-from-path
         execSync('node scripts/build-css.js', { cwd: stylesDir, stdio: 'inherit' });
       } catch (error) {

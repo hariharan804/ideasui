@@ -25,7 +25,7 @@
       "components": {
         "type": "component-library",
         "framework": "react",
-        "bundler": "tsup",
+        "bundler": "tsdown",
         "styling": "tailwind-variants",
         "colorSystem": "oklch",
         "typescript": true,
@@ -46,7 +46,7 @@
       },
       "utils": {
         "type": "utilities",
-        "bundler": "tsup",
+        "bundler": "tsdown",
         "typescript": true
       }
     },
@@ -108,7 +108,7 @@
     "build": {
       "monorepo": "turborepo",
       "packageManager": "pnpm",
-      "bundler": "tsup",
+      "bundler": "tsdown",
       "compiler": "typescript"
     },
     "development": {
@@ -137,7 +137,7 @@
     },
     "build": {
       "typescript": "^5.0.0",
-      "tsup": "^7.0.0",
+      "tsdown": "^0.23.13",
       "turbo": "^2.0.0"
     },
     "testing": {

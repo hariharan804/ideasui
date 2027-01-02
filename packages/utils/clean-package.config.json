@@ -10,37 +10,37 @@
     "packageManager"
   ],
   "replace": {
-    "main": "./dist/index.js",
-    "module": "./dist/index.js",
-    "types": "./dist/index.d.ts",
+    "main": "./dist/index.mjs",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.mts",
     "exports": {
       ".": {
-        "types": "./dist/index.d.ts",
-        "import": "./dist/index.js"
+        "types": "./dist/index.d.mts",
+        "import": "./dist/index.mjs"
       },
       "./core": {
-        "types": "./dist/core/index.d.ts",
-        "import": "./dist/core/index.js"
+        "types": "./dist/core/index.d.mts",
+        "import": "./dist/core/index.mjs"
       },
       "./react": {
-        "types": "./dist/react/index.d.ts",
-        "import": "./dist/react/index.js"
+        "types": "./dist/react/index.d.mts",
+        "import": "./dist/react/index.mjs"
       },
       "./client": {
-        "types": "./dist/client/index.d.ts",
-        "import": "./dist/client/index.js"
+        "types": "./dist/client/index.d.mts",
+        "import": "./dist/client/index.mjs"
       },
       "./aria": {
-        "types": "./dist/aria/index.d.ts",
-        "import": "./dist/aria/index.js"
+        "types": "./dist/aria/index.d.mts",
+        "import": "./dist/aria/index.mjs"
       },
       "./test": {
-        "types": "./dist/test/index.d.ts",
-        "import": "./dist/test/index.js"
+        "types": "./dist/test/index.d.mts",
+        "import": "./dist/test/index.mjs"
       },
       "./style": {
-        "types": "./dist/style/index.d.ts",
-        "import": "./dist/style/index.js"
+        "types": "./dist/style/index.d.mts",
+        "import": "./dist/style/index.mjs"
       },
       "./package.json": "./package.json"
     }

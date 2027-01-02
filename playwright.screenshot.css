@@ -5,6 +5,14 @@ body {
   -ms-overflow-style: none !important;
 }
 
+/* Shrink Storybook root vertically to tightly crop component screenshots */
+html,
+body,
+#storybook-root {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none !important;

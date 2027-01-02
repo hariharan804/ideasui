@@ -35,11 +35,18 @@ export const FileUploadDropzone = forwardRef<HTMLDivElement, FileUploadDropzoneP
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLDivElement>) => {
         onKeyDown?.(event);
+        if (event.defaultPrevented || !isInteractive) {
+          return;
+        }
+        const target = event.target as HTMLElement | null;
+
         if (
-          !event.defaultPrevented &&
-          isInteractive &&
-          (event.key === 'Enter' || event.key === ' ')
+          event.target !== event.currentTarget &&
+          target?.closest('button, a, input, [data-slot="file-upload-trigger"]')
         ) {
+          return;
+        }
+        if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
           openPicker();
         }

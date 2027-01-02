@@ -21,9 +21,9 @@
     "ignore": ["react", "react/jsx-runtime"]
   },
   {
-    "path": "packages/core/theme/dist/index.css",
-    "limit": "40 KB",
-    "name": "@ideasui/theme (CSS)",
+    "path": "packages/core/styles/dist/styles.css",
+    "limit": "45 KB",
+    "name": "@ideasui/styles (CSS)",
     "webpack": false
   }
 ]

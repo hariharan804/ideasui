@@ -1,0 +1,88 @@
+---
+title: Versioning & Deprecation Policy
+description: Semantic versioning commitments, pre-1.0 status, deprecation windows, and upgrade guarantees for IdeasUI.
+---
+
+IdeasUI follows [Semantic Versioning 2.0.0](https://semver.org/) and uses **Changesets** to manage package versions, changelogs, and npm releases across the monorepo.
+
+---
+
+## Current Status: Pre-1.0 (`0.x`)
+
+While packages are in `0.x` (`beta`), the API is stabilizing toward `1.0.0`:
+
+- New features, visual refinements, and breaking adjustments may land in minor (`0.x.0`) releases.
+- Bug fixes and documentation updates ship in patch (`0.0.x`) releases.
+- Release notes call out any breaking changes explicitly in the [Changelog](/react/docs/changelog).
+
+---
+
+## 1.0 Semantic Versioning Guarantees
+
+Starting with `1.0.0`, every published `@ideasui/*` package adheres to the following contract:
+
+| Release Type | Format  | What It Includes                                                                 |
+| ------------ | ------- | -------------------------------------------------------------------------------- |
+| **Major**    | `X.0.0` | Breaking prop, type, behavioral, CSS token, or minimum peer-dependency changes   |
+| **Minor**    | `0.X.0` | Backward-compatible features, new components, new variants, or new tokens        |
+| **Patch**    | `0.0.X` | Backward-compatible bug fixes, accessibility fixes, and performance improvements |
+
+### Release Channels
+
+| npm Dist-Tag | Purpose                                                         | Stability                                  |
+| ------------ | --------------------------------------------------------------- | ------------------------------------------ |
+| **`latest`** | Production-ready releases                                       | Stable (SemVer guarantees apply at `1.0+`) |
+| **`beta`**   | Pre-release candidates ahead of a minor or major release        | API mostly frozen; feedback welcome        |
+| **`canary`** | Automated snapshot builds from `master` for testing fixes early | Unstable; do not pin in production         |
+
+```bash
+# Install stable (default)
+pnpm add @ideasui/react @ideasui/theme
+
+# Opt into beta or canary builds
+pnpm add @ideasui/react@beta
+pnpm add @ideasui/react@canary
+```
+
+---
+
+## Deprecation Lifecycle
+
+Post-`1.0.0`, IdeasUI will not remove a public API without warning. Every deprecation follows four steps:
+
+1. **Mark as deprecated**: The prop, export, or token receives a `@deprecated` JSDoc tag with the recommended replacement, and is listed under _Deprecated_ in the [Changelog](/react/docs/changelog).
+2. **Runtime warning (dev only)**: Where practical, deprecated props emit a concise warning in development builds (`NODE_ENV !== 'production'`).
+3. **Grace period**: Deprecated APIs continue to work for **at least one minor release** and **90 days** before removal.
+4. **Removal in next major**: The deprecated API is removed in the next major (`X.0.0`) release with clear migration instructions.
+
+---
+
+## What Counts as a Breaking Change?
+
+| Change                                                                 | Breaking (`1.0+`)? | Notes                                                 |
+| ---------------------------------------------------------------------- | ------------------ | ----------------------------------------------------- |
+| Removing or renaming an exported component, hook, or prop              | Yes                | Major release required                                |
+| Changing a default prop value in a way that alters behavior            | Yes                | Major release required                                |
+| Tightening a TypeScript prop type (rejecting previously valid input)   | Yes                | Major release required                                |
+| Removing or renaming a documented CSS custom property (`--ideasui-*`)  | Yes                | Major release required                                |
+| Removing or renaming a documented BEM class (`.ideasui-*`)             | Yes                | Major release required                                |
+| Raising minimum `react`, `react-dom`, or `tailwindcss` peer dependency | Yes                | Major release required                                |
+| Adding an optional prop, variant, slot, or CSS token                   | No                 | Minor release                                         |
+| Fixing a bug or WCAG accessibility violation                           | No                 | Patch release (unless behavior fundamentally changes) |
+| Internal refactors or undocumented private file moves                  | No                 | Patch / minor release                                 |
+
+---
+
+## Security Fixes & Support
+
+- **Active branch**: Security patches and bug fixes target the latest major release line.
+- **Reporting vulnerabilities**: See `SECURITY.md` in the repository root for responsible disclosure instructions.
+- **Getting help**: See `SUPPORT.md` or open an issue on GitHub.
+
+---
+
+## Next Steps
+
+- **[Changelog](/react/docs/changelog)**: Track component additions, fixes, and breaking changes.
+- **[Browser Support](/react/docs/start/browser-support)**: Review supported browsers and runtime requirements.
+- **[Quick Start](/react/docs/start/quick-start)**: Set up IdeasUI in your app.

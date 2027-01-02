@@ -25,11 +25,35 @@
   }
 
   .ideasui-select__indicator {
-    @apply text-content-secondary inline-flex shrink-0 origin-center items-center justify-center transition-transform duration-200 ease-out will-change-transform;
+    @apply text-content-secondary ease-decelerate inline-flex shrink-0 origin-center items-center justify-center transition-[rotate,transform] duration-200 will-change-transform;
   }
 
   .ideasui-select__trigger[data-open] .ideasui-select__indicator {
     rotate: 180deg;
+  }
+
+  @keyframes ideasui-select-popover-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .ideasui-select__popover[data-entering] {
+    animation: ideasui-select-popover-in var(--ideasui-duration-md) var(--ideasui-easing-decelerate)
+      both;
+  }
+
+  .ideasui-select__popover[data-exiting] {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+    transition:
+      opacity var(--ideasui-duration-sm) var(--ideasui-easing-accelerate),
+      transform var(--ideasui-duration-sm) var(--ideasui-easing-accelerate);
   }
 
   .ideasui-select__listbox {
@@ -54,7 +78,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .ideasui-select__trigger,
-    .ideasui-select__indicator {
+    .ideasui-select__indicator,
+    .ideasui-select__popover {
+      animation: none;
       transition: none;
     }
   }

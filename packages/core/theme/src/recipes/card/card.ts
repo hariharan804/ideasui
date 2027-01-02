@@ -9,13 +9,13 @@ export const card = tv({
   slots: {
     base: [
       'ideasui-card relative box-border flex flex-col overflow-hidden',
-      'transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 ease-out outline-none',
+      'transition-[color,background-color,border-color,box-shadow,transform,translate,scale] duration-200 ease-decelerate outline-none',
     ],
     header: 'ideasui-card__header flex shrink-0 items-center gap-3',
     body: 'ideasui-card__body flex flex-1 flex-col gap-2 overflow-y-auto',
     footer: 'ideasui-card__footer flex shrink-0 items-center gap-3',
     media: 'ideasui-card__media relative w-full shrink-0 overflow-hidden',
-    mediaInner: 'block h-full w-full transition-transform duration-300 ease-out',
+    mediaInner: 'block h-full w-full transition-transform duration-300 ease-decelerate',
     title: 'ideasui-card__title text-content-primary leading-snug font-semibold',
     description: 'ideasui-card__description text-content-secondary leading-relaxed',
   },

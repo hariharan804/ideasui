@@ -58,7 +58,7 @@ button/
 │   └── button.stories.tsx  ← Storybook stories
 ├── package.json
 ├── tsconfig.json
-└── tsup.config.ts
+└── tsdown.config.ts
 ```
 
 > **Canonical reference:** See `packages/components/button/src/button.tsx` for the gold standard implementation pattern (Context, slots, forwardRef, displayName, react-aria integration).

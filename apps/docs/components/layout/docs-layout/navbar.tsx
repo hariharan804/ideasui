@@ -259,7 +259,7 @@ function NavbarDesktopActions({
         iconOnly
         showStarCount
         className="px-2 text-[13px]"
-        repo="ideas2logic-lab/ideasui"
+        repo="ideas2logic/ideasui"
         showText={false}
         variant="ghost"
       />
@@ -336,7 +336,7 @@ function NavbarMobileActions({
           iconOnly
           showStarCount
           className="px-2 text-[13px]"
-          repo="ideas2logic-lab/ideasui"
+          repo="ideas2logic/ideasui"
           showText={false}
           variant="ghost"
         />

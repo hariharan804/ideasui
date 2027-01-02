@@ -3,7 +3,7 @@
 Shared overlay positioning, portal, backdrop, surface, and arrow primitives powering floating IdeasUI components (`Select`, `Popover`, `Tooltip`, `DropdownMenu`, `DatePicker`, `DateRangePicker`, `TimePicker`, `TimeClockPicker`).
 
 [![npm version](https://img.shields.io/npm/v/@ideasui/overlay.svg)](https://www.npmjs.com/package/@ideasui/overlay)
-[![License](https://img.shields.io/npm/l/@ideasui/overlay.svg)](https://github.com/ideas2logic-lab/ideasui/blob/master/LICENSE)
+[![License](https://img.shields.io/npm/l/@ideasui/overlay.svg)](https://github.com/ideas2logic/ideasui/blob/master/LICENSE)
 
 ## Install
 

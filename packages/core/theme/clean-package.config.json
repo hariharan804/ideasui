@@ -5,7 +5,7 @@
     "module": "./dist/index.js",
     "types": "./dist/index.d.ts",
     "style": "./dist/index.css",
-    "files": ["dist"],
+    "files": ["dist", "src"],
     "exports": {
       ".": {
         "types": "./dist/index.d.ts",
@@ -16,7 +16,7 @@
         "types": "./dist/recipes/index.d.ts",
         "import": "./dist/recipes/index.js"
       },
-      "./recipes/*": "./dist/recipes/*",
+      "./recipes/*": "./src/recipes/*",
       "./providers": {
         "types": "./dist/providers/index.d.ts",
         "import": "./dist/providers/index.js"
@@ -36,6 +36,14 @@
       "./index.css": {
         "style": "./dist/index.css",
         "default": "./dist/index.css"
+      },
+      "./variables.css": {
+        "style": "./src/variables.css",
+        "default": "./src/variables.css"
+      },
+      "./theme-config.css": {
+        "style": "./src/theme-config.css",
+        "default": "./src/theme-config.css"
       },
       "./package.json": "./package.json"
     }

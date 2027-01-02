@@ -1,7 +1,6 @@
 module.exports = {
   extends: ['@commitlint/config-conventional'],
-  helpUrl:
-    'https://github.com/ideas2logic-lab/ideasui/blob/master/CONTRIBUTING.md#commit-convention',
+  helpUrl: 'https://github.com/ideas2logic/ideasui/blob/master/CONTRIBUTING.md#commit-convention',
   rules: {
     'type-enum': [
       2,

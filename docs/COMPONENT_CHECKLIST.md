@@ -25,10 +25,10 @@ A comprehensive, step-by-step checklist for creating, developing, testing, docum
   │   └── <name>.stories.tsx  # Storybook stories (@storybook/react-vite)
   ├── package.json
   ├── tsconfig.json
-  └── tsup.config.ts
+  └── tsdown.config.ts
   ```
 - [ ] **SSR-Safe Entrypoint**:
-      Add `'use client';` at the top of `packages/components/<name>/src/index.ts` (and `banner: { js: "'use client';" }` in `tsup.config.ts`).
+      Add `'use client';` at the top of `packages/components/<name>/src/index.ts` (handled automatically by `tsdown-config.mjs` `ensureUseClientBanner`).
 - [ ] **Workspace Linking & DAG Rules**:
   - Use `"workspace:*"` for internal dependencies (`@ideasui/theme`, `@ideasui/utils`, or primitive components like `@ideasui/link`).
   - Never import another component's internal `src/` path or `@ideasui/react`.

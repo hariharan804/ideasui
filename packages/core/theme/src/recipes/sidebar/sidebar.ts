@@ -13,7 +13,7 @@ export const sidebar = tv({
     ],
     base: [
       'ideasui-sidebar group/sidebar bg-surface text-content-primary relative flex shrink-0 flex-col',
-      'transition-[width,margin] duration-200 ease-out overflow-hidden',
+      'transition-[width,margin] duration-200 ease-decelerate overflow-hidden',
     ],
     header: [
       'ideasui-sidebar__header flex shrink-0 items-center gap-2 overflow-hidden px-3 py-3',

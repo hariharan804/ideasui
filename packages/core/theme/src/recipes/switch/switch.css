@@ -11,7 +11,7 @@
 
 /* ── Track Element ────────────────────────────────────────────────────────── */
 .ideasui-switch__track {
-  @apply relative inline-flex shrink-0 items-center transition-[background-color,border-color,box-shadow,transform,scale] duration-200 ease-in-out motion-reduce:transition-none;
+  @apply ease-standard relative inline-flex shrink-0 items-center transition-[background-color,border-color,box-shadow,transform,scale] duration-200 motion-reduce:transition-none;
 }
 
 /* Focus Visible state on track */
@@ -25,7 +25,7 @@
 
 /* ── Thumb Element ────────────────────────────────────────────────────────── */
 .ideasui-switch__thumb {
-  @apply text-content-primary pointer-events-none absolute z-10 flex items-center justify-center transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 ease-in-out motion-reduce:transition-none;
+  @apply text-content-primary ease-standard pointer-events-none absolute z-10 flex items-center justify-center transition-[translate,transform,scale,background-color,box-shadow,color] duration-200 motion-reduce:transition-none;
 }
 
 .ideasui-switch__thumb-icon {

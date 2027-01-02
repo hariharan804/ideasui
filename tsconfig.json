@@ -19,7 +19,6 @@
     "allowJs": true,
     "checkJs": false,
     "allowSyntheticDefaultImports": true,
-    "downlevelIteration": true,
     "noImplicitAny": true,
     "noEmit": true
   },

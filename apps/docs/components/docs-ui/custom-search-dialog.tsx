@@ -18,7 +18,7 @@ import { useDocsSearch } from 'fumadocs-core/search/client';
 import { fetchClient } from 'fumadocs-core/search/client/fetch';
 import { useMemo, useState, useEffect, useRef } from 'react';
 
-import { trackEvent } from '@/components/docs-ui/google-analytics';
+import { trackSearch } from '@/components/docs-ui/google-analytics';
 
 interface CustomSearchDialogProps extends Omit<
   React.ComponentProps<typeof SearchDialog>,
@@ -66,15 +66,24 @@ export function CustomSearchDialog({
   useEffect(() => {
     const trimmed = search.trim();
 
-    if (trimmed.length < 3 || trimmed === lastTrackedReference.current) return;
+    if (trimmed.length < 2 || query.isLoading || !Array.isArray(query.data)) {
+      return;
+    }
+
+    const resultsCount = query.data.length;
+    const signature = `${trimmed.toLowerCase()}::${resultsCount}`;
+
+    if (signature === lastTrackedReference.current) {
+      return;
+    }
 
     const timer = setTimeout(() => {
-      trackEvent('search', { search_term: trimmed });
-      lastTrackedReference.current = trimmed;
-    }, 1500);
+      trackSearch(trimmed, resultsCount);
+      lastTrackedReference.current = signature;
+    }, 800);
 
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, query.isLoading, query.data]);
 
   const defaultItems = useMemo(() => {
     const activeLinks =
