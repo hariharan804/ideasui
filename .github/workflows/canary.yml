@@ -49,7 +49,7 @@ jobs:
           pnpm exec changeset version --snapshot canary
 
       - name: Ensure npm >= 11.5.1 for OIDC trusted publishing
-        run: npm install -g npm@latest
+        run: npm install -g npm@11
 
       - name: Publish canary to npm
         run: pnpm exec changeset publish --tag canary --no-git-tag
