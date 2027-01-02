@@ -53,6 +53,9 @@ jobs:
 
       - name: Publish canary to npm
         run: pnpm exec changeset publish --tag canary --no-git-tag
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Comment on merged PR
         if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
