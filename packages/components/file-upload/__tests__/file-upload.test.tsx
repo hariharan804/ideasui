@@ -123,17 +123,38 @@ describe('FileUpload', () => {
     expect(screen.queryByText('report.pdf')).not.toBeInTheDocument();
   });
 
-  it('reports rejected files on drop', () => {
+  it('reports rejected files on drop and uses a native button trigger', () => {
     const onFileReject = vi.fn();
     const badFile = createFile('notes.txt', 100, 'text/plain');
 
     render(<FileUpload accept="image/*" label="Images" onFileReject={onFileReject} />);
 
-    const dropzone = screen.getByRole('button', { name: /drag & drop/i });
+    const buttons = screen.getAllByRole('button');
 
-    fireEvent.drop(dropzone, { dataTransfer: { files: [badFile] } });
+    expect(buttons).toHaveLength(1);
+    const triggerButton = screen.getByRole('button', { name: /drag & drop/i });
+
+    expect(triggerButton.tagName).toBe('BUTTON');
+
+    fireEvent.drop(triggerButton, { dataTransfer: { files: [badFile] } });
     expect(onFileReject).toHaveBeenCalledTimes(1);
     expect(onFileReject.mock.calls[0]?.[0]?.[0]?.reason).toBe('file-invalid-type');
+  });
+
+  it('has zero accessibility violations in compound dropzone with nested trigger', async () => {
+    const { container } = render(
+      <FileUpload multiple accept="image/*" label="Brand assets">
+        <FileUpload.Dropzone>
+          <p>Drop your images here</p>
+          <FileUpload.Trigger>Browse computer</FileUpload.Trigger>
+        </FileUpload.Dropzone>
+        <FileUpload.List />
+      </FileUpload>,
+    );
+
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /browse computer/i }).tagName).toBe('BUTTON');
+    await expect(expectAccessible(container)).resolves.toBeUndefined();
   });
 
   it('keeps image preview object URL alive under React StrictMode', () => {

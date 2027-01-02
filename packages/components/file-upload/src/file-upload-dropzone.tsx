@@ -1,5 +1,5 @@
 import type { FileUploadDropzoneProps } from './file-upload.types';
-import type { DragEvent, KeyboardEvent, MouseEvent } from 'react';
+import type { DragEvent } from 'react';
 
 import { forwardRef, useCallback, useRef, useState } from 'react';
 import { cn } from '@ideasui/utils';
@@ -7,52 +7,13 @@ import { cn } from '@ideasui/utils';
 import { useFileUploadContext } from './file-upload-context';
 
 export const FileUploadDropzone = forwardRef<HTMLDivElement, FileUploadDropzoneProps>(
-  (
-    { className, onClick, onKeyDown, onDragEnter, onDragOver, onDragLeave, onDrop, ...rest },
-    ref,
-  ) => {
-    const { styles, classNames, isDisabled, isReadOnly, isInvalid, openPicker, addFiles } =
+  ({ className, onDragEnter, onDragOver, onDragLeave, onDrop, ...rest }, ref) => {
+    const { styles, classNames, isDisabled, isReadOnly, isInvalid, addFiles } =
       useFileUploadContext('FileUploadDropzone');
 
     const [isDragActive, setIsDragActive] = useState(false);
     const dragDepthRef = useRef(0);
     const isInteractive = !isDisabled && !isReadOnly;
-
-    const handleClick = useCallback(
-      (event: MouseEvent<HTMLDivElement>) => {
-        onClick?.(event);
-        if (!event.defaultPrevented && isInteractive) {
-          const target = event.target as HTMLElement | null;
-
-          if (!target?.closest('button, a, input, [data-slot="file-upload-trigger"]')) {
-            openPicker();
-          }
-        }
-      },
-      [onClick, isInteractive, openPicker],
-    );
-
-    const handleKeyDown = useCallback(
-      (event: KeyboardEvent<HTMLDivElement>) => {
-        onKeyDown?.(event);
-        if (event.defaultPrevented || !isInteractive) {
-          return;
-        }
-        const target = event.target as HTMLElement | null;
-
-        if (
-          event.target !== event.currentTarget &&
-          target?.closest('button, a, input, [data-slot="file-upload-trigger"]')
-        ) {
-          return;
-        }
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          openPicker();
-        }
-      },
-      [onKeyDown, isInteractive, openPicker],
-    );
 
     const handleDragEnter = useCallback(
       (event: DragEvent<HTMLDivElement>) => {
@@ -110,21 +71,16 @@ export const FileUploadDropzone = forwardRef<HTMLDivElement, FileUploadDropzoneP
     return (
       <div
         ref={ref}
-        aria-disabled={isDisabled || undefined}
         className={cn(styles.dropzone(), classNames?.dropzone, className)}
         data-disabled={isDisabled || undefined}
         data-drag-active={isDragActive || undefined}
         data-invalid={isInvalid || undefined}
         data-slot="file-upload-dropzone"
-        role="button" // NOSONAR: compound dropzone may wrap nested interactive triggers (<button> invalid)
-        tabIndex={isInteractive ? 0 : -1}
         {...rest}
-        onClick={handleClick}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}
         onDrop={handleDrop}
-        onKeyDown={handleKeyDown}
       />
     );
   },
