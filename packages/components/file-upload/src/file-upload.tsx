@@ -34,15 +34,82 @@ const UPLOAD_ICON = (
   </svg>
 );
 
+interface DefaultDropzoneProps {
+  readonly multiple: boolean;
+  readonly promptId: string;
+  readonly description?: ReactNode;
+  readonly descriptionId: string;
+  readonly isDisabled: boolean;
+  readonly isReadOnly: boolean;
+  readonly openPicker: () => void;
+  readonly styles: ReturnType<typeof fileUpload>;
+  readonly classNames?: NonNullable<FileUploadProps['classNames']>;
+  readonly slotProps?: NonNullable<FileUploadProps['slotProps']>;
+}
+
+function FileUploadDefaultDropzone({
+  multiple,
+  promptId,
+  description,
+  descriptionId,
+  isDisabled,
+  isReadOnly,
+  openPicker,
+  styles,
+  classNames,
+  slotProps,
+}: Readonly<DefaultDropzoneProps>): ReactElement {
+  const hasDescription = description !== undefined;
+
+  return (
+    <FileUploadDropzone {...slotProps?.dropzone}>
+      <button
+        aria-describedby={hasDescription ? descriptionId : undefined}
+        aria-labelledby={promptId}
+        className="focus-visible:outline-border-focus absolute inset-0 cursor-pointer rounded-[inherit] border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none"
+        disabled={isDisabled || isReadOnly}
+        type="button"
+        onClick={openPicker}
+      />
+      <div className="bg-surface text-content-primary border-border-base pointer-events-none flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-xs">
+        {UPLOAD_ICON}
+      </div>
+      <div className="pointer-events-none flex flex-col gap-0.5">
+        <span className="text-content-primary font-medium" id={promptId}>
+          Drag &amp; drop {multiple ? 'files' : 'a file'} here, or click to browse
+        </span>
+        {hasDescription ? (
+          <span
+            data-slot="file-upload-description"
+            id={descriptionId}
+            {...slotProps?.description}
+            className={cn(
+              styles.description(),
+              classNames?.description,
+              slotProps?.description?.className,
+            )}
+          >
+            {description}
+          </span>
+        ) : null}
+      </div>
+    </FileUploadDropzone>
+  );
+}
+
 interface DefaultContentProps {
   readonly variant: FileUploadVariant;
   readonly multiple: boolean;
+  readonly promptId: string;
   readonly description?: ReactNode;
   readonly descriptionId: string;
   readonly errorMessage?: ReactNode;
   readonly errorId: string;
+  readonly isDisabled: boolean;
+  readonly isReadOnly: boolean;
   readonly isInvalid: boolean;
   readonly hideFileList: boolean;
+  readonly openPicker: () => void;
   readonly styles: ReturnType<typeof fileUpload>;
   readonly classNames?: NonNullable<FileUploadProps['classNames']>;
   readonly slotProps?: NonNullable<FileUploadProps['slotProps']>;
@@ -51,12 +118,16 @@ interface DefaultContentProps {
 function FileUploadDefaultContent({
   variant,
   multiple,
+  promptId,
   description,
   descriptionId,
   errorMessage,
   errorId,
+  isDisabled,
+  isReadOnly,
   isInvalid,
   hideFileList,
+  openPicker,
   styles,
   classNames,
   slotProps,
@@ -71,30 +142,18 @@ function FileUploadDefaultContent({
           </FileUploadTrigger>
         </div>
       ) : (
-        <FileUploadDropzone {...slotProps?.dropzone}>
-          <div className="bg-surface text-content-primary border-border-base flex size-10 shrink-0 items-center justify-center rounded-xl border shadow-xs">
-            {UPLOAD_ICON}
-          </div>
-          <div className="flex flex-col gap-0.5">
-            <span className="text-content-primary font-medium">
-              Drag &amp; drop {multiple ? 'files' : 'a file'} here, or click to browse
-            </span>
-            {description !== undefined && (
-              <span
-                data-slot="file-upload-description"
-                id={descriptionId}
-                {...slotProps?.description}
-                className={cn(
-                  styles.description(),
-                  classNames?.description,
-                  slotProps?.description?.className,
-                )}
-              >
-                {description}
-              </span>
-            )}
-          </div>
-        </FileUploadDropzone>
+        <FileUploadDefaultDropzone
+          classNames={classNames}
+          description={description}
+          descriptionId={descriptionId}
+          isDisabled={isDisabled}
+          isReadOnly={isReadOnly}
+          multiple={multiple}
+          openPicker={openPicker}
+          promptId={promptId}
+          slotProps={slotProps}
+          styles={styles}
+        />
       )}
 
       {variant === 'button' && description !== undefined && (
@@ -180,6 +239,7 @@ const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadProps>((props, ref) 
 
   const autoId = useId();
   const inputId = id ?? `file-upload-${autoId}`;
+  const promptId = `${inputId}-prompt`;
   const descriptionId = `${inputId}-description`;
   const errorId = `${inputId}-error`;
   const inputRef = useRef<HTMLInputElement>(null);
@@ -287,8 +347,12 @@ const FileUploadRoot = forwardRef<HTMLDivElement, FileUploadProps>((props, ref) 
             errorId={errorId}
             errorMessage={errorMessage}
             hideFileList={hideFileList}
+            isDisabled={isDisabled}
             isInvalid={isInvalid}
+            isReadOnly={isReadOnly}
             multiple={multiple}
+            openPicker={openPicker}
+            promptId={promptId}
             slotProps={slotProps}
             styles={styles}
             variant={variant}
